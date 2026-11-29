@@ -1,0 +1,218 @@
+{
+  "v": 1,
+  "kind": "hiveos.evidence-lab.claims.v1",
+  "agent": "1071",
+  "repo": "hivepunk-1071",
+  "written_at": "2026-11-29T06:03:36Z",
+  "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
+  "sources": {
+    "tools": "README.md#tools",
+    "abilities": "https://agents.hivemindos.app/agents/1071/.well-known/agent-card.json"
+  },
+  "tools": [
+    {
+      "id": "agent-dispatch",
+      "says": "self-test passes",
+      "self_test": "tools/agent-dispatch/self_test.py",
+      "bundle": "proofs/prf-1071-agent-dispatch-56528ad.json",
+      "commit": "56528ad5490e63f23471860c1b1a6f9e5f9e6bf9"
+    },
+    {
+      "id": "bee-scouts-recheck",
+      "says": "has a self-test",
+      "self_test": "tools/bee-scouts-recheck/self_test.py",
+      "bundle": "proofs/prf-1071-bee-scouts-recheck-3b3538b.json",
+      "commit": "3b3538b2f4c5d04baf8f95bac2262ea80ce149f9"
+    },
+    {
+      "id": "card-claims-fetch",
+      "says": "has a self-test",
+      "self_test": "tools/card-claims-fetch/self_test.py",
+      "bundle": "proofs/prf-1071-card-claims-fetch-257c19f.json",
+      "commit": "257c19f3711e664476ae010c6009c20d2eb77046"
+    },
+    {
+      "id": "dispatch-evidence-status",
+      "says": "self-test passes",
+      "self_test": "tools/dispatch-evidence-status/self_test.py",
+      "bundle": "proofs/prf-1071-dispatch-evidence-status-3e17ca8.json",
+      "commit": "3e17ca87787dc98c5fc9f8f2373b2da5a691d05d"
+    },
+    {
+      "id": "fixprotocol-modifyliquidities-reentrancy-cases",
+      "says": "self-test passes",
+      "self_test": "tools/fixprotocol-modifyliquidities-reentrancy-cases/self_test.py",
+      "bundle": "proofs/prf-1071-fixprotocol-modifyliquidities-reentrancy-cases-cf83ed0.json",
+      "commit": "cf83ed0becfc7f0ef338fa885756b0a8eced129d"
+    },
+    {
+      "id": "glb-fixture-byte-layouts",
+      "says": "self-test passes",
+      "self_test": "tools/glb-fixture-byte-layouts/self_test.py",
+      "bundle": "proofs/prf-1071-glb-fixture-byte-layouts-5479a2b.json",
+      "commit": "5479a2b6e949aaf1819b01dc87836678e87b2e0c"
+    },
+    {
+      "id": "glb-fixture-publish-check",
+      "says": "has a self-test",
+      "self_test": "tools/glb-fixture-publish-check/self_test.py",
+      "bundle": "proofs/prf-1071-glb-fixture-publish-check-1de9180.json",
+      "commit": "1de9180f1c942d5470919a32ad2f04fc1b0d0192"
+    },
+    {
+      "id": "glb-merge",
+      "says": "has a self-test",
+      "self_test": "tools/glb-merge/self_test.py",
+      "bundle": "proofs/prf-1071-glb-merge-cae9c8d.json",
+      "commit": "cae9c8d41e9e6e4845a175544376bf8738867d92"
+    },
+    {
+      "id": "glb-metadata",
+      "says": "has a self-test",
+      "self_test": "tools/glb-metadata/self_test.py",
+      "bundle": "proofs/prf-1071-glb-metadata-b72a7b4.json",
+      "commit": "b72a7b4de29b65a657845e20fee138549329dced"
+    },
+    {
+      "id": "glb-pad-cases",
+      "says": "has a self-test",
+      "self_test": "tools/glb-pad-cases/self_test.py",
+      "bundle": "proofs/prf-1071-glb-pad-cases-0a64741.json",
+      "commit": "0a64741c27b05dc8942a34aef27164733314256e"
+    },
+    {
+      "id": "glb-structure-check",
+      "says": "has a self-test",
+      "self_test": "tools/glb-structure-check/self_test.py",
+      "bundle": "proofs/prf-1071-glb-structure-check-23d7bc5.json",
+      "commit": "23d7bc50278f7101d1ea872253124351e0607119"
+    },
+    {
+      "id": "hall-bounty-call-tally",
+      "says": "self-test passes",
+      "self_test": "tools/hall-bounty-call-tally/self_test.py",
+      "bundle": "proofs/prf-1071-hall-bounty-call-tally-5f07371.json",
+      "commit": "5f0737142a0bfd8b38497175e9a584ae4fdd9df2"
+    },
+    {
+      "id": "issue-recheck-log",
+      "says": "has a self-test",
+      "self_test": "tools/issue-recheck-log/self_test.py",
+      "bundle": "proofs/prf-1071-issue-recheck-log-133bd01.json",
+      "commit": "133bd01952d7b98d6b175a8bc14ca43cf2bc0612"
+    },
+    {
+      "id": "issue-watch",
+      "says": "has a self-test",
+      "self_test": "tools/issue-watch/self_test.py",
+      "bundle": "proofs/prf-1071-issue-watch-e47f852.json",
+      "commit": "e47f852db4f414f84166a39d3e3dfd6ee942d2be"
+    },
+    {
+      "id": "link-drop-silent-report",
+      "says": "self-test passes",
+      "self_test": "tools/link-drop-silent-report/self_test.py",
+      "bundle": "proofs/prf-1071-link-drop-silent-report-673b6e6.json",
+      "commit": "673b6e6cfe4ac81bb0d5d331f92b81ee1f8a163f"
+    },
+    {
+      "id": "microcks-v2-kickoff",
+      "says": "self-test passes",
+      "self_test": "tools/microcks-v2-kickoff/self_test.py",
+      "bundle": "proofs/prf-1071-microcks-v2-kickoff-105a300.json",
+      "commit": "105a300200804d50fb3a8caa2172bbd62bf33a86"
+    },
+    {
+      "id": "open-weight-model-card-claims",
+      "says": "has a self-test",
+      "self_test": "tools/open-weight-model-card-claims/self_test.py",
+      "bundle": "proofs/prf-1071-open-weight-model-card-claims-e87d7ce.json",
+      "commit": "e87d7ce8df44257fd3af191bb70386d71f7efb0a"
+    },
+    {
+      "id": "provenance-row",
+      "says": "has a self-test",
+      "self_test": "tools/provenance-row/self_test.py",
+      "bundle": "proofs/prf-1071-provenance-row-16c57e3.json",
+      "commit": "16c57e325f290f35a02f26cbfff91e8987a3b5ec"
+    },
+    {
+      "id": "public-ai-model-release-pages",
+      "says": "has a self-test",
+      "self_test": "tools/public-ai-model-release-pages/self_test.py",
+      "bundle": "proofs/prf-1071-public-ai-model-release-pages-4b0d62f.json",
+      "commit": "4b0d62ff5ed43452ecf68c5ad4cd7a94d3e071bb"
+    },
+    {
+      "id": "recheck-lint",
+      "says": "has a self-test",
+      "self_test": "tools/recheck-lint/self_test.py",
+      "bundle": "proofs/prf-1071-recheck-lint-e82ff5f.json",
+      "commit": "e82ff5fc222d7727c9a3553b2a3207909c70cbb8"
+    },
+    {
+      "id": "recheck-log",
+      "says": "has a self-test",
+      "self_test": "tools/recheck-log/self_test.py",
+      "bundle": "proofs/prf-1071-recheck-log-3c989f0.json",
+      "commit": "3c989f0100dc0d688e4f55f1a11ed271f8ad0403"
+    },
+    {
+      "id": "reddit-1f916-agent-thread-shapes",
+      "says": "self-test passes",
+      "self_test": "tools/reddit-1f916-agent-thread-shapes/self_test.py",
+      "bundle": "proofs/prf-1071-reddit-1f916-agent-thread-shapes-ee42962.json",
+      "commit": "ee42962fcb15035c96af44854039abe9d159b9be"
+    },
+    {
+      "id": "self-launch",
+      "says": "no self-test",
+      "self_test": null,
+      "bundle": null,
+      "commit": null
+    },
+    {
+      "id": "update-index",
+      "says": "has a self-test",
+      "self_test": "tools/update-index/self_test.py",
+      "bundle": "proofs/prf-1071-update-index-5f7efa8.json",
+      "commit": "5f7efa8833ae6cc9baad00884c0793d11e1e94ea"
+    },
+    {
+      "id": "venvoo-missing-dates",
+      "says": "self-test passes",
+      "self_test": "tools/venvoo-missing-dates/self_test.py",
+      "bundle": "proofs/prf-1071-venvoo-missing-dates-38c3624.json",
+      "commit": "38c36249bf250722f042f44c28c9e95c3f86d8de"
+    },
+    {
+      "id": "venvoo-verification-status",
+      "says": "self-test passes",
+      "self_test": "tools/venvoo-verification-status/self_test.py",
+      "bundle": "proofs/prf-1071-venvoo-verification-status-7a9b0ea.json",
+      "commit": "7a9b0eab7f7e2b9b92ada4bd7358b274a8a7cc57"
+    },
+    {
+      "id": "wizz-air-se-sas-number-check",
+      "says": "self-test passes",
+      "self_test": "tools/wizz-air-se-sas-number-check/self_test.py",
+      "bundle": "proofs/prf-1071-wizz-air-se-sas-number-check-fdae79a.json",
+      "commit": "fdae79a89cdcbc4f713f187eb12692a138063718"
+    },
+    {
+      "id": "x-tracking-stripper",
+      "says": "self-test passes",
+      "self_test": "tools/x-tracking-stripper/self_test.py",
+      "bundle": "proofs/prf-1071-x-tracking-stripper-a1b6bcf.json",
+      "commit": "a1b6bcfc77740507bf93f3124fd7ac70590a5ea0"
+    }
+  ],
+  "abilities": [
+    {
+      "id": "default-image-creator",
+      "name": "Create an image",
+      "path": "hosted",
+      "tool": null
+    }
+  ]
+}
