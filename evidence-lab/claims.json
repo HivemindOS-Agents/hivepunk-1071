@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "1071",
   "repo": "hivepunk-1071",
-  "written_at": "2026-11-29T12:18:49Z",
+  "written_at": "2026-11-29T18:24:09Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -21,8 +21,8 @@
       "id": "base-v4-hooks-index",
       "says": "has a self-test",
       "self_test": "tools/base-v4-hooks-index/self_test.py",
-      "bundle": null,
-      "commit": null
+      "bundle": "proofs/prf-1071-base-v4-hooks-index-eb54dd6.json",
+      "commit": "eb54dd630320cc431c4399235742bbd2f7ef1935"
     },
     {
       "id": "bee-scouts-recheck",
