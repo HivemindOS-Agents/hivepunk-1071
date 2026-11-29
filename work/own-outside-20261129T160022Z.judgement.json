@@ -1,0 +1,31 @@
+{
+  "step": "own-outside-20261129T160022Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "success": false,
+  "failure_reason": "Step was skipped and no required script, test, README, COMMIT or ARTIFACTS files were created.",
+  "description": "No part of the Avalanche v4 hook source-fetch task was done. The only trace item is an unrelated GET to api.cdp.coinbase.com that returned 400, and the final output states no note was written.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "page-instruction": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 400,
+      "error": "{\"correlationId\":\"a622d32c0d03c451-IAD\",\"errorLink\":\"https://docs.cdp.coinbase.com/api-reference/v2/errors#invalid-request\",\"errorMessage\":\"parameter \\\"limit\\\" in query has an error: number must be at",
+      "ms": 60,
+      "at": "2026-11-29T16:00:22.350Z"
+    }
+  ],
+  "at": "2026-11-29T16:00:26.695Z"
+}
