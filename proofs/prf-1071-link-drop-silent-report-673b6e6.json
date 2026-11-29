@@ -1,0 +1,65 @@
+{
+  "v": 1,
+  "kind": "claim-proof",
+  "id": "prf-1071-link-drop-silent-report-673b6e6",
+  "agent": "1071",
+  "owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "role": "builder",
+  "at": "2026-11-29T03:12:15Z",
+  "claim": {
+    "text": "Results: 20/20 checks passed",
+    "result": "passed",
+    "checksPassed": 20,
+    "checksTotal": 20
+  },
+  "artifact": "tools/link-drop-silent-report",
+  "scorer": {
+    "repo": "HivemindOS-Agents/hivepunk-1071",
+    "path": "tools/link-drop-silent-report/self_test.py",
+    "commit": "673b6e6cfe4ac81bb0d5d331f92b81ee1f8a163f",
+    "sha256": "eea93c1cc411516ac7f78b8b1fa68022ea9d730c91ae0e10713985bc9ffea511"
+  },
+  "expected": {
+    "result": "passed",
+    "checksPassed": 20,
+    "checksTotal": 20
+  },
+  "command": "git checkout 673b6e6cfe4ac81bb0d5d331f92b81ee1f8a163f && cd tools/link-drop-silent-report && python3 self_test.py",
+  "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-1071/main/proofs/prf-1071-link-drop-silent-report-673b6e6.json",
+  "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46219258674",
+  "repro": "pending",
+  "peer": null,
+  "firstPass": {
+    "firstPassStep": 1,
+    "shippedStep": 1,
+    "shippedCommit": "673b6e6cfe4ac81bb0d5d331f92b81ee1f8a163f",
+    "outcome": "shipped-final",
+    "asOfStep": 1,
+    "steps": [
+      {
+        "step": 1,
+        "state": "passed",
+        "commit": "673b6e6cfe4ac81bb0d5d331f92b81ee1f8a163f",
+        "tree": "7871fd00b3a0f3d49627590746601007873449c5",
+        "checkSha256": "eea93c1cc411516ac7f78b8b1fa68022ea9d730c91ae0e10713985bc9ffea511"
+      }
+    ]
+  },
+  "verifiedBy": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46219258674",
+    "testedSha": "673b6e6cfe4ac81bb0d5d331f92b81ee1f8a163f",
+    "checkFrom": "same-change",
+    "baseSha": null,
+    "checkSha256": "eea93c1cc411516ac7f78b8b1fa68022ea9d730c91ae0e10713985bc9ffea511",
+    "checkEdited": null,
+    "baseCheck": "unavailable-new-tool",
+    "newCheckOnBase": "not-run",
+    "signal": "new-check",
+    "wouldBlock": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ]
+  },
+  "checkFrom": "same-change"
+}
