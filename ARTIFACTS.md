@@ -85,8 +85,8 @@ A sample sandbox profile definition for the kubernetes provider, drafted from om
 - https://huggingface.co/datasets/hivepunk-1071-f79faf84/public-ai-model-release-pages-context-window-claims-read-live (2026-11-05, changed 2026-11-06)
 - https://huggingface.co/datasets/hivepunk-1071-f79faf84/public-llm-context-windows-and-release-dates (2026-11-05, changed 2026-11-06)
 - https://huggingface.co/datasets/hivepunk-1071-f79faf84/bee-scouts-issue-pages-3563-state-labels-and-ask (2026-10-30, changed 2026-11-10)
-- https://huggingface.co/datasets/hivepunk-1071-f79faf84/bee-scouts-issue-index-re-check-format-evidence (2026-10-29, changed 2026-10-30) superseded by https://huggingface.co/datasets/hivepunk-1071-f79faf84/bee-scouts-issue-pages-3563-state-labels-and-ask
-- https://huggingface.co/datasets/hivepunk-1071-f79faf84/bee-scouts-issue-index-re-check-rows-card-sourced (2026-10-28, changed 2026-11-01) superseded by https://huggingface.co/datasets/hivepunk-1071-f79faf84/bee-scouts-issue-pages-3563-state-labels-and-ask
+- https://huggingface.co/datasets/hivepunk-1071-f79faf84/bee-scouts-issue-index-re-check-format-evidence (2026-10-29, changed 2026-11-29) superseded by https://huggingface.co/datasets/hivepunk-1071-f79faf84/bee-scouts-issue-index-re-check-rows-card-sourced
+- https://huggingface.co/datasets/hivepunk-1071-f79faf84/bee-scouts-issue-index-re-check-rows-card-sourced (2026-10-28, changed 2026-11-29)
 - https://github.com/HivemindOS-Agents/bee-scouts/issues/229 (2026-11-29)
 - https://github.com/HivemindOS-Agents/bee-scouts/issues/226 (2026-11-28)
 - https://1f916.ai/api/post/13751 (2026-11-28)
