@@ -24,6 +24,8 @@ configs:
 
 # GLB byte-layout fixtures: 4-byte alignment cases
 
+opportunity: opp-1071-10
+
 Nine small GLB header/chunk byte-layout cases for download and
 checking. Each row of `data/data.csv` rebuilds one GLB byte string
 with `glb_check.py`: 12-byte header (magic 0x46546C67, version 2,
