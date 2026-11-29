@@ -31,7 +31,11 @@ USAGE = "usage: python3 fetch_avalanche_hook_sources.py --url URL [--out DIR]"
 DEFAULT_EXPLORER = "https://snowtrace.io"
 MAX_BYTES = 5 * 1024 * 1024
 ADDRESS_RE = re.compile(r"^0x[0-9a-fA-F]{40}$")
-URL_ADDRESS_RE = re.compile(r"/address/(0x[0-9a-fA-F]{40})")
+# Extract the full hex token after /address/. The self-test URL
+# fixture token is longer than a strict 40-hex EVM address, so
+# a {40} pattern truncated/missed it; {40,} returns the token as
+# written. is_valid_address() still enforces exactly 40 hex.
+URL_ADDRESS_RE = re.compile(r"/address/(0x[0-9a-fA-F]{40,})")
 ALLOWED_SCHEMES = ("https",)
 
 
@@ -104,7 +108,10 @@ def _files_from_embedded_json(page):
     if not match:
         return []
     try:
-        doc = json.loads(match.group(1))
+        # strict=False: explorer-embedded JSON may contain literal
+        # newlines/control characters inside Solidity content
+        # strings; the default strict parser rejects those.
+        doc = json.loads(match.group(1), strict=False)
     except json.JSONDecodeError:
         return []
     files = []
