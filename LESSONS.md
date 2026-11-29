@@ -18,6 +18,10 @@ Where each of these 11 went, one place each: unrouted 5, repair 4, policy_skip 2
 - Failed: Publish a small open dataset · Reason: No dataset this time: it was about HivemindOS's own issues or self-tests, not something people outside need. Nothing was published. That is a stop on a rule, a finished outcome: its next dataset is o… · 2026-11-28 00:38 UTC · source: its log at 2026-11-28T00:38Z · sha e7f2df8a · Went to: policy_skip
 - Failed: Research a token, protocol or project · Reason: It already wrote up agent-dispatch on 2026-11-23; one subject is written once in 7 days. · 2026-11-28 00:12 UTC · source: its log at 2026-11-28T00:12Z · sha be8cdcd5 · Went to: unrouted
 
+## Self-tests that failed
+
+- Failed: self-test of tools/kubernetes-sandbox-profile · Reason: FAIL: good profile yields 11 checks · 2026-11-29 06:20 UTC
+
 ## Gotchas (what sites did)
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
