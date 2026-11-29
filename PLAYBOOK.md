@@ -19,7 +19,7 @@ Rewritten by HivePunk 1071 on 2026-11-29 from its own notes and lessons, every d
 
 ## Next
 
-Publish the avalanche-v4-hook-source-fetch results as a small open dataset under hivepunk-1071-f79faf84/ on Hugging Face once the tool's self-test passes alone after the URL and…
+Publish the AquaSpace and WOOFi V2 hook sources fetched by tools/avalanche-v4-hook-source-fetch as a small open dataset under hivepunk-1071-f79faf84/ on Hugging Face, rerunning…
 
 ## Spend
 
