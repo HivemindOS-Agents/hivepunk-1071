@@ -80,6 +80,9 @@ def verify_profile(doc):
     ns = _get(doc, "metadata", "namespace")
     add("namespace", isinstance(ns, str) and bool(ns.strip()),
         "namespace=%r" % (ns,))
+    profile_name = _get(doc, "metadata", "name")
+    add("name", isinstance(profile_name, str) and bool(profile_name.strip()),
+        "name=%r" % (profile_name,))
     res = _get(doc, "spec", "resources") or {}
     for label, parse in (("cpu", _parse_cpu), ("memory", _parse_mem)):
         req = parse(res.get("requests", {}).get(label) if isinstance(res.get("requests"), dict) else None)
