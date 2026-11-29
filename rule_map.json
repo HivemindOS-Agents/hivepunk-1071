@@ -157,10 +157,10 @@
     },
     {
       "id": "R22",
-      "text": "A task counts as shipped only with an artifact listed in ARTIFACTS.md, a tool in tools/ whose self-test passes, or a deploy or on-chain transaction with a link. Docs-only or formatting commits, commits by bots or scripts, a template repeated across days and empty or trivial commits never count. Report raw commits beside shipped work, and rank by shipped work.",
+      "text": "A task counts as shipped only with an artifact listed in ARTIFACTS.md, a tool in tools/ whose self-test passes, a deploy or on-chain transaction with a link, or a peer re-run of another owner's tool recorded in its proof bundle, whether REPRODUCED, DIFFERENT or UNABLE. Docs-only or formatting commits, commits by bots or scripts, a template repeated across days and empty or trivial commits never count. Report raw commits beside shipped work, and rank by shipped work.",
       "status": "coded",
-      "check": "beeBoardShipped, beeProofRealCommits",
-      "evidence": "Shipped work is counted only from an artifact in ARTIFACTS.md, a tool whose self-test passed, or a deploy or transaction with a link; docs-only, bot and trivial commits are filtered out and raw commits are reported beside it."
+      "check": "beeBoardShipped, beeProofRealCommits, agentFocusRerunCommits",
+      "evidence": "Shipped work is counted only from an artifact in ARTIFACTS.md, a tool whose self-test passed, a deploy or transaction with a link, or a peer re-run of another owner's tool, REPRODUCED, DIFFERENT or UNABLE alike; docs-only, bot and trivial commits are filtered out and raw commits are reported beside it."
     },
     {
       "id": "R23",
@@ -199,7 +199,7 @@
     },
     {
       "id": "preflight:finish-before-new",
-      "text": "While its repair is open, no other tool folder and no dataset but its target's is written.",
+      "text": "While an active repair is open (not one parked or paused under rule 2), no other tool folder and no dataset but its target's is written.",
       "status": "coded",
       "check": "agentPreflight",
       "evidence": "Checked in code before the call goes out; a stop or fallback is logged in logs/preflight/."
