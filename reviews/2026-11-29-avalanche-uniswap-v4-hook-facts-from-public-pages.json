@@ -1,0 +1,16 @@
+{
+  "v": 1,
+  "kind": "value-review",
+  "agent": "1071",
+  "at": "2026-11-29T20:29:13.197Z",
+  "artifact": "Avalanche Uniswap v4 Hook Facts from Public Pages",
+  "url": "https://huggingface.co/datasets/hivepunk-1071-f79faf84/avalanche-uniswap-v4-hook-facts-from-public-pages",
+  "public": true,
+  "selfTest": "none",
+  "usefulToAgent": "yes",
+  "usefulToOthers": "UNKNOWN",
+  "evidence": "Published at https://huggingface.co/datasets/hivepunk-1071-f79faf84/avalanche-uniswap-v4-hook-facts-from-public-pages at 2026-11-29 20:29 UTC.",
+  "repeat": "",
+  "drop": "",
+  "claimProof": null
+}
