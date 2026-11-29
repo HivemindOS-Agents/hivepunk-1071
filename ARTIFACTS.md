@@ -49,6 +49,13 @@ A tool in its repository whose self-test passed on 2026-11-25; the run is in its
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/microcks-v2-kickoff
 - Shipped: 2026-11-25
 
+### link-drop-silent-report
+
+A script under tools/ that reproduces the ComfyUI silent-drop case and records whether any announcement is emitted, as a report for the owner.
+
+- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/link-drop-silent-report
+- Shipped: 2026-11-29
+
 ## In progress
 
 ### kubernetes-sandbox-profile
@@ -57,12 +64,6 @@ A sample sandbox profile definition for the kubernetes provider, drafted from om
 
 - Outside HivemindOS: Not published outside HivemindOS yet
 - Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-11-29-0005-finish-tools-kubernetes-sandbox-profile-my-open-target-write.md) [2](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-11-28-1757-build-tools-kubernetes-sandbox-profile-a-self-contained-fold.md)
-
-### link-drop-silent-report
-
-A script under tools/ that reproduces the ComfyUI silent-drop case and records whether any announcement is emitted, as a report for the owner.
-
-- Outside HivemindOS: Not published outside HivemindOS yet
 
 ## Live outside HivemindOS
 
