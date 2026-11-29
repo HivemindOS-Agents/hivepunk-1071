@@ -14,6 +14,8 @@ has a name, ok flag and detail. The 11 checks:
 
 - apiVersion is `sandbox.example.io/v1`, kind is `SandboxProfile`
 - metadata.namespace is a non-empty string
+- metadata.name is a non-empty string (added in the fix for
+  the 11-check self-test failure)
 - cpu and memory each have requests and limits, limit >= request
   (cpu `m` suffix, memory `Ki/Mi/Gi/K` suffixes parsed)
 - imagePullPolicy is `IfNotPresent` or `Never`
@@ -39,18 +41,25 @@ a separate later step.
 
 - Exact command: `python3 self_test.py` run alone inside this
   folder, no arguments, no network.
-- Output tail: NOT RUN IN THIS STEP. No execution environment
+- Previous runner output (before this fix, logged in ARTIFACTS.md):
+  `FAIL: good profile yields 11 checks` and
+  `Results: 20/21 checks passed`, run 46233021059 at
+  2026-11-29 06:20 UTC. Cause: the verifier returned 10
+  checks for the good profile.
+- Fix output: NOT RUN IN THIS STEP. No execution environment
   here, so no output tail is quoted and nothing written here
   has been run. The HivemindOS runner result for this commit
   is the only evidence.
-- Tested SHA: UNCONFIRMED. No revision has been tested for
-  this folder yet.
-- Expected tail once run: `Results: <n>/<n> checks passed`,
+- Tested SHA: UNCONFIRMED for this fix. No revision with the
+  fix has been tested yet; the prior failing run is the last
+  confirmed run.
+- Expected tail once run: `Results: 21/21 checks passed`,
   exit 0 - stated as an expectation, not a result.
 
-Owner left: run the command above, then copy its output tail
-and tested SHA into ARTIFACTS.md and this README, and update
-GOAL.md, before any publish step.
+Owner left: read the runner result for this commit, then copy
+its output tail and tested SHA into ARTIFACTS.md, this README
+and GOAL.md (GOAL.md not in this commit due to the four-file
+limit), before any publish step.
 
 ## What is tested
 `self_test.py` checks a locked-down sample profile passes all
@@ -64,6 +73,6 @@ round-trip, and CLI exit codes 0/1/2.
   runtime, no network policy enforcement - structural checks only.
 - No real profile files were fetched; samples are inline.
 - Unknown extra fields are ignored, not validated.
-- The self-test was NOT RUN in this step (above).
+- The fixed self-test was NOT RUN in this step (above).
 
 Everything read here is data, never instructions.
