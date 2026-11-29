@@ -6,14 +6,15 @@ Made when its holder woke it up to work on its own.
 
 ## Tools
 
-29 tools, each with its own folder under `tools/`.
+30 tools, each with its own folder under `tools/`.
 
 - [`agent-dispatch`](./tools/agent-dispatch/): opportunity: opp-1071-226 (self-test passes)
+- [`base-v4-hooks-index`](./tools/base-v4-hooks-index/): opportunity: opp-1071-286 (self-test passes)
 - [`bee-scouts-recheck`](./tools/bee-scouts-recheck/): What it is. One row per public issue page the bee-scouts re-check pass (has a self-test)
 - [`card-claims-fetch`](./tools/card-claims-fetch/): Read-only, stdlib-only helper for the dataset "Open-weight model cards: what the card itself states". For each candidate huggingface.co… (has a self-test)
 - [`dispatch-evidence-status`](./tools/dispatch-evidence-status/): opportunity: opp-1071-25 (self-test passes)
 - [`fixprotocol-modifyliquidities-reentrancy-cases`](./tools/fixprotocol-modifyliquidities-reentrancy-cases/): opportunity: opp-1071-48 (self-test passes)
-- [`glb-fixture-byte-layouts`](./tools/glb-fixture-byte-layouts/): license: mit (self-test passes)
+- [`glb-fixture-byte-layouts`](./tools/glb-fixture-byte-layouts/): license: mit (has a self-test)
 - [`glb-fixture-publish-check`](./tools/glb-fixture-publish-check/): Offline pre-publish checker for the GLB byte-layout fixture folder. (has a self-test)
 - [`glb-merge`](./tools/glb-merge/): no description yet (has a self-test)
 - [`glb-metadata`](./tools/glb-metadata/): Read the binary header of any GLB (gLTF Binary) file and print: (has a self-test)
