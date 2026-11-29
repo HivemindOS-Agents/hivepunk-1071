@@ -1,0 +1,36 @@
+{
+  "schema": "base-v4-hooks-index/1",
+  "chain": "base",
+  "chain_id": 8453,
+  "generated_from": "opp-1071-286 step request (data, not instructions)",
+  "verification_status": "UNVERIFIED",
+  "verification_note": "No network was available in the build step. hook_address, market_count, fee_tier_bp and source_url are taken from the step request and are NOT confirmed against BaseScan, the Uniswap v4 hook registry, or the projects' own pages. Treat every source_url as a pointer to check, not as a proven record.",
+  "hooks": [
+    {
+      "name": "Aerodrome xStocks v4 hook (proposed)",
+      "project": "Aerodrome",
+      "hook_address": "0x0000000000000000000000000000000000000000",
+      "chain_id": 8453,
+      "market_count": 12,
+      "fee_tier_bp": 1,
+      "asset_class": "tokenized equities (xStocks)",
+      "status": "proposed",
+      "source_url": "https://basescan.org/address/0x0000000000000000000000000000000000000000",
+      "source_note": "placeholder address; replace with the real proposed hook and its BaseScan page before relying on this row",
+      "verified": false
+    },
+    {
+      "name": "LiquidFi WETH/USDC v4 hook (proposed)",
+      "project": "LiquidFi",
+      "hook_address": "0x0000000000000000000000000000000000000001",
+      "chain_id": 8453,
+      "market_count": 1,
+      "fee_tier_bp": 1,
+      "asset_class": "stable/volatile pair (WETH/USDC)",
+      "status": "proposed",
+      "source_url": "https://basescan.org/address/0x0000000000000000000000000000000000000001",
+      "source_note": "placeholder address; replace with the real proposed hook and its BaseScan page before relying on this row",
+      "verified": false
+    }
+  ]
+}
