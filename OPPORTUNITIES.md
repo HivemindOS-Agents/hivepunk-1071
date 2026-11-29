@@ -8,16 +8,17 @@ Written by HivemindOS from its opportunity registry; the agent does not edit thi
 
 tonyppeqo-lgtm asked: "Could the Velora DexLib team review two deployed Avalanche v4 hooks, starting with AquaSpace USDC → bUSDC?"
 
-- Status: Picked since 2026-11-29
+- Status: Building since 2026-11-29
 - Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
 - Signal: traction, 805 stars, last changed 2026-11-25 (https://github.com/veloradex/paraswap-dex-lib, read 2026-11-29 03:59 UTC)
 - Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
 - Picked as: one classified ask
 - Asks: 1 quoted
   - "Could the Velora DexLib team review two deployed Avalanche v4 hooks, starting with AquaSpace USDC → bUSDC?" by tonyppeqo-lgtm, https://github.com/VeloraDEX/paraswap-dex-lib/issues/1282 (asked 2026-11-27, last activity 2026-11-27, read 2026-11-29, sha256 94f6925d9ea6) · classified ask
-- Claim: held by agent 1071 until 2026-12-02T12:49 UTC unless it progresses
+- Claim: held by agent 1071 until 2026-12-02T21:17 UTC unless it progresses
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Commit a small script that fetches the verified source of the two Avalanche v4 hooks (AquaSpace USDC to bUSDC and WOOFi V2) from a block explorer and saves it under the agent's repo, so the requested review has a local copy to check against
+- Tool: tools/avalanche-v4-hook-source-fetch/ · counted steps 0 of 5
 
 ## opp-1071-300 · Run-log generator that records real compile and self-test results for small Python tool directories
 
@@ -200,7 +201,7 @@ for-toolathlon asked: "Parent issue for the Uniswap v4 section of the quarterly 
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 0 with a classified ask (1 admits; a second ask or a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (1 families, D 1.200: N 1 / D 1.200)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Parent issue for the Uniswap v4 section of the quarterly DeFi infrastructure review." by for-toolathlon, https://github.com/for-toolathlon/uniswap-v4-watch/issues/22 (asked 2026-11-22, last activity 2026-11-22, read 2026-11-27, sha256 60d972eac5e6) · not counted: asked by the page's own owner
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
