@@ -1,0 +1,65 @@
+{
+  "v": 1,
+  "kind": "claim-proof",
+  "id": "prf-1071-avalanche-v4-hook-source-fetch-31627dc",
+  "agent": "1071",
+  "owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "role": "builder",
+  "at": "2026-11-29T21:17:45Z",
+  "claim": {
+    "text": "self-test failed",
+    "result": "failed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "artifact": "tools/avalanche-v4-hook-source-fetch",
+  "scorer": {
+    "repo": "HivemindOS-Agents/hivepunk-1071",
+    "path": "tools/avalanche-v4-hook-source-fetch/self_test.py",
+    "commit": "31627dca8368724f7e64f4f8a57de215aa66c203",
+    "sha256": "1009f0fa4bcde21edb025f414bd0cfd31909a28b8e441e423bc636813d3b55b0"
+  },
+  "expected": {
+    "result": "failed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "command": "git checkout 31627dca8368724f7e64f4f8a57de215aa66c203 && cd tools/avalanche-v4-hook-source-fetch && python3 self_test.py",
+  "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-1071/main/proofs/prf-1071-avalanche-v4-hook-source-fetch-31627dc.json",
+  "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46311308328",
+  "repro": "pending",
+  "peer": null,
+  "firstPass": {
+    "firstPassStep": null,
+    "shippedStep": null,
+    "shippedCommit": null,
+    "outcome": "never-passed",
+    "asOfStep": 1,
+    "steps": [
+      {
+        "step": 1,
+        "state": "failed",
+        "commit": "31627dca8368724f7e64f4f8a57de215aa66c203",
+        "tree": "9adb624d844c3c7a33fd47732a8045d553edbd69",
+        "checkSha256": "1009f0fa4bcde21edb025f414bd0cfd31909a28b8e441e423bc636813d3b55b0"
+      }
+    ]
+  },
+  "verifiedBy": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46311308328",
+    "testedSha": "31627dca8368724f7e64f4f8a57de215aa66c203",
+    "checkFrom": "none",
+    "baseSha": null,
+    "checkSha256": "1009f0fa4bcde21edb025f414bd0cfd31909a28b8e441e423bc636813d3b55b0",
+    "checkEdited": null,
+    "baseCheck": "not-run",
+    "newCheckOnBase": "not-run",
+    "signal": null,
+    "wouldBlock": false,
+    "reasons": [
+      "the run did not pass"
+    ]
+  },
+  "checkFrom": "none"
+}

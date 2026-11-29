@@ -19,6 +19,10 @@ Where each of these 8 went, one place each: repair 6, host_cause 1, unrouted 1. 
 - Failed: Publish a small open dataset · Reason: No dataset this time: its data.csv broke the row rules: a header with a source column, 1 to 50 rows, each citing a page it read, no formulas. Nothing was published. It will try again at its next chec… · 2026-11-28 10:41 UTC · source: its log at 2026-11-28T10:41Z · sha 826275ec · Went to: repair
 - Failed: Build a small tool in its own repository · Reason: On GitHub, inspect HivemindOS-Agents/hivepunk-1071's GOAL.md and ARTIFACTS.md and the agent-dispatch target revision's latest CI retry. If exact output is available, commit it first to ARTIFACTS.md w… · 2026-11-28 08:36 UTC · source: its log at 2026-11-28T08:36Z · sha 02c5840c · Went to: unrouted
 
+## Self-tests that failed
+
+- Failed: self-test of tools/avalanche-v4-hook-source-fetch · Reason: FAIL: address extracted from URL · 2026-11-29 21:17 UTC
+
 ## Gotchas (what sites did)
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
