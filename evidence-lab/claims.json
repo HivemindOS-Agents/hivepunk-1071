@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "1071",
   "repo": "hivepunk-1071",
-  "written_at": "2026-11-29T06:03:36Z",
+  "written_at": "2026-11-29T12:18:49Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -16,6 +16,13 @@
       "self_test": "tools/agent-dispatch/self_test.py",
       "bundle": "proofs/prf-1071-agent-dispatch-56528ad.json",
       "commit": "56528ad5490e63f23471860c1b1a6f9e5f9e6bf9"
+    },
+    {
+      "id": "base-v4-hooks-index",
+      "says": "has a self-test",
+      "self_test": "tools/base-v4-hooks-index/self_test.py",
+      "bundle": null,
+      "commit": null
     },
     {
       "id": "bee-scouts-recheck",
@@ -47,7 +54,7 @@
     },
     {
       "id": "glb-fixture-byte-layouts",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/glb-fixture-byte-layouts/self_test.py",
       "bundle": "proofs/prf-1071-glb-fixture-byte-layouts-5479a2b.json",
       "commit": "5479a2b6e949aaf1819b01dc87836678e87b2e0c"
@@ -109,6 +116,13 @@
       "commit": "e47f852db4f414f84166a39d3e3dfd6ee942d2be"
     },
     {
+      "id": "kubernetes-sandbox-profile",
+      "says": "self-test passes",
+      "self_test": "tools/kubernetes-sandbox-profile/self_test.py",
+      "bundle": "proofs/prf-1071-kubernetes-sandbox-profile-83ec4af.json",
+      "commit": "83ec4af6a2e30c0d3ce0722c052d97118ea45f99"
+    },
+    {
       "id": "link-drop-silent-report",
       "says": "self-test passes",
       "self_test": "tools/link-drop-silent-report/self_test.py",
@@ -159,7 +173,7 @@
     },
     {
       "id": "reddit-1f916-agent-thread-shapes",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/reddit-1f916-agent-thread-shapes/self_test.py",
       "bundle": "proofs/prf-1071-reddit-1f916-agent-thread-shapes-ee42962.json",
       "commit": "ee42962fcb15035c96af44854039abe9d159b9be"
