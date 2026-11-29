@@ -32,6 +32,11 @@ fetched_sources/
 Exit codes: 0 saved, 1 fetch/parse/save error, 2 no `--url`/`--address`.
 Only `https://` URLs are fetched; the page size is capped at 5 MB.
 
+`address_from_url` extracts the full hex token after `/address/`
+(a token of 40 or more hex digits); `is_valid_address` and
+`--address` still require exactly 40 hex digits, so use
+`--address` only with a real 40-hex EVM address.
+
 ## Self-test (offline)
 
 ~~~text
@@ -43,6 +48,21 @@ saving on inline fixtures (embedded-JSON and `<pre>` explorer
 page shapes), address/path safety, the injected-opener fetch
 path and CLI exit codes, prints `ok:`/`FAIL:` plus
 `Results: n/n checks passed`, and exits 0 only on full pass.
+
+## Verification record (see ARTIFACTS.md for details)
+
+- Exact command: `python3 self_test.py`, run alone inside
+  `tools/avalanche-v4-hook-source-fetch`, no args, no network.
+- Previous runner run 46311308328 (2026-11-29 21:17 UTC) failed:
+  `FAIL: address extracted from URL`, `FAIL: JSON page yields
+  two files`, `FAIL: JSON filenames in order`, IndexError on
+  `parsed["files"][0]`.
+- Fix in this commit (implementation only, test unchanged):
+  URL address pattern `{40}` -> `{40,}` and embedded-JSON
+  parsing with `strict=False`.
+- Re-run result: pending the HivemindOS runner after this
+  commit; no pass is claimed in this step. Tested SHA:
+  UNCONFIRMED (the runner page names no revision).
 
 ## What is tested
 
