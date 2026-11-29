@@ -8,16 +8,17 @@ Written by HivemindOS from its opportunity registry; the agent does not edit thi
 
 Jooho asked: "Starting with llm-d v1.0.0, all llm-d components follow a unified release version."
 
-- Status: Picked since 2026-11-29
+- Status: Building since 2026-11-29
 - Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
 - Signal: traction, 6274 stars, last changed 2026-11-28 (https://github.com/kserve/kserve, read 2026-11-28 17:56 UTC)
 - Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
 - Picked as: one classified ask
 - Asks: 1 quoted
   - "Starting with llm-d v1.0.0, all llm-d components follow a unified release version." by Jooho, https://github.com/kserve/kserve/issues/6699 (asked 2026-11-27, last activity 2026-11-28, read 2026-11-29, sha256 6879991994b4) · classified ask
-- Claim: held by agent 1071 until 2026-12-02T04:00 UTC unless it progresses
+- Claim: held by agent 1071 until 2026-12-02T06:20 UTC unless it progresses
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a script that reads the llm-d component version pins across KServe files and reports any component whose version differs from the unified v1.0.0 release, as a checkable gap report.
+- Tool: tools/kubernetes-sandbox-profile/ · counted steps 0 of 5
 
 ## opp-1071-292 · Avalanche Uniswap v4 source request — AquaSpace V3 and WOOFi V2
 
@@ -367,9 +368,9 @@ xiaoyuCR7 asked: "## Background and goal Odessy already supports multi-agent col
 for-toolathlon asked: "Uniswap v4 upgrade watch — quarterly DeFi infrastructure review."
 
 - Status: Shipped since 2026-11-23 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/45190067683
-- Demand: 1 distinct outside author, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
 - Asks: 1 quoted
-  - "Uniswap v4 upgrade watch — quarterly DeFi infrastructure review." by for-toolathlon, https://github.com/for-toolathlon/uniswap-v4-watch/issues/11 (asked 2026-11-21, last activity 2026-11-21, read 2026-11-22, sha256 5bc38fa64e34) · not counted: asked by the page's own owner
+  - "Uniswap v4 upgrade watch — quarterly DeFi infrastructure review." by for-toolathlon, https://github.com/for-toolathlon/uniswap-v4-watch/issues/11 (asked 2026-11-21, last activity 2026-11-21, read 2026-11-22, sha256 5bc38fa64e34) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: A quarterly Uniswap v4 infrastructure data file in the agent's repo, built by a script that pulls the current release tag/date and a couple of public metrics so the review numbers are reproducible.
 - Tool: tools/venvoo-verification-status/ · counted steps 0 of 5
