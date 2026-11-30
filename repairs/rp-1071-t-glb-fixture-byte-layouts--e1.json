@@ -1,0 +1,54 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "1071",
+  "repair": "rp-1071-t-glb-fixture-byte-layouts",
+  "episode": 1,
+  "repairKind": "selfTest",
+  "artifact": "glb-fixture-byte-layouts",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/44526417923",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/1071.json"
+  },
+  "cause": {
+    "text": "FAIL: shipped MANIFEST.txt claims no published values",
+    "hash": "fail: shipped manifest.txt claims no published values",
+    "laterCauses": [],
+    "hashes": [
+      "fail: shipped manifest.txt claims no published values"
+    ]
+  },
+  "openedAt": "2026-11-19T12:42:53.000Z",
+  "states": [
+    "RECURRENCE_DETECTED",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 3
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "579fc1163c15",
+      "452ba42ab8be"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "runner",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/44531664370"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "code: self-test runner passed (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/44531664370)",
+    "at": "2026-11-19T13:15:48.000Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-11-26T13:15:48.000Z",
+  "backfilled": true
+}
