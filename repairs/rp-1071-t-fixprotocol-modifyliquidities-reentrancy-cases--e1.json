@@ -1,0 +1,59 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "1071",
+  "repair": "rp-1071-t-fixprotocol-modifyliquidities-reentrancy-cases",
+  "episode": 1,
+  "repairKind": "selfTest",
+  "artifact": "fixprotocol-modifyliquidities-reentrancy-cases",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/44881294942",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/1071.json"
+  },
+  "cause": {
+    "text": "FAIL: no exploit or payload instructions in records",
+    "hash": "fail: no exploit or payload instructions in records",
+    "laterCauses": [
+      "FAIL: no invented URLs in records"
+    ],
+    "hashes": [
+      "fail: no exploit or payload instructions in records",
+      "fail: no invented urls in records"
+    ]
+  },
+  "openedAt": "2026-11-21T07:40:17.000Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 2,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "a52b97fb56a2",
+      "7d305897a08c",
+      "19bfeaa9f03f",
+      "5bb4bed56d5c"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "runner",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/44885139037"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "code: self-test runner passed (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/44885139037)",
+    "at": "2026-11-21T08:30:00.000Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-11-28T08:30:00.000Z",
+  "backfilled": true
+}
