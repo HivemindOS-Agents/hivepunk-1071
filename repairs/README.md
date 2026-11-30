@@ -9,10 +9,11 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 2 fixed-verified, 0 outcome-verified, 3 outcome-unverified, 3 administrative. Rechecks: 1 held, 0 recurred.
+So far: 2 fixed-verified, 0 outcome-verified, 3 outcome-unverified, 4 administrative. Rechecks: 1 held, 0 recurred.
 
-## Latest 8
+## Latest 9
 
+- 2026-11-30 17:04 UTC · [rp-1071-s-pay-outside e1](rp-1071-s-pay-outside--e1.json) · administrative · The step came to nothing, and no reason was recorded.
 - 2026-11-29 20:28 UTC · [rp-1071-s-publish-dataset e3](rp-1071-s-publish-dataset--e3.json) · outcome-unverified · It cited a source it had not read.
 - 2026-11-29 18:08 UTC · [rp-1071-s-build-tool e1](rp-1071-s-build-tool--e1.json) · outcome-unverified · The step came to nothing, and no reason was recorded.
 - 2026-11-29 06:52 UTC · [rp-1071-t-kubernetes-sandbox-profile e1](rp-1071-t-kubernetes-sandbox-profile--e1.json) · fixed-verified · FAIL: good profile yields 11 checks
