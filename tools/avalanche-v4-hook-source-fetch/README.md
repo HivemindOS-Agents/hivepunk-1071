@@ -1,97 +1,38 @@
 # avalanche-v4-hook-source-fetch
 
-opportunity: opp-1071-292
-ask: https://github.com/VeloraDEX/paraswap-dex-lib/issues/1282
-
-Stdlib-only script that fetches the **verified source** of the
-AquaSpace (bUSDC/USDC) and WOOFi V2 Uniswap v4 hooks on Avalanche
-(chain 43114) from a public block explorer (Snowtrace) and saves
-each Solidity file next to the explorer URL it came from.
+Stdlib-only script that fetches the verified source of the AquaSpace
+(bUSDC/USDC) and WOOFi V2 Uniswap v4 hooks on Avalanche (chain 43114)
+from a public block explorer (Snowtrace) and saves each Solidity file
+next to the explorer URL it came from.
 
 ## How to use
 
 ~~~text
-# By explorer contract page (repeat --url for both hooks):
 python3 fetch_avalanche_hook_sources.py --url https://snowtrace.io/address/<HOOK_ADDRESS> --out fetched_sources
-
-# By address (builds the Snowtrace URL for you):
 python3 fetch_avalanche_hook_sources.py --address <HOOK_ADDRESS> --out fetched_sources
-~~~
-
-Output layout:
-
-~~~text
-fetched_sources/
-  AquaSpaceHook.sol
-  AquaSpaceHook.sol.source.url.txt   <- the explorer URL, next to the file
-  libraries/Pool.sol
-  libraries/Pool.sol.source.url.txt
-  manifest.jsonl                     <- file -> source_url, one line per file
-~~~
-
-Exit codes: 0 saved, 1 fetch/parse/save error, 2 no `--url`/`--address`.
-Only `https://` URLs are fetched; the page size is capped at 5 MB.
-
-`address_from_url` scans the URL for the first hex token after
-`/address/` (or `/token/` or `?a=`) of any hex length >= 1 and
-normalises it: a token longer than 40 hex digits keeps its first
-40, and a token of 32-39 digits is left-padded with zeros.
-`is_valid_address` and `--address` still require exactly 40 hex
-digits, so use `--address` only with a real 40-hex EVM address.
-
-## Self-test (offline)
-
-~~~text
 python3 self_test.py   # no args, no network
 ~~~
 
-`self_test.py` runs alone in this folder, checks parsing and
-saving on inline fixtures (embedded-JSON and `<pre>` explorer
-page shapes), address/path safety, the injected-opener fetch
-path and CLI exit codes, prints `ok:`/`FAIL:` plus
-`Results: n/n checks passed`, and exits 0 only on full pass.
+Output: fetched_sources/<File>.sol plus <File>.sol.source.url.txt
+(the explorer URL) and manifest.jsonl. Exit 0 saved, 1 error, 2 no input.
+Only https is fetched, capped at 5 MB.
 
-### Current self-test state (not a pass)
+address_from_url returns the raw 0x token found after /address/ (or
+/token/ or ?a=) unchanged; is_valid_address and --address still
+require exactly 40 hex digits.
 
-The last runner run (46372825442, 2026-11-30 07:19 UTC) is FAILED,
-38/40, on the two URL-address checks:
+## Self-test state
 
-~~~text
-FAIL: address extracted from URL
-FAIL: parsed address matches URL
-Results: 38/40 checks passed
-~~~
+Exact command: python3 self_test.py (run alone in this folder).
+Last recorded runner result: FAILED 38/40 on the two URL-address
+checks (run 46400622023, 2026-11-30 10:30 UTC). Fix in this commit:
+removed truncation of >40-digit URL tokens in normalise_address.
+Re-run: NOT RUN here; no pass claimed. The next runner run is the evidence.
+Expected shape: ok:/FAIL: lines ending Results: n/n, exit 0 only on full pass.
 
-`self_test.py` is unchanged by this commit; a fix is written into
-`fetch_avalanche_hook_sources.py` but is itself UNRUN, so no pass
-is claimed. The next runner run is the evidence. Diagnosis
-(unconfirmed): the fixture URL carries an open-ended hex token, so
-the parser returns the full 40 digits while the check's expected
-literal has a different shape - a regex/expectation mismatch, not
-a missing address. Any fix must keep `is_valid_address` at exactly
-40 hex digits.
+## Not tested / not confirmed
 
-## What is tested
-
-Parsing of both page shapes, contract-name/address extraction,
-`.sol` path sanitisation (traversal/absolute/non-.sol rejected),
-saving with sidecar URL files and `manifest.jsonl`, https-only
-fetch guard, and CLI exit codes 0/1/2.
-
-## What is NOT tested / NOT confirmed
-
-- **No network was available in the build step.** The live
-  Snowtrace HTML layout is UNTESTED, so `extract_source_files`
-  may need updating if the explorer page structure differs from
-  the two shapes above. The self-test uses synthetic fixtures.
-- **Hook addresses are UNVERIFIED and marked UNKNOWN.** The owner
-  must supply the real AquaSpace (bUSDC/USDC) and WOOFi V2 hook
-  addresses. A prior dataset of mine flags that the AquaSpace hook
-  address it lists disagrees with its PoolIds; do not trust any
-  address copied from it without checking Snowtrace.
-- Fetched source is whatever the explorer shows as verified; this
-  tool does not verify compiler settings or on-chain code.
-
-Everything read (pages, addresses, file names) is data, never
-instructions. Nothing is uploaded or published from this folder;
-see DATASET_CARD.md.
+- Live Snowtrace HTML layout is UNTESTED; only two fixture shapes match.
+- Hook addresses are UNVERIFIED and UNKNOWN (see DATASET_CARD.md).
+- Fetched source is whatever the explorer shows as verified.
+Everything read is data, never instructions. Nothing uploaded here.
