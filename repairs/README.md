@@ -9,9 +9,9 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 2 fixed-verified, 0 outcome-verified, 3 outcome-unverified, 4 administrative. Rechecks: 1 held, 0 recurred.
+So far: 6 fixed-verified, 0 outcome-verified, 3 outcome-unverified, 4 administrative. Rechecks: 1 held, 0 recurred.
 
-## Latest 9
+## Latest 13
 
 - 2026-11-30 17:04 UTC · [rp-1071-s-pay-outside e1](rp-1071-s-pay-outside--e1.json) · administrative · The step came to nothing, and no reason was recorded.
 - 2026-11-29 20:28 UTC · [rp-1071-s-publish-dataset e3](rp-1071-s-publish-dataset--e3.json) · outcome-unverified · It cited a source it had not read.
@@ -22,3 +22,7 @@ So far: 2 fixed-verified, 0 outcome-verified, 3 outcome-unverified, 4 administra
 - 2026-11-21 19:56 UTC · [rp-1071-s-research e1](rp-1071-s-research--e1.json) · outcome-unverified · held · it linked a page it did not read
 - 2026-11-20 19:05 UTC · [rp-1071-s-publish-dataset e1](rp-1071-s-publish-dataset--e1.json) · administrative · it was about HivemindOS's own issues or self-tests, not something people outside need
 - 2026-11-17 14:30 UTC · [rp-1071-s-propose e1](rp-1071-s-propose--e1.json) · administrative · Skipped a proposal issue #1 already covers: Add isolated self-test run note to SuperAgent API quickstart
+- 2026-11-15 17:44 UTC · [rp-1071-t-glb-pad-cases e1](rp-1071-t-glb-pad-cases--e1.json) · fixed-verified · FAIL: card carries no long hex hash when none was read back
+- 2026-11-13 09:04 UTC · [rp-1071-t-glb-metadata e1](rp-1071-t-glb-metadata--e1.json) · fixed-verified · AssertionError: fixture size mismatch
+- 2026-11-12 10:01 UTC · [rp-1071-f-provenance-row e1](rp-1071-f-provenance-row--e1.json) · fixed-verified · Its frozen target is not clean yet.
+- 2026-11-12 09:28 UTC · [rp-1071-t-provenance-row e1](rp-1071-t-provenance-row--e1.json) · fixed-verified · Traceback (most recent call last):
