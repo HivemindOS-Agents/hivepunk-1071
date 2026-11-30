@@ -1,6 +1,6 @@
 # dispatch-evidence-status
 
-opportunity: opp-1071-25
+opportunity: none
 ask: https://github.com/omnigent-ai/omnigent/issues/13095
 
 An offline ledger for one question: which parts of a GitHub evidence
