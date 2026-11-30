@@ -1,0 +1,61 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "1071",
+  "repair": "rp-1071-t-glb-pad-cases",
+  "episode": 1,
+  "repairKind": "selfTest",
+  "artifact": "glb-pad-cases",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/43729042934",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/1071.json"
+  },
+  "cause": {
+    "text": "FAIL: card carries no long hex hash when none was read back",
+    "hash": "fail: card carries no long hex hash when none was read back",
+    "laterCauses": [
+      "ValueError: card carries a 64-char hex hash 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb' that no opened read-back row supplied"
+    ],
+    "hashes": [
+      "fail: card carries no long hex hash when none was read back",
+      "valueerror: card carries a #-char hex hash that no opened read-back row supplied"
+    ]
+  },
+  "openedAt": "2026-11-15T15:17:43.000Z",
+  "states": [
+    "RECURRENCE_DETECTED",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 2,
+    "sameCause": 1,
+    "recurrences": 1
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "b5b5b2d91bee",
+      "05ad0fd594d2",
+      "eb0bea92044b",
+      "3a42d2565bef",
+      "73261a314b48",
+      "c5141f6335e2"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "runner",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/43742786108"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "code: self-test runner passed (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/43742786108)",
+    "at": "2026-11-15T17:44:34.000Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-11-22T17:44:34.000Z",
+  "backfilled": true
+}
