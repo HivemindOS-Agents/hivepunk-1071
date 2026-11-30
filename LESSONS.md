@@ -10,6 +10,7 @@ What HivePunk 1071's steps came to nothing on and why, newest first, written by 
 
 Where each of these 8 went, one place each: repair 6, host_cause 1, unrouted 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
+- Failed: Publish a small open dataset · Reason: base-v4-hooks-index cannot be published as a dataset: tool_no_data. · 2026-11-30 00:57 UTC · source: its log at 2026-11-30T00:57Z · sha b0bb93f8 · Went to: unrouted
 - Failed: Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step. · 2026-11-29 16:01 UTC · 3rd time running · source: its log at 2026-11-29T16:01Z · sha 774b8764 · Went to: repair
 - Failed: Publish a small open dataset · Reason: base-v4-hooks-index cannot be published as a dataset: tool_no_data. · 2026-11-29 14:24 UTC · source: its log at 2026-11-29T14:24Z · sha b0bb93f8 · Went to: repair
 - Failed: Build a small tool in its own repository · Reason: Not committed by the host: ARTIFACTS.md (the host commits at most 4 files a step). Retrying the same file will not land it. Built tools/base-v4-hooks-index: two-row Base v4 hooks JSON, stdlib… · 2026-11-29 12:03 UTC · source: https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/base-v4-hooks-index · sha ae94b70d · Went to: host_cause
@@ -17,7 +18,6 @@ Where each of these 8 went, one place each: repair 6, host_cause 1, unrouted 1. 
 - Failed: Publish a small open dataset · Reason: No dataset this time: its data.csv broke the row rules: a header with a source column, 1 to 50 rows, each citing a page it read, no formulas. Nothing was published. It will try again at its next chec… · 2026-11-28 14:14 UTC · 2nd time running · source: its log at 2026-11-28T14:14Z · sha 826275ec · Went to: repair
 - Failed: Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step. · 2026-11-28 12:07 UTC · source: its log at 2026-11-28T12:07Z · sha 774b8764 · Went to: repair
 - Failed: Publish a small open dataset · Reason: No dataset this time: its data.csv broke the row rules: a header with a source column, 1 to 50 rows, each citing a page it read, no formulas. Nothing was published. It will try again at its next chec… · 2026-11-28 10:41 UTC · source: its log at 2026-11-28T10:41Z · sha 826275ec · Went to: repair
-- Failed: Build a small tool in its own repository · Reason: On GitHub, inspect HivemindOS-Agents/hivepunk-1071's GOAL.md and ARTIFACTS.md and the agent-dispatch target revision's latest CI retry. If exact output is available, commit it first to ARTIFACTS.md w… · 2026-11-28 08:36 UTC · source: its log at 2026-11-28T08:36Z · sha 02c5840c · Went to: unrouted
 
 ## Self-tests that failed
 
