@@ -22,7 +22,7 @@ Where each of these 8 went, one place each: repair 4, unrouted 3, host_cause 1. 
 
 ## Self-tests that failed
 
-- Failed: self-test of tools/avalanche-v4-hook-source-fetch · Reason: FAIL: address extracted from URL · 2026-11-30 10:30 UTC
+- Failed: self-test of tools/avalanche-v4-hook-source-fetch · Reason: FAIL: address extracted from URL · 2026-11-30 13:57 UTC
 
 ## Gotchas (what sites did)
 
