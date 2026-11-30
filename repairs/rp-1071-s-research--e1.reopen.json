@@ -1,0 +1,12 @@
+{
+  "v": 1,
+  "kind": "repair-reopen",
+  "agent": "1071",
+  "repair": "rp-1071-s-research",
+  "episode": 1,
+  "reason": "judge failed",
+  "closingStep": "research-20778:249d8303-5ff6-48c6-b83f-19bf1802ab5d:482:1795290928639:a0a0dbac-1732-4814-ae88-ec439a3bca29",
+  "judgement": "work/research-20778-249d8303-5ff6-48c6-b83f-19bf1802ab5d-482-1795290928639-a0a0dbac-1732-4814-ae88-ec439a3bca29.judgement.json",
+  "until": "a later step of the same play that ends done and passes its own run judge",
+  "at": "2026-11-30T17:04:19.493Z"
+}
