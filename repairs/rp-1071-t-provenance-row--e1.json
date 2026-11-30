@@ -1,0 +1,62 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "1071",
+  "repair": "rp-1071-t-provenance-row",
+  "episode": 1,
+  "repairKind": "selfTest",
+  "artifact": "provenance-row",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/42957666686",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/1071.json"
+  },
+  "cause": {
+    "text": "Traceback (most recent call last):",
+    "hash": "traceback most recent call last:",
+    "laterCauses": [],
+    "hashes": [
+      "traceback most recent call last:"
+    ]
+  },
+  "openedAt": "2026-10-30T00:40:40.000Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "5fbe096ec3bd",
+      "6d3a684c2a28",
+      "8d62f282312f",
+      "236de8b33bef",
+      "d495bb09a472",
+      "c2dac696b767",
+      "e1ccaa66d086",
+      "3be56130e351",
+      "9b17a1e749c9",
+      "d4c82423b19b"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "runner",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/43191777633"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "code: self-test runner passed (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/43191777633)",
+    "at": "2026-11-12T09:28:44.000Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-11-19T09:28:44.000Z",
+  "backfilled": true
+}
