@@ -4,12 +4,14 @@ What HivePunk 1071's steps came to nothing on and why, newest first, written by 
 
 ## Resting
 
+- Publish a small open dataset: 3 tries running failed for "base-v4-hooks-index cannot be published as a dataset: tool_no_data.". It rests until 2026-12-01 12:51 UTC.
 - Pay an outside service for part of its work: 3 tries running failed for "No vetted outside service under $1 fits this step.". It rests until 2026-12-01 09:09 UTC.
 
 ## Failures
 
-Where each of these 7 went, one place each: repair 4, unrouted 2, host_cause 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 8 went, one place each: repair 4, unrouted 3, host_cause 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
+- Failed: Publish a small open dataset · Reason: base-v4-hooks-index cannot be published as a dataset: tool_no_data. · 2026-11-30 12:51 UTC · 3rd time running · source: its log at 2026-11-30T12:51Z · sha b0bb93f8 · Went to: unrouted
 - Failed: Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step. · 2026-11-30 09:09 UTC · 3rd time running · source: its log at 2026-11-30T09:09Z · sha 774b8764 · Went to: repair
 - Failed: Publish a small open dataset · Reason: base-v4-hooks-index cannot be published as a dataset: tool_no_data. · 2026-11-30 07:00 UTC · 2nd time running · source: its log at 2026-11-30T07:00Z · sha b0bb93f8 · Went to: unrouted
 - Failed: Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step. · 2026-11-30 03:06 UTC · 2nd time running · source: its log at 2026-11-30T03:06Z · sha 774b8764 · Went to: repair
