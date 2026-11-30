@@ -3,9 +3,9 @@
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
 - Result: **failed**
-- Ran: 2026-11-29T21:49:19Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46314251496
-- Tested commit: b677443fb81775941d51264f64147f5fbe47b412
+- Ran: 2026-11-30T07:19:41Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46372825442
+- Tested commit: 99d68ef0a42557eb5f1de1775ade77c9d1245bd2
 - Verified by: none
 - Check from: none
 
