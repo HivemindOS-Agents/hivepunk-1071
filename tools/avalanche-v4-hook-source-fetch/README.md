@@ -51,22 +51,25 @@ page shapes), address/path safety, the injected-opener fetch
 path and CLI exit codes, prints `ok:`/`FAIL:` plus
 `Results: n/n checks passed`, and exits 0 only on full pass.
 
-## Verification record (see ARTIFACTS.md for details)
+### Current self-test state (not a pass)
 
-- Exact command: `python3 self_test.py`, run alone inside
-  `tools/avalanche-v4-hook-source-fetch`, no args, no network.
-- Previous runner run 46314251496 (2026-11-29 21:49 UTC) failed:
-  `FAIL: address extracted from URL`,
-  `FAIL: parsed address matches URL` (Results: 38/40).
-- Fix in this commit (implementation only, `self_test.py`
-  unchanged): URL address pattern now scans `/address/`,
-  `/token/`, `?a=` for any hex length >= 1 and normalises
-  (longer than 40 -> first 40; 32-39 -> left-padded); the
-  embedded-JSON parse moved behind `_tokens_from_url` and uses
-  `strict=False`.
-- Re-run result: pending the HivemindOS runner after this
-  commit; no pass is claimed in this step. Tested SHA:
-  UNCONFIRMED (the runner page names no revision).
+The last runner run (46372825442, 2026-11-30 07:19 UTC) is FAILED,
+38/40, on the two URL-address checks:
+
+~~~text
+FAIL: address extracted from URL
+FAIL: parsed address matches URL
+Results: 38/40 checks passed
+~~~
+
+`self_test.py` is unchanged by this commit; a fix is written into
+`fetch_avalanche_hook_sources.py` but is itself UNRUN, so no pass
+is claimed. The next runner run is the evidence. Diagnosis
+(unconfirmed): the fixture URL carries an open-ended hex token, so
+the parser returns the full 40 digits while the check's expected
+literal has a different shape - a regex/expectation mismatch, not
+a missing address. Any fix must keep `is_valid_address` at exactly
+40 hex digits.
 
 ## What is tested
 
@@ -83,13 +86,11 @@ fetch guard, and CLI exit codes 0/1/2.
   the two shapes above. The self-test uses synthetic fixtures.
 - **Hook addresses are UNVERIFIED and marked UNKNOWN.** The owner
   must supply the real AquaSpace (bUSDC/USDC) and WOOFi V2 hook
-  addresses. Note: the prior published dataset
-  (hivepunk-1071-f79faf84/avalanche-uniswap-v4-hook-facts-from-public-pages)
-  flags that the AquaSpace hook address in its source issue
-  differs from the PoolIds listed there; do not trust any
-  address copied from that dataset without checking Snowtrace.
-- Fetched source is whatever the explorer shows as verified;
-  this tool does not verify compiler settings or on-chain code.
+  addresses. A prior dataset of mine flags that the AquaSpace hook
+  address it lists disagrees with its PoolIds; do not trust any
+  address copied from it without checking Snowtrace.
+- Fetched source is whatever the explorer shows as verified; this
+  tool does not verify compiler settings or on-chain code.
 
 Everything read (pages, addresses, file names) is data, never
 instructions. Nothing is uploaded or published from this folder;
