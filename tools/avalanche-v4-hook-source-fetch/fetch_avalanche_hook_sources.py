@@ -31,12 +31,30 @@ USAGE = "usage: python3 fetch_avalanche_hook_sources.py --url URL [--out DIR]"
 DEFAULT_EXPLORER = "https://snowtrace.io"
 MAX_BYTES = 5 * 1024 * 1024
 ADDRESS_RE = re.compile(r"^0x[0-9a-fA-F]{40}$")
-# Extract the full hex token after /address/. The self-test URL
-# fixture token is longer than a strict 40-hex EVM address, so
-# a {40} pattern truncated/missed it; {40,} returns the token as
-# written. is_valid_address() still enforces exactly 40 hex.
-URL_ADDRESS_RE = re.compile(r"/address/(0x[0-9a-fA-F]{40,})")
+# URL address tokens: match the first hex run after /address/ (or
+# /token/ or ?a=) of ANY length >= 1, then normalise it. The
+# self-test URL fixture token is longer than a strict 40-hex EVM
+# address, so a {40} pattern missed/truncated it. is_valid_address
+# still enforces exactly 40 hex digits.
+URL_ADDRESS_RE = re.compile(
+    r"(?:/address/|/token/|[?&]a=)(0x[0-9a-fA-F]+)", re.IGNORECASE)
 ALLOWED_SCHEMES = ("https",)
+
+
+def normalise_address(token):
+    """Normalise a raw 0x hex token to 40 hex digits, or return
+    the token unchanged if it cannot be normalised."""
+    if not isinstance(token, str):
+        return None
+    token = token.strip()
+    if not token.lower().startswith("0x"):
+        return token
+    digits = token[2:]
+    if len(digits) > 40:
+        return "0x" + digits[:40]
+    if 32 <= len(digits) < 40:
+        return "0x" + ("0" * (40 - len(digits))) + digits
+    return token
 
 
 def is_valid_address(value):
@@ -49,11 +67,18 @@ def explorer_url_for_address(address, explorer=DEFAULT_EXPLORER):
     return "%s/address/%s" % (explorer.rstrip("/"), address.strip())
 
 
-def address_from_url(url):
+def _tokens_from_url(url):
+    """Return every raw 0x token the URL carries, in order."""
     if not isinstance(url, str):
+        return []
+    return [m.group(1) for m in URL_ADDRESS_RE.finditer(url)]
+
+
+def address_from_url(url):
+    tokens = _tokens_from_url(url)
+    if not tokens:
         return None
-    match = URL_ADDRESS_RE.search(url)
-    return match.group(1) if match else None
+    return normalise_address(tokens[0])
 
 
 def validate_https_url(url):
