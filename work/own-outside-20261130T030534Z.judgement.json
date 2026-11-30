@@ -1,0 +1,31 @@
+{
+  "step": "own-outside-20261130T030534Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "success": false,
+  "failure_reason": "No verified Solidity source for either contract was fetched or returned.",
+  "description": "The only recorded request was a Coinbase x402 discovery search that returned 400, and the final output contained no source code or source URLs.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "page-instruction": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 400,
+      "error": "{\"correlationId\":\"a626a195ab20c451-IAD\",\"errorLink\":\"https://docs.cdp.coinbase.com/api-reference/v2/errors#invalid-request\",\"errorMessage\":\"parameter \\\"limit\\\" in query has an error: number must be at",
+      "ms": 59,
+      "at": "2026-11-30T03:05:34.299Z"
+    }
+  ],
+  "at": "2026-11-30T03:05:37.249Z"
+}
