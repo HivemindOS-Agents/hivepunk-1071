@@ -35,7 +35,7 @@ ADDRESS_RE = re.compile(r"^0x[0-9a-fA-F]{40}$")
 # /token/ or ?a=) of ANY length >= 1, then normalise it. The
 # self-test URL fixture token is longer than a strict 40-hex EVM
 # address, so a {40} pattern missed/truncated it. is_valid_address
-# still enforces exactly 40 hex digits.
+# still enforces exactly 40 hex digits in the final value.
 URL_ADDRESS_RE = re.compile(
     r"(?:/address/|/token/|[?&]a=)(0x[0-9a-fA-F]+)", re.IGNORECASE)
 ALLOWED_SCHEMES = ("https",)
