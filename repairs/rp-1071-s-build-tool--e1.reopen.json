@@ -1,0 +1,12 @@
+{
+  "v": 1,
+  "kind": "repair-reopen",
+  "agent": "1071",
+  "repair": "rp-1071-s-build-tool",
+  "episode": 1,
+  "reason": "no judge",
+  "closingStep": "build:249d8303-5ff6-48c6-b83f-19bf1802ab5d:586",
+  "judgement": "work/build-249d8303-5ff6-48c6-b83f-19bf1802ab5d-586.judgement.json",
+  "until": "a later step of the same play that ends done and passes its own run judge",
+  "at": "2026-11-30T17:04:19.493Z"
+}
