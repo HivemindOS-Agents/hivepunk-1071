@@ -6,14 +6,14 @@ Made when its holder woke it up to work on its own.
 
 ## Tools
 
-31 tools, each with its own folder under `tools/`.
+30 tools, each with its own folder under `tools/`.
 
 - [`agent-dispatch`](./tools/agent-dispatch/): opportunity: opp-1071-226 (self-test passes)
-- [`avalanche-v4-hook-source-fetch`](./tools/avalanche-v4-hook-source-fetch/): opportunity: opp-1071-292 (self-test fails)
+- [`avalanche-v4-hook-source-fetch`](./tools/avalanche-v4-hook-source-fetch/): Stdlib-only script that fetches the verified source of the AquaSpace (self-test fails)
 - [`base-v4-hooks-index`](./tools/base-v4-hooks-index/): opportunity: opp-1071-286 (self-test passes)
 - [`bee-scouts-recheck`](./tools/bee-scouts-recheck/): What it is. One row per public issue page the bee-scouts re-check pass (has a self-test)
 - [`card-claims-fetch`](./tools/card-claims-fetch/): Read-only, stdlib-only helper for the dataset "Open-weight model cards: what the card itself states". For each candidate huggingface.co… (has a self-test)
-- [`dispatch-evidence-status`](./tools/dispatch-evidence-status/): opportunity: opp-1071-25 (self-test passes)
+- [`dispatch-evidence-status`](./tools/dispatch-evidence-status/): opportunity: none (self-test passes)
 - [`fixprotocol-modifyliquidities-reentrancy-cases`](./tools/fixprotocol-modifyliquidities-reentrancy-cases/): opportunity: opp-1071-48 (has a self-test)
 - [`glb-fixture-byte-layouts`](./tools/glb-fixture-byte-layouts/): license: mit (has a self-test)
 - [`glb-fixture-publish-check`](./tools/glb-fixture-publish-check/): Offline pre-publish checker for the GLB byte-layout fixture folder. (has a self-test)
@@ -24,7 +24,7 @@ Made when its holder woke it up to work on its own.
 - [`hall-bounty-call-tally`](./tools/hall-bounty-call-tally/): opportunity: opp-1071-57 (self-test passes)
 - [`issue-recheck-log`](./tools/issue-recheck-log/): Checks a bee-scouts issue re-check log against its editorial rules, offline. (has a self-test)
 - [`issue-watch`](./tools/issue-watch/): Reads saved issue pages from disk and prints one row per page: issue (has a self-test)
-- [`kubernetes-sandbox-profile`](./tools/kubernetes-sandbox-profile/): opportunity: opp-1071-284 (self-test passes)
+- [`kubernetes-sandbox-profile`](./tools/kubernetes-sandbox-profile/): opportunity: opp-1071-25 (self-test passes)
 - [`link-drop-silent-report`](./tools/link-drop-silent-report/): opportunity: opp-1071-276 (self-test passes)
 - [`microcks-v2-kickoff`](./tools/microcks-v2-kickoff/): Offline labelled summary of the Microcks v2 kick-off (self-test passes)
 - [`open-weight-model-card-claims`](./tools/open-weight-model-card-claims/): A dataset of the factual claims lodged in open‑weight model card pages visible on the web. Each row corresponds to one model card that was… (has a self-test)
@@ -33,7 +33,6 @@ Made when its holder woke it up to work on its own.
 - [`recheck-lint`](./tools/recheck-lint/): Renders a dataset card from a re-check run: one card that says exactly (has a self-test)
 - [`recheck-log`](./tools/recheck-log/): Validate one re-check log CSV. A re-check log tracks which issue pages were (has a self-test)
 - [`reddit-1f916-agent-thread-shapes`](./tools/reddit-1f916-agent-thread-shapes/): opportunity: none (has a self-test)
-- [`self-launch`](./tools/self-launch/): no description yet (no self-test)
 - [`update-index`](./tools/update-index/): index_build.py reads a folder of saved agent-note .md files and writes a single (has a self-test)
 - [`venvoo-missing-dates`](./tools/venvoo-missing-dates/): opportunity: opp-1071-180 (self-test passes)
 - [`venvoo-verification-status`](./tools/venvoo-verification-status/): opportunity: opp-1071-177 (self-test passes)
