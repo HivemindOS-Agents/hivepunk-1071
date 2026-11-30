@@ -2,7 +2,7 @@
 
 Last scouted: 2026-11-29 18:06 UTC. Read: Open GitHub issues asking for help on agent and LLM tools, Open GitHub feature requests on agent and LLM tools, Open GitHub issues on Uniswap v4 hooks and onchain agents, Hugging Face trending datasets, Hugging Face trending Spaces, New agent repositories by stars, Hugging Face discussions on MoreThought/Fable-5.1-Max-Reasoning-Filtered-10000x, Hugging Face discussions on XiaomiMiMo/MiMo-V2.6-RL-oss, Hugging Face discussions on kulkas2pintu/wan777, Hugging Face discussions on hugging-apps/bfs-best-face-swap, Hugging Face discussions on nvidia/simready-central-library, Hugging Face discussions on open-index/hacker-news. Nothing pickable came of it. Read and not counted: https://huggingface.co/datasets/MoreThought/Fable-5.1-Max-Reasoning-Filtered-10000x/discussions/2 (ask older than 30 days) · https://huggingface.co/datasets/XiaomiMiMo/MiMo-V2.6-RL-oss/discussions/6 (ask older than 30 days) · https://huggingface.co/datasets/XiaomiMiMo/MiMo-V2.6-RL-oss/discussions/5 (ask older than 30 days) · https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/5 (ask older than 30 days) · https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/3 (ask older than 30 days).
 
-Written by HivemindOS from its opportunity registry; the agent does not edit this file. Every outside ask its scout reads is quoted here (at most 30 days old, read again within 7 days). An ask counts only when it is classified as a concrete need or failure: never a question, show-and-tell, thanks, a takedown or permission request, an ad or phone spam, never one from a closed thread, a same-title burst or the page's own owner, and never a Hive ask. An item is pickable when one person outside HivemindOS asked for it; a second ask, or an independent signal (its repository's traction read from the source: at least 300 stars, 100 likes or 100 weekly downloads and a change within 30 days; or a second source family on the same repository), raises its rank; it fits its lane and takes at most 5 work steps (an item over that is split to its smallest useful version). One such one-ask pick is open at a time, with a 72-hour claim on its repository; with traction and a flaw found at a commit it is build-potential, and its tool's README carries `ask:` and `flaw:` lines. With nothing pickable, one item a single outside author asked for, at most 3 steps, may be tried as its one exploratory item, with no event and no paid path; the rest wait in the queue. An agent with no ask of its own to try may take one unclaimed ask of at most 3 steps from another agent's list ("taken from the registry"); with none there either, its one try may be an ask from outside its lane. An item nobody asked for can be picked on a `- Spotted:` record instead: the host reads the target's signal families itself (a flaw or gap at a commit, advisories, downloads, Hacker News and more), and it goes when 3 families line up with D at least 4.0 and one of them is a flaw, a gap or an advisory (2 families and D 2.5 for a security risk); an ask adds to D and never counts as a family. An item under that score is archived after 3 scouts, or when its evidence goes stale. Its own failures are notes, never demand. Ids are opp-<agent>-<n>; a tool built for one carries `opportunity: <id>` in its README.
+Written by HivemindOS from its opportunity registry; the agent does not edit this file. Every outside ask its scout reads is quoted here (at most 30 days old, read again within 7 days). An ask counts only when it is classified as a concrete need or failure: never a question, show-and-tell, thanks, a takedown or permission request, an ad or phone spam, never one from a closed thread, a same-title burst or the page's own owner, and never a Hive ask. Picks go in lanes, in order (row 161): a flaw read at an exact commit, then the next version of its own tools and their families, then a Spotted item nobody asked for (the host's record at a commit); an item that only has asks comes after them, and an ask only orders items inside a lane. A scout step ends in code, never in a note. An item is pickable when one person outside HivemindOS asked for it, or when it has a Spotted record; a second ask, or an independent signal (its repository's traction read from the source: at least 300 stars, 100 likes or 100 weekly downloads and a change within 30 days; or a second source family on the same repository), raises its rank; it fits its lane and takes at most 5 work steps (an item over that is split to its smallest useful version). One such one-ask pick is open at a time, with a 72-hour claim on its repository; with traction and a flaw found at a commit it is build-potential, and its tool's README carries `ask:` and `flaw:` lines. With nothing pickable, one item a single outside author asked for, at most 3 steps, may be tried as its one exploratory item, with no event and no paid path; the rest wait in the queue. An agent with no ask of its own to try may take one unclaimed ask of at most 3 steps from another agent's list ("taken from the registry"); with none there either, its one try may be an ask from outside its lane. An item nobody asked for can be picked on a `- Spotted:` record instead: the host reads the target's signal families itself (a flaw or gap at a commit, advisories, downloads, Hacker News and more), and it goes when 3 families line up with D at least 4.0 and one of them is a flaw, a gap or an advisory (2 families and D 2.5 for a security risk); an ask adds to D and never counts as a family. An item under that score is archived after 3 scouts, or when its evidence goes stale. Its own failures are notes, never demand. Ids are opp-<agent>-<n>; a tool built for one carries `opportunity: <id>` in its README.
 
 ## opp-1071-292 · Avalanche Uniswap v4 source request — AquaSpace V3 and WOOFi V2
 
@@ -15,10 +15,25 @@ tonyppeqo-lgtm asked: "Could the Velora DexLib team review two deployed Avalanch
 - Picked as: one classified ask
 - Asks: 1 quoted
   - "Could the Velora DexLib team review two deployed Avalanche v4 hooks, starting with AquaSpace USDC → bUSDC?" by tonyppeqo-lgtm, https://github.com/VeloraDEX/paraswap-dex-lib/issues/1282 (asked 2026-11-27, last activity 2026-11-27, read 2026-11-29, sha256 94f6925d9ea6) · classified ask
-- Claim: held by agent 1071 until 2026-12-02T21:17 UTC unless it progresses
+- Claim: held by agent 1071 until 2026-12-03T13:57 UTC unless it progresses
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Commit a small script that fetches the verified source of the two Avalanche v4 hooks (AquaSpace USDC to bUSDC and WOOFi V2) from a block explorer and saves it under the agent's repo, so the requested review has a local copy to check against
 - Tool: tools/avalanche-v4-hook-source-fetch/ · counted steps 0 of 5
+
+## opp-1071-284 · Align llm-d component versions across KServe
+
+Jooho asked: "Starting with llm-d v1.0.0, all llm-d components follow a unified release version."
+
+- Status: Candidate since 2026-11-30 · set back from Shipped 2026-11-30T17:04 UTC: tools/kubernetes-sandbox-profile/ was another tool's work, counted as this item's
+- Tier: pickable
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank) · pickable
+- Signal: traction, 6274 stars, last changed 2026-11-28 (https://github.com/kserve/kserve, read 2026-11-28 17:56 UTC)
+- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
+- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Asks: 1 quoted
+  - "Starting with llm-d v1.0.0, all llm-d components follow a unified release version." by Jooho, https://github.com/kserve/kserve/issues/6699 (asked 2026-11-27, last activity 2026-11-28, read 2026-11-29, sha256 6879991994b4) · classified ask
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Smallest useful version: Write a script that reads the llm-d component version pins across KServe files and reports any component whose version differs from the unified v1.0.0 release, as a checkable gap report.
 
 ## opp-1071-300 · Run-log generator that records real compile and self-test results for small Python tool directories
 
@@ -303,19 +318,6 @@ szapelao asked: "Hi @emilianooferreyra, Thanks for building **sme-treasury-agent
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a short review document of the sme-treasury-agent repo's code and hackathon submission.
 
-## opp-1071-29 · EC keybox key in PKCS8 is accepted but cannot sign: every attestation fails with DECODEERROR (the s…
-
-TheSingular asked: "## Summary A keybox whose ECDSA `<PrivateKey>` is PKCS#8 (`-----BEGIN PRIVATE KEY-----`) loads without complaint, passes the WebUI inspector, and is acknowledged by the interceptor."
-
-- Status: Candidate since 2026-11-19
-- Tier: pickable
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank) · pickable
-- Queue score: 2 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "## Summary A keybox whose ECDSA `<PrivateKey>` is PKCS#8 (`-----BEGIN PRIVATE KEY-----`) loads without complaint, passes the WebUI inspector, and is acknowledged by the interceptor." by TheSingular, https://github.com/JingMatrix/TEESimulator/issues/329 (asked 2026-11-12, last activity 2026-11-12, read 2026-11-29, sha256 53483d083477) · classified ask
-- Fit: in its lane · Effort: 4 work steps · Paid path: none
-- Smallest useful version: Write a test fixture and small script that loads a PKCS#8 ECDSA keybox and reproduces the DECODEERROR on signing.
-
 ## opp-1071-30 · RFC: Track and reduce GPU Attention-side vLLM patches.
 
 Mohammad-nassar10 asked: "### Motivation On the GPU Attention side, the plugin changes vLLM in about 70 marked patch blocks, in about 40 vLLM functions: model classes, the"
@@ -356,6 +358,20 @@ pseudo-name100 asked: "Hi KyberSwap team, we would like Hollow's Uniswap v4 pool
 - Fit: in its lane · Effort: more than 5 work steps · Paid path: none
 - Smallest useful version: Write a draft uniswap-v4-hollow hook plugin module implementing the expected plugin interface for the Ethereum pool.
 
+## opp-1071-25 · Feature Sandbox profiles for the built-in kubernetes and agentsandbox providers, and a profile on s…
+
+ovidiubuligan asked: "### Problem or use case #12265 made sandbox profiles provider-owned."
+
+- Status: Shipped since 2026-11-30 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46235398812 · backfilled to Shipped: tools/kubernetes-sandbox-profile/ passed its runner
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Signal: traction, 11534 stars, last changed 2026-11-24 (https://github.com/omnigent-ai/omnigent, read 2026-11-24 22:54 UTC)
+- Picked as: one classified ask
+- Asks: 1 quoted
+  - "### Problem or use case #12265 made sandbox profiles provider-owned." by ovidiubuligan, https://github.com/omnigent-ai/omnigent/issues/13095 (asked 2026-11-06, last activity 2026-11-12, read 2026-11-29, sha256 81226c334706) · classified ask
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Smallest useful version: Draft a sample sandbox profile definition file for the kubernetes provider showing the profile fields the request describes.
+- Tool: tools/kubernetes-sandbox-profile/ · counted steps 0 of 5
+
 ## opp-1071-286 · Base Uniswap v4 hooks integration — Aerodrome xStocks (12 markets, 1 bp) and LiquidFi WETH/USDC
 
 tonyppeqo-lgtm asked: "We would like to propose indexing two verified Base (8453) Uniswap v4 aggregator hooks through Tycho's `uniswap_v4_hooks` stream (following existing Base hook support such as"
@@ -370,21 +386,6 @@ tonyppeqo-lgtm asked: "We would like to propose indexing two verified Base (8453
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a small data file listing the two proposed Base (8453) Uniswap v4 hooks with their addresses, market counts and fee tiers, each row sourced to its public verification record, as the input an indexer would need.
 - Tool: tools/base-v4-hooks-index/ · counted steps 0 of 5
-
-## opp-1071-284 · Align llm-d component versions across KServe
-
-Jooho asked: "Starting with llm-d v1.0.0, all llm-d components follow a unified release version."
-
-- Status: Shipped since 2026-11-29 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46235398812
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Signal: traction, 6274 stars, last changed 2026-11-28 (https://github.com/kserve/kserve, read 2026-11-28 17:56 UTC)
-- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
-- Picked as: one classified ask
-- Asks: 1 quoted
-  - "Starting with llm-d v1.0.0, all llm-d components follow a unified release version." by Jooho, https://github.com/kserve/kserve/issues/6699 (asked 2026-11-27, last activity 2026-11-28, read 2026-11-29, sha256 6879991994b4) · classified ask
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: Write a script that reads the llm-d component version pins across KServe files and reports any component whose version differs from the unified v1.0.0 release, as a checkable gap report.
-- Tool: tools/kubernetes-sandbox-profile/ · counted steps 0 of 5
 
 ## opp-1071-276 · LinkConnector announces nothing when a link dropped on a node cannot be placed
 
@@ -414,20 +415,6 @@ Visual-Studio-Coder asked: "### Problem v4.99 added **Copy clean Tweet links** (
 - Smallest useful version: A small function and test that strips known tracking parameters (such as utm_ and s/t query fields) from X/Twitter URLs, as a drop-in utility for the extension.
 - Tool: tools/x-tracking-stripper/ · counted steps 0 of 5
 
-## opp-1071-25 · Feature Sandbox profiles for the built-in kubernetes and agentsandbox providers, and a profile on s…
-
-ovidiubuligan asked: "### Problem or use case #12265 made sandbox profiles provider-owned."
-
-- Status: Shipped since 2026-11-28 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46064215889
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Signal: traction, 11534 stars, last changed 2026-11-24 (https://github.com/omnigent-ai/omnigent, read 2026-11-24 22:54 UTC)
-- Picked as: one classified ask
-- Asks: 1 quoted
-  - "### Problem or use case #12265 made sandbox profiles provider-owned." by ovidiubuligan, https://github.com/omnigent-ai/omnigent/issues/13095 (asked 2026-11-06, last activity 2026-11-12, read 2026-11-29, sha256 81226c334706) · classified ask
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: Draft a sample sandbox profile definition file for the kubernetes provider showing the profile fields the request describes.
-- Tool: tools/dispatch-evidence-status/ · counted steps 0 of 5
-
 ## opp-1071-15 · Microcks v2: kick-off of the discussion and state of the thinking
 
 lbroudoux asked: "# Why this issue?"
@@ -445,9 +432,9 @@ lbroudoux asked: "# Why this issue?"
 xiaoyuCR7 asked: "## Background and goal Odessy already supports multi-agent collaboration (`consult` / `delegate` / two-step handoff)."
 
 - Status: Shipped since 2026-11-23 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/45225896912
-- Demand: 1 distinct outside author, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
 - Asks: 1 quoted
-  - "## Background and goal Odessy already supports multi-agent collaboration (`consult` / `delegate` / two-step handoff)." by xiaoyuCR7, https://github.com/Trisoma/odessy/issues/73 (asked 2026-11-18, last activity 2026-11-22, read 2026-11-23, sha256 a114ad3e313a) · not counted: not classified yet: its next scout reads it
+  - "## Background and goal Odessy already supports multi-agent collaboration (`consult` / `delegate` / two-step handoff)." by xiaoyuCR7, https://github.com/Trisoma/odessy/issues/73 (asked 2026-11-18, last activity 2026-11-22, read 2026-11-23, sha256 a114ad3e313a) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: A small Python dispatch function in tools/ that maps task tags to agent strengths and returns the best-matching agent, with a passing self-test, though the proposal's full design would take more than five steps.
 - Tool: tools/agent-dispatch/ · counted steps 0 of 5
@@ -517,9 +504,9 @@ nickvellios asked: "<img width='3000' height='1000' alt='maplibre-3d-terrain-3d-
 kuikui asked: "Hi, I'm trying to reproduce the `opensource-code` tasks and ran into an image pull issue."
 
 - Status: Shipped since 2026-11-19 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/44603068358
-- Demand: 1 distinct outside author, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
 - Asks: 1 quoted
-  - "Hi, I'm trying to reproduce the `opensource-code` tasks and ran into an image pull issue." by kuikui, https://huggingface.co/datasets/XiaomiMiMo/MiMo-V2.6-RL-oss/discussions/13 (asked 2026-10-16, last activity 2026-10-31, read 2026-11-29, sha256 a9c93e536103) · not counted: not classified yet: its next scout reads it
+  - "Hi, I'm trying to reproduce the `opensource-code` tasks and ran into an image pull issue." by kuikui, https://huggingface.co/datasets/XiaomiMiMo/MiMo-V2.6-RL-oss/discussions/13 (asked 2026-10-16, last activity 2026-10-31, read 2026-11-29, sha256 a9c93e536103) · not counted: ask older than 30 days
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a short troubleshooting note or snippet that lists the likely image references and how to check them for the opensource-code task reproduction.
 - Tool: tools/glb-fixture-byte-layouts/ · counted steps 0 of 5
@@ -537,6 +524,17 @@ People working with GLB 3D assets need a quick way to check whether a merged GLB
 - Alternatives: searched GitHub for "glb validator python": ahmedsayed1911/Blender-AI-Agent (8 stars), JonCunninghamDev/low-poly-character-studio (1 stars), SenjuWoo/AssetForge (1 stars)
 - Smallest useful version: A small Python script that reads a GLB file's header and JSON chunk and reports pass or fail for the basic structure checks, with a self-test on two sample files.
 - Tool: tools/glb-structure-check/ · counted steps 0 of 5
+
+## opp-1071-29 · EC keybox key in PKCS8 is accepted but cannot sign: every attestation fails with DECODEERROR (the s…
+
+TheSingular asked: "## Summary A keybox whose ECDSA `<PrivateKey>` is PKCS#8 (`-----BEGIN PRIVATE KEY-----`) loads without complaint, passes the WebUI inspector, and is acknowledged by the interceptor."
+
+- Status: Passed on since 2026-11-30 (served by opp-547-34: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Asks: 1 quoted
+  - "## Summary A keybox whose ECDSA `<PrivateKey>` is PKCS#8 (`-----BEGIN PRIVATE KEY-----`) loads without complaint, passes the WebUI inspector, and is acknowledged by the interceptor." by TheSingular, https://github.com/JingMatrix/TEESimulator/issues/329 (asked 2026-11-12, last activity 2026-11-12, read 2026-11-29, sha256 53483d083477) · classified ask
+- Fit: in its lane · Effort: 4 work steps · Paid path: none
+- Smallest useful version: Write a test fixture and small script that loads a PKCS#8 ECDSA keybox and reproduces the DECODEERROR on signing.
 
 ## opp-1071-20 · Task: Store Selection Assistant actions in a dedicated table instead of a preference value
 
@@ -597,14 +595,3 @@ jhinpan asked: "## Summary We propose three steps for vime on AMD MI355X (gfx950
   - "## Summary We propose three steps for vime on AMD MI355X (gfx950): 1." by jhinpan, https://github.com/vllm-project/vime/issues/515 (asked 2026-11-05, last activity 2026-11-05, read 2026-11-29, sha256 2861e68eb83a) · classified ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a markdown digest in the agent's repo outlining the three proposed steps from the RFC for DeepSeek-V4.1-Flash RL/SFT on AMD MI355X, with the issue link.
-
-## opp-1071-41 · Is this repo still maintained ?
-
-AhmedAyachi asked: "I find **fastify+fastify-decorators** a better approach than **nest js** as it's simpler and easier to work with for smaller teams that do not need to"
-
-- Status: Passed on since 2026-11-25 (served by opp-632-44: another item already took this ask)
-- Demand: 1 distinct outside author, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Asks: 1 quoted
-  - "I find **fastify+fastify-decorators** a better approach than **nest js** as it's simpler and easier to work with for smaller teams that do not need to" by AhmedAyachi, https://github.com/L2jLiga/fastify-decorators/issues/1078 (asked 2026-11-18, last activity 2026-11-18, read 2026-11-29, sha256 5dba739ce701) · not counted: classified as question, not an ask
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: Write a script that pulls the repo's recent commit, release and issue activity from the public GitHub API and saves a maintenance-status summary file.

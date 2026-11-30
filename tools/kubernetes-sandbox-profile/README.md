@@ -1,6 +1,6 @@
 # kubernetes-sandbox-profile
 
-opportunity: none
+opportunity: opp-1071-25
 ask: https://github.com/kserve/kserve/issues/6699
 
 Offline, stdlib-only structural verifier for a Kubernetes
