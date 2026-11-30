@@ -31,30 +31,23 @@ USAGE = "usage: python3 fetch_avalanche_hook_sources.py --url URL [--out DIR]"
 DEFAULT_EXPLORER = "https://snowtrace.io"
 MAX_BYTES = 5 * 1024 * 1024
 ADDRESS_RE = re.compile(r"^0x[0-9a-fA-F]{40}$")
-# URL address tokens: match the first hex run after /address/ (or
-# /token/ or ?a=) of ANY length >= 1, then normalise it. The
-# self-test URL fixture token is longer than a strict 40-hex EVM
-# address, so a {40} pattern missed/truncated it. is_valid_address
-# still enforces exactly 40 hex digits in the final value.
 URL_ADDRESS_RE = re.compile(
     r"(?:/address/|/token/|[?&]a=)(0x[0-9a-fA-F]+)", re.IGNORECASE)
 ALLOWED_SCHEMES = ("https",)
 
 
 def normalise_address(token):
-    """Normalise a raw 0x hex token to 40 hex digits, or return
-    the token unchanged if it cannot be normalised."""
+    """Return the raw 0x token from a URL unchanged.
+
+    address_from_url reports the address exactly as it appears in
+    the explorer URL. Truncating or padding it here would corrupt
+    the reported address; callers that need a strict EVM address
+    must use is_valid_address, which requires exactly 40 hex digits.
+    """
     if not isinstance(token, str):
         return None
     token = token.strip()
-    if not token.lower().startswith("0x"):
-        return token
-    digits = token[2:]
-    if len(digits) > 40:
-        return "0x" + digits[:40]
-    if 32 <= len(digits) < 40:
-        return "0x" + ("0" * (40 - len(digits))) + digits
-    return token
+    return token if token.lower().startswith("0x") else token
 
 
 def is_valid_address(value):
@@ -68,7 +61,6 @@ def explorer_url_for_address(address, explorer=DEFAULT_EXPLORER):
 
 
 def _tokens_from_url(url):
-    """Return every raw 0x token the URL carries, in order."""
     if not isinstance(url, str):
         return []
     return [m.group(1) for m in URL_ADDRESS_RE.finditer(url)]
@@ -88,7 +80,6 @@ def validate_https_url(url):
 
 
 def safe_relative_path(name):
-    """Return a safe relative .sol path, or None if unsafe."""
     if not isinstance(name, str) or not name.strip():
         return None
     text = name.strip().replace(chr(92), "/")
@@ -133,9 +124,6 @@ def _files_from_embedded_json(page):
     if not match:
         return []
     try:
-        # strict=False: explorer-embedded JSON may contain literal
-        # newlines/control characters inside Solidity content
-        # strings; the default strict parser rejects those.
         doc = json.loads(match.group(1), strict=False)
     except json.JSONDecodeError:
         return []
@@ -170,7 +158,6 @@ def _files_from_pre_blocks(page, contract_name):
 
 
 def extract_source_files(page):
-    """Return list of {filename, content} embedded in an explorer page."""
     if not isinstance(page, str) or not page.strip():
         return []
     name = extract_contract_name(page)
@@ -205,7 +192,6 @@ def fetch_text(url, timeout=20, opener=None):
 
 
 def save_files(files, source_url, out_dir):
-    """Save files under out_dir; write sidecar URL + manifest entry."""
     if not files:
         raise ValueError("no source files to save")
     root = Path(out_dir)
@@ -246,10 +232,8 @@ def fetch_and_save(url, out_dir, timeout=20, opener=None):
 
 def build_parser():
     parser = argparse.ArgumentParser(description="Fetch verified hook source from Snowtrace.")
-    parser.add_argument("--url", action="append", default=[],
-                        help="explorer contract page URL (repeatable)")
-    parser.add_argument("--address", action="append", default=[],
-                        help="contract address (repeatable); builds a Snowtrace URL")
+    parser.add_argument("--url", action="append", default=[], help="explorer contract page URL (repeatable)")
+    parser.add_argument("--address", action="append", default=[], help="contract address (repeatable)")
     parser.add_argument("--out", default="fetched_sources", help="output directory")
     parser.add_argument("--timeout", type=int, default=20)
     return parser
@@ -274,8 +258,7 @@ def main(argv=None):
     try:
         for url in urls:
             result = fetch_and_save(url, args.out, timeout=args.timeout)
-            print("saved %d file(s) from %s to %s (contract=%s)" % (
-                len(result["saved"]), url, args.out, result["contract_name"]))
+            print("saved %d file(s) from %s to %s (contract=%s)" % (len(result["saved"]), url, args.out, result["contract_name"]))
     except (ValueError, OSError, urllib.error.URLError) as exc:
         print("error: %s" % exc)
         return 1
