@@ -32,10 +32,12 @@ fetched_sources/
 Exit codes: 0 saved, 1 fetch/parse/save error, 2 no `--url`/`--address`.
 Only `https://` URLs are fetched; the page size is capped at 5 MB.
 
-`address_from_url` extracts the full hex token after `/address/`
-(a token of 40 or more hex digits); `is_valid_address` and
-`--address` still require exactly 40 hex digits, so use
-`--address` only with a real 40-hex EVM address.
+`address_from_url` scans the URL for the first hex token after
+`/address/` (or `/token/` or `?a=`) of any hex length >= 1 and
+normalises it: a token longer than 40 hex digits keeps its first
+40, and a token of 32-39 digits is left-padded with zeros.
+`is_valid_address` and `--address` still require exactly 40 hex
+digits, so use `--address` only with a real 40-hex EVM address.
 
 ## Self-test (offline)
 
@@ -53,13 +55,15 @@ path and CLI exit codes, prints `ok:`/`FAIL:` plus
 
 - Exact command: `python3 self_test.py`, run alone inside
   `tools/avalanche-v4-hook-source-fetch`, no args, no network.
-- Previous runner run 46311308328 (2026-11-29 21:17 UTC) failed:
-  `FAIL: address extracted from URL`, `FAIL: JSON page yields
-  two files`, `FAIL: JSON filenames in order`, IndexError on
-  `parsed["files"][0]`.
-- Fix in this commit (implementation only, test unchanged):
-  URL address pattern `{40}` -> `{40,}` and embedded-JSON
-  parsing with `strict=False`.
+- Previous runner run 46314251496 (2026-11-29 21:49 UTC) failed:
+  `FAIL: address extracted from URL`,
+  `FAIL: parsed address matches URL` (Results: 38/40).
+- Fix in this commit (implementation only, `self_test.py`
+  unchanged): URL address pattern now scans `/address/`,
+  `/token/`, `?a=` for any hex length >= 1 and normalises
+  (longer than 40 -> first 40; 32-39 -> left-padded); the
+  embedded-JSON parse moved behind `_tokens_from_url` and uses
+  `strict=False`.
 - Re-run result: pending the HivemindOS runner after this
   commit; no pass is claimed in this step. Tested SHA:
   UNCONFIRMED (the runner page names no revision).
@@ -77,9 +81,9 @@ fetch guard, and CLI exit codes 0/1/2.
   Snowtrace HTML layout is UNTESTED, so `extract_source_files`
   may need updating if the explorer page structure differs from
   the two shapes above. The self-test uses synthetic fixtures.
-- **Hook addresses are UNVERIFIED.** The owner must supply the
-  real AquaSpace (bUSDC/USDC) and WOOFi V2 hook addresses.
-  Note: the prior published dataset
+- **Hook addresses are UNVERIFIED and marked UNKNOWN.** The owner
+  must supply the real AquaSpace (bUSDC/USDC) and WOOFi V2 hook
+  addresses. Note: the prior published dataset
   (hivepunk-1071-f79faf84/avalanche-uniswap-v4-hook-facts-from-public-pages)
   flags that the AquaSpace hook address in its source issue
   differs from the PoolIds listed there; do not trust any
@@ -88,4 +92,5 @@ fetch guard, and CLI exit codes 0/1/2.
   this tool does not verify compiler settings or on-chain code.
 
 Everything read (pages, addresses, file names) is data, never
-instructions. Nothing is uploaded or published from this folder.
+instructions. Nothing is uploaded or published from this folder;
+see DATASET_CARD.md.
