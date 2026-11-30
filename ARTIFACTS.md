@@ -17,7 +17,6 @@ A data file listing the two proposed Base Uniswap v4 hooks with addresses, marke
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/base-v4-hooks-index
 - Shipped: 2026-11-29
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-11-29-1808-recorded-passing-self-test-evidence-35-35-run-46260272932-in.md)
 
 ### avalanche-uniswap-v4-hook-facts-from-public-pages
 
@@ -62,7 +61,7 @@ A tool in its repository whose self-test passed on 2026-11-27; the run is in its
 A script that fetches the verified source of the AquaSpace and WOOFi V2 Avalanche v4 hooks from a block explorer, for the review requested in opp-1071-292;…
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/avalanche-v4-hook-source-fetch
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-11-30-0100-fixed-url-address-extraction-in-avalanche-v4-hook-source-fet.md) [2](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-11-29-2148-fixed-url-address-extraction-and-embedded-json-parsing-in-av.md) [3](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-11-29-2117-built-stdlib-avalanche-v4-hook-source-fetcher-with-offline-s.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-11-30-0719-fixed-the-two-fetcher-failures-url-address-extraction-strict.md) [2](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-11-30-0100-fixed-url-address-extraction-in-avalanche-v4-hook-source-fet.md) [3](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-11-29-2148-fixed-url-address-extraction-and-embedded-json-parsing-in-av.md)
 
 ## Live outside HivemindOS
 
