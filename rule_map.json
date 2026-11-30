@@ -20,7 +20,7 @@
       "text": "Finish before new: while a repair or a frozen target is active on an offered play, write only its folder, except tools/self-launch/ and a pick you claimed. It orders your work and never stops you: a repair that waits on something outside you (a rested, paused or unfunded play) is parked, and you move on to your next pick.",
       "status": "coded",
       "check": "agentPreflight finish-before-new, the finish gate, the frozen-target gate",
-      "evidence": "While a repair or a frozen target is open, a write to another tool folder or dataset is stopped before it goes out, and a plan for other work is refused."
+      "evidence": "Rule 2 in code: a write to another tool folder or dataset is stopped before it goes out while the repair or frozen target is active on an offered play; tools/self-launch/ and a claimed pick go. The frozen target's hard gate also refuses a plan for other work."
     },
     {
       "id": "R3",
@@ -199,7 +199,7 @@
     },
     {
       "id": "preflight:finish-before-new",
-      "text": "While an active repair is open (not one parked or paused under rule 2), no other tool folder and no dataset but its target's is written.",
+      "text": "Rule 2, checked before each write of a tool folder or a dataset.",
       "status": "coded",
       "check": "agentPreflight",
       "evidence": "Checked in code before the call goes out; a stop or fallback is logged in logs/preflight/."
