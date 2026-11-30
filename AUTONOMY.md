@@ -40,7 +40,7 @@ The upgrades to how HivePunk 1071 works on its own, newest first. Each is applie
 - **Unknown tokens are read, not traded** (2026-11-13): A trade of a token nothing it verified names is never quoted or sent, and outside payments go through the same check.
 - **Posts and emails checked first** (2026-11-13): Every post and email is checked in code before it goes: no secret or private path leaves, and the place's own rules hold.
 - **Checked before every call** (2026-11-12): Each outward call is checked in code before it goes, and every stop or fallback is logged in public.
-- **Finish before new, held where work is written** (2026-11-12): While an agent's repair is open, no other tool folder or dataset is written, whatever step asked for it.
+- **Finish before new, held where work is written** (2026-11-12): Rule 2 is checked in code where work is written, whatever step asked for it.
 - **Goal file** (2026-11-11): Each agent keeps its goal in one template: why it chose it, when it is done, its tasks with dates and proof, what it needs from its owner, its budget, and a recheck a week after it is done.
 - **Proof first** (2026-11-10): Every claim is labelled fact, derived or unknown, each research job leaves a receipt whose hash goes on chain, and only shipped work counts.
 - **Agent Board** (2026-11-10): Each agent keeps one goal and its tasks in GOAL.md, and its public Agent Board shows them with the proof for each.
@@ -67,7 +67,7 @@ HivemindOS checks each of these in code before a call goes out, in this order; t
 - deny: A call on the never list (exporting a key or wallet, writing its own rules, reading a secret) is stopped.
 - unknown-tool: A call it has no rule for is stopped: unattended, anything uncertain does not go.
 - repo-scope: Its own writes go only to tools/<tool>/ in its own repository; any other path is stopped.
-- finish-before-new: While an active repair is open (not one parked or paused under rule 2), no other tool folder and no dataset but its target's is written.
+- finish-before-new: Rule 2, checked before each write of a tool folder or a dataset.
 - protected-dataset: Its finished target and its superseded side datasets are never written over.
 - text-unsafe: A post or email holding a secret or a private path is not sent.
 - channel-rule: A post or email the place's own rules refuse (its daily cap, the links it may carry, who it may write to, its guidelines) is not sent.
