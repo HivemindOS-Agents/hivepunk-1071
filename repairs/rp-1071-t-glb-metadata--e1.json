@@ -1,0 +1,54 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "1071",
+  "repair": "rp-1071-t-glb-metadata",
+  "episode": 1,
+  "repairKind": "selfTest",
+  "artifact": "glb-metadata",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/43376086609",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/1071.json"
+  },
+  "cause": {
+    "text": "AssertionError: fixture size mismatch",
+    "hash": "assertionerror: fixture size mismatch",
+    "laterCauses": [],
+    "hashes": [
+      "assertionerror: fixture size mismatch"
+    ]
+  },
+  "openedAt": "2026-11-13T06:04:08.000Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "6be0685c06f0",
+      "6b44c0983416"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "runner",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/43398181419"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "code: self-test runner passed (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/43398181419)",
+    "at": "2026-11-13T09:04:01.000Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-11-20T09:04:01.000Z",
+  "backfilled": true
+}
