@@ -2,14 +2,14 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "1071",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-11-30T06:00:19.983Z",
+  "checkedAt": "2026-11-30T07:54:20.039Z",
   "health": {
     "status": "repairing",
-    "at": "2026-11-30T06:00:19.983Z"
+    "at": "2026-11-30T07:50:17.504Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
-    "sha": "e75d3d50ed7b638bd05339039b2d0f4bdc288adf",
+    "sha": "48f69545904967cc77d5b989036982844275ad99",
     "artifact": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/kubernetes-sandbox-profile",
     "purpose": "kubernetes-sandbox-profile: A sample sandbox profile definition for the kubernetes provider, drafted from omnigent issue 13095, with an offline verifier"
   },
@@ -51,7 +51,7 @@
       "level": "MUST",
       "status": "PASS",
       "why": "written by the agent; purpose: kubernetes-sandbox-profile: A sample sandbox profile definition for the kubernetes provider, drafted from omnigent issue 13095, with an offline verifier",
-      "ref": "e75d3d50ed7b638bd05339039b2d0f4bdc288adf"
+      "ref": "48f69545904967cc77d5b989036982844275ad99"
     },
     {
       "gate": "autonomy_high",
@@ -135,5 +135,5 @@
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
     "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: step:publish-dataset"
   ],
-  "hash": "7a32880b5f616176c6b33bf44b47e208a30af36691bb8a7a047377d6261e3092"
+  "hash": "b2516fd351260dec703184be4426866b7eac99b59039d6fd6443e95e3b8aa2e8"
 }
