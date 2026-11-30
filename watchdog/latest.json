@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "1071",
-  "at": "2026-11-29T00:01:27.927Z",
+  "at": "2026-11-30T00:08:59.909Z",
   "version": "watchdog-v1",
   "mode": "report",
   "checked": [
@@ -53,22 +53,12 @@
       "firstSeen": "2026-11-17T14:46:28.176Z"
     },
     {
-      "id": "wd-1071-D2-undelivered:publish-dataset",
-      "check": "D2",
-      "name": "failure_not_in_health",
-      "severity": "repair",
-      "subject": "publish-dataset",
-      "detail": "Its repair of publish-dataset has 2 failed attempts, 0 of them after it was delivered.",
-      "evidence": [],
-      "firstSeen": "2026-11-28T00:00:50.307Z"
-    },
-    {
       "id": "wd-1071-D2-undelivered:pay-outside",
       "check": "D2",
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "pay-outside",
-      "detail": "Its repair of pay-outside has 2 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of pay-outside has 3 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-11-29T00:01:27.927Z"
     },
@@ -83,17 +73,29 @@
         "https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/ARTIFACTS.md"
       ],
       "firstSeen": "2026-11-17T14:46:28.176Z"
+    },
+    {
+      "id": "wd-1071-D22-tools/base-v4-hooks-index/base_v4_hooks.json",
+      "check": "D22",
+      "name": "claimed_file_not_committed",
+      "severity": "repair",
+      "subject": "tools/base-v4-hooks-index/base_v4_hooks.json",
+      "detail": "A step said it built tools/base-v4-hooks-index/base_v4_hooks.json; it is not in the commit.",
+      "evidence": [
+        "step 2026-11-29T12:03Z"
+      ],
+      "firstSeen": "2026-11-30T00:08:59.909Z"
     }
   ],
   "notSeenAgain": [
     {
-      "id": "wd-1071-D22-tools/agent-dispatch/matcher_examples.json",
-      "check": "D22",
-      "subject": "tools/agent-dispatch/matcher_examples.json",
-      "firstSeen": "2026-11-27T00:11:05.920Z"
+      "id": "wd-1071-D2-undelivered:publish-dataset",
+      "check": "D2",
+      "subject": "publish-dataset",
+      "firstSeen": "2026-11-28T00:00:50.307Z"
     }
   ],
   "said": "4 found",
-  "requests": 22,
-  "elapsedMs": 2211
+  "requests": 23,
+  "elapsedMs": 2577
 }
