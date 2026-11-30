@@ -1,0 +1,56 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "1071",
+  "repair": "rp-1071-s-pay-outside",
+  "episode": 1,
+  "repairKind": "step:pay-outside",
+  "artifact": "pay-outside",
+  "source": {
+    "type": "host-step",
+    "ref": "step:own-outside-20261128T120710Z",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/1071.json"
+  },
+  "cause": {
+    "text": "The step came to nothing, and no reason was recorded.",
+    "hash": "the step came to nothing, and no reason was recorded.",
+    "laterCauses": [],
+    "hashes": [
+      "the step came to nothing, and no reason was recorded."
+    ]
+  },
+  "openedAt": "2026-11-28T12:07:17.436Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "PARKED",
+    "ESCALATED",
+    "REMOVED"
+  ],
+  "counters": {
+    "failedAttempts": 5,
+    "sameCause": 5,
+    "recurrences": 0
+  },
+  "escalation": {
+    "text": "Parked after 2 failed steps of its pay-outside play in a row with the same cause (2 in all). The play is not offered for 24 hours unless the host's check, the venue or the allow-list changes. Latest cause: The step came to nothing, and no reason was recorded.\n- 2026-11-28T12:07:17.436Z failed (not y",
+    "at": "2026-11-29T16:00:00.742Z",
+    "receiver": null
+  },
+  "fix": {
+    "commits": [],
+    "by": "none"
+  },
+  "verification": {
+    "kind": "none",
+    "link": null
+  },
+  "close": {
+    "kind": "administrative",
+    "closedBy": null,
+    "at": "2026-11-30T17:04:15.835Z",
+    "removedWithoutClosure": true,
+    "why": "reclassified: every failure it held was a policy skip (HB-062; row 141: no vetted service under the cap fits)"
+  },
+  "recheckDue": "2026-12-07T17:04:15.835Z"
+}
