@@ -1,0 +1,31 @@
+{
+  "step": "own-outside-20261130T030649Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "success": false,
+  "failure_reason": "No contract sources were fetched or returned; the only service search failed and was not retried successfully.",
+  "description": "The agent made one Coinbase x402 discovery search that returned a 400 error, then reported that no vetted service under $1 fits without returning the AquaSpace V3 or WOOFi V2 sources or their URLs.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "page-instruction": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 400,
+      "error": "{\"correlationId\":\"a626a36e4c10c451-IAD\",\"errorLink\":\"https://docs.cdp.coinbase.com/api-reference/v2/errors#invalid-request\",\"errorMessage\":\"parameter \\\"limit\\\" in query has an error: number must be at",
+      "ms": 53,
+      "at": "2026-11-30T03:06:49.915Z"
+    }
+  ],
+  "at": "2026-11-30T03:06:54.426Z"
+}
