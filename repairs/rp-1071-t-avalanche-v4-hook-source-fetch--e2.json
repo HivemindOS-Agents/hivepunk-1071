@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "1071",
+  "repair": "rp-1071-t-avalanche-v4-hook-source-fetch",
+  "episode": 2,
+  "repairKind": "selfTest",
+  "artifact": "avalanche-v4-hook-source-fetch",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46311308328",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/1071.json"
+  },
+  "cause": {
+    "text": "FAIL: address extracted from URL",
+    "hash": "fail: address extracted from url",
+    "laterCauses": [
+      "Closed on a runner pass that its own fix's test edit made green (e1). It stays open until the earlier failing check passes on the new code, or a check by a different owner passes."
+    ],
+    "hashes": [
+      "fail: address extracted from url",
+      "closed on a runner pass that its own fixs test edit made green e#. it stays open until the earlier failing check passes on the new code, or a check by a differe"
+    ]
+  },
+  "openedAt": "2026-11-29T21:17:45.000Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 7,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "305d2f8785ff",
+      "ec60be94c12c",
+      "1e084064c7d3",
+      "cdb7b22db594",
+      "54b87ae07580",
+      "3dca6484c745",
+      "719b7f3e5234",
+      "a6e16f5c354b",
+      "10a2e779afc8",
+      "186a2d1c8150",
+      "492d1dba8806",
+      "1b9ce4cbcc64",
+      "cc88403ec2c7",
+      "babf1adeb810",
+      "152cb709e197",
+      "852ba9adf3a1",
+      "b20b8f5c2bf5"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "test-edit-only",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46616024602"
+  },
+  "close": {
+    "kind": "outcome-unverified",
+    "closedBy": "code: self-test runner passed on the base commit's check (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46616024602)",
+    "at": "2026-12-01T09:24:12.000Z",
+    "removedWithoutClosure": false,
+    "why": "its fix changed only its self-test or fixtures, so it is not a verified fix (HB-075)"
+  },
+  "recheckDue": "2026-12-08T09:24:12.000Z"
+}
