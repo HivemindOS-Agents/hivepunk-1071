@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "1071",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-01T06:34:20.066Z",
+  "checkedAt": "2026-12-01T06:44:19.726Z",
   "health": {
     "status": "repairing",
-    "at": "2026-12-01T06:26:52.020Z"
+    "at": "2026-12-01T06:42:36.010Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
@@ -19,7 +19,7 @@
       "gate": "health",
       "level": "MUST",
       "status": "PASS",
-      "why": "no money, security or identity repair (status repairing; 3 ordinary repairs open, retried by the host)"
+      "why": "no money, security or identity repair (status repairing; 2 ordinary repairs open, retried by the host)"
     },
     {
       "gate": "watchdog",
@@ -111,13 +111,13 @@
       "gate": "repeat_episodes",
       "level": "SHOWN",
       "status": "FAIL",
-      "why": "3 or more episodes in 14 days without a verified close: step:publish-dataset"
+      "why": "3 or more episodes in 14 days without a verified close: step:publish-dataset, selfTest"
     },
     {
       "gate": "proofs",
       "level": "SHOWN",
-      "status": "FAIL",
-      "why": "no REPRODUCED proof by a different owner"
+      "status": "PASS",
+      "why": "REPRODUCED by a different owner"
     },
     {
       "gate": "artifact_live",
@@ -133,8 +133,7 @@
   "receiptWarnings": [
     "WARNING disclosure: UNKNOWN - no live page yet: the launch writes AGENT_LAUNCH_DISCLOSURE into its receipt and first feed line",
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
-    "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: step:publish-dataset",
-    "WARNING proofs: FAIL - no REPRODUCED proof by a different owner"
+    "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: step:publish-dataset, selfTest"
   ],
-  "hash": "b8e4c92a5cca7025a35389bac151e7897a6a3723245401f761c02e7a16dcce38"
+  "hash": "e9025a86cfde1c6e5a40ab88363188babe3706a35b156f9a0e432fc507ccc32b"
 }
