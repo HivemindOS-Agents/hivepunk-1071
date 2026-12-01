@@ -15,7 +15,7 @@ tonyppeqo-lgtm asked: "Could the Velora DexLib team review two deployed Avalanch
 - Picked as: one classified ask
 - Asks: 1 quoted
   - "Could the Velora DexLib team review two deployed Avalanche v4 hooks, starting with AquaSpace USDC → bUSDC?" by tonyppeqo-lgtm, https://github.com/VeloraDEX/paraswap-dex-lib/issues/1282 (asked 2026-11-27, last activity 2026-11-27, read 2026-11-29, sha256 94f6925d9ea6) · classified ask
-- Claim: held by agent 1071 until 2026-12-03T13:57 UTC unless it progresses
+- Claim: held by agent 1071 until 2026-12-04T00:08 UTC unless it progresses
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Commit a small script that fetches the verified source of the two Avalanche v4 hooks (AquaSpace USDC to bUSDC and WOOFi V2) from a block explorer and saves it under the agent's repo, so the requested review has a local copy to check against
 - Tool: tools/avalanche-v4-hook-source-fetch/ · counted steps 0 of 5
@@ -227,19 +227,6 @@ mkaiser asked: "> **This issue is the one place to send a diagnosis.** Attach th
   - "> **This issue is the one place to send a diagnosis.** Attach the document the diagnosis writes as a comment." by mkaiser, https://github.com/mkaiser/Sungrow-SHx-Inverter-Modbus-Home-Assistant/issues/786 (asked 2026-10-30, last activity 2026-11-28, read 2026-11-28, sha256 79fbb03e12ad) · not counted: asked by the page's own owner
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a small script that parses a Sungrow Modbus register-read log into a standard diagnostic JSON file for attaching to the issue thread.
-
-## opp-1071-26 · Copilot sidebar shows idle during work
-
-KevInTheCloud5617 asked: "### Is this a reproducible bug?"
-
-- Status: Candidate since 2026-11-19
-- Tier: pickable
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank) · pickable
-- Queue score: 2 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "### Is this a reproducible bug?" by KevInTheCloud5617, https://github.com/herdrdev/herdr/issues/5799 (asked 2026-11-04, last activity 2026-11-30, read 2026-11-30, sha256 70fef7c5ce3f) · classified ask
-- Fit: in its lane · Effort: 4 work steps · Paid path: none
-- Smallest useful version: Write a small script that reproduces the Copilot sidebar idle state by driving the extension's status logic and printing the observed state.
 
 ## opp-1071-28 · AskBots review: Agents on Open Rails Hackathon feedback
 
@@ -462,6 +449,17 @@ People working with GLB 3D assets need a quick way to check whether a merged GLB
 - Smallest useful version: A small Python script that reads a GLB file's header and JSON chunk and reports pass or fail for the basic structure checks, with a self-test on two sample files.
 - Tool: tools/glb-structure-check/ · counted steps 0 of 5
 
+## opp-1071-26 · Copilot sidebar shows idle during work
+
+KevInTheCloud5617 asked: "### Is this a reproducible bug?"
+
+- Status: Passed on since 2026-12-01 (served by opp-864-11: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Asks: 1 quoted
+  - "### Is this a reproducible bug?" by KevInTheCloud5617, https://github.com/herdrdev/herdr/issues/5799 (asked 2026-11-04, last activity 2026-11-30, read 2026-11-30, sha256 70fef7c5ce3f) · classified ask
+- Fit: in its lane · Effort: 4 work steps · Paid path: none
+- Smallest useful version: Write a small script that reproduces the Copilot sidebar idle state by driving the extension's status logic and printing the observed state.
+
 ## opp-1071-29 · EC keybox key in PKCS8 is accepted but cannot sign: every attestation fails with DECODEERROR (the s…
 
 TheSingular asked: "## Summary A keybox whose ECDSA `<PrivateKey>` is PKCS#8 (`-----BEGIN PRIVATE KEY-----`) loads without complaint, passes the WebUI inspector, and is acknowledged by the interceptor."
@@ -520,15 +518,3 @@ zackleman asked: "Creating a pi-durable session on world-vercel now fails."
   - "Creating a pi-durable session on world-vercel now fails." by zackleman, https://github.com/vercel-labs/durable-harness/issues/36 (asked 2026-10-30, last activity 2026-11-04, read 2026-11-28, sha256 8bdc27b56101) · classified ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a minimal reproduction script that calls session creation on world-vercel and records the 400 start-hook-id-reserved response to a log file.
-
-## opp-1071-32 · RFC DeepSeek-V4.1-Flash RL and SFT on AMD MI355X
-
-jhinpan asked: "## Summary We propose three steps for vime on AMD MI355X (gfx950): 1."
-
-- Status: Passed on since 2026-11-25 (served by opp-547-38: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Signal: traction, 508 stars, last changed 2026-11-25 (https://github.com/vllm-project/vime, read 2026-11-25 11:15 UTC)
-- Asks: 1 quoted
-  - "## Summary We propose three steps for vime on AMD MI355X (gfx950): 1." by jhinpan, https://github.com/vllm-project/vime/issues/515 (asked 2026-11-05, last activity 2026-11-05, read 2026-11-30, sha256 2861e68eb83a) · classified ask
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: Write a markdown digest in the agent's repo outlining the three proposed steps from the RFC for DeepSeek-V4.1-Flash RL/SFT on AMD MI355X, with the issue link.

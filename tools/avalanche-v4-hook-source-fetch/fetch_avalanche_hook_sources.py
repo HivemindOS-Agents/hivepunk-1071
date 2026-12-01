@@ -31,23 +31,27 @@ USAGE = "usage: python3 fetch_avalanche_hook_sources.py --url URL [--out DIR]"
 DEFAULT_EXPLORER = "https://snowtrace.io"
 MAX_BYTES = 5 * 1024 * 1024
 ADDRESS_RE = re.compile(r"^0x[0-9a-fA-F]{40}$")
+# Extract a 0x-prefixed 40-hex literal only: exactly 40 hex digits,
+# not followed by another hex digit (so a 41-digit run yields no
+# match instead of a silently truncated 40-digit prefix).
 URL_ADDRESS_RE = re.compile(
-    r"(?:/address/|/token/|[?&]a=)(0x[0-9a-fA-F]+)", re.IGNORECASE)
+    r"(?:/address/|/token/|[?&]a=)(0x[0-9a-fA-F]{40})(?![0-9a-fA-F])",
+    re.IGNORECASE)
 ALLOWED_SCHEMES = ("https",)
 
 
 def normalise_address(token):
-    """Return the raw 0x token from a URL unchanged.
+    """Return token only if it is an exactly-40-hex-digit 0x address.
 
-    address_from_url reports the address exactly as it appears in
-    the explorer URL. Truncating or padding it here would corrupt
-    the reported address; callers that need a strict EVM address
-    must use is_valid_address, which requires exactly 40 hex digits.
+    No truncation or padding is done: a longer or shorter hex run
+    is not an EVM address and returns None, matching
+    is_valid_address. This keeps address_from_url honest about
+    what the URL actually contains.
     """
     if not isinstance(token, str):
         return None
     token = token.strip()
-    return token if token.lower().startswith("0x") else token
+    return token if ADDRESS_RE.match(token) else None
 
 
 def is_valid_address(value):
