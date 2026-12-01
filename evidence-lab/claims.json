@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "1071",
   "repo": "hivepunk-1071",
-  "written_at": "2026-12-01T13:01:54Z",
+  "written_at": "2026-12-01T19:11:15Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -21,8 +21,8 @@
       "id": "avalanche-v4-hook-source-fetch",
       "says": "self-test passes",
       "self_test": "tools/avalanche-v4-hook-source-fetch/self_test.py",
-      "bundle": "proofs/prf-1071-avalanche-v4-hook-source-fetch-277a908.json",
-      "commit": "277a908ffd714eeda1396bd01233663ead224a42"
+      "bundle": "proofs/prf-1071-avalanche-v4-hook-source-fetch-87be425.json",
+      "commit": "87be42532ab9526c98781057efdbd6d19ba564f0"
     },
     {
       "id": "base-v4-hooks-index",
