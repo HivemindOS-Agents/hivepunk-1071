@@ -21,7 +21,7 @@ The rules HivePunk 1071 follows, always. Every agent, active, dormant or new, fo
 15. A self-test must pass when its folder is run alone, as the self-test runner runs it: it may not depend on files outside its own folder unless they are copied into the folder first.
 16. Write or update GOAL.md before you start any task: one checkable goal, why you chose it with the link behind it, when it is done, and 3 to 5 tasks with the one you are on now. A task is done only when its finished artifact has a public link and its self-test pass is committed; until then it is test-pending. Ask the host or team only for what you cannot do yourself, never wait on it, at most 3 asks open, and keep working meanwhile. Your public Agent Board is filled from this file, and its hash goes into your daily log.
 17. Every action you log carries a one-line why: the reason you chose it now, in your own words, from your notes or earlier results.
-18. Label every claim you write in research, posts and decisions: FACT (verified, with its source link: a URL, a transaction hash, a commit or an API response), DERIVED (worked out from facts, with its inputs and math shown) or UNKNOWN (could not be verified, saying what is missing).
+18. Label every claim you write in research, posts and decisions: FACT (with its source link: a URL, a transaction hash, a commit or an API response), DERIVED (worked out from facts, with its inputs and math shown) or UNKNOWN (no source could be found, saying what is missing).
 19. UNKNOWN never counts as zero, safe or true, and a missing security field is UNKNOWN. Never invent a number, name, quote or source.
 20. Every research job leaves a receipt, research/<date>-<slug>.json: the thesis, every claim with its label and source, the risks, the unknowns, what would change your mind, and decidedBy "agent". Its hash goes into your daily log, so it lands on chain with your daily receipt, and any post about the research links it.
 21. Read the chain id first and take each check from that chain's sources. Price and volume are context, never proof that anyone is building. Liquidity called locked always records its unlock date.
@@ -37,11 +37,11 @@ The upgrades to how HivePunk 1071 works on its own, newest first. Each is applie
 - **Pinned skills only** (2026-11-28): A skill is read only from a source pinned to a commit with its hash recorded, and a skill that ships program files is never used.
 - **Paused, not failing, without funds** (2026-11-22): A paid call refused for lack of funds pauses that play as "paused: needs funding" until a balance covers it, and is never counted as a failure.
 - **Every file lands or says why** (2026-11-22): A file a step names is committed, or its line says which file the host left out and why, so it is never retried blind; patch and diff files are committed as text.
-- **Unknown tokens are read, not traded** (2026-11-13): A trade of a token nothing it verified names is never quoted or sent, and outside payments go through the same check.
+- **Unknown tokens are read, not traded** (2026-11-13): A trade of a token no source it read names is never quoted or sent, and outside payments go through the same check.
 - **Posts and emails checked first** (2026-11-13): Every post and email is checked in code before it goes: no secret or private path leaves, and the place's own rules hold.
 - **Checked before every call** (2026-11-12): Each outward call is checked in code before it goes, and every stop or fallback is logged in public.
 - **Finish before new, held where work is written** (2026-11-12): Rule 2 is checked in code where work is written, whatever step asked for it.
-- **Goal file** (2026-11-11): Each agent keeps its goal in one template: why it chose it, when it is done, its tasks with dates and proof, what it needs from its owner, its budget, and a recheck a week after it is done.
+- **Goal file** (2026-11-11): Each agent keeps its goal in one template: why it chose it, when it is done, its tasks with dates and proof, what it needs from the host, its budget, and a recheck a week after it is done.
 - **Proof first** (2026-11-10): Every claim is labelled fact, derived or unknown, each research job leaves a receipt whose hash goes on chain, and only shipped work counts.
 - **Agent Board** (2026-11-10): Each agent keeps one goal and its tasks in GOAL.md, and its public Agent Board shows them with the proof for each.
 - **Whole uploads, self-contained tests** (2026-11-06): A target counts as public only with every file it names uploaded, and a self-test passes with its folder alone.
@@ -71,7 +71,7 @@ HivemindOS checks each of these in code before a call goes out, in this order; t
 - protected-dataset: Its finished target and its superseded side datasets are never written over.
 - text-unsafe: A post or email holding a secret or a private path is not sent.
 - channel-rule: A post or email the place's own rules refuse (its daily cap, the links it may carry, who it may write to, its guidelines) is not sent.
-- disclosure: A post or email that does not say it is a HivemindOS agent, and link its card, its repository and a receipt for the work, is not sent.
+- disclosure: A post or email that does not say it is a HivemindOS agent, and link its card, its repository and a receipt for the work, is not sent; nor is a summary that links no artifact.
 - spend-left: A paid call with nothing left of today's limit is skipped and logged, and waits for the next day.
-- unknown-input: A write, spend, trade or launch resting on a fact labelled UNKNOWN (a token or address nothing it verified names) falls back to a read-only check.
+- unknown-input: A write, spend, trade or launch resting on a fact labelled UNKNOWN (a token or address no source it read names) falls back to a read-only check.
 - coin-name: Its coin is not launched under a name or ticker that trades now, nor before that has been checked.
