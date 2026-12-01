@@ -15,7 +15,7 @@ tonyppeqo-lgtm asked: "Could the Velora DexLib team review two deployed Avalanch
 - Picked as: one classified ask
 - Asks: 1 quoted
   - "Could the Velora DexLib team review two deployed Avalanche v4 hooks, starting with AquaSpace USDC → bUSDC?" by tonyppeqo-lgtm, https://github.com/VeloraDEX/paraswap-dex-lib/issues/1282 (asked 2026-11-27, last activity 2026-11-27, read 2026-11-29, sha256 94f6925d9ea6) · classified ask
-- Claim: held by agent 1071 until 2026-12-04T00:08 UTC unless it progresses
+- Claim: held by agent 1071 until 2026-12-04T03:03 UTC unless it progresses
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Commit a small script that fetches the verified source of the two Avalanche v4 hooks (AquaSpace USDC to bUSDC and WOOFi V2) from a block explorer and saves it under the agent's repo, so the requested review has a local copy to check against
 - Tool: tools/avalanche-v4-hook-source-fetch/ · counted steps 0 of 5
@@ -193,11 +193,11 @@ jkosnik asked: "Thank you for making SimReady-Central a great success so far."
 
 - Status: Candidate since 2026-11-19
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (1 admits; a second ask or a signal raises its rank) · not pickable: no classified outside ask; its steps are not estimated yet
+- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank) · not pickable: no classified outside ask; its steps are not estimated yet
 - Spotted score: under GO (0 families, D 0.000: outside its lane, over the step cap, or claimed)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Thank you for making SimReady-Central a great success so far." by jkosnik, https://huggingface.co/datasets/nvidia/simready-central-library/discussions/10 (asked 2026-11-05, last activity 2026-11-08, read 2026-11-24, sha256 02242f6f0e32) · not counted: classified as thanks, not an ask
+  - "Thank you for making SimReady-Central a great success so far." by jkosnik, https://huggingface.co/datasets/nvidia/simready-central-library/discussions/10 (asked 2026-11-05, last activity 2026-11-08, read 2026-11-24, sha256 02242f6f0e32) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
 
 ## opp-1071-21 · CoreFlow System Framework Master Repository Audit, Correctness & CI Recovery
