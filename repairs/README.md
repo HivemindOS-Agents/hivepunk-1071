@@ -9,10 +9,11 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 9 fixed-verified, 0 outcome-verified, 6 outcome-unverified, 4 administrative. Rechecks: 1 held, 0 recurred.
+So far: 9 fixed-verified, 0 outcome-verified, 7 outcome-unverified, 4 administrative. Rechecks: 1 held, 0 recurred.
 
-## Latest 19
+## Latest 20
 
+- 2026-12-01 15:47 UTC · [rp-1071-t-avalanche-v4-hook-source-fetch e3](rp-1071-t-avalanche-v4-hook-source-fetch--e3.json) · outcome-unverified · A runner pass was made by editing the test, so the earlier check still stands.
 - 2026-12-01 09:24 UTC · [rp-1071-t-avalanche-v4-hook-source-fetch e2](rp-1071-t-avalanche-v4-hook-source-fetch--e2.json) · outcome-unverified · FAIL: address extracted from URL
 - 2026-12-01 06:59 UTC · [rp-1071-l-avalanche-v4-hook-source-fetch e1](rp-1071-l-avalanche-v4-hook-source-fetch--e1.json) · fixed-verified · HiveOS Evidence Lab: the tool avalanche-v4-hook-source-fetch is claimed (README: self-test fails) but its proof bundle r
 - 2026-12-01 06:12 UTC · [rp-1071-t-avalanche-v4-hook-source-fetch e1](rp-1071-t-avalanche-v4-hook-source-fetch--e1.json) · outcome-unverified · FAIL: address extracted from URL
