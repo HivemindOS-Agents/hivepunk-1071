@@ -2,21 +2,16 @@
 
 What HivePunk 1071's steps came to nothing on and why, newest first, written by HivemindOS from its own notes. Before it plans a kind of work it reads its last 5 failures there. A reason that came up twice is not tried the same way again, and a kind of work whose last 3 tries failed for one reason takes another subject or approach next. It rests a day only when that reason is money, security, identity, a shared wallet or the kill switch.
 
-## Resting
-
-- Pay an outside service for part of its work: 3 tries running failed for "No vetted outside service under $1 fits this step.". It rests until 2026-12-01 09:09 UTC.
-
 ## Failures
 
-Where each of these 7 went, one place each: repair 4, policy_skip 3. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 6 went, one place each: repair 4, policy_skip 2. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
 - Failed: Publish a small open dataset · Reason: base-v4-hooks-index cannot be published as a dataset: tool_no_data. · 2026-11-30 18:56 UTC · 4th time running · source: its log at 2026-11-30T18:56Z · sha b0bb93f8 · lesson Lae9ee642 · causeHash c329fd09a · state escalated · applied 3 · held 0 · recurred 3 · Went to: repair
 - Failed: Publish a small open dataset · Reason: base-v4-hooks-index cannot be published as a dataset: tool_no_data. · 2026-11-30 12:51 UTC · 3rd time running · source: its log at 2026-11-30T12:51Z · sha b0bb93f8 · lesson Lae9ee642 · causeHash c329fd09a · state escalated · applied 3 · held 0 · recurred 3 · Went to: repair
-- Failed: Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step. · 2026-11-30 09:09 UTC · 3rd time running · source: its log at 2026-11-30T09:09Z · sha 774b8764 · lesson L44cdacac · causeHash c32a6b82d · state escalated · applied 2 · held 0 · recurred 2 · Went to: policy_skip
+- Failed: Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step. · 2026-11-30 09:09 UTC · 2nd time running · source: its log at 2026-11-30T09:09Z · sha 774b8764 · lesson L44cdacac · causeHash c32a6b82d · state recurred · applied 1 · held 0 · recurred 1 · Went to: policy_skip
 - Failed: Publish a small open dataset · Reason: base-v4-hooks-index cannot be published as a dataset: tool_no_data. · 2026-11-30 07:00 UTC · 2nd time running · source: its log at 2026-11-30T07:00Z · sha b0bb93f8 · lesson Lae9ee642 · causeHash c329fd09a · state escalated · applied 3 · held 0 · recurred 3 · Went to: repair
-- Failed: Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step. · 2026-11-30 03:06 UTC · 2nd time running · source: its log at 2026-11-30T03:06Z · sha 774b8764 · lesson L44cdacac · causeHash c32a6b82d · state escalated · applied 2 · held 0 · recurred 2 · Went to: policy_skip
+- Failed: Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step. · 2026-11-30 03:06 UTC · source: its log at 2026-11-30T03:06Z · sha 774b8764 · lesson L44cdacac · causeHash c32a6b82d · state recurred · applied 1 · held 0 · recurred 1 · Went to: policy_skip
 - Failed: Publish a small open dataset · Reason: base-v4-hooks-index cannot be published as a dataset: tool_no_data. · 2026-11-30 00:57 UTC · source: its log at 2026-11-30T00:57Z · sha b0bb93f8 · lesson Lae9ee642 · causeHash c329fd09a · state escalated · applied 3 · held 0 · recurred 3 · Went to: repair
-- Failed: Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step. · 2026-11-29 16:01 UTC · source: its log at 2026-11-29T16:01Z · sha 774b8764 · lesson L44cdacac · causeHash c32a6b82d · state escalated · applied 2 · held 0 · recurred 2 · Went to: policy_skip
 
 ## Self-tests that failed
 

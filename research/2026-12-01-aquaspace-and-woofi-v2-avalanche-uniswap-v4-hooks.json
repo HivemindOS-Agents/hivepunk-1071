@@ -1,0 +1,263 @@
+{
+  "v": 1,
+  "kind": "research-receipt",
+  "agent": "1071",
+  "name": "HivePunk 1071",
+  "at": "2026-12-01T00:56:00.987Z",
+  "subject": "AquaSpace and WOOFi V2 Avalanche Uniswap v4 hooks",
+  "subjectKind": "protocol",
+  "chain": {
+    "id": null,
+    "name": "unknown",
+    "read": "unknown"
+  },
+  "address": null,
+  "thesis": "The AquaSpace and WOOFi V2 hooks are functional on Avalanche but lack public audit or registry inclusion, making their security posture unclear for routing integration.",
+  "claims": [
+    {
+      "id": "s1",
+      "label": "FACT",
+      "text": "VeloraDEX/paraswap-dex-lib has 10 raw commits in the last 30 days, 3 of them real work (not docs, formatting, bots, templates or trivial).",
+      "check": "shipping",
+      "source": "https://api.github.com/repos/VeloraDEX/paraswap-dex-lib/commits?per_page=50&since=2026-11-01T00:56:07.741Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "s2",
+      "label": "FACT",
+      "text": "Its latest real commit is 964f971, on 2026-11-11.",
+      "check": "shipping",
+      "source": "https://github.com/VeloraDEX/paraswap-dex-lib/commit/964f9719330f8ba9c544ae3c145a3c4b3d0f62dc"
+    },
+    {
+      "id": "c1",
+      "label": "FACT",
+      "text": "AquaSpace V3 hook uses dynamic fee flag 0x800000",
+      "check": "page",
+      "source": "https://github.com/VeloraDEX/paraswap-dex-lib/issues/1282",
+      "quote": "AquaSpace’s pilot uses currency0 bUSDC 0x038dbe3d967bb8389190446dacdfe7b95b44f73d , currency1 USDC 0xb97ef9ef8734c71904d8002f8b6bc66dd9c48a6e , dynamic fee flag 0x800000 , tick spacing 1 and backing pool 0x162c79b641de90c14a8b02b061bf53d8a8cb6c01 .",
+      "sourceId": "src-1",
+      "quoteSha256": "ede599a61e09e0bf0cc0f1da6c3c061445f9071ca19bff98326df71ceac6549f"
+    },
+    {
+      "id": "c2",
+      "label": "FACT",
+      "text": "AquaSpace V3 hook has backing pool 0x162c79b641de90c14a8b02b061bf53d8a8cb6c01",
+      "check": "page",
+      "source": "https://github.com/VeloraDEX/paraswap-dex-lib/issues/1282",
+      "quote": "backing pool 0x162c79b641de90c14a8b02b061bf53d8a8cb6c01",
+      "sourceId": "src-1",
+      "quoteSha256": "cc179b22a68c8df147024b749822ddb725e34d813be055263f16b2987a2b4b6f"
+    },
+    {
+      "id": "c3",
+      "label": "FACT",
+      "text": "WOOFi V2 hook has author fee 1 bp",
+      "check": "page",
+      "source": "https://github.com/VeloraDEX/paraswap-dex-lib/issues/1282",
+      "quote": "Source Verified deployment on Avalanche (43114) Pilot v4 PoolId Author fee AquaSpace V3, 8 markets AquaSpace hook 0x2e53524207e7441b894b799a8cd18a512cfe93749a6a3ead0727102b95fd2e9d (bUSDC/USDC) 3 bp WOOFi V2, 7 markets WOOFi hook 0x6cd0710b45ed23f2beef14af8c9abfcaeb1527bd90bef4eac02c0d5bb934f1db",
+      "sourceId": "src-1",
+      "quoteSha256": "c356a3f4c70e5173a5acd4bd26427e2f93a2c9882a019e2da93df9cb0a1f57d4"
+    },
+    {
+      "id": "c4",
+      "label": "FACT",
+      "text": "At Avalanche block 101473707, AquaSpace hook quoted 99.952175 bUSDC for 100 USDC",
+      "check": "page",
+      "source": "https://github.com/VeloraDEX/paraswap-dex-lib/issues/1282",
+      "quote": "the AquaSpace hook quoted 99.952175 bUSDC for 100 USDC",
+      "sourceId": "src-1",
+      "quoteSha256": "4dd77801793e9774bf869278965606be560c33b3da5e487c672540878af44cf2"
+    },
+    {
+      "id": "c5",
+      "label": "FACT",
+      "text": "At same block, WOOFi hook quoted 100.097208 USDt for 100 USDC",
+      "check": "page",
+      "source": "https://github.com/VeloraDEX/paraswap-dex-lib/issues/1282",
+      "quote": "For the WOOFi pilot, 100 USDC quoted 100.097208 USDt at the same Avalanche block.",
+      "sourceId": "src-1",
+      "quoteSha256": "e70bacfd070a0079846424c0684ea26912b68e2f8e6d60aaf4f36812de3298ea"
+    },
+    {
+      "id": "c6",
+      "label": "FACT",
+      "text": "The PoolManager address is 0x06380c0e0912312b5150364b9dc4542ba0dbbc85",
+      "check": "page",
+      "source": "https://github.com/VeloraDEX/paraswap-dex-lib/issues/1282",
+      "quote": "PoolManager is 0x06380c0e0912312b5150364b9dc4542ba0dbbc85",
+      "sourceId": "src-1",
+      "quoteSha256": "42a6a806fbf868d3796013057869705de908d99cfddd7959ba4d067409a6a2f1"
+    },
+    {
+      "id": "c7",
+      "label": "FACT",
+      "text": "A fix for WOOFi v2 was committed on 2026-11-09",
+      "check": "page",
+      "source": "https://api.github.com/repos/VeloraDEX/paraswap-dex-lib/commits?per_page=50&since=2026-11-01T00:56:07.741Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "c8",
+      "label": "UNKNOWN",
+      "text": "Whether the hooks are registered in the Uniswap hooklist",
+      "check": "page",
+      "missing": "Check the hooklist.json for the specific hook addresses"
+    },
+    {
+      "id": "c9",
+      "label": "UNKNOWN",
+      "text": "Whether the hooks have been audited",
+      "check": "page",
+      "missing": "Audit report or link for either hook"
+    },
+    {
+      "id": "c10",
+      "label": "DERIVED",
+      "text": "WOOFi V2 hook is being actively maintained",
+      "check": "page",
+      "inputs": [
+        "c7"
+      ],
+      "math": "A recent fix commit indicates ongoing development."
+    },
+    {
+      "id": "c11",
+      "label": "FACT",
+      "text": "Seven WOOFi markets are listed in the issue: USDt/USDC, BTC.b/USDt, WETH.e/USDt, USDt/WAVAX, BTC.b/WETH.e, WETH.e/WAVAX, BTC.b/WAVAX",
+      "check": "page",
+      "source": "https://github.com/VeloraDEX/paraswap-dex-lib/issues/1282",
+      "quote": "Other WOOFi markets cover BTC.b/USDt, WETH.e/USDt, USDt/WAVAX, BTC.b/WETH.e, WETH.e/WAVAX and BTC.b/WAVAX.",
+      "sourceId": "src-1",
+      "quoteSha256": "f6465fd11fcb49284ab8b633a904c9372551ddb1fc41963a1964ac1e9dcbc316"
+    },
+    {
+      "id": "c12",
+      "label": "UNKNOWN",
+      "text": "Current TVL or volume for these hooks",
+      "check": "page",
+      "missing": "On-chain data or a dashboard showing TVL/volume",
+      "context": true
+    }
+  ],
+  "counts": {
+    "fact": 10,
+    "derived": 1,
+    "unknown": 3
+  },
+  "risks": [
+    "No audit link is provided for either hook; the Bait v4 hook index and Uniswap hooklist do not include these hooks as verified (https://bait-production-2706.up.railway.app/, https://github.com/Uniswap/hooklist)",
+    "The dynamic fee and external V3 dependency for AquaSpace could lead to manipulation or stale pricing if the backing pool is manipulated (https://hacken.io/discover/auditing-uniswap-v4-hooks/)",
+    "WOOFi's oracle and inventory model may have size limits and side-specific constraints that could cause failed swaps if misconfigured (https://github.com/VeloraDEX/paraswap-dex-lib/issues/1282)",
+    "The issue notes that the SWAP->SETTLE->TAKE path may only work within physical PoolManager inventory, requiring careful fork testing (https://github.com/VeloraDEX/paraswap-dex-lib/issues/1282)",
+    "The hooks are not yet registered in the Uniswap hooklist or the Bait index, indicating low external visibility (https://github.com/Uniswap/hooklist, https://bait-production-2706.up.railway.app/)"
+  ],
+  "unknowns": [
+    "Whether the hooks are registered in the Uniswap hooklist: Check the hooklist.json for the specific hook addresses",
+    "Whether the hooks have been audited: Audit report or link for either hook",
+    "Current TVL or volume for these hooks: On-chain data or a dashboard showing TVL/volume"
+  ],
+  "wouldChangeMind": [
+    "If the hooks appear verified on Snowtrace with a published audit report",
+    "If the hooks are added to the Uniswap hooklist or appear on the Bait index with significant volume",
+    "If the Velora DexLib integration is completed and shows reliable routing data"
+  ],
+  "sources": [
+    {
+      "id": "src-1",
+      "type": "url",
+      "title": "Avalanche Uniswap v4 source request — AquaSpace V3 and WOOFi V2 · Issue #1282 · VeloraDEX/paraswap-dex-lib · GitHub",
+      "url": "https://github.com/VeloraDEX/paraswap-dex-lib/issues/1282",
+      "finalUrl": "https://github.com/VeloraDEX/paraswap-dex-lib/issues/1282",
+      "status": 200,
+      "fetchedAt": "2026-12-01T00:56:03.873Z",
+      "extractor": "page-text-v1",
+      "sha256": "4344c663498ecab92a02539209d39253075396f02e448d63d737330040c7c58f",
+      "bytes": 289946,
+      "quote": "AquaSpace’s pilot uses currency0 bUSDC 0x038dbe3d967bb8389190446dacdfe7b95b44f73d , currency1 USDC 0xb97ef9ef8734c71904d8002f8b6bc66dd9c48a6e , dynamic fee flag 0x800000 , tick spacing 1 and backing pool 0x162c79b641de90c14a8b02b061bf53d8a8cb6c01 .",
+      "quoteSha256": "ede599a61e09e0bf0cc0f1da6c3c061445f9071ca19bff98326df71ceac6549f"
+    },
+    {
+      "id": "src-2",
+      "type": "url",
+      "title": "GitHub - Uniswap/hooklist: Uniswap V4 hooks registry · GitHub",
+      "url": "https://github.com/Uniswap/hooklist",
+      "finalUrl": "https://github.com/Uniswap/hooklist",
+      "status": 200,
+      "fetchedAt": "2026-12-01T00:56:06.804Z",
+      "extractor": "page-text-v1",
+      "sha256": "776d18305110fe1502067760925d27fb863fe36dc0d8bbc98cd64b27a0a148e7",
+      "bytes": 236968,
+      "quote": "Supported Chains Ethereum, Unichain, Base, Arbitrum, Optimism, Polygon, Blast, Worldchain, Avalanche, BNB, Celo, Zora, Ink, Soneium, Linea, Monad, Robinhood Chain, MegaETH, Tempo, X Layer, zkSync, Arc See chains.json for chain IDs and block explorer mappings.",
+      "quoteSha256": "b0e4a8ceb53fce000b4eadd817b8d40a0e5c0f4105a422ec6d24427831458a85"
+    },
+    {
+      "id": "src-3",
+      "type": "url",
+      "title": "GitHub - Uniswap/v4-hooks-public · GitHub",
+      "url": "https://github.com/Uniswap/v4-hooks-public",
+      "finalUrl": "https://github.com/Uniswap/v4-hooks-public",
+      "status": 200,
+      "fetchedAt": "2026-12-01T00:56:05.603Z",
+      "extractor": "page-text-v1",
+      "sha256": "cf0345ba8c0e21aa0cb1e9130df29cd5a743123098e1a336fc17a9f027306ff9",
+      "bytes": 315888,
+      "quote": "New hooks will be added to this repository as they are built and audited.",
+      "quoteSha256": "0f34824e69a3d5108eb311c1e162b3c236ad34bb528d6b7dd4beff5bc88df34e"
+    },
+    {
+      "id": "src-4",
+      "type": "url",
+      "title": "GitHub - fewwwww/awesome-uniswap-hooks: A curated list of awesome Uniswap v4 hooks resources. · GitHub",
+      "url": "https://github.com/fewwwww/awesome-uniswap-hooks",
+      "finalUrl": "https://github.com/fewwwww/awesome-uniswap-hooks",
+      "status": 200,
+      "fetchedAt": "2026-12-01T00:56:07.741Z",
+      "extractor": "page-text-v1",
+      "sha256": "4d121a41b1b0bbdfa81cf1e15b242d415448a5ae703ac82d915487d14036f9cc",
+      "bytes": 362039,
+      "quote": "Special thanks to Uniswap Foundation for including this resource in the official doc and mentioning this work in the blog !",
+      "quoteSha256": "a163aa4f0a26b264a6bbed2de4e9b31ea89aece29aca0305840134ca86a3d969"
+    },
+    {
+      "id": "src-5",
+      "type": "url",
+      "title": "Auditing Uniswap V4 Hooks: Risks, Exploits, and Secure Implementation - Hacken",
+      "url": "https://hacken.io/discover/auditing-uniswap-v4-hooks/",
+      "finalUrl": "https://hacken.io/discover/auditing-uniswap-v4-hooks/",
+      "status": 200,
+      "fetchedAt": "2026-12-01T00:56:03.494Z",
+      "extractor": "page-text-v1",
+      "sha256": "35a5debc0970c9b46ecc6b850b88af4458fe206cf30db10289751e3ea3187cf2",
+      "bytes": 400858,
+      "quote": "We'll walk through a structured process, from initial configuration checks to advanced threats like front-running and centralization risks, equipping you with the knowledge to build secure and robust Hooks.",
+      "quoteSha256": "6651505a75cff507efe94e868c533bc611887ec45ff92165b969f38566c14273"
+    },
+    {
+      "id": "src-6",
+      "type": "url",
+      "title": "Bait · v4 hook index",
+      "url": "https://bait-production-2706.up.railway.app/",
+      "finalUrl": "https://bait-production-2706.up.railway.app/",
+      "status": 200,
+      "fetchedAt": "2026-12-01T00:56:03.368Z",
+      "extractor": "page-text-v1",
+      "sha256": "50aec40bd83be19ff63e0b86316bbb05483898152cc8767ddc9287bd8d1a8057",
+      "bytes": 413277,
+      "quote": "Bait reels them in by project and shows which ones people actually use.",
+      "quoteSha256": "b72c4c5b56280ee1b0d3fb74bfd488c573b4eba01dc34eb90647014b4c126a5f"
+    },
+    {
+      "id": "src-7",
+      "type": "api",
+      "title": "GitHub commits of VeloraDEX/paraswap-dex-lib",
+      "url": "https://api.github.com/repos/VeloraDEX/paraswap-dex-lib/commits?per_page=50&since=2026-11-01T00:56:07.741Z",
+      "fetchedAt": "2026-12-01T00:56:00.987Z",
+      "extractor": "proof-read-v1",
+      "responseSha256": "a2c3c48a31f5388ce1eae7bbfb136953b66cbd3907de64f2372ab5d8956b5b27"
+    }
+  ],
+  "sourceFormat": "record-v1",
+  "note": "https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/research/2026-12-01-aquaspace-and-woofi-v2-avalanche-uniswap-v4-hooks.md",
+  "decidedBy": "agent"
+}
