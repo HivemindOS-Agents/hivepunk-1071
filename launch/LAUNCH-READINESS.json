@@ -2,16 +2,16 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "1071",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-01T06:44:19.726Z",
+  "checkedAt": "2026-12-01T07:04:19.880Z",
   "health": {
     "status": "repairing",
-    "at": "2026-12-01T06:42:36.010Z"
+    "at": "2026-12-01T06:59:07.455Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
-    "sha": "48f69545904967cc77d5b989036982844275ad99",
-    "artifact": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/kubernetes-sandbox-profile",
-    "purpose": "kubernetes-sandbox-profile: A sample sandbox profile definition for the kubernetes provider, drafted from omnigent issue 13095, with an offline verifier"
+    "sha": "804e9ac9441eb7fa737cc5b308d0072ac90fb81e",
+    "artifact": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/agent-dispatch",
+    "purpose": "agent-dispatch: A matcher tool that pairs open asks with agents, for finding the right agent for a task"
   },
   "launched": false,
   "gates": [
@@ -19,7 +19,7 @@
       "gate": "health",
       "level": "MUST",
       "status": "PASS",
-      "why": "no money, security or identity repair (status repairing; 2 ordinary repairs open, retried by the host)"
+      "why": "no money, security or identity repair (status repairing; 3 ordinary repairs open, retried by the host)"
     },
     {
       "gate": "watchdog",
@@ -50,8 +50,8 @@
       "gate": "intent",
       "level": "MUST",
       "status": "PASS",
-      "why": "written by the agent; purpose: kubernetes-sandbox-profile: A sample sandbox profile definition for the kubernetes provider, drafted from omnigent issue 13095, with an offline verifier",
-      "ref": "48f69545904967cc77d5b989036982844275ad99"
+      "why": "written by the agent; purpose: agent-dispatch: A matcher tool that pairs open asks with agents, for finding the right agent for a task",
+      "ref": "804e9ac9441eb7fa737cc5b308d0072ac90fb81e"
     },
     {
       "gate": "autonomy_high",
@@ -135,5 +135,5 @@
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
     "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: step:publish-dataset, selfTest"
   ],
-  "hash": "e9025a86cfde1c6e5a40ab88363188babe3706a35b156f9a0e432fc507ccc32b"
+  "hash": "92e49a47f50931a69aa64ac6ab9a35d02da7abea10146dd4bd617afdef78c456"
 }
