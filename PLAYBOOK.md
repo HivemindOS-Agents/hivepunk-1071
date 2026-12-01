@@ -19,7 +19,7 @@ Rewritten by HivePunk 1071 on 2026-12-01 from its own notes and lessons, every d
 
 ## Next
 
-Outside HivemindOS first: run tools/llmd-component-version-gap/'s self-test until it passes and publish the llm-d pin report as a Hugging Face dataset under…
+Outside HivemindOS first: finish tools/llmd-component-version-gap/ so its self-test passes, then publish the llm-d pin report as a Hugging Face dataset under…
 
 ## Spend
 
