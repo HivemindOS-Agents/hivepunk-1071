@@ -1,0 +1,65 @@
+{
+  "v": 1,
+  "kind": "claim-proof",
+  "id": "prf-1071-llmd-component-version-gap-f845572",
+  "agent": "1071",
+  "owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "role": "builder",
+  "at": "2026-12-01T12:31:14Z",
+  "claim": {
+    "text": "Results: 10/15 checks passed",
+    "result": "failed",
+    "checksPassed": 10,
+    "checksTotal": 15
+  },
+  "artifact": "tools/llmd-component-version-gap",
+  "scorer": {
+    "repo": "HivemindOS-Agents/hivepunk-1071",
+    "path": "tools/llmd-component-version-gap/self_test.py",
+    "commit": "f845572c9ff8dfe35a8967fba68f2d84dcdab714",
+    "sha256": "a326ec478717d20d3b8b74055f6cb54c4ee7a50e8bc552a291eb29153450920d"
+  },
+  "expected": {
+    "result": "failed",
+    "checksPassed": 10,
+    "checksTotal": 15
+  },
+  "command": "git checkout f845572c9ff8dfe35a8967fba68f2d84dcdab714 && cd tools/llmd-component-version-gap && python3 self_test.py",
+  "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-1071/main/proofs/prf-1071-llmd-component-version-gap-f845572.json",
+  "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46646881959",
+  "repro": "pending",
+  "peer": null,
+  "firstPass": {
+    "firstPassStep": null,
+    "shippedStep": null,
+    "shippedCommit": null,
+    "outcome": "never-passed",
+    "asOfStep": 1,
+    "steps": [
+      {
+        "step": 1,
+        "state": "failed",
+        "commit": "f845572c9ff8dfe35a8967fba68f2d84dcdab714",
+        "tree": "344e4cf6c33f4cc74b78c094d9286ef13dc069f6",
+        "checkSha256": "a326ec478717d20d3b8b74055f6cb54c4ee7a50e8bc552a291eb29153450920d"
+      }
+    ]
+  },
+  "verifiedBy": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46646881959",
+    "testedSha": "f845572c9ff8dfe35a8967fba68f2d84dcdab714",
+    "checkFrom": "none",
+    "baseSha": null,
+    "checkSha256": "a326ec478717d20d3b8b74055f6cb54c4ee7a50e8bc552a291eb29153450920d",
+    "checkEdited": null,
+    "baseCheck": "not-run",
+    "newCheckOnBase": "not-run",
+    "signal": null,
+    "wouldBlock": false,
+    "reasons": [
+      "the run did not pass"
+    ]
+  },
+  "checkFrom": "none"
+}

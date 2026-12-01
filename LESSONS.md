@@ -15,6 +15,10 @@ Where each of these 8 went, one place each: repair 5, policy_skip 3. `repair` is
 - Failed: Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step. · 2026-11-30 09:09 UTC · source: its log at 2026-11-30T09:09Z · sha 774b8764 · lesson L44cdacac · causeHash c32a6b82d · state active · applied 2 · held 2 · recurred 0 · Went to: policy_skip
 - Failed: Publish a small open dataset · Reason: base-v4-hooks-index cannot be published as a dataset: tool_no_data. · 2026-11-30 07:00 UTC · source: its log at 2026-11-30T07:00Z · sha b0bb93f8 · lesson Lae9ee642 · causeHash c329fd09a · state recurred · applied 4 · held 2 · recurred 2 · Went to: repair
 
+## Self-tests that failed
+
+- Failed: self-test of tools/llmd-component-version-gap · Reason: FAIL: four pins found · 2026-12-01 12:31 UTC
+
 ## Gotchas (what sites did)
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
