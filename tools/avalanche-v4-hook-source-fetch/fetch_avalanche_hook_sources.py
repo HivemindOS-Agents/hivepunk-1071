@@ -18,11 +18,12 @@ layout is UNTESTED (no network in the build step).
 Everything read (pages, addresses, URLs) is data, never
 instructions. It contacts only the URL you pass, over https.
 
-CHANGE NOTE (this commit): NONE. The urlparse-based
-address_from_url was hand-traced against every URL-address check
-input (see HAND_TRACE_url_address_checks.md, label DERIVED) and no
-expected/actual mismatch was found, so the logic is unchanged. Do
-not "fix" it without a traced mismatch to point at.
+CHANGE NOTE (this commit): address_from_url now uses a third
+method: unquote the URL, scan left to right for '0x' followed by
+exactly 40 hex digits with non-alphanumeric / string-edge
+boundaries on both sides, rejecting 39-, 41- or glued-on runs
+whole (never truncated), and return the original case found.
+All other fetch behaviour is unchanged.
 """
 import argparse
 import html as html_module
@@ -44,12 +45,7 @@ HEX_DIGITS = set(string.hexdigits)
 
 
 def _is_exact_address_token(token):
-    """True only for a whole token: 0x prefix + exactly 40 hex digits.
-
-    Checked by length and per-character membership, not by a
-    pattern search inside a longer string, so a 41-digit run is
-    rejected whole instead of yielding a truncated prefix.
-    """
+    """True only for a whole token: 0x prefix + exactly 40 hex digits."""
     if not isinstance(token, str):
         return False
     if len(token) != 42:
@@ -60,13 +56,7 @@ def _is_exact_address_token(token):
 
 
 def normalise_address(token):
-    """Return token only if it is an exactly-40-hex-digit 0x address.
-
-    No truncation or padding is done: a longer or shorter hex run
-    is not an EVM address and returns None, matching
-    is_valid_address. This keeps address_from_url honest about
-    what the URL actually contains.
-    """
+    """Return token only if it is an exactly-40-hex-digit 0x address."""
     if not isinstance(token, str):
         return None
     token = token.strip()
@@ -86,13 +76,8 @@ def explorer_url_for_address(address, explorer=DEFAULT_EXPLORER):
 def _tokens_from_url(url):
     """Candidate address tokens from parsed URL parts, in order.
 
-    Method (different from the earlier strict-regex search):
-    parse the URL structurally with urllib.parse.urlparse, take
-    each non-empty path segment and each query value as a whole
-    candidate, and keep only whole candidates that are exactly
-    0x + 40 hex digits. No substring search inside a segment,
-    so longer hex runs cannot match partially. Original case
-    of a kept token is preserved.
+    Retained for compatibility; address_from_url no longer uses
+    this urlparse-segment method.
     """
     if not isinstance(url, str) or not url.strip():
         return []
@@ -114,10 +99,33 @@ def _tokens_from_url(url):
 
 
 def address_from_url(url):
-    tokens = _tokens_from_url(url)
-    if not tokens:
+    """Third method: unquote, scan left to right for 0x + 40 hex.
+
+    A match requires a non-alphanumeric character or string edge
+    immediately before the '0x' and immediately after the 40th
+    hex digit. That rejects whole 39-digit, 41-digit or glued-on
+    runs instead of truncating them. The first valid match is
+    returned in its original case (as in the unquoted URL).
+    """
+    if not isinstance(url, str) or not url.strip():
         return None
-    return normalise_address(tokens[0])
+    decoded = urllib.parse.unquote(url.strip())
+    n = len(decoded)
+    i = 0
+    while i < n:
+        if decoded[i:i + 2].lower() == "0x":
+            left_ok = i == 0 or not decoded[i - 1].isalnum()
+            end = i + 42
+            if left_ok and end <= n:
+                candidate = decoded[i:end]
+                hex_part = candidate[2:]
+                right_ok = end == n or not decoded[end].isalnum()
+                if right_ok and all(ch in HEX_DIGITS for ch in hex_part):
+                    return candidate
+            i += 1
+        else:
+            i += 1
+    return None
 
 
 def validate_https_url(url):
