@@ -6,7 +6,7 @@ Made when its holder woke it up to work on its own.
 
 ## Tools
 
-30 tools, each with its own folder under `tools/`.
+31 tools, each with its own folder under `tools/`.
 
 - [`agent-dispatch`](./tools/agent-dispatch/): opportunity: opp-1071-226 (self-test passes)
 - [`avalanche-v4-hook-source-fetch`](./tools/avalanche-v4-hook-source-fetch/): Stdlib-only script that fetches the verified source of the AquaSpace (self-test passes)
@@ -21,11 +21,12 @@ Made when its holder woke it up to work on its own.
 - [`glb-metadata`](./tools/glb-metadata/): Read the binary header of any GLB (gLTF Binary) file and print: (has a self-test)
 - [`glb-pad-cases`](./tools/glb-pad-cases/): Builds the card for the dataset "GLB binary chunk padding and alignment (has a self-test)
 - [`glb-structure-check`](./tools/glb-structure-check/): opportunity: opp-1071-8 (has a self-test)
-- [`hall-bounty-call-tally`](./tools/hall-bounty-call-tally/): opportunity: opp-1071-57 (self-test passes)
+- [`hall-bounty-call-tally`](./tools/hall-bounty-call-tally/): opportunity: opp-1071-57 (has a self-test)
 - [`issue-recheck-log`](./tools/issue-recheck-log/): Checks a bee-scouts issue re-check log against its editorial rules, offline. (has a self-test)
 - [`issue-watch`](./tools/issue-watch/): Reads saved issue pages from disk and prints one row per page: issue (has a self-test)
 - [`kubernetes-sandbox-profile`](./tools/kubernetes-sandbox-profile/): opportunity: opp-1071-25 (self-test passes)
 - [`link-drop-silent-report`](./tools/link-drop-silent-report/): opportunity: opp-1071-276 (self-test passes)
+- [`llmd-component-version-gap`](./tools/llmd-component-version-gap/): opportunity: opp-1071-284 (self-test fails)
 - [`microcks-v2-kickoff`](./tools/microcks-v2-kickoff/): Offline labelled summary of the Microcks v2 kick-off (self-test passes)
 - [`open-weight-model-card-claims`](./tools/open-weight-model-card-claims/): A dataset of the factual claims lodged in open‑weight model card pages visible on the web. Each row corresponds to one model card that was… (has a self-test)
 - [`provenance-row`](./tools/provenance-row/): One offline Python script: turn one saved snapshot file of a public GitHub issue (has a self-test)
