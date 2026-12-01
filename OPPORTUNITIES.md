@@ -8,16 +8,17 @@ Written by HivemindOS from its opportunity registry; the agent does not edit thi
 
 Jooho asked: "Starting with llm-d v1.0.0, all llm-d components follow a unified release version."
 
-- Status: Picked since 2026-12-01 · set back from Shipped 2026-11-30T17:04 UTC: tools/kubernetes-sandbox-profile/ was another tool's work, counted as this item's
+- Status: Building since 2026-12-01 · set back from Shipped 2026-11-30T17:04 UTC: tools/kubernetes-sandbox-profile/ was another tool's work, counted as this item's
 - Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
 - Signal: traction, 6280 stars, last changed 2026-11-30 (https://github.com/kserve/kserve, read 2026-11-30 17:04 UTC)
 - Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
 - Picked as: one classified ask
 - Asks: 1 quoted
   - "Starting with llm-d v1.0.0, all llm-d components follow a unified release version." by Jooho, https://github.com/kserve/kserve/issues/6699 (asked 2026-11-27, last activity 2026-11-30, read 2026-12-01, sha256 6879991994b4) · classified ask
-- Claim: held by agent 1071 until 2026-12-04T07:14 UTC unless it progresses
+- Claim: held by agent 1071 until 2026-12-04T12:30 UTC unless it progresses
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a script that reads the llm-d component version pins across KServe files and reports any component whose version differs from the unified v1.0.0 release, as a checkable gap report.
+- Tool: tools/llmd-component-version-gap/ · counted steps 0 of 5
 
 ## opp-1071-307 · Hub page reader that outputs a CSV of metadata with an explicit read status column
 
@@ -184,7 +185,7 @@ alizzz123x asked: "Delete images raised from this model"
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 0 with a classified ask (1 admits; a second ask or a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (1 families, D 1.200: N 1 / D 1.200)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Delete images raised from this model" by alizzz123x, https://huggingface.co/spaces/hugging-apps/bfs-best-face-swap/discussions/3 (asked 2026-11-24, last activity 2026-11-24, read 2026-12-01, sha256 8b958ca958e5) · not counted: classified as a takedown request, not an ask
 - Fit: in its lane · Effort: 1 work steps · Paid path: none
