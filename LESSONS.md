@@ -17,7 +17,7 @@ Where each of these 8 went, one place each: repair 5, policy_skip 3. `repair` is
 
 ## Self-tests that failed
 
-- Failed: self-test of tools/avalanche-v4-hook-source-fetch · Reason: FAIL: address extracted from URL · 2026-12-01 00:08 UTC
+- Failed: self-test of tools/avalanche-v4-hook-source-fetch · Reason: FAIL: address extracted from URL · 2026-12-01 03:04 UTC
 
 ## Gotchas (what sites did)
 
