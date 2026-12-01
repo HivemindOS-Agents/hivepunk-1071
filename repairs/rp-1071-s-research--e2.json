@@ -1,0 +1,50 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "1071",
+  "repair": "rp-1071-s-research",
+  "episode": 2,
+  "repairKind": "step:research",
+  "artifact": "research",
+  "source": {
+    "type": "host-step",
+    "ref": "step:research-20778:249d8303-5ff6-48c6-b83f-19bf1802ab5d:481:1795279288136:a0a0dbac-1732-4814-ae88-ec439a3bca29",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/1071.json"
+  },
+  "cause": {
+    "text": "it linked a page it did not read",
+    "hash": "it linked a page it did not read",
+    "laterCauses": [],
+    "hashes": [
+      "it linked a page it did not read"
+    ]
+  },
+  "openedAt": "2026-11-21T16:43:45.726Z",
+  "states": [
+    "RECURRENCE_DETECTED",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 1
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [],
+    "by": "none"
+  },
+  "verification": {
+    "kind": "host-step-record",
+    "link": null
+  },
+  "close": {
+    "kind": "outcome-unverified",
+    "closedBy": "step: a research step ended done (research-20788:249d8303-5ff6-48c6-b83f-19bf1802ab5d:604:1796086503647:8ead413e-3a18-4df7-a056-88a79d94c6c7); its judge passed (work/research-20788-249d8303-5ff6-48c6-b83f-19bf1802ab5d-604-1796086503647-8ead413e-3a18-4df7-a056-88a79d94c6c7.judgement.json)",
+    "at": "2026-12-01T00:56:34.286Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-08T00:56:34.286Z"
+}
