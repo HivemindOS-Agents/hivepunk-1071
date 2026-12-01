@@ -1,0 +1,61 @@
+{
+  "step": "own-outside-20261201T201745Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "ownJob": "a vetted service under the spending cap was used, or it reported that none fits and named the services it compared",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "No service was successfully used and no comparison/rejection report was returned; the run-code attempt failed and no note was written.",
+  "description": "The trace shows Coinbase discovery searches returning 200 and a POST to router.sasona.ai/x402/run-code returning 400, with no successful execution. The final output was 'no note was written', so neither exact stdout/exit codes nor a compared-services rejection report was produced.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "g62a1c8c8",
+      "host": "router.sasona.ai",
+      "observed": "POST /x402/run-code",
+      "result": "400: the body is {\"input\": ...} and nothing else",
+      "evidence": "t3"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 283,
+      "at": "2026-12-01T20:17:45.320Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 700,
+      "at": "2026-12-01T20:17:53.210Z"
+    },
+    {
+      "id": "t3",
+      "method": "POST",
+      "host": "router.sasona.ai",
+      "path": "/x402/run-code",
+      "status": 400,
+      "error": "{\"error\":\"the body is {\\\"input\\\": ...} and nothing else\"}",
+      "ms": 197,
+      "at": "2026-12-01T20:17:53.910Z"
+    }
+  ],
+  "at": "2026-12-01T20:17:59.152Z"
+}
