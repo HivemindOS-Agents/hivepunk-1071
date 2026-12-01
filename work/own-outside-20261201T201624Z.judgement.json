@@ -1,0 +1,57 @@
+{
+  "step": "own-outside-20261201T201624Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "ownJob": "a vetted service under the spending cap was used, or it reported that none fits and named the services it compared",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "No vetted service was used and no comparison of services was reported; no note was written.",
+  "description": "The step was skipped after two Coinbase x402 discovery searches, the second returning 429, with no service selected, used, or compared in the output.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "g841b9d56",
+      "host": "api.cdp.coinbase.com",
+      "observed": "GET /platform/v2/x402/discovery/search",
+      "result": "429: rate limited",
+      "evidence": "t2"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [
+    {
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "retryAfter": null
+    }
+  ],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 892,
+      "at": "2026-12-01T20:16:24.818Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 429,
+      "error": null,
+      "ms": 54,
+      "at": "2026-12-01T20:16:35.118Z"
+    }
+  ],
+  "at": "2026-12-01T20:16:38.713Z"
+}
