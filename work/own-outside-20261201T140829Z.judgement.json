@@ -1,0 +1,33 @@
+{
+  "step": "own-outside-20261201T140829Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "ownJob": "a vetted service under the spending cap was used, or it reported that none fits and named the services it compared",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "Step was skipped: no vetted service under the cap was used and no report naming compared services was produced.",
+  "description": "The trace shows only a single discovery search request with no payment, data fetch, or saved answer. The final output states no note was written, so the required service use or comparison report did not occur.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 659,
+      "at": "2026-12-01T14:08:29.970Z"
+    }
+  ],
+  "at": "2026-12-01T14:08:40.488Z"
+}
