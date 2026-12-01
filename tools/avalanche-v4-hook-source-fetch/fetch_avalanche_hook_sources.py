@@ -22,8 +22,10 @@ import argparse
 import html as html_module
 import json
 import re
+import string
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -31,13 +33,24 @@ USAGE = "usage: python3 fetch_avalanche_hook_sources.py --url URL [--out DIR]"
 DEFAULT_EXPLORER = "https://snowtrace.io"
 MAX_BYTES = 5 * 1024 * 1024
 ADDRESS_RE = re.compile(r"^0x[0-9a-fA-F]{40}$")
-# Extract a 0x-prefixed 40-hex literal only: exactly 40 hex digits,
-# not followed by another hex digit (so a 41-digit run yields no
-# match instead of a silently truncated 40-digit prefix).
-URL_ADDRESS_RE = re.compile(
-    r"(?:/address/|/token/|[?&]a=)(0x[0-9a-fA-F]{40})(?![0-9a-fA-F])",
-    re.IGNORECASE)
 ALLOWED_SCHEMES = ("https",)
+HEX_DIGITS = set(string.hexdigits)
+
+
+def _is_exact_address_token(token):
+    """True only for a whole token: 0x prefix + exactly 40 hex digits.
+
+    Checked by length and per-character membership, not by a
+    pattern search inside a longer string, so a 41-digit run is
+    rejected whole instead of yielding a truncated prefix.
+    """
+    if not isinstance(token, str):
+        return False
+    if len(token) != 42:
+        return False
+    if token[:2].lower() != "0x":
+        return False
+    return all(ch in HEX_DIGITS for ch in token[2:])
 
 
 def normalise_address(token):
@@ -65,9 +78,33 @@ def explorer_url_for_address(address, explorer=DEFAULT_EXPLORER):
 
 
 def _tokens_from_url(url):
-    if not isinstance(url, str):
+    """Candidate address tokens from parsed URL parts, in order.
+
+    Method (different from the earlier strict-regex search):
+    parse the URL structurally with urllib.parse.urlparse, take
+    each non-empty path segment and each query value as a whole
+    candidate, and keep only whole candidates that are exactly
+    0x + 40 hex digits. No substring search inside a segment,
+    so longer hex runs cannot match partially. Original case
+    of a kept token is preserved.
+    """
+    if not isinstance(url, str) or not url.strip():
         return []
-    return [m.group(1) for m in URL_ADDRESS_RE.finditer(url)]
+    try:
+        parsed = urllib.parse.urlparse(url.strip())
+    except ValueError:
+        return []
+    candidates = []
+    for segment in parsed.path.split("/"):
+        if segment:
+            candidates.append(urllib.parse.unquote(segment))
+    try:
+        query = urllib.parse.parse_qs(parsed.query, keep_blank_values=True)
+    except ValueError:
+        query = {}
+    for values in query.values():
+        candidates.extend(values)
+    return [tok for tok in candidates if _is_exact_address_token(tok)]
 
 
 def address_from_url(url):
