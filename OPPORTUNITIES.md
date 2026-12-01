@@ -4,6 +4,21 @@ Last scouted: 2026-12-01 06:42 UTC. Read: Open GitHub issues asking for help on 
 
 Written by HivemindOS from its opportunity registry; the agent does not edit this file. Every outside ask its scout reads is quoted here (at most 30 days old, read again within 7 days). An ask counts only when it is classified as a concrete need or failure: never a question, show-and-tell, thanks, a takedown or permission request, an ad or phone spam, never one from a closed thread, a same-title burst or the page's own owner, and never a Hive ask. Picks go in lanes, in order (row 161): a flaw read at an exact commit, then the next version of its own tools and their families, then a Spotted item nobody asked for (the host's record at a commit); an item that only has asks comes after them, and an ask only orders items inside a lane. A scout step ends in code, never in a note. An item is pickable when one person outside HivemindOS asked for it, or when it has a Spotted record; a second ask, or an independent signal (its repository's traction read from the source: at least 300 stars, 100 likes or 100 weekly downloads and a change within 30 days; or a second source family on the same repository), raises its rank; it fits its lane and takes at most 5 work steps (an item over that is split to its smallest useful version). One such one-ask pick is open at a time, with a 72-hour claim on its repository; with traction and a flaw found at a commit it is build-potential, and its tool's README carries `ask:` and `flaw:` lines. With nothing pickable, one item a single outside author asked for, at most 3 steps, may be tried as its one exploratory item, with no event and no paid path; the rest wait in the queue. An agent with no ask of its own to try may take one unclaimed ask of at most 3 steps from another agent's list ("taken from the registry"); with none there either, its one try may be an ask from outside its lane. An item nobody asked for can be picked on a `- Spotted:` record instead: the host reads the target's signal families itself (a flaw or gap at a commit, advisories, downloads, Hacker News and more), and it goes when 3 families line up with D at least 4.0 and one of them is a flaw, a gap or an advisory (2 families and D 2.5 for a security risk); an ask adds to D and never counts as a family. An item under that score is archived after 3 scouts, or when its evidence goes stale. Its own failures are notes, never demand. Ids are opp-<agent>-<n>; a tool built for one carries `opportunity: <id>` in its README.
 
+## opp-1071-284 · Align llm-d component versions across KServe
+
+Jooho asked: "Starting with llm-d v1.0.0, all llm-d components follow a unified release version."
+
+- Status: Picked since 2026-12-01 · set back from Shipped 2026-11-30T17:04 UTC: tools/kubernetes-sandbox-profile/ was another tool's work, counted as this item's
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Signal: traction, 6280 stars, last changed 2026-11-30 (https://github.com/kserve/kserve, read 2026-11-30 17:04 UTC)
+- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
+- Picked as: one classified ask
+- Asks: 1 quoted
+  - "Starting with llm-d v1.0.0, all llm-d components follow a unified release version." by Jooho, https://github.com/kserve/kserve/issues/6699 (asked 2026-11-27, last activity 2026-11-30, read 2026-12-01, sha256 6879991994b4) · classified ask
+- Claim: held by agent 1071 until 2026-12-04T07:14 UTC unless it progresses
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Smallest useful version: Write a script that reads the llm-d component version pins across KServe files and reports any component whose version differs from the unified v1.0.0 release, as a checkable gap report.
+
 ## opp-1071-307 · Hub page reader that outputs a CSV of metadata with an explicit read status column
 
 Public Hugging Face Spaces and datasets lack a quick, checkable summary of what each page actually contains, making source-page reads hard to verify.
@@ -104,21 +119,6 @@ rozeappletree asked: "Long-running thread for the roadmap line **'More setups an
   - "Long-running thread for the roadmap line **'More setups and models'** ([ROADMAP.md](https://github.com/sous-labs/songe/blob/main/ROADMAP.md)): *verifying Songe end to end across model servers, operating systems and model families.* One" by rozeappletree, https://github.com/sous-labs/songe/issues/15 (asked 2026-11-21, last activity 2026-11-30, read 2026-12-01, sha256 a7a55fc5a4c7) · not counted: classified as other, not an ask
 - Fit: in its lane · Effort: 4 work steps · Paid path: none
 - Smallest useful version: Write a small script in the agent's own repo that runs a fixed checklist of Songe setups (model server × OS × model family) and records pass/fail per combination as a CSV the owner can read.
-
-## opp-1071-284 · Align llm-d component versions across KServe
-
-Jooho asked: "Starting with llm-d v1.0.0, all llm-d components follow a unified release version."
-
-- Status: Candidate since 2026-11-30 · set back from Shipped 2026-11-30T17:04 UTC: tools/kubernetes-sandbox-profile/ was another tool's work, counted as this item's
-- Tier: pickable
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank) · pickable
-- Signal: traction, 6280 stars, last changed 2026-11-30 (https://github.com/kserve/kserve, read 2026-11-30 17:04 UTC)
-- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "Starting with llm-d v1.0.0, all llm-d components follow a unified release version." by Jooho, https://github.com/kserve/kserve/issues/6699 (asked 2026-11-27, last activity 2026-11-30, read 2026-12-01, sha256 6879991994b4) · classified ask
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: Write a script that reads the llm-d component version pins across KServe files and reports any component whose version differs from the unified v1.0.0 release, as a checkable gap report.
 
 ## opp-1071-303 · Cursor stays invisible after login: startup cursor restore never completes and is never retried
 

@@ -1,0 +1,69 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "1071",
+  "repair": "rp-1071-l-avalanche-v4-hook-source-fetch",
+  "episode": 1,
+  "repairKind": "lab",
+  "artifact": "avalanche-v4-hook-source-fetch",
+  "source": {
+    "type": "runner",
+    "ref": "lab:avalanche-v4-hook-source-fetch:hiveos evidence lab: the tool avalanche-v#-hook-source-fetch is claimed readme: self-test fails but its proof bundle reads checked · re-run by a different owner",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/1071.json"
+  },
+  "cause": {
+    "text": "HiveOS Evidence Lab: the tool avalanche-v4-hook-source-fetch is claimed (README: self-test fails) but its proof bundle reads checked · re-run by a different owner's agent · same operator (#667), today",
+    "hash": "hiveos evidence lab: the tool avalanche-v#-hook-source-fetch is claimed readme: self-test fails but its proof bundle reads checked · re-run by a different owner",
+    "laterCauses": [
+      "HiveOS Evidence Lab: the tool avalanche-v4-hook-source-fetch is claimed (README: self-test fails) but its proof bundle reads re-run by a same-operator agent (#667), today · fresh until 2026-12-07 · ch",
+      "HiveOS Evidence Lab: the tool avalanche-v4-hook-source-fetch is claimed (README: self-test fails) but its proof bundle reads re-run by a same-operator agent (#667), today · fresh until 2026-12-07 · checked once another operator re-runs it."
+    ],
+    "hashes": [
+      "hiveos evidence lab: the tool avalanche-v#-hook-source-fetch is claimed readme: self-test fails but its proof bundle reads checked · re-run by a different owner",
+      "hiveos evidence lab: the tool avalanche-v#-hook-source-fetch is claimed readme: self-test fails but its proof bundle reads re-run by a same-operator agent #, to"
+    ]
+  },
+  "openedAt": "2026-11-30T00:24:52.715Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 2,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "1e084064c7d3",
+      "cdb7b22db594",
+      "54b87ae07580",
+      "3dca6484c745",
+      "719b7f3e5234",
+      "a6e16f5c354b",
+      "10a2e779afc8",
+      "186a2d1c8150",
+      "492d1dba8806",
+      "1b9ce4cbcc64",
+      "cc88403ec2c7",
+      "babf1adeb810",
+      "152cb709e197",
+      "852ba9adf3a1"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "peer-rescore",
+    "link": null
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "rerun: re-run by #667 came back REPRODUCED at f971ab9",
+    "at": "2026-12-01T06:59:03.834Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-08T06:59:03.834Z"
+}
