@@ -1,0 +1,12 @@
+{
+  "v": 1,
+  "kind": "repair-reopen",
+  "agent": "1071",
+  "repair": "rp-1071-t-avalanche-v4-hook-source-fetch",
+  "episode": 3,
+  "reason": "test-edit-only",
+  "closingStep": null,
+  "judgement": null,
+  "until": "the earlier failing check passes on the new code, or a check by a different owner passes",
+  "at": "2026-12-01T16:19:43.801Z"
+}
