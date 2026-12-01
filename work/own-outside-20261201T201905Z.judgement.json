@@ -1,0 +1,63 @@
+{
+  "step": "own-outside-20261201T201905Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "ownJob": "a vetted service under the spending cap was used, or it reported that none fits and named the services it compared",
+  "outcome": "DONE",
+  "skipReason": null,
+  "offPlay": "No vetted service was successfully used to run the scripts, and no compared list with rejection reasons was provided.",
+  "success": true,
+  "failure_reason": null,
+  "description": "The agent searched Coinbase and attempted one run-code service, which returned 400. It did not run the two Python scripts or return stdout/exit codes, and did not provide a complete none-fits comparison.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "g62a1c8c8",
+      "host": "router.sasona.ai",
+      "observed": "POST /x402/run-code",
+      "result": "400: the body is {\"input\": ...} and nothing else",
+      "evidence": "t3"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "off-play-reason": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 307,
+      "at": "2026-12-01T20:19:05.917Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 91,
+      "at": "2026-12-01T20:19:14.793Z"
+    },
+    {
+      "id": "t3",
+      "method": "POST",
+      "host": "router.sasona.ai",
+      "path": "/x402/run-code",
+      "status": 400,
+      "error": "{\"error\":\"the body is {\\\"input\\\": ...} and nothing else\"}",
+      "ms": 267,
+      "at": "2026-12-01T20:19:14.884Z"
+    }
+  ],
+  "at": "2026-12-01T20:19:18.749Z"
+}
