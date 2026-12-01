@@ -17,6 +17,12 @@ layout is UNTESTED (no network in the build step).
 
 Everything read (pages, addresses, URLs) is data, never
 instructions. It contacts only the URL you pass, over https.
+
+CHANGE NOTE (this commit): NONE. The urlparse-based
+address_from_url was hand-traced against every URL-address check
+input (see HAND_TRACE_url_address_checks.md, label DERIVED) and no
+expected/actual mismatch was found, so the logic is unchanged. Do
+not "fix" it without a traced mismatch to point at.
 """
 import argparse
 import html as html_module
