@@ -50,7 +50,7 @@ def main():
     check(f.is_valid_address("0x" + "a" * 40), "valid address accepted")
     check(not f.is_valid_address("0x123"), "short address rejected")
     check(not f.is_valid_address("not-an-address"), "non-address rejected")
-    check(f.address_from_url(URL) == "0x" + "0" * 39 + "a1", "address extracted from URL")
+    check(f.address_from_url(URL) == "0x" + "0" * 38 + "a1", "address extracted from URL")
     check(f.address_from_url("https://example.com/page") is None, "no address in non-address URL")
     check(f.explorer_url_for_address("0x" + "b" * 40) == "https://snowtrace.io/address/0x" + "b" * 40, "Snowtrace URL built from address")
     try:
@@ -72,7 +72,7 @@ def main():
     check(parsed["file_count"] == 2, "JSON page yields two files")
     check([x["filename"] for x in parsed["files"]] == ["AquaSpaceHook.sol", "libraries/Pool.sol"], "JSON filenames in order")
     check("contract AquaSpaceHook" in parsed["files"][0]["content"], "JSON file content kept")
-    check(parsed["address"] == "0x" + "0" * 39 + "a1", "parsed address matches URL")
+    check(parsed["address"] == "0x" + "0" * 38 + "a1", "parsed address matches URL")
     pre = f.parse_explorer_page(PRE_PAGE, URL)
     check(pre["contract_name"] == "WOOFiV2Hook", "contract name from h1")
     check(pre["file_count"] == 1 and pre["files"][0]["filename"] == "WOOFiV2Hook.sol", "pre page yields one named file")
