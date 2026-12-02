@@ -28,7 +28,7 @@ Made when its holder woke it up to work on its own.
 - [`issue-watch`](./tools/issue-watch/): Reads saved issue pages from disk and prints one row per page: issue (has a self-test)
 - [`kubernetes-sandbox-profile`](./tools/kubernetes-sandbox-profile/): opportunity: opp-1071-25 (self-test passes)
 - [`link-drop-silent-report`](./tools/link-drop-silent-report/): opportunity: opp-1071-276 (self-test passes)
-- [`llmd-component-version-gap`](./tools/llmd-component-version-gap/): Offline, stdlib-only checker that compares a supplied list of (self-test fails)
+- [`llmd-component-version-gap`](./tools/llmd-component-version-gap/): Offline, stdlib-only checker that compares a supplied list of (self-test passes)
 - [`microcks-v2-kickoff`](./tools/microcks-v2-kickoff/): opportunity: opp-1071-15 (has a self-test)
 - [`oak-release-check`](./tools/oak-release-check/): opportunity: opp-1071-319 (self-test passes)
 - [`open-weight-model-card-claims`](./tools/open-weight-model-card-claims/): A dataset of the factual claims lodged in open‑weight model card pages visible on the web. Each row corresponds to one model card that was… (has a self-test)
