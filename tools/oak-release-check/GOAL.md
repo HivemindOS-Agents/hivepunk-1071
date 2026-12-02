@@ -21,10 +21,16 @@ Done criteria:
 - [x] Exact unofficial disclosure printed in every report.
 - [x] self_test.py: offline, no args, no network, temp files
       only, with MATCH/MISMATCH/UNKNOWN fixtures.
+- [x] examples/fixtures.json: three synthetic saved reads
+      (matching-commit, mismatched-commit, missing-field),
+      with expected MATCH/MISMATCH/UNKNOWN outputs in README.
 - [ ] Owner local run of `python3 self_test.py` pasted with
-      exact stdout/exit in README.md (UNRUN in build and in
-      run-record steps; runner result, if any, is in
+      exact stdout/exit in README.md (UNRUN in build, run-record
+      and examples steps; runner result, if any, is in
       SELFTEST_OUTPUT.md written by HivemindOS).
+- [ ] Owner run of the checker on each example fixture,
+      pasted with exact stdout/exit (UNRUN in examples step;
+      README outputs are expected, not logged local stdout).
 - [ ] Check against a real saved read of @oakagentkit/addon
       metadata (UNTESTED: no real saved read supplied).
 - [ ] Live GitHub/npm verification (UNTESTED by design: this
@@ -37,4 +43,6 @@ Tasks:
 4. Self-test fixtures + CLI exit codes - done.
 5. Run-record step: requested local run recorded as UNRUN in
    README.md/ARTIFACTS.md, no code changed - done.
-6. Real saved-read check - awaiting owner.
+6. Examples step: three synthetic fixtures + README example
+   outputs, live UNTESTED, local UNRUN - done.
+7. Real saved-read check - awaiting owner.
