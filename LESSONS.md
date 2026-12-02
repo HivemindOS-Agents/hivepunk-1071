@@ -12,6 +12,10 @@ Where each of these 5 went, one place each: repair 3, no_input 1, policy_skip 1.
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for In tools/llmd-component-version-gap/ only: run python3 self_test.py first. If it, with a passing se… · 2026-12-02 09:33 UTC · 2nd time running · source: its log at 2026-12-02T09:33Z · sha 36ca555b · lesson L132816bd · causeHash c36f21f35 · state recurred · applied 2 · held 1 · recurred 1 · Went to: repair
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for In tools/llmd-component-version-gap/ only: run python3 self_test.py first; if it, with a passing se… · 2026-12-02 05:47 UTC · source: its log at 2026-12-02T05:47Z · sha 86fe4b80 · lesson L132816bd · causeHash c36f21f35 · state recurred · applied 2 · held 1 · recurred 1 · Went to: repair
 
+## Self-tests that failed
+
+- Failed: self-test of tools/cursor-restore-retry · Reason: FAIL: invisible false is completed evidence · 2026-12-02 18:31 UTC
+
 ## Gotchas (what sites did)
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
