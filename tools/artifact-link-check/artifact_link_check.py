@@ -31,7 +31,7 @@ EMPTY = "empty"
 _MD_LINK_RE = re.compile(r"\[([^\]]*)\]\(\s*([^)]*?)\s*\)")
 _BARE_URL_RE = re.compile(r"https?://[^\s<>\"'\]]+")
 _PLAIN_PATH_RE = re.compile(
-    r"(?:[A-Za-z0-9._-]+/)*[A-Za-z0-9._-]+\.(?:md|txt|py|js|mjs|ts|json|jsonl|csv|tsv|yaml|yml|toml|html|css|sh|sql|patch|diff)")
+    r"^(?:[A-Za-z0-9._~%+-]+/)*[A-Za-z0-9._~%+-]+\.(?:md|txt|py|js|mjs|ts|json|jsonl|csv|tsv|yaml|yml|toml|html|css|sh|sql|patch|diff)$")
 _BULLET_RE = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s*(.*)$")
 
 
@@ -79,9 +79,6 @@ def classify_target(target, base_dir):
             return MALFORMED, reason
         return OK, "well-formed URL (not fetched)"
     if "://" in target and not target.startswith(("/", "./", "../")):
-        # Any other scheme-like target cannot be checked as a
-        # local file; treat clearly broken http(s)-ish text as
-        # malformed only when it looks like an http attempt.
         if lowered.startswith(("http", "httpx")):
             return MALFORMED, "unrecognised http-like scheme"
         return OK, "non-http scheme ignored"
@@ -105,6 +102,18 @@ def _add(entries, line_no, kind, target, status, detail):
                     "detail": detail})
 
 
+def _plain_paths(bullet_body):
+    # Whole-token matching: a substring regex would truncate
+    # URL-encoded tokens such as sub%20dir/spaced.md to
+    # 20dir/spaced.md and misreport them as missing.
+    found = []
+    for token in bullet_body.split():
+        cleaned = token.strip("<>()[]{}\"' ,;:")
+        if cleaned and _PLAIN_PATH_RE.match(cleaned):
+            found.append(cleaned)
+    return found
+
+
 def parse_text(text, base_dir):
     """Parse ARTIFACTS.md text; return a report dict."""
     entries = []
@@ -121,26 +130,19 @@ def parse_text(text, base_dir):
                 _add(entries, line_no, "markdown-link", link_text, EMPTY,
                      "markdown link with empty target")
             elif not link_text.strip():
-                # Empty link text with a real target is worth
-                # flagging as an empty entry, but still classify
-                # the target so a missing file is not hidden.
                 status, detail = classify_target(target, base_dir)
                 _add(entries, line_no, "markdown-link", target, EMPTY,
                      "markdown link with empty text (%s)" % detail)
             else:
                 status, detail = classify_target(target, base_dir)
                 _add(entries, line_no, "markdown-link", target, status, detail)
-        # Bare URLs outside markdown links.
         scrubbed = _MD_LINK_RE.sub("", line)
         for m in _BARE_URL_RE.finditer(scrubbed):
             url = m.group(0).rstrip(".,;)")
             status, detail = classify_target(url, base_dir)
             _add(entries, line_no, "bare-url", url, status, detail)
-        # Plain local file paths in list items (not already
-        # covered by a markdown link on this line).
         if bullet and bullet_body and not md_links:
-            for m in _PLAIN_PATH_RE.finditer(bullet_body):
-                path = m.group(0)
+            for path in _plain_paths(bullet_body):
                 status, detail = classify_target(path, base_dir)
                 _add(entries, line_no, "plain-path", path, status, detail)
     issues = [e for e in entries if e["status"] != OK]
