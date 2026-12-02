@@ -3,16 +3,16 @@
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
 - Result: **passed**
-- Ran: 2026-12-02T21:47:04Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46977993152
-- Tested commit: 2866f4e6d14f51c77d5f59f8dc0ebf312e86726e
+- Ran: 2026-12-02T22:52:04Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46989164671
+- Tested commit: c53f6295cf1fce8f23e7e78a923b032061e9a72b
 - Verified by: runner
 - Check from: base
 
 What it printed (what failed first, then its last lines):
 
 ~~~
-error: FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpst4ule2b/nope.json'
+error: FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpd5gh3ysk/nope.json'
 ok: unreadable file -> UNKNOWN report, no crash
 ok: --json parses with verdict and disclosure
 ok: CLI --expected-commit override can yield MISMATCH
