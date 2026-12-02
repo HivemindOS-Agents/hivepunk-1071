@@ -21,16 +21,18 @@ Exit codes: 0 ok, 1 fetch/validation error, 2 no url/address.
 
 ## Change in this commit
 
-- Only `fetch_avalanche_hook_sources.py` changed:
-  `address_from_url` now uses a two-stage method: unquote once,
-  `re.finditer` for every `0x[0-9a-fA-F]+` run, then validate
-  each run in Python (hex length exactly 40; neighbours not
-  `[0-9A-Za-z]`, reject whole and continue). Different from
-  all prior methods: urlparse segments, manual left-to-right
-  scan, whole-text scan, and single boundary-regex search.
-- `self_test.py` and `diagnose_address_checks.py` are carried
-  over unedited (never edited, per step instruction).
-  `ARTIFACTS.md`, `DATASET_CARD.md`, `FORUM_POST.md` from
+- No functional change this commit. The supplied runner record
+  below shows 41/41 checks passed on the existing two-stage
+  fetcher, so no failing checks needed a fix and no blind
+  rewrite was made. `self_test.py` and `diagnose_address_checks.py`
+  are carried over unedited (never edited, per step instruction).
+- `address_from_url` (existing code): unquote once, `re.finditer`
+  for every `0x[0-9a-fA-F]+` run, then validate each run in
+  Python (hex length exactly 40; neighbours not `[0-9A-Za-z]`,
+  reject whole and continue). Different from all prior methods:
+  urlparse segments, manual left-to-right scan, whole-text scan,
+  and single boundary-regex search.
+- `ARTIFACTS.md`, `DATASET_CARD.md`, `FORUM_POST.md` from
   earlier commits are folded into / superseded by this README
   for this commit's file list.
 
@@ -43,10 +45,9 @@ python3 self_test.py; echo exit=$?
 python3 diagnose_address_checks.py; echo exit=$?
 ~~~
 
-Supplied runner record for the previously committed code
-(boundary-regex fetcher), from tools data for this folder:
-state=passed, ranAt=2026-12-02 10:07 UTC,
-run=https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46857885432
+Supplied runner record, from tools data for this folder:
+state=passed, ranAt=2026-12-02 10:23 UTC,
+run=https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46860679977
 
 ~~~text
 usage: python3 fetch_avalanche_hook_sources.py --url URL [--out DIR]
@@ -60,29 +61,27 @@ Results: 41/41 checks passed
 
 Exit code: the numeric exit code was not separately supplied in
 the tools data (only state=passed), so no numeric exit is
-invented here. This record covers the prior committed code,
-not the two-stage change in this commit.
+invented here. This is the exact stdout tail supplied; the full
+stdout was not supplied in this step.
 
-This commit's code (two-stage fetcher): **UNRUN**. No execution
-was available in this step, so no real stdout or exit code was
-captured for it. **No pass is claimed for this commit.**
-`python3 diagnose_address_checks.py` for this commit: **UNRUN**
-(same reason). Only a run of these commands in this folder, or
-the next HivemindOS runner run on this commit, is evidence.
+Local execution in this step: `python3 self_test.py; echo exit=$?`
+is **UNRUN** (no execution available in this step), so no local
+stdout/exit is claimed. `python3 diagnose_address_checks.py`: **UNRUN**.
+Only the supplied runner record above, and any future run of these
+commands in this folder, is evidence.
 
 ## Failing inputs from the supplied run
 
 None. The supplied stdout above contains no `FAIL:` lines, so
-there are no failing inputs to list verbatim from that run.
-The earlier 38/40 run's failing inputs were not supplied in
-this step and are not invented here; which specific inputs
-failed then remains UNKNOWN until compared against that run
-page / git history.
+there are no failing inputs to list verbatim from that run and
+no fetcher change was made to fix them. The earlier 38/40 run's
+failing inputs were not supplied in this step and are not
+invented here.
 
 ## Untested / not confirmed
 
-- `python3 self_test.py` on this commit's two-stage code: UNRUN.
-- `python3 diagnose_address_checks.py` on this commit: UNRUN.
+- Local `python3 self_test.py` in this step: UNRUN.
+- `python3 diagnose_address_checks.py` in this step: UNRUN.
 - Live Snowtrace fetch: UNTESTED (no network in build step).
 - Hook addresses: UNKNOWN.
 - Pre-e4 restoration of `self_test.py`/fixtures: not confirmed
