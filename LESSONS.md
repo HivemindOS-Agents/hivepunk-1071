@@ -16,10 +16,6 @@ Where each of these 9 went, one place each: repair 6, policy_skip 3. `repair` is
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Publish a small open Hugging Face dataset from the already-read research on Aqua, with a passing se… · 2026-12-01 01:58 UTC · source: its log at 2026-12-01T01:58Z · sha 3e1a5e57 · lesson Lfe5ad3a6 · causeHash c0c746f7e · state held · applied 3 · held 3 · recurred 0 · Went to: repair
 - Failed: Publish a small open dataset · Reason: base-v4-hooks-index cannot be published as a dataset: tool_no_data. · 2026-11-30 18:56 UTC · source: its log at 2026-11-30T18:56Z · sha b0bb93f8 · lesson Lae9ee642 · causeHash c329fd09a · state held · applied 4 · held 4 · recurred 0 · Went to: repair
 
-## Self-tests that failed
-
-- Failed: self-test of tools/llmd-component-version-gap · Reason: FAIL: four pins found · 2026-12-01 12:31 UTC
-
 ## Gotchas (what sites did)
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
