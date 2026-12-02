@@ -24,9 +24,12 @@ python3 self_test.py; echo exit=$?
   `cursor:invisible false`, `cursor visible` -> completed;
   `cursor:invisible true`, `restore timed out/failed/stalled`,
   `cursor stays invisible`, `never completes` -> not completed.
-  The last evidence line in the file wins.
-- Attempt numbers come from `attempt N`, `retry N`, or `try N`;
-  the last one seen is reported as `last_attempt`.
+  The last evidence line in the file wins. JSON-lines attempt
+  records with a `completed` field (the retry tool's format)
+  are also evidence: `completed: true` -> COMPLETED,
+  `completed: false` -> NOT_COMPLETED.
+- Attempt numbers come from `attempt N`, `retry N`, `try N`, or
+  a JSON `attempt` field; the last one seen is `last_attempt`.
 - No evidence (empty file, unrelated text, unreadable/missing
   file) -> UNKNOWN. UNKNOWN is a report, never a guess.
 - With several files, the overall status is the last decided
@@ -34,11 +37,57 @@ python3 self_test.py; echo exit=$?
 - Exit codes: 0 COMPLETED, 1 NOT_COMPLETED, 2 UNKNOWN or no
   files given.
 
-Example:
+## Examples
+
+This commit carries 4 files, so the examples/ contents are
+shown here and recreated as temp files by self_test.py
+(SAMPLE_JSONL / STALLED_JSONL) rather than as a separate
+folder in this commit. Save them as `examples/` if you want
+them on disk.
+
+### examples/omarchy-startup-snippet.txt (illustrative, UNTESTED live)
 
 ~~~text
-python3 cursor_restore_diag.py --json ~/.local/share/cursor-restore-retry.jsonl
+# Omarchy/Hyprland startup config (illustrative snippet only,
+# not a verified Omarchy config format - adapt to your
+# startup.conf / autostart entries; live behaviour UNTESTED).
+# On login, run the retry wrapper around your restore command
+# and keep its JSONL log for cursor_restore_diag.py:
+
+# exec-once = python3 ~/tools/cursor-restore-retry/cursor_restore_retry.py \
+#   --max-attempts 3 --timeout 5 --delay 1 \
+#   --log ~/.local/share/cursor-restore-retry.jsonl \
+#   -- hyprctl eval "hl.dsp.cursor.invisible(false)"
 ~~~
+
+### examples/sample_attempts.jsonl
+
+~~~text
+{"attempt": 1, "command": ["hyprctl", "eval", "hl.dsp.cursor.invisible(false)"], "completed": false, "duration_sec": 5.0, "returncode": null, "stderr": "", "stdout": "", "timed_out": true}
+{"attempt": 2, "command": ["hyprctl", "eval", "hl.dsp.cursor.invisible(false)"], "completed": false, "duration_sec": 5.0, "returncode": null, "stderr": "", "stdout": "", "timed_out": true}
+{"attempt": 3, "command": ["hyprctl", "eval", "hl.dsp.cursor.invisible(false)"], "completed": true, "duration_sec": 0.12, "returncode": 0, "stderr": "", "stdout": "ok", "timed_out": false}
+~~~
+
+### What cursor_restore_diag.py reports on this sample
+
+~~~text
+$ python3 cursor_restore_diag.py examples/sample_attempts.jsonl
+status: COMPLETED        # exit 0; last record is completed=true
+last_attempt: 3
+attempts_seen: [1, 2, 3]
+
+$ python3 cursor_restore_diag.py examples/sample_stalled.jsonl  # first 2 lines only
+status: NOT_COMPLETED   # exit 1; every attempt timed out
+last_attempt: 2
+
+$ python3 cursor_restore_diag.py some_file_with_no_evidence.txt
+status: UNKNOWN          # exit 2; never guessed
+~~~
+
+The self-test asserts exactly these three verdicts on temp
+copies of the sample (COMPLETED/last_attempt 3, NOT_COMPLETED/
+last_attempt 2, UNKNOWN), so the README claim is checked
+without any live Hyprland session.
 
 ## Runner output (this step)
 
@@ -51,6 +100,10 @@ python3 self_test.py; echo exit=$?
 Local execution in this step: **UNRUN** (no execution available
 in this step). No stdout and no numeric exit code were produced
 locally, and none are invented here. No pass is claimed.
+Prior runner record at step start: selfTest failed, 22/24 -
+`cursor:invisible false/true` lines did not match the evidence
+patterns (they required `=`/`:` after `invisible`). That bug
+is fixed in this commit; the fix itself is UNRUN locally.
 
 ## Untested / not confirmed
 
@@ -60,6 +113,8 @@ locally, and none are invented here. No pass is claimed.
   wording in issue 19282 and the retry tool's log format, but
   exact log wording on a live session is UNCONFIRMED - an
   unrecognised log will correctly report UNKNOWN, not a guess.
+- The startup snippet above is illustrative config, not a
+  verified Omarchy startup.conf/autostart format: UNTESTED.
 - Whether a completed restore actually clears the visible
   cursor on Hyprland is UNCONFIRMED by this tool; it reports
   what the files say, nothing more.
