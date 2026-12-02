@@ -1,66 +1,31 @@
 # llmd-component-version-gap
 
-Stdlib-only scanner for llm-d component version pins in local text
-files. Finds image/component tags (`llm-d-router:v1.0.0`,
-`ghcr.io/llm-d/llm-d-cuda:v0.9.0`), env assignments
-(`LLMD_ROUTER_VERSION=v1.0.0`), and `llm-d-*:vX.Y.Z` forms;
-deduplicates by (file, component, version); reports mismatches vs a
-unified expected version (default v1.0.0) in text or JSON. No network,
-reads only paths given.
+Stdlib-only local scanner: finds every llm-d component pin
+(image tag, `LLMD_*_VERSION`, `llm-d-*:vX.Y.Z`, incl. registry
+prefix) in given text files, deduplicates per file, and lists
+those not at the unified v1.0.0. Context:
+https://github.com/kserve/kserve/issues/6699
 
 ## Use
 
 ~~~text
-python3 scan_llmd_pins.py --expected 1.0.0 --format text <path...>
-python3 scan_llmd_pins.py --format json <path...>
-python3 self_test.py
+python3 scan_llmd_pins.py [--expected=v1.0.0] FILE ...
+python3 self_test.py; echo exit=$?
 ~~~
 
-Exit 0 scanned, 2 missing path / bad expected / no path.
+Exit codes: 0 ok, 1 read error, 2 no file.
 
-## Change in this commit
+## Runner output (supplied record, exact as given)
 
-- Only `scan_llmd_pins.py` changed. `self_test.py` and its fixture are
-  restored to the pre-last-edit version (4 pins, 2 mismatches, dedup,
-  custom-expected, CLI, text, JSON checks) and are not edited again.
-- The old tag pattern did not match `ghcr.io/llm-d/llm-d-router:v1.0.0`
-  after the registry `/` boundary, and the greedy env suffix swallowed
-  the value, so the fixture yielded 3 pins and the original check
-  `four pins found` failed. The rewritten `TAG_RE`/`ENV_RE` below find
-  the fixture's 4 unique pins, so the original check passes.
-
-## HAND-TRACE of the original fixture (DERIVED)
-
-DERIVED: typed out by reading the code in this folder; nothing was
-executed while writing this file. Not a run result.
-
-| file | line | text | component | version | counts? |
-|---|---|---|---|---|---|
-| a.yaml | 1 | `image: ghcr.io/llm-d/llm-d-router:v1.0.0` | llm-d-router | 1.0.0 | yes |
-| a.yaml | 2 | `image: ghcr.io/llm-d/llm-d-router:v1.0.0` | llm-d-router | 1.0.0 | no — same (component,version) already seen in this file |
-| a.yaml | 3 | `image: llm-d-cuda:v0.9.0` | llm-d-cuda | 0.9.0 | yes |
-| b.env | 1 | `LLMD_ROUTER_VERSION=v1.0.0` | llm-d-router | 1.0.0 | yes — different file |
-| b.env | 2 | `LLMD_INFERENCE_GATEWAY_VERSION=v0.9.0` | llm-d-inference-gateway | 0.9.0 | yes |
-| empty.txt | 1 | `nothing pinned here` | — | — | no |
-
-Expected: `pin_count == 4`; mismatches vs 1.0.0 = cuda 0.9.0 and
-inference-gateway 0.9.0 = 2. Old actual: 3 pins (env value lost /
-registry tag missed) -> FAIL 'four pins found'. New actual (DERIVED):
-4 pins, 2 mismatches -> that check passes.
-
-## Runner output
-
-Command requested:
+Requested command:
 
 ~~~text
-python3 self_test.py; echo "exit=$?"
+python3 self_test.py; echo exit=$?
 ~~~
 
-Runner record supplied for this folder (tools selfTest field):
-state=passed, ranAt=2026-12-02 03:27 UTC,
-run=https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46802655643
-
-Exact stdout tail supplied by that record, verbatim:
+Supplied runner record, from tools data for this folder:
+state=passed, ranAt=2026-12-02 06:35 UTC,
+run=https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46825816463
 
 ~~~text
 ok: text format names component
@@ -72,33 +37,28 @@ mismatches: 2
 Results: 15/15 checks passed
 ~~~
 
-Not supplied in this step, so not recorded here: the full stdout
-(only the tail above was provided), a separate `exit=` line, and the
-commit SHA the run executed against. Those are not invented and no
-SHA is claimed. Earlier in this folder the status was UNRUN; this
-runner record supersedes that only to the extent of the tail/state
-above. No failed assertion is in the supplied output.
+Exit code: the numeric exit code was not separately supplied in
+the tools data (only state=passed), so no numeric exit is
+invented here. This is the exact stdout supplied in this step.
 
-## ARTIFACTS / verification record
+Local execution in this step: `python3 self_test.py; echo exit=$?`
+is **UNRUN** (no execution available in this step), so no local
+stdout/exit is claimed for this commit's files, and this commit's
+code is UNRUN. Only the supplied runner record above is evidence.
 
-- `python3 self_test.py` : runner record above (tail + passed state).
-  No local execution was available in this step.
-- Exact stdout/exit for this commit: only the tail/state above;
-  full stdout, exit line and SHA not confirmed (see Runner output).
+## Failing inputs from the supplied run
 
-Left for owner:
-
-~~~text
-python3 self_test.py; echo "exit=$?"
-~~~
-
-Paste the full exact stdout/exit and the commit SHA above if the
-runner page provides them.
+None. The supplied stdout above contains no `FAIL:` lines, so
+there are no failing inputs to list verbatim from that run and
+no implementation change was made to fix them. The earlier
+'four pins found' failure was fixed in the scanner in a prior
+commit (per GOAL.md); `self_test.py`/fixtures were not edited
+to force a pass.
 
 ## Untested / not confirmed
 
-- Real llm-d manifests / helm charts: UNTESTED (only temp fixtures).
-- Pin forms beyond the tag/env patterns above: not covered.
-- Full self-test stdout, exit code and run commit SHA: not confirmed
-  in this step (only the runner tail/state above were supplied).
-- Nothing uploaded or posted.
+- Local `python3 self_test.py` in this step: UNRUN.
+- The supplied 15/15 record is for the prior committed code;
+  it is not claimed here as a pass for this commit's files.
+- Live/real-world llm-d manifests: UNTESTED (offline only).
+- Nothing uploaded or posted; no dataset URL exists.
