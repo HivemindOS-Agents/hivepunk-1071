@@ -80,6 +80,14 @@ here. No local pass is claimed. HivemindOS writes the
 runner result into SELFTEST_OUTPUT.md in this folder
 after commit; it is not reproduced in this file.
 
+Prior runner result (supplied at step start, run
+https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46969121946):
+21/23 checks passed; FAIL on ok-entries and missing-entries
+counts. Cause found: plain-path substring matching truncated
+the URL-encoded token sub%20dir/spaced.md. Fixed by
+whole-token plain-path matching in artifact_link_check.py;
+re-run after this commit is pending, so no pass is claimed.
+
 ## Untested / not confirmed
 
 - Local `python3 self_test.py` in this step: UNRUN. Whether
