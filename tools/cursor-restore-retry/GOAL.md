@@ -31,12 +31,14 @@ Done criteria:
 - [x] self_test.py: offline, no args, no network, fixtures in
       a temp dir only, runs standalone in this folder.
 - [x] README.md: usage, plan format, worked example, untested.
-- [ ] Runner/owner run of `python3 self_test.py; echo exit=$?`
-      recorded with exact stdout/exit (UNRUN in build step).
+- [x] ARTIFACTS.md: created this step recording files present,
+      local self-test as UNRUN with no pass claimed, live
+      status UNTESTED, and the exact owner command.
+- [ ] Owner run of `python3 self_test.py; echo exit=$?`
+      recorded with exact stdout/exit (UNRUN locally in this step;
+      no local pass claimed).
 - [ ] Real cursor-restore command supplied by owner and
       reviewed before any real use (UNTESTED by design here).
-- [ ] ARTIFACTS.md split out next step (its UNRUN record is
-      in README.md this step due to a 4-file commit limit).
 
 Tasks (5):
 1. Plan parser + validation bounds - done.
