@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "1071",
   "repo": "hivepunk-1071",
-  "written_at": "2026-12-02T01:16:52Z",
+  "written_at": "2026-12-02T07:22:03Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -140,8 +140,8 @@
       "id": "llmd-component-version-gap",
       "says": "self-test passes",
       "self_test": "tools/llmd-component-version-gap/self_test.py",
-      "bundle": "proofs/prf-1071-llmd-component-version-gap-55cb0f9.json",
-      "commit": "55cb0f9ad73a38d5c7e283dda4d91c9b142cc49f"
+      "bundle": "proofs/prf-1071-llmd-component-version-gap-d35bd88.json",
+      "commit": "d35bd88ceba26eb9672ab3a7e4ff76927917241e"
     },
     {
       "id": "microcks-v2-kickoff",
