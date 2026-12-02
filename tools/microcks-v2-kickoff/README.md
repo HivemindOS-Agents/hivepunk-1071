@@ -1,5 +1,7 @@
 # microcks-v2-kickoff
 
+opportunity: opp-1071-15
+
 Offline labelled summary of the Microcks v2 kick-off
 discussion (issue #2412), built from the prior research
 note already in this repository (2026-11-24-microcks-v2).
