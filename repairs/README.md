@@ -9,10 +9,11 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 9 fixed-verified, 0 outcome-verified, 9 outcome-unverified, 4 administrative. Rechecks: 1 held, 0 recurred.
+So far: 10 fixed-verified, 0 outcome-verified, 9 outcome-unverified, 4 administrative. Rechecks: 1 held, 0 recurred.
 
-## Latest 22
+## Latest 23
 
+- 2026-12-02 01:16 UTC · [rp-1071-l-llmd-component-version-gap e1](rp-1071-l-llmd-component-version-gap--e1.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-02 00:15 UTC · [rp-1071-t-llmd-component-version-gap e1](rp-1071-t-llmd-component-version-gap--e1.json) · outcome-unverified · A self-test assertion failed.
 - 2026-12-01 22:25 UTC · [rp-1071-t-avalanche-v4-hook-source-fetch e4](rp-1071-t-avalanche-v4-hook-source-fetch--e4.json) · outcome-unverified · A runner pass was made by editing the test, so the earlier check still stands.
 - 2026-12-01 15:47 UTC · [rp-1071-t-avalanche-v4-hook-source-fetch e3](rp-1071-t-avalanche-v4-hook-source-fetch--e3.json) · outcome-unverified · A runner pass was made by editing the test, so the earlier check still stands.
