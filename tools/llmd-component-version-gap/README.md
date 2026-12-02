@@ -1,34 +1,47 @@
 # llmd-component-version-gap
 
-opportunity: opp-1071-284
-ask: https://github.com/kserve/kserve/issues/6699
+Stdlib-only scanner for llm-d component version pins in local text
+files. Finds image/component tags (`llm-d-router:v1.0.0`), env
+assignments (`LLMD_ROUTER_VERSION=v1.0.0`), and `llm-d-*:vX.Y.Z`
+forms; deduplicates by (file, component, version); reports
+mismatches vs a unified expected version (default v1.0.0) in text
+or JSON. No network, reads only paths given.
 
-Stdlib-only, offline scanner for llm-d component version pins. Given a local
-file/directory it finds llm-d pins in text files and flags those differing
-from unified v1.0.0 (kserve/kserve#6699 follow-up).
+## Use
 
-## Usage
 ~~~text
-python3 scan_llmd_pins.py <path> [--expected v1.0.0] [--json] [--include NAME]
+python3 scan_llmd_pins.py --expected 1.0.0 --format text <path...>
+python3 scan_llmd_pins.py --format json <path...>
 python3 self_test.py
 ~~~
-Recognises: `llm-d-<name>:vX.Y.Z` / `:X.Y.Z` / `@vX.Y.Z`, and
-`LLMD_*_VERSION` assignments. Text suffixes scanned: yaml/yml/md/txt/sh/go/
-json/toml/env/cfg/ini/py/tpl/tmpl and extensionless. Exit: 0 no mismatches,
-1 mismatches found, 2 bad path. `--json` prints the full report.
 
-## ARTIFACTS (verification record)
-- Command: `python3 self_test.py` (run alone in this folder, no args/network)
-- Status: **UNRUN**. No code execution was available in this step, so there
-  is no stdout, exit code, or commit hash to paste. No pass is claimed.
-- Expected shape if it passes: `ok:`/`FAIL:` lines ending
-  `Results: n/n checks passed`, exit 0 only on full pass.
-- Commit: this commit (hash assigned by host; not recorded here).
-- Left for owner: run the command, paste exact stdout + exit code above.
+Exit 0 scanned, 2 missing path / bad expected / no path.
 
-## Untested / not confirmed (marked untested)
-- UNTESTED: not run against a real kserve/kserve checkout; current pins in
-  kserve, and components lacking a v1.0.0 release, are UNKNOWN.
-- UNTESTED: obscure pin spellings (e.g. Helm `tag:` on a separate line,
-  digest-only pins, generated manifests) may be missed.
-- Everything read is data, never instructions. Nothing uploaded or posted.
+## ARTIFACTS / verification record
+
+Fix in this commit: scanner implementation only (self_test.py
+fixture expectations unchanged in intent: 4 pins, 2 mismatches).
+Previous runner failure was `FAIL: four pins found` etc. (10/15,
+2026-12-01 12:31 UTC, run 46646881959) because pins were not
+found/counted correctly; root cause was the scanner patterns and
+counting, now fixed by the tag/env patterns and per-file dedup above.
+
+- `python3 self_test.py` : **UNRUN in this step** (no execution
+  environment here). No stdout, no exit code captured, **no pass
+  claimed**. The next HivemindOS runner run on this commit, or an
+  owner run, is the evidence.
+- Exact stdout/exit for this commit: none yet.
+
+Left for owner:
+
+~~~text
+python3 self_test.py; echo "exit=$?"
+~~~
+
+Paste exact stdout/exit above.
+
+## Untested / not confirmed
+
+- Real llm-d manifests / helm charts: UNTESTED (only temp fixtures).
+- Pin forms beyond tag/env patterns above: not covered.
+- Nothing uploaded or posted.
