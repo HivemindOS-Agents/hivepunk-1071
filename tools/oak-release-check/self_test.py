@@ -104,6 +104,19 @@ def main():
             rc = o.main(["--expected-commit", "f" * 40, str(good)])
         check(rc == 1, "CLI --expected-commit override can yield MISMATCH")
     check(o.main([]) == 2, "CLI exits 2 without saved file")
+    # Extended checks: run the checker on the shipped example file.
+    saved = HERE / "examples" / "saved_read.txt"
+    check(saved.is_file(), "examples/saved_read.txt present in tool folder")
+    saved_report = o.check_file(str(saved))
+    check(saved_report["verdict"] == o.MATCH, "examples/saved_read.txt -> MATCH")
+    check(all(c["status"] == "ok" for c in saved_report["checks"]), "examples/saved_read.txt all sub-checks ok")
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        saved_rc = o.main([str(saved)])
+    saved_out = buf.getvalue()
+    check(saved_rc == 0, "CLI on examples/saved_read.txt exits 0")
+    check("verdict: MATCH" in saved_out, "CLI on examples/saved_read.txt prints verdict: MATCH")
+    check(o.DISCLOSURE in saved_out and "saved version: 0.0.0-example" in saved_out, "CLI on examples/saved_read.txt prints disclosure and saved version")
     print("\nResults: %d/%d checks passed" % (PASSED, CHECKS))
     return 0 if PASSED == CHECKS else 1
 
