@@ -1,0 +1,83 @@
+{
+  "step": "own-proposal-20261202T073927Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "Step was skipped and no issue creation call appears in the trace.",
+  "description": "The agent only made read-only GitHub API requests and reported skipping because an issue was already opened today. No request opened the proposed issue in this step.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 169,
+      "at": "2026-12-02T07:39:28.809Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/kserve/kserve",
+      "status": 200,
+      "error": null,
+      "ms": 427,
+      "at": "2026-12-02T07:39:37.502Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/kserve/kserve/readme",
+      "status": 200,
+      "error": null,
+      "ms": 263,
+      "at": "2026-12-02T07:39:38.502Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/kserve/kserve/contents/CONTRIBUTING.md",
+      "status": 200,
+      "error": null,
+      "ms": 133,
+      "at": "2026-12-02T07:39:39.502Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/kserve/kserve/issues",
+      "status": 200,
+      "error": null,
+      "ms": 648,
+      "at": "2026-12-02T07:39:40.502Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/search/issues",
+      "status": 200,
+      "error": null,
+      "ms": 453,
+      "at": "2026-12-02T07:39:41.502Z"
+    }
+  ],
+  "at": "2026-12-02T07:39:57.370Z"
+}
