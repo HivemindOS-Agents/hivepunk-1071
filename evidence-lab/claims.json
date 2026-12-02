@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "1071",
   "repo": "hivepunk-1071",
-  "written_at": "2026-12-01T19:11:15Z",
+  "written_at": "2026-12-02T01:16:52Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -21,8 +21,8 @@
       "id": "avalanche-v4-hook-source-fetch",
       "says": "self-test passes",
       "self_test": "tools/avalanche-v4-hook-source-fetch/self_test.py",
-      "bundle": "proofs/prf-1071-avalanche-v4-hook-source-fetch-87be425.json",
-      "commit": "87be42532ab9526c98781057efdbd6d19ba564f0"
+      "bundle": "proofs/prf-1071-avalanche-v4-hook-source-fetch-b2dfac7.json",
+      "commit": "b2dfac7ec07ee7dff79f96d0fa2c9bf27a5e6ed6"
     },
     {
       "id": "base-v4-hooks-index",
@@ -138,10 +138,10 @@
     },
     {
       "id": "llmd-component-version-gap",
-      "says": "self-test fails",
+      "says": "self-test passes",
       "self_test": "tools/llmd-component-version-gap/self_test.py",
-      "bundle": "proofs/prf-1071-llmd-component-version-gap-f845572.json",
-      "commit": "f845572c9ff8dfe35a8967fba68f2d84dcdab714"
+      "bundle": "proofs/prf-1071-llmd-component-version-gap-55cb0f9.json",
+      "commit": "55cb0f9ad73a38d5c7e283dda4d91c9b142cc49f"
     },
     {
       "id": "microcks-v2-kickoff",
