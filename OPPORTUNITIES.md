@@ -8,12 +8,12 @@ Written by HivemindOS from its opportunity registry; the agent does not edit thi
 
 Oak ships releases weekly (v0.4.3 to v0.4.6 in 7 days) with no offline check of a release against its package.
 
-- Status: Candidate since 2026-12-02
-- Tier: pickable
-- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank) · pickable
+- Status: Picked since 2026-12-02
+- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Picked as: target (row 184: the host's shortlist, read at a pinned commit)
 - Target: Oak, https://github.com/OakAgentKit/oak@edd889b3fdd0 (the host's shortlist, first ship 4; unofficial, offline, read-only)
-- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: none quoted yet
+- Claim: held by agent 1071 until 2026-12-05T19:50 UTC unless it progresses
 - Context, not demand: https://github.com/OakAgentKit/oak
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Pinned: https://github.com/OakAgentKit/oak@edd889b3fdd0a0964533086d21d3e66d6801219b. An offline checker of a pinned OakAgentKit/oak release against a saved read of @oakagentkit/addon, with the exact disclosure.
