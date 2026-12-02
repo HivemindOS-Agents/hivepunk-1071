@@ -31,7 +31,7 @@ Done criteria:
       is untested.
 - [x] Runner run of `python3 self_test.py; echo exit=$?`
       recorded in ARTIFACTS.md: 32/32 checks passed, runner
-      passed 2026-12-02 21:47 UTC (run 46977993152).
+      state=passed 2026-12-02 22:52 UTC (run 46989164671).
       Full stdout / exit=$? line not in provided runner output.
 - [ ] Owner run of `python3 oak_release_check.py
       examples/saved_read.txt; echo exit=$?` pasted with
@@ -40,8 +40,9 @@ Done criteria:
 - [ ] Real saved read supplied and reviewed (UNTESTED: only
       the synthetic example saved read is in the folder).
 - [x] ARTIFACTS.md with files present, tested commit,
-      runner pass record (32/32), saved-read run as UNRUN,
-      live registry as UNTESTED, and exact owner commands.
+      runner pass record (32/32, run 46989164671),
+      saved-read run as UNRUN, live registry as UNTESTED,
+      and exact owner commands.
 
 Tasks:
 1. Offline saved-read parser - done.
