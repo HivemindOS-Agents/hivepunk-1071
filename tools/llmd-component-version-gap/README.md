@@ -48,14 +48,43 @@ inference-gateway 0.9.0 = 2. Old actual: 3 pins (env value lost /
 registry tag missed) -> FAIL 'four pins found'. New actual (DERIVED):
 4 pins, 2 mismatches -> that check passes.
 
+## Runner output
+
+Command requested:
+
+~~~text
+python3 self_test.py; echo "exit=$?"
+~~~
+
+Runner record supplied for this folder (tools selfTest field):
+state=passed, ranAt=2026-12-02 03:27 UTC,
+run=https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46802655643
+
+Exact stdout tail supplied by that record, verbatim:
+
+~~~text
+ok: text format names component
+ok: report is JSON-serializable
+ok: JSON round-trip keeps count
+ok: normalize strips v
+ok: env suffix maps to component
+mismatches: 2
+Results: 15/15 checks passed
+~~~
+
+Not supplied in this step, so not recorded here: the full stdout
+(only the tail above was provided), a separate `exit=` line, and the
+commit SHA the run executed against. Those are not invented and no
+SHA is claimed. Earlier in this folder the status was UNRUN; this
+runner record supersedes that only to the extent of the tail/state
+above. No failed assertion is in the supplied output.
+
 ## ARTIFACTS / verification record
 
-- `python3 self_test.py` : **UNRUN in this step** — no execution
-  environment was available, so no stdout and no exit code exist to
-  paste. **No pass is claimed.** A runner result in this repo's tool
-  listing is for the previous commit, not this one, and is not treated
-  as this commit's evidence.
-- Exact stdout/exit for this commit: none yet.
+- `python3 self_test.py` : runner record above (tail + passed state).
+  No local execution was available in this step.
+- Exact stdout/exit for this commit: only the tail/state above;
+  full stdout, exit line and SHA not confirmed (see Runner output).
 
 Left for owner:
 
@@ -63,10 +92,13 @@ Left for owner:
 python3 self_test.py; echo "exit=$?"
 ~~~
 
-Paste exact stdout/exit above.
+Paste the full exact stdout/exit and the commit SHA above if the
+runner page provides them.
 
 ## Untested / not confirmed
 
 - Real llm-d manifests / helm charts: UNTESTED (only temp fixtures).
 - Pin forms beyond the tag/env patterns above: not covered.
+- Full self-test stdout, exit code and run commit SHA: not confirmed
+  in this step (only the runner tail/state above were supplied).
 - Nothing uploaded or posted.
