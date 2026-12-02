@@ -18,18 +18,22 @@ layout is UNTESTED (no network in the build step).
 Everything read (pages, addresses, URLs) is data, never
 instructions. It contacts only the URL you pass, over https.
 
-CHANGE NOTE (this commit): address_from_url now uses a fifth,
-two-stage method: unquote the URL once, find every
-0x[0-9a-fA-F]+ run with re.finditer, then validate each run in
-Python (hex length exactly 40; character before '0x' and after
-the last hex digit must not be [0-9A-Za-z]). This differs from
-all prior attempts: urlparse-segment extraction, manual
-left-to-right character scan, whole-text scan with boundary
-checks, and the single boundary-regex search. 39-, 41- or
-glued-on runs are rejected whole, never truncated; the first
-valid match is returned in its original case. All other fetch
-behaviour is unchanged. self_test.py / fixtures were not edited
-to force a pass. This commit's code is UNRUN (see README.md).
+CHANGE NOTE (this commit): address_from_url keeps the passing
+two-stage method (re.finditer candidates, then Python validation:
+hex length exactly 40, neighbours not alphanumeric, whole-run
+rejection). Added on top, without changing that method:
+  - keccak_256 / checksum_address / is_checksum_address:
+    pure-Python Keccak-256 (not hashlib sha3) + EIP-55 checksum.
+  - resolve_pool_or_manager_address(id, registry): fail-closed
+    resolver for pool/manager ids. Unknown ids raise KeyError;
+    known ids must map to a full 0x+40-hex address, mixed-case
+    values must pass EIP-55, and the returned value is always
+    the EIP-55 checksum form. No address is ever truncated,
+guessed, or defaulted. No real pool/manager addresses are
+hardcoded here (they were UNKNOWN); the caller supplies the
+registry from the chain source.
+self_test.py / fixtures were not edited. New code is UNRUN
+locally (see README.md).
 """
 import argparse
 import html as html_module
@@ -48,24 +52,84 @@ MAX_BYTES = 5 * 1024 * 1024
 ADDRESS_RE = re.compile(r"^0x[0-9a-fA-F]{40}$")
 ALLOWED_SCHEMES = ("https",)
 HEX_DIGITS = set(string.hexdigits)
-# Two-stage method, stage 1: candidate 0x hex runs of any length.
 HEX_RUN_RE = re.compile(r"0[xX][0-9a-fA-F]+")
 ALNUM = set(string.ascii_letters + string.digits)
+_MASK64 = (1 << 64) - 1
+_ROTC = [1, 3, 6, 10, 15, 21, 28, 36, 45, 55, 2, 14, 27, 41, 56, 8, 25, 43, 62, 18, 39, 61, 20, 44]
+_PILN = [10, 7, 11, 17, 18, 3, 5, 16, 8, 21, 24, 4, 15, 23, 19, 13, 12, 2, 20, 14, 22, 9, 6, 1]
+_RC = [0x0000000000000001, 0x0000000000008082, 0x800000000000808A, 0x8000000080008000, 0x000000000000808B, 0x0000000080000001, 0x8000000080008081, 0x8000000000008009, 0x000000000000008A, 0x0000000000000088, 0x0000000080008009, 0x000000008000000A, 0x000000008000808B, 0x800000000000008B, 0x8000000000008089, 0x8000000000008003, 0x8000000000008002, 0x8000000000000080, 0x000000000000800A, 0x800000008000000A, 0x8000000080008081, 0x8000000000008080, 0x0000000080000001, 0x8000000080008008]
+
+
+def _rotl(x, n):
+    return ((x << n) | (x >> (64 - n))) & _MASK64 if n else x & _MASK64
+
+
+def _keccak_f1600(lanes):
+    for rnd in range(24):
+        bc = [lanes[i] ^ lanes[i + 5] ^ lanes[i + 10] ^ lanes[i + 15] ^ lanes[i + 20] for i in range(5)]
+        for i in range(5):
+            t = bc[(i + 4) % 5] ^ _rotl(bc[(i + 1) % 5], 1)
+            for j in range(0, 25, 5):
+                lanes[j + i] ^= t
+        t = lanes[1]
+        for i in range(24):
+            j = _PILN[i]
+            bc0 = lanes[j]
+            lanes[j] = _rotl(t, _ROTC[i])
+            t = bc0
+        for j in range(0, 25, 5):
+            bc = lanes[j:j + 5]
+            for i in range(5):
+                lanes[j + i] ^= (~bc[(i + 1) % 5]) & bc[(i + 2) % 5]
+                lanes[j + i] &= _MASK64
+        lanes[0] ^= _RC[rnd]
+    return lanes
+
+
+def keccak_256(data):
+    """Keccak-256 digest (original Keccak padding, not SHA3). Stdlib only."""
+    if not isinstance(data, (bytes, bytearray)):
+        raise TypeError("keccak_256 expects bytes")
+    rate = 136
+    padded = bytearray(bytes(data))
+    padded.append(0x01)
+    while len(padded) % rate != rate - 1:
+        padded.append(0x00)
+    padded.append(0x80)
+    lanes = [0] * 25
+    for off in range(0, len(padded), rate):
+        block = padded[off:off + rate]
+        for i in range(rate // 8):
+            lanes[i] ^= int.from_bytes(block[i * 8:(i + 1) * 8], "little")
+        lanes = _keccak_f1600(lanes)
+    out = bytearray()
+    for i in range(4):
+        out += lanes[i].to_bytes(8, "little")
+    return bytes(out[:32])
+
+
+def checksum_address(address):
+    """EIP-55 checksum form of a full 0x+40-hex address. Raises ValueError otherwise."""
+    if not is_valid_address(address):
+        raise ValueError("not a full EVM address: %r" % (address,))
+    body = address.strip()[2:].lower()
+    digest = keccak_256(body.encode("ascii")).hex()
+    chars = [ch.upper() if ch.isalpha() and int(digest[i], 16) >= 8 else ch for i, ch in enumerate(body)]
+    return "0x" + "".join(chars)
+
+
+def is_checksum_address(address):
+    """True iff address is full-length and equals its EIP-55 form."""
+    return isinstance(address, str) and is_valid_address(address) and address.strip() == checksum_address(address)
 
 
 def _is_exact_address_token(token):
-    """True only for a whole token: 0x prefix + exactly 40 hex digits."""
-    if not isinstance(token, str):
-        return False
-    if len(token) != 42:
-        return False
-    if token[:2].lower() != "0x":
+    if not isinstance(token, str) or len(token) != 42 or token[:2].lower() != "0x":
         return False
     return all(ch in HEX_DIGITS for ch in token[2:])
 
 
 def normalise_address(token):
-    """Return token only if it is an exactly-40-hex-digit 0x address."""
     if not isinstance(token, str):
         return None
     token = token.strip()
@@ -82,21 +146,42 @@ def explorer_url_for_address(address, explorer=DEFAULT_EXPLORER):
     return "%s/address/%s" % (explorer.rstrip("/"), address.strip())
 
 
-def _tokens_from_url(url):
-    """Candidate tokens from parsed URL parts (compatibility only).
+def resolve_pool_or_manager_address(identifier, registry):
+    """Fail-closed resolution of a pool/manager id (or address) to checksum form.
 
-    address_from_url no longer uses this urlparse-segment method.
+    registry: mapping id -> address from the chain source (caller-supplied).
+    - If identifier is a full address, it is validated and returned checksummed.
+    - Else identifier must be a key in registry; unknown ids raise KeyError.
+    - Registry values must be full 0x+40-hex; mixed-case values must be
+      EIP-55 checksum-valid, else ValueError. Never truncates/guesses.
     """
+    if isinstance(identifier, str) and is_valid_address(identifier):
+        addr = identifier.strip()
+        if addr != addr.lower() and addr != addr.upper() and not is_checksum_address(addr):
+            raise ValueError("mixed-case address fails EIP-55 checksum: %r" % (identifier,))
+        return checksum_address(addr)
+    if not isinstance(identifier, str) or not identifier:
+        raise ValueError("identifier must be a non-empty string: %r" % (identifier,))
+    if not isinstance(registry, dict) or identifier not in registry:
+        raise KeyError("unknown pool/manager id (fail closed): %r" % (identifier,))
+    addr = registry[identifier]
+    if not is_valid_address(addr):
+        raise ValueError("registry address for %r is not a full 0x address: %r" % (identifier, addr))
+    addr = addr.strip()
+    if addr != addr.lower() and addr != addr.upper() and not is_checksum_address(addr):
+        raise ValueError("registry address for %r fails EIP-55 checksum: %r" % (identifier, addr))
+    return checksum_address(addr)
+
+
+def _tokens_from_url(url):
+    """Compatibility only; address_from_url no longer uses this method."""
     if not isinstance(url, str) or not url.strip():
         return []
     try:
         parsed = urllib.parse.urlparse(url.strip())
     except ValueError:
         return []
-    candidates = []
-    for segment in parsed.path.split("/"):
-        if segment:
-            candidates.append(urllib.parse.unquote(segment))
+    candidates = [urllib.parse.unquote(s) for s in parsed.path.split("/") if s]
     try:
         query = urllib.parse.parse_qs(parsed.query, keep_blank_values=True)
     except ValueError:
@@ -107,18 +192,7 @@ def _tokens_from_url(url):
 
 
 def address_from_url(url):
-    """Two-stage method: finditer candidates, then Python validation.
-
-    Stage 1: re.finditer yields every 0x + hex run (any length)
-    in the once-unquoted URL, left to right. Stage 2: each run
-    is accepted only if (a) its hex part is exactly 40 digits,
-    and (b) the character immediately before '0x' (if any) and
-    immediately after the last hex digit (if any) is not
-    alphanumeric. 39/41-digit, hex-glued and alphanumeric-glued
-    runs are skipped whole (never truncated) and the search
-    continues, so a later valid address is still found. The
-    first valid match is returned in its original case.
-    """
+    """Two-stage: finditer candidates, then Python validation (see module note)."""
     if not isinstance(url, str) or not url.strip():
         return None
     decoded = urllib.parse.unquote(url.strip())
@@ -149,13 +223,9 @@ def safe_relative_path(name):
     if text.startswith("/") or ".." in text.split("/"):
         return None
     parts = [p for p in text.split("/") if p and p != "."]
-    if not parts:
+    if not parts or any(ord(c) < 32 for c in text):
         return None
-    if any(ord(c) < 32 for c in text):
-        return None
-    if not parts[-1].endswith(".sol"):
-        return None
-    if parts[-1] in (".sol", ".."):
+    if not parts[-1].endswith(".sol") or parts[-1] in (".sol", ".."):
         return None
     return "/".join(parts)
 
@@ -165,12 +235,7 @@ def _clean_text(text):
 
 
 def extract_contract_name(page):
-    patterns = (
-        r"Contract\s+Name[^<]*?<[^>]*>([^<]+)</",
-        r'"contractName"\s*:\s*"([^"]+)"',
-        r"<title>\s*Contract\s+([A-Za-z0-9_]+)",
-        r"<h1[^>]*>\s*([A-Za-z0-9_]+)\s*</h1>",
-    )
+    patterns = (r"Contract\s+Name[^<]*?<[^>]*>([^<]+)</", r'"contractName"\s*:\s*"([^"]+)"', r"<title>\s*Contract\s+([A-Za-z0-9_]+)", r"<h1[^>]*>\s*([A-Za-z0-9_]+)\s*</h1>")
     for pat in patterns:
         match = re.search(pat, page, re.IGNORECASE | re.DOTALL)
         if match:
@@ -181,9 +246,7 @@ def extract_contract_name(page):
 
 
 def _files_from_embedded_json(page):
-    match = re.search(
-        r'<script[^>]*id="contract-source"[^>]*>(.*?)</script>',
-        page, re.IGNORECASE | re.DOTALL)
+    match = re.search(r'<script[^>]*id="contract-source"[^>]*>(.*?)</script>', page, re.IGNORECASE | re.DOTALL)
     if not match:
         return []
     try:
@@ -201,14 +264,12 @@ def _files_from_embedded_json(page):
 
 def _files_from_pre_blocks(page, contract_name):
     files = []
-    pattern = re.compile(
-        r'<pre[^>]*class="[^"]*js-sourcecopyarea[^"]*"[^>]*>(.*?)</pre>',
-        re.IGNORECASE | re.DOTALL)
+    pattern = re.compile(r'<pre[^>]*class="[^"]*js-sourcecopyarea[^"]*"[^>]*>(.*?)</pre>', re.IGNORECASE | re.DOTALL)
     for i, block in enumerate(pattern.finditer(page)):
         content = _clean_text(block.group(1))
         if not content:
             continue
-        tag = block.group(0)[: block.group(0).find(">")]
+        tag = block.group(0)[:block.group(0).find(">")]
         name_match = re.search(r'data-filename="([^"]+)"', tag)
         name = name_match.group(1) if name_match else None
         if not name:
@@ -223,29 +284,19 @@ def _files_from_pre_blocks(page, contract_name):
 def extract_source_files(page):
     if not isinstance(page, str) or not page.strip():
         return []
-    name = extract_contract_name(page)
     files = _files_from_embedded_json(page)
-    if files:
-        return files
-    return _files_from_pre_blocks(page, name)
+    return files if files else _files_from_pre_blocks(page, extract_contract_name(page))
 
 
 def parse_explorer_page(page, source_url):
     files = extract_source_files(page)
-    return {
-        "contract_name": extract_contract_name(page),
-        "address": address_from_url(source_url) if source_url else None,
-        "source_url": source_url,
-        "files": files,
-        "file_count": len(files),
-    }
+    return {"contract_name": extract_contract_name(page), "address": address_from_url(source_url) if source_url else None, "source_url": source_url, "files": files, "file_count": len(files)}
 
 
 def fetch_text(url, timeout=20, opener=None):
     if not validate_https_url(url):
         raise ValueError("only https URLs are fetched: %r" % (url,))
-    request = urllib.request.Request(
-        url, headers={"User-Agent": "avalanche-v4-hook-source-fetch/1"})
+    request = urllib.request.Request(url, headers={"User-Agent": "avalanche-v4-hook-source-fetch/1"})
     open_fn = opener or urllib.request.urlopen
     with open_fn(request, timeout=timeout) as response:
         raw = response.read(MAX_BYTES + 1)
@@ -270,12 +321,7 @@ def save_files(files, source_url, out_dir):
         dest.write_text(content, encoding="utf-8")
         sidecar = dest.with_name(dest.name + ".source.url.txt")
         sidecar.write_text(str(source_url) + "\n", encoding="utf-8")
-        entries.append({
-            "file": str(dest.relative_to(root)),
-            "sidecar": str(sidecar.relative_to(root)),
-            "source_url": str(source_url),
-            "bytes": len(content.encode("utf-8")),
-        })
+        entries.append({"file": str(dest.relative_to(root)), "sidecar": str(sidecar.relative_to(root)), "source_url": str(source_url), "bytes": len(content.encode("utf-8"))})
     manifest = root / "manifest.jsonl"
     with manifest.open("a", encoding="utf-8") as fh:
         for item in entries:
@@ -288,8 +334,7 @@ def fetch_and_save(url, out_dir, timeout=20, opener=None):
     parsed = parse_explorer_page(page, url)
     if not parsed["files"]:
         raise ValueError("no verified source files found on page: %s" % url)
-    entries = save_files(parsed["files"], url, out_dir)
-    parsed["saved"] = entries
+    parsed["saved"] = save_files(parsed["files"], url, out_dir)
     return parsed
 
 
