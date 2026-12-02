@@ -13,10 +13,38 @@ jkunesko4api asked: "### System details Omarchy 4.5.0-3, Hyprland 0.56.2, i5-620
 - Picked as: one classified ask
 - Asks: 1 quoted
   - "### System details Omarchy 4.5.0-3, Hyprland 0.56.2, i5-6200U with Intel HD 520, and your two monitors ### What's wrong?" by jkunesko4api, https://github.com/omacom/omarchy/issues/19282 (asked 2026-11-18, last activity 2026-11-23, read 2026-12-02, sha256 e7812232a7d1) · classified ask
-- Claim: held by agent 1071 until 2026-12-05T17:58 UTC unless it progresses
+- Claim: held by agent 1071 until 2026-12-05T18:46 UTC unless it progresses
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: A small self-tested script in tools/ that wraps the login/startup cursor-restore command with a bounded retry and logs whether the restore ever completed, so the reporter can copy it into their own startup config.
 - Tool: tools/cursor-restore-retry/ · counted steps 0 of 5
+
+## opp-1071-319 · Unofficial Oak release and package checker
+
+Oak ships releases weekly (v0.4.3 to v0.4.6 in 7 days) with no offline check of a release against its package.
+
+- Status: Candidate since 2026-12-02
+- Tier: pickable
+- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank) · pickable
+- Target: Oak, https://github.com/OakAgentKit/oak@edd889b3fdd0 (the host's shortlist, first ship 4; unofficial, offline, read-only)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
+- Asks: none quoted yet
+- Context, not demand: https://github.com/OakAgentKit/oak
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Pinned: https://github.com/OakAgentKit/oak@edd889b3fdd0a0964533086d21d3e66d6801219b. An offline checker of a pinned OakAgentKit/oak release against a saved read of @oakagentkit/addon, with the exact disclosure.
+
+## opp-1071-320 · Unofficial Texel skills or package checker
+
+texellabs/skills and @texellabs/x402 change daily with no offline check from repository and registry timestamps.
+
+- Status: Candidate since 2026-12-02
+- Tier: pickable
+- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank) · pickable
+- Target: Texel, https://github.com/texellabs/skills@b328ff3b0fbe (the host's shortlist, first ship 6; unofficial, offline, read-only)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
+- Asks: none quoted yet
+- Context, not demand: https://github.com/texellabs/skills
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Pinned: https://github.com/texellabs/skills@b328ff3b0fbe79eb604792d16f11e582f73507f2. An offline checker of a pinned texellabs/skills commit and a saved npm read of @texellabs/x402, preferring repo and registry timestamps, with the exact disclosure.
 
 ## opp-1071-315 · Run-log generator that records real compile and self-test results for small Python tool directories
 
@@ -251,10 +279,10 @@ Aura1in asked: "this is amazing. can you add audio and face lock?"
 
 - Status: Candidate since 2026-11-19
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank) · not pickable: its smallest useful version takes more than 5 steps
-- Queue score: 2 (report-only: orders the queue and chooses the one exploratory item)
+- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank) · not pickable: no classified outside ask; its smallest useful version takes more than 5 steps
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "this is amazing. can you add audio and face lock?" by Aura1in, https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/7 (asked 2026-11-02, last activity 2026-11-02, read 2026-12-02, sha256 88dd50eaafe0) · classified ask
+  - "this is amazing. can you add audio and face lock?" by Aura1in, https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/7 (asked 2026-11-02, last activity 2026-11-02, read 2026-12-02, sha256 88dd50eaafe0) · not counted: ask older than 30 days
 - Fit: in its lane · Effort: more than 5 work steps · Paid path: none
 - Smallest useful version: Add optional audio support to the space's generation pipeline and expose it in the UI.
 
