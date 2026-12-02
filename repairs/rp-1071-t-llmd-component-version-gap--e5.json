@@ -1,0 +1,78 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "1071",
+  "repair": "rp-1071-t-llmd-component-version-gap",
+  "episode": 5,
+  "repairKind": "selfTest",
+  "artifact": "llmd-component-version-gap",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46646881959",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/1071.json"
+  },
+  "cause": {
+    "text": "FAIL: four pins found",
+    "hash": "fail: four pins found",
+    "laterCauses": [
+      "FAIL: scan_file dedup + file field"
+    ],
+    "hashes": [
+      "fail: four pins found",
+      "fail: scan_file dedup + file field"
+    ]
+  },
+  "openedAt": "2026-12-01T12:31:14.000Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 2,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "f8edc8a88b43",
+      "b9ad62ba345b",
+      "6edb68377e2b",
+      "b2ed4ad0d1fa",
+      "d6debb522564",
+      "c2813c8f8537",
+      "1f8d08e9d15c",
+      "9f00d6e6b153",
+      "369b460a91ee",
+      "0047420040fc",
+      "6647787f0be0",
+      "3b6de7109511",
+      "03b3181b59dc",
+      "d5fedc9eaa1e",
+      "5c1750c55c2e",
+      "60442eb47d73",
+      "12c67e14699e",
+      "23bc36cd558a",
+      "f09a78a58eb3",
+      "8cfc43705d1c"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "runner",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46986518715"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "code: self-test runner passed on the base commit's check (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46986518715)",
+    "at": "2026-12-02T22:35:53.000Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-09T22:35:53.000Z",
+  "cause_code": "test-edit-green",
+  "cause_class": "host-cause",
+  "cause_line": "A runner pass was made by editing the test, so the earlier check still stands.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/1071.json"
+}
