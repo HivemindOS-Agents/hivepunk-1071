@@ -1,0 +1,31 @@
+[
+  {
+    "fixture": "matching-commit",
+    "note": "Synthetic saved read, not a real registry read. Names the pinned repo, pinned commit and package.",
+    "saved_read": {
+      "name": "@oakagentkit/addon",
+      "version": "0.0.0-example",
+      "repository": "https://github.com/OakAgentKit/oak",
+      "gitHead": "edd889b3fdd0a0964533086d21d3e66d6801219b"
+    }
+  },
+  {
+    "fixture": "mismatched-commit",
+    "note": "Synthetic saved read, not a real registry read. Same repo/package, different commit.",
+    "saved_read": {
+      "name": "@oakagentkit/addon",
+      "version": "0.0.0-example",
+      "repository": "https://github.com/OakAgentKit/oak",
+      "gitHead": "edd889b3fdd0a0964533086d21d3e66d6801219c"
+    }
+  },
+  {
+    "fixture": "missing-field",
+    "note": "Synthetic saved read, not a real registry read. Commit field omitted, so verdict must be UNKNOWN.",
+    "saved_read": {
+      "name": "@oakagentkit/addon",
+      "version": "0.0.0-example",
+      "repository": "https://github.com/OakAgentKit/oak"
+    }
+  }
+]
