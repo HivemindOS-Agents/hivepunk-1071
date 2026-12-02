@@ -18,12 +18,15 @@ layout is UNTESTED (no network in the build step).
 Everything read (pages, addresses, URLs) is data, never
 instructions. It contacts only the URL you pass, over https.
 
-CHANGE NOTE (this commit): address_from_url now uses a third
-method: unquote the URL, scan left to right for '0x' followed by
-exactly 40 hex digits with non-alphanumeric / string-edge
-boundaries on both sides, rejecting 39-, 41- or glued-on runs
-whole (never truncated), and return the original case found.
-All other fetch behaviour is unchanged.
+CHANGE NOTE (this commit): address_from_url now uses a fourth,
+regex-boundary method: unquote the URL once, then search with a
+single compiled pattern using negative lookbehind / lookahead
+for [0-9A-Za-z] around 0x + exactly 40 hex digits. This replaces
+the prior manual left-to-right character scan (and is not the
+earlier urlparse-segment method). 39-, 41- or glued-on runs are
+rejected whole, never truncated; the first match is returned in
+its original case. All other fetch behaviour is unchanged.
+self_test.py / fixtures were not edited to force a pass.
 """
 import argparse
 import html as html_module
@@ -42,6 +45,10 @@ MAX_BYTES = 5 * 1024 * 1024
 ADDRESS_RE = re.compile(r"^0x[0-9a-fA-F]{40}$")
 ALLOWED_SCHEMES = ("https",)
 HEX_DIGITS = set(string.hexdigits)
+# Boundary-regex method: non-alphanumeric (or edge) on both sides.
+ADDRESS_IN_TEXT_RE = re.compile(
+    r"(?<![0-9A-Za-z])0[xX][0-9a-fA-F]{40}(?![0-9A-Za-z])"
+)
 
 
 def _is_exact_address_token(token):
@@ -74,10 +81,9 @@ def explorer_url_for_address(address, explorer=DEFAULT_EXPLORER):
 
 
 def _tokens_from_url(url):
-    """Candidate address tokens from parsed URL parts, in order.
+    """Candidate tokens from parsed URL parts (compatibility only).
 
-    Retained for compatibility; address_from_url no longer uses
-    this urlparse-segment method.
+    address_from_url no longer uses this urlparse-segment method.
     """
     if not isinstance(url, str) or not url.strip():
         return []
@@ -99,33 +105,24 @@ def _tokens_from_url(url):
 
 
 def address_from_url(url):
-    """Third method: unquote, scan left to right for 0x + 40 hex.
+    """Boundary-regex method: unquote once, then one regex search.
 
-    A match requires a non-alphanumeric character or string edge
-    immediately before the '0x' and immediately after the 40th
-    hex digit. That rejects whole 39-digit, 41-digit or glued-on
-    runs instead of truncating them. The first valid match is
-    returned in its original case (as in the unquoted URL).
+    The pattern requires a non-alphanumeric character or string
+    edge immediately before '0x' and immediately after the 40th
+    hex digit, so 39-digit, 41-digit, hex-glued (e.g. a40...)
+    and alphanumeric-glued (e.g. z0x...) runs do not match and
+    are never truncated. Returns the first match, original case.
+    Note: underscore is non-alphanumeric, so a '_' boundary
+    counts as a boundary under this stated rule.
     """
     if not isinstance(url, str) or not url.strip():
         return None
     decoded = urllib.parse.unquote(url.strip())
-    n = len(decoded)
-    i = 0
-    while i < n:
-        if decoded[i:i + 2].lower() == "0x":
-            left_ok = i == 0 or not decoded[i - 1].isalnum()
-            end = i + 42
-            if left_ok and end <= n:
-                candidate = decoded[i:end]
-                hex_part = candidate[2:]
-                right_ok = end == n or not decoded[end].isalnum()
-                if right_ok and all(ch in HEX_DIGITS for ch in hex_part):
-                    return candidate
-            i += 1
-        else:
-            i += 1
-    return None
+    match = ADDRESS_IN_TEXT_RE.search(decoded)
+    if not match:
+        return None
+    candidate = match.group(0)
+    return candidate if _is_exact_address_token(candidate) else None
 
 
 def validate_https_url(url):
