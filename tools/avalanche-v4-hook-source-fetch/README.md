@@ -38,16 +38,15 @@ Exit codes: 0 ok, 1 fetch/validation error, 2 no url/address.
 
 ## Runner output (supplied record, exact as given)
 
-Requested commands:
+Requested command:
 
 ~~~text
 python3 self_test.py; echo exit=$?
-python3 diagnose_address_checks.py; echo exit=$?
 ~~~
 
 Supplied runner record, from tools data for this folder:
-state=passed, ranAt=2026-12-02 10:23 UTC,
-run=https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46860679977
+state=passed, ranAt=2026-12-02 10:40 UTC,
+run=https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46863443496
 
 ~~~text
 usage: python3 fetch_avalanche_hook_sources.py --url URL [--out DIR]
@@ -64,10 +63,17 @@ the tools data (only state=passed), so no numeric exit is
 invented here. This is the exact stdout tail supplied; the full
 stdout was not supplied in this step.
 
+Previous supplied records, same code: state=passed,
+ranAt=2026-12-02 10:23 UTC, run
+https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46860679977
+(41/41, no FAIL lines); ranAt=2026-12-02 10:07 UTC, run
+https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46857885432
+(41/41, no FAIL lines).
+
 Local execution in this step: `python3 self_test.py; echo exit=$?`
 is **UNRUN** (no execution available in this step), so no local
 stdout/exit is claimed. `python3 diagnose_address_checks.py`: **UNRUN**.
-Only the supplied runner record above, and any future run of these
+Only the supplied runner records above, and any future run of these
 commands in this folder, is evidence.
 
 ## Failing inputs from the supplied run
@@ -76,7 +82,8 @@ None. The supplied stdout above contains no `FAIL:` lines, so
 there are no failing inputs to list verbatim from that run and
 no fetcher change was made to fix them. The earlier 38/40 run's
 failing inputs were not supplied in this step and are not
-invented here.
+invented here. Since there were no failures, per instruction
+the fetcher was not changed.
 
 ## Untested / not confirmed
 
