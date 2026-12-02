@@ -38,10 +38,30 @@ python3 cursor_restore_retry.py --max-attempts 3 --timeout 5 \
     --log ~/.local/share/cursor-restore-retry.jsonl -- hyprctl eval "..."
 ~~~
 
+## Runner output (this step)
+
+Requested command:
+
+~~~text
+python3 self_test.py; echo exit=$?
+~~~
+
+Local execution in this step: **UNRUN** (no execution available
+in this step). No stdout and no numeric exit code were produced
+locally, and none are invented here. No pass is claimed.
+
+Supplied tools data for this folder at the start of this step:
+selfTest state=pending, with no stdout/output and no run URL
+supplied. That pending record is not a pass and is not claimed
+as local output.
+
+No code change in this step: there was no failing stdout/exit
+to fix from, so `cursor_restore_retry.py` and `self_test.py`
+were carried over unedited (smallest-fix rule). See ARTIFACTS.md.
+
 ## Untested / not confirmed
 
-- Local `python3 self_test.py` in this step: UNRUN (no execution
-  available here), so no local stdout/exit is claimed.
+- Local `python3 self_test.py` in this step: UNRUN.
 - Live run on Omarchy/Hyprland against a real restore command:
   UNTESTED. Whether a retry there clears `cursor:invisible` is
   UNCONFIRMED — retrying only helps if the restore succeeds on a
