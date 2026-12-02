@@ -45,8 +45,8 @@ python3 self_test.py; echo exit=$?
 ~~~
 
 Supplied runner record, from tools data for this folder:
-state=passed, ranAt=2026-12-02 10:56 UTC,
-run=https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46866224538
+state=passed, ranAt=2026-12-02 11:13 UTC,
+run=https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46868922939
 
 ~~~text
 usage: python3 fetch_avalanche_hook_sources.py --url URL [--out DIR]
@@ -64,7 +64,9 @@ invented here. This is the exact stdout tail supplied; the full
 stdout was not supplied in this step.
 
 Previous supplied records, same code: state=passed,
-ranAt=2026-12-02 10:40 UTC, run
+ranAt=2026-12-02 10:56 UTC, run
+https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46866224538
+(41/41, no FAIL lines); ranAt=2026-12-02 10:40 UTC, run
 https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46863443496
 (41/41, no FAIL lines); ranAt=2026-12-02 10:23 UTC, run
 https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46860679977
