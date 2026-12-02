@@ -15,9 +15,12 @@ restore timed out), and reports:
   evidence     the evidence lines that decided the status
 
 The last evidence line in the file wins, so a log showing a
-stall followed by a success reports COMPLETED. If there is no
-evidence at all (empty file, unrelated text, unreadable file),
-status is UNKNOWN - this script never guesses.
+stall followed by a success reports COMPLETED. JSON-lines
+attempt records from cursor_restore_retry.py (a JSON object
+per line with "attempt" and "completed" fields) are also
+read as evidence. If there is no evidence at all (empty file,
+unrelated text, unreadable file), status is UNKNOWN - this
+script never guesses.
 
 Stdlib only, no network, no subprocess, no system changes.
 
@@ -35,20 +38,20 @@ COMPLETED = "COMPLETED"
 NOT_COMPLETED = "NOT_COMPLETED"
 UNKNOWN = "UNKNOWN"
 
-# Order matters only within a single line: explicit "invisible
-# false" style lines are completed evidence even if the word
-# "invisible" appears; "timed out/failed/stalled" are not.
+# Separator between "invisible" and true/false may be whitespace
+# ("cursor:invisible false"), "=" or ":" ("invisible=false").
+_SEP = r"(?:\s*(?:=|:)\s*|\s+)"
 COMPLETED_PATTERNS = [
-    re.compile(r"cursor\s*[:.]\s*invisible\s*(?:=|:)\s*false\b", re.I),
-    re.compile(r"invisible\s*(?:=|:)\s*false\b", re.I),
+    re.compile(r"cursor\s*[:.]\s*invisible" + _SEP + r"false\b", re.I),
+    re.compile(r"invisible" + _SEP + r"false\b", re.I),
     re.compile(r"cursor\s+(?:has been\s+)?restored\b", re.I),
     re.compile(r"restore\s+(?:completed|complete|success(?:ful)?)\b", re.I),
     re.compile(r"cursor\s+(?:is\s+)?visible\b", re.I),
     re.compile(r"restore\s+ok\b", re.I),
 ]
 NOT_COMPLETED_PATTERNS = [
-    re.compile(r"cursor\s*[:.]\s*invisible\s*(?:=|:)\s*true\b", re.I),
-    re.compile(r"invisible\s*(?:=|:)\s*true\b", re.I),
+    re.compile(r"cursor\s*[:.]\s*invisible" + _SEP + r"true\b", re.I),
+    re.compile(r"invisible" + _SEP + r"true\b", re.I),
     re.compile(r"restore\s+(?:failed|failure|timed?\s*out|stalled|never\s+complet\w+)\b", re.I),
     re.compile(r"cursor\s+(?:stays?|remains?)\s+invisible\b", re.I),
     re.compile(r"never\s+completes?\b", re.I),
@@ -57,8 +60,23 @@ NOT_COMPLETED_PATTERNS = [
 ATTEMPT_RE = re.compile(r"\b(?:attempt|retry|try)\s*#?\s*(\d+)\b", re.I)
 
 
+def _json_record(line):
+    """Parsed JSON object for a line, or None if not a JSON object."""
+    s = line.strip()
+    if not s.startswith("{"):
+        return None
+    try:
+        obj = json.loads(s)
+    except (ValueError, TypeError):
+        return None
+    return obj if isinstance(obj, dict) else None
+
+
 def line_verdict(line):
     """COMPLETED, NOT_COMPLETED, or None for one log line."""
+    rec = _json_record(line)
+    if rec is not None and "completed" in rec:
+        return COMPLETED if rec.get("completed") is True else NOT_COMPLETED
     if any(p.search(line) for p in COMPLETED_PATTERNS):
         return COMPLETED
     if any(p.search(line) for p in NOT_COMPLETED_PATTERNS):
@@ -70,6 +88,10 @@ def find_attempts(text):
     """Attempt numbers in order of appearance: [{'attempt': n, 'line': s}]."""
     found = []
     for line in str(text).splitlines():
+        rec = _json_record(line)
+        if rec is not None and isinstance(rec.get("attempt"), int):
+            found.append({"attempt": rec["attempt"], "line": line.strip()[:200]})
+            continue
         for m in ATTEMPT_RE.finditer(line):
             found.append({"attempt": int(m.group(1)), "line": line.strip()[:200]})
     return found
