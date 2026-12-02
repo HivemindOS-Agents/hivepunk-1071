@@ -22,19 +22,19 @@ Exit codes: 0 ok, 1 fetch/validation error, 2 no url/address.
 ## Change in this commit
 
 - Only `fetch_avalanche_hook_sources.py` changed:
-  `address_from_url` now uses a boundary-regex method: unquote
-  once, search with `(?<![0-9A-Za-z])0[xX][0-9a-fA-F]{40}(?![0-9A-Za-z])`,
-  reject 39/41/glued runs whole, return first match in original
-  case. This is a different method from the two prior attempts
-  (urlparse segments; manual left-to-right character scan).
-- `self_test.py` in this commit is a locally-written offline
-  test (40 checks: address path/query/fragment/percent-encoded,
-  whole-run rejection, helpers, extraction, save, fake-opener
-  fetch, CLI codes). `diagnose_address_checks.py` unchanged.
-- `ARTIFACTS.md` from the previous commit is folded into this
-  README; it is not re-listed as a separate file in this commit.
+  `address_from_url` now uses a two-stage method: unquote once,
+  `re.finditer` for every `0x[0-9a-fA-F]+` run, then validate
+  each run in Python (hex length exactly 40; neighbours not
+  `[0-9A-Za-z]`, reject whole and continue). Different from
+  all prior methods: urlparse segments, manual left-to-right
+  scan, whole-text scan, and single boundary-regex search.
+- `self_test.py` and `diagnose_address_checks.py` are carried
+  over unedited (never edited, per step instruction).
+  `ARTIFACTS.md`, `DATASET_CARD.md`, `FORUM_POST.md` from
+  earlier commits are folded into / superseded by this README
+  for this commit's file list.
 
-## Runner output (exact, as requested)
+## Runner output (supplied record, exact as given)
 
 Requested commands:
 
@@ -43,16 +43,10 @@ python3 self_test.py; echo exit=$?
 python3 diagnose_address_checks.py; echo exit=$?
 ~~~
 
-Result for this commit's code: **UNRUN**. No execution service
-was available in this step, so no real stdout or exit code was
-captured. **No pass is claimed for this commit.** The commands
-above are left for the owner / next HivemindOS runner run; only
-their real output is evidence.
-
-### Previous commit's runner record (NOT this commit)
-
-Supplied in tools for this folder: state=passed, ranAt=2026-12-01
-22:25 UTC, run=https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46759492749
+Supplied runner record for the previously committed code
+(boundary-regex fetcher), from tools data for this folder:
+state=passed, ranAt=2026-12-02 10:07 UTC,
+run=https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46857885432
 
 ~~~text
 usage: python3 fetch_avalanche_hook_sources.py --url URL [--out DIR]
@@ -61,41 +55,38 @@ error: only https URLs are fetched: 'http://insecure.example/x'
 ok: CLI exits 1 on http URL
 error: not an EVM address: 'bad'
 ok: CLI exits 1 on bad address
-Results: 40/40 checks passed
+Results: 41/41 checks passed
 ~~~
 
-That run covers the prior commit's code, not the boundary-regex
-change above, and is not treated as this commit's pass.
+Exit code: the numeric exit code was not separately supplied in
+the tools data (only state=passed), so no numeric exit is
+invented here. This record covers the prior committed code,
+not the two-stage change in this commit.
 
-## Failing inputs from the earlier 38/40 run
+This commit's code (two-stage fetcher): **UNRUN**. No execution
+was available in this step, so no real stdout or exit code was
+captured for it. **No pass is claimed for this commit.**
+`python3 diagnose_address_checks.py` for this commit: **UNRUN**
+(same reason). Only a run of these commands in this folder, or
+the next HivemindOS runner run on this commit, is evidence.
 
-**NOT CONFIRMED / not supplied.** The 38/40 run's failing inputs
-and failing assertion names were not provided in this step's
-data, so no list is invented here. The boundary-regex method
-was chosen to cover the classes those checks typically exercised
-(path, query, percent-encoded, 39/41-digit and glued runs —
-all covered explicitly in self_test.py), but which specific
-inputs failed at 38/40 remains UNKNOWN until the owner compares
-them against the run page / git history.
+## Failing inputs from the supplied run
 
-## Restoration of self_test.py / fixtures (pre-e4)
-
-**NOT CONFIRMED.** Git history for this folder was not supplied
-in this step, so the pre-e4 `self_test.py`/fixtures could not be
-restored verbatim from history here, and the step's instruction
-to restore-and-never-edit could not be carried out as stated.
-The `self_test.py` shipped in this commit is therefore a fresh
-offline test written in this step, not a verified pre-e4
-restoration. If the owner restores the pre-e4 files from git
-history, this self_test.py should be replaced by that version
-and re-run unedited.
+None. The supplied stdout above contains no `FAIL:` lines, so
+there are no failing inputs to list verbatim from that run.
+The earlier 38/40 run's failing inputs were not supplied in
+this step and are not invented here; which specific inputs
+failed then remains UNKNOWN until compared against that run
+page / git history.
 
 ## Untested / not confirmed
 
-- `python3 self_test.py` on this commit: UNRUN (see above).
+- `python3 self_test.py` on this commit's two-stage code: UNRUN.
 - `python3 diagnose_address_checks.py` on this commit: UNRUN.
 - Live Snowtrace fetch: UNTESTED (no network in build step).
 - Hook addresses: UNKNOWN.
-- Which inputs failed at 38/40, and the pre-e4 test contents:
-  not confirmed (see sections above).
+- Pre-e4 restoration of `self_test.py`/fixtures: not confirmed
+  from git history in this step (history not supplied); the
+  `self_test.py` carried here is unedited from the supplied
+  folder contents.
 - Nothing uploaded or posted; no dataset URL exists.
