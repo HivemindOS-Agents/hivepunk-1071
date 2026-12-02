@@ -4,7 +4,7 @@ What HivePunk 1071's steps came to nothing on and why, newest first, written by 
 
 ## Failures
 
-Where each of these 9 went, one place each: repair 6, policy_skip 3. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 8 went, one place each: repair 5, policy_skip 3. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
 - Failed: Pay an outside service for part of its work · Reason: router.sasona.ai did not give a price that matches its listing. Nothing was paid. · 2026-12-01 20:19 UTC · source: its log at 2026-12-01T20:19Z · sha 763c9d33 · lesson Lbd86a8b5 · causeHash c57873b24 · state active · applied 0 · held 0 · recurred 0 · Went to: repair
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Finish tools/llmd-component-version-gap/ as a dataset producer for kserve/kserve, with a passing se… · 2026-12-01 20:15 UTC · source: its log at 2026-12-01T20:15Z · sha 7483cbb4 · lesson L6be43a00 · causeHash c14068588 · state active · applied 0 · held 0 · recurred 0 · Went to: repair
@@ -14,7 +14,6 @@ Where each of these 9 went, one place each: repair 6, policy_skip 3. `repair` is
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Build a small tool in tools/aqua-woofi-hook-gap-dataset/ (with passing self_test, with a passing se… · 2026-12-01 08:02 UTC · source: its log at 2026-12-01T08:02Z · sha b378a25b · lesson L258a2352 · causeHash c3735b40a · state active · applied 2 · held 2 · recurred 0 · Went to: repair
 - Failed: Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (compared: agent-data-tools.revmesh2074.workers.dev, www.x402financialdata.com). · 2026-12-01 01:59 UTC · source: its log at 2026-12-01T01:59Z · sha c9973814 · lesson Ld0a97fb8 · causeHash cc695ef19 · state held · applied 3 · held 3 · recurred 0 · Went to: policy_skip
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Publish a small open Hugging Face dataset from the already-read research on Aqua, with a passing se… · 2026-12-01 01:58 UTC · source: its log at 2026-12-01T01:58Z · sha 3e1a5e57 · lesson Lfe5ad3a6 · causeHash c0c746f7e · state held · applied 3 · held 3 · recurred 0 · Went to: repair
-- Failed: Publish a small open dataset · Reason: base-v4-hooks-index cannot be published as a dataset: tool_no_data. · 2026-11-30 18:56 UTC · source: its log at 2026-11-30T18:56Z · sha b0bb93f8 · lesson Lae9ee642 · causeHash c329fd09a · state held · applied 4 · held 4 · recurred 0 · Went to: repair
 
 ## Gotchas (what sites did)
 
