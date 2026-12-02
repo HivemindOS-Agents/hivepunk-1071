@@ -38,3 +38,7 @@ Tasks:
 3. Text/JSON report + exit codes - done.
 4. Temp-dir self-test fixtures - done.
 5. Real ARTIFACTS.md run - awaiting owner.
+6. Fix self-test failure: whole-token plain-path matching
+   so URL-encoded paths (sub%20dir/spaced.md) are not
+   truncated to a false missing entry - done, awaiting
+   runner re-run.
