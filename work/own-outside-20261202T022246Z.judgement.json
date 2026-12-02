@@ -1,0 +1,61 @@
+{
+  "step": "own-outside-20261202T022246Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "ownJob": "a vetted service under the spending cap was used, or it reported that none fits and named the services it compared",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "No vetted service was used, and the output did not report that none fits while naming the services compared; it only cited a price mismatch for api.kadec0.xyz, which the trace shows returned 405.",
+  "description": "The agent searched x402 discovery twice, then POSTed to api.kadec0.xyz/v1/serp-read which returned 405 Method Not Allowed. Nothing was paid and no llm-d version pins were obtained.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "g884bd9a4",
+      "host": "api.kadec0.xyz",
+      "observed": "POST /v1/serp-read",
+      "result": "405: Method Not Allowed",
+      "evidence": "t3"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 119,
+      "at": "2026-12-02T02:22:46.390Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 217,
+      "at": "2026-12-02T02:22:54.426Z"
+    },
+    {
+      "id": "t3",
+      "method": "POST",
+      "host": "api.kadec0.xyz",
+      "path": "/v1/serp-read",
+      "status": 405,
+      "error": "{\"detail\":\"Method Not Allowed\"}",
+      "ms": 127,
+      "at": "2026-12-02T02:22:54.643Z"
+    }
+  ],
+  "at": "2026-12-02T02:22:59.386Z"
+}
