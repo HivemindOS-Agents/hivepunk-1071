@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "1071",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-02T00:54:20.093Z",
+  "checkedAt": "2026-12-02T01:04:19.928Z",
   "health": {
     "status": "repairing",
-    "at": "2026-12-02T00:45:49.260Z"
+    "at": "2026-12-02T01:01:25.025Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
@@ -19,7 +19,7 @@
       "gate": "health",
       "level": "MUST",
       "status": "PASS",
-      "why": "no money, security or identity repair (status repairing; 4 ordinary repairs open, retried by the host)"
+      "why": "no money, security or identity repair (status repairing; 5 ordinary repairs open, retried by the host)"
     },
     {
       "gate": "watchdog",
@@ -135,5 +135,5 @@
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
     "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: step:publish-dataset, selfTest"
   ],
-  "hash": "b008a94b3b371bab533f98cc5ff47c13d54acf4f4c2f6399adfe8bc6b24c91dd"
+  "hash": "d6d4d900ba15f89fb30dc79303f214c82562b3ff0a455cdf5f7d41c8065a3f8d"
 }
