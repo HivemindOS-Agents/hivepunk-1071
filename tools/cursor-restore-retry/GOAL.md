@@ -1,31 +1,30 @@
-# GOAL - cursor-restore-retry
+# GOAL - cursor-restore-diag
 
-Checkable goal: a small self-tested script in tools/ wraps the
-login/startup cursor-restore command with a bounded retry and
-logs whether the restore ever completed, so the reporter can
-copy it into their own startup config.
+Checkable goal: a small self-tested offline script in tools/
+reads user-supplied cursor-restore status/log files for
+omacom/omarchy issue 19282 and reports whether the restore
+completed, the last attempt seen, and UNKNOWN when evidence is
+missing - complementing tools/cursor-restore-retry/ (which runs
+the command) by diagnosing logs after the fact.
 Ask: https://github.com/omacom/omarchy/issues/19282
 
-Symptom covered: on Omarchy 4.5.0-3 with Hyprland the startup
-cursor restore starts but never completes (stalled hyprctl call),
-is never retried, and cursor:invisible stays true for the whole
-session. This tool does not fix Hyprland/Omarchy itself; it makes
-the stall visible and retryable at the caller's startup layer.
+Symptom covered: the startup cursor restore starts but never
+completes, is never retried, and cursor:invisible stays true.
+This tool only parses files the caller passes; it runs no
+command, changes no system, uses no network.
 
 Done criteria:
-- [x] cursor_restore_retry.py: wraps a user-supplied argv command
-      (no shell), bounded max_attempts, per-attempt timeout,
-      optional inter-attempt delay, optional expected-output check.
-- [x] Every attempt logged (JSON lines) with return code, timeout
-      flag, duration, and whether restore completed.
+- [x] cursor_restore_diag.py: COMPLETED / NOT_COMPLETED / UNKNOWN
+      from the last evidence line; attempt numbers and last
+      attempt reported; missing/unreadable files -> UNKNOWN.
 - [x] self_test.py: offline, no args, no network, temp files only.
 - [ ] Owner/runner run of `python3 self_test.py` pasted with exact
       stdout/exit in README.md (UNRUN at time of writing).
-- [ ] Live Hyprland/Omarchy run against a real restore command
-      (UNTESTED: no Hyprland session available in build step).
+- [ ] Live Hyprland/Omarchy log run (UNTESTED: no live session or
+      real user log available in build step).
 
 Tasks:
-1. Wrapper + retry/timeout core - done.
-2. JSONL attempt log + final summary - done.
-3. Offline self-test with fake/failing/succeeding commands - done.
-4. Real startup test on Omarchy - awaiting owner.
+1. Evidence patterns (invisible true/false, restored, timed out) - done.
+2. Attempt / last-attempt parsing - done.
+3. UNKNOWN on empty, evidence-free, or unreadable input - done.
+4. Real Omarchy log check - awaiting owner.
