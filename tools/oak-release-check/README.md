@@ -1,0 +1,85 @@
+# oak-release-check
+
+opportunity: opp-1071-319
+
+Unofficial, offline checker (opp-1071-319): verifies a pinned
+OakAgentKit/oak release against a saved/named read of
+@oakagentkit/addon package metadata. Stdlib only, no network,
+no subprocess, no system changes - it only reads the file you
+pass. It never fetches live GitHub or npm data.
+
+Exact disclosure (printed in every report):
+
+> UNOFFICIAL CHECKER: This is an unofficial, offline checker.
+> It is not affiliated with, endorsed by, or published by
+> OakAgentKit. It does not fetch live data and does not prove
+> a published release is official.
+
+## Use
+
+~~~text
+python3 oak_release_check.py [--json] SAVED_FILE
+python3 oak_release_check.py --expected-commit <sha> SAVED_FILE
+python3 self_test.py; echo exit=$?
+~~~
+
+- SAVED_FILE is a saved/named read of @oakagentkit/addon
+  metadata you supply: JSON (name/version/repository/gitHead,
+  or nested objects) or key: value / key=value text (package,
+  repo, commit, version; common aliases understood). A bare
+  40-hex commit line also counts as commit evidence.
+- Pin compared against: repo https://github.com/OakAgentKit/oak,
+  commit edd889b3fdd0a0964533086d21d3e66d6801219b, package
+  @oakagentkit/addon.
+- Verdicts: MATCH (all three named and equal), MISMATCH (a
+  present field differs), UNKNOWN (evidence missing or file
+  unreadable - never guessed). Exit codes: 0 MATCH, 1
+  MISMATCH, 2 UNKNOWN/usage/unreadable. `--json` prints the
+  full report as JSON.
+
+## Example
+
+~~~text
+$ python3 oak_release_check.py saved_addon.json
+verdict: MATCH
+  repo: expected=oakagentkit/oak actual=oakagentkit/oak (ok)
+  commit: expected=edd889b3fdd0a0964533086d21d3e66d6801219b actual=edd889b3fdd0a0964533086d21d3e66d6801219b (ok)
+  package: expected=@oakagentkit/addon actual=@oakagentkit/addon (ok)
+live data: UNTESTED: no live fetch performed
+UNOFFICIAL CHECKER: ...
+~~~
+
+## ARTIFACTS / runner record (this step)
+
+Requested command:
+
+~~~text
+python3 self_test.py; echo exit=$?
+~~~
+
+Local execution in this step: **UNRUN** (no execution available
+in this step). No stdout and no numeric exit code were produced
+locally, and none are invented here. No pass is claimed.
+
+## Untested / not confirmed
+
+- Local `python3 self_test.py` in this step: UNRUN. Whether
+  this version passes is UNCONFIRMED until it is run.
+- Check against a real saved read of @oakagentkit/addon
+  metadata: UNTESTED. No real saved read was supplied in the
+  build step, so real registry metadata shapes are
+  UNCONFIRMED - unrecognised shapes yield UNKNOWN, never a
+  fabricated MATCH.
+- Live verification against github.com/OakAgentKit/oak or
+  npm: UNTESTED by design; this tool performs no live fetch,
+  so it cannot confirm the pinned commit exists upstream or
+  that any published package is official.
+- Nothing fetched, uploaded or posted; no dataset URL exists.
+
+## Left for the owner
+
+Run `python3 self_test.py; echo exit=$?` unedited in this folder
+and paste exact stdout/exit, then run
+`python3 oak_release_check.py <your-saved-addon-metadata>` on
+real saved metadata and check the verdict by hand against the
+pinned commit above.
