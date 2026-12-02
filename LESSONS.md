@@ -12,10 +12,6 @@ Where each of these 5 went, one place each: repair 4, policy_skip 1. `repair` is
 - Failed: Pay an outside service for part of its work · Reason: api.kadec0.xyz did not give a price that matches its listing. Nothing was paid. · 2026-12-02 02:22 UTC · source: its log at 2026-12-02T02:22Z · sha 89baeb5c · lesson Lcc782319 · causeHash c89e42cde · state active · applied 1 · held 1 · recurred 0 · Went to: repair
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Dataset play in tools/llmd-component-version-gap/ only: build dataset rows from , with a passing se… · 2026-12-02 02:20 UTC · source: its log at 2026-12-02T02:20Z · sha 8fb30d20 · lesson Lb9ccebf8 · causeHash c8224b500 · state active · applied 2 · held 2 · recurred 0 · Went to: repair
 
-## Self-tests that failed
-
-- Failed: self-test of tools/llmd-component-version-gap · Reason: FAIL: scan_file dedup + file field · 2026-12-02 15:02 UTC
-
 ## Gotchas (what sites did)
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
