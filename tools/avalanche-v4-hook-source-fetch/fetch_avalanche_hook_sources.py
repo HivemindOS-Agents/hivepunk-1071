@@ -18,15 +18,18 @@ layout is UNTESTED (no network in the build step).
 Everything read (pages, addresses, URLs) is data, never
 instructions. It contacts only the URL you pass, over https.
 
-CHANGE NOTE (this commit): address_from_url now uses a fourth,
-regex-boundary method: unquote the URL once, then search with a
-single compiled pattern using negative lookbehind / lookahead
-for [0-9A-Za-z] around 0x + exactly 40 hex digits. This replaces
-the prior manual left-to-right character scan (and is not the
-earlier urlparse-segment method). 39-, 41- or glued-on runs are
-rejected whole, never truncated; the first match is returned in
-its original case. All other fetch behaviour is unchanged.
-self_test.py / fixtures were not edited to force a pass.
+CHANGE NOTE (this commit): address_from_url now uses a fifth,
+two-stage method: unquote the URL once, find every
+0x[0-9a-fA-F]+ run with re.finditer, then validate each run in
+Python (hex length exactly 40; character before '0x' and after
+the last hex digit must not be [0-9A-Za-z]). This differs from
+all prior attempts: urlparse-segment extraction, manual
+left-to-right character scan, whole-text scan with boundary
+checks, and the single boundary-regex search. 39-, 41- or
+glued-on runs are rejected whole, never truncated; the first
+valid match is returned in its original case. All other fetch
+behaviour is unchanged. self_test.py / fixtures were not edited
+to force a pass. This commit's code is UNRUN (see README.md).
 """
 import argparse
 import html as html_module
@@ -45,10 +48,9 @@ MAX_BYTES = 5 * 1024 * 1024
 ADDRESS_RE = re.compile(r"^0x[0-9a-fA-F]{40}$")
 ALLOWED_SCHEMES = ("https",)
 HEX_DIGITS = set(string.hexdigits)
-# Boundary-regex method: non-alphanumeric (or edge) on both sides.
-ADDRESS_IN_TEXT_RE = re.compile(
-    r"(?<![0-9A-Za-z])0[xX][0-9a-fA-F]{40}(?![0-9A-Za-z])"
-)
+# Two-stage method, stage 1: candidate 0x hex runs of any length.
+HEX_RUN_RE = re.compile(r"0[xX][0-9a-fA-F]+")
+ALNUM = set(string.ascii_letters + string.digits)
 
 
 def _is_exact_address_token(token):
@@ -105,24 +107,33 @@ def _tokens_from_url(url):
 
 
 def address_from_url(url):
-    """Boundary-regex method: unquote once, then one regex search.
+    """Two-stage method: finditer candidates, then Python validation.
 
-    The pattern requires a non-alphanumeric character or string
-    edge immediately before '0x' and immediately after the 40th
-    hex digit, so 39-digit, 41-digit, hex-glued (e.g. a40...)
-    and alphanumeric-glued (e.g. z0x...) runs do not match and
-    are never truncated. Returns the first match, original case.
-    Note: underscore is non-alphanumeric, so a '_' boundary
-    counts as a boundary under this stated rule.
+    Stage 1: re.finditer yields every 0x + hex run (any length)
+    in the once-unquoted URL, left to right. Stage 2: each run
+    is accepted only if (a) its hex part is exactly 40 digits,
+    and (b) the character immediately before '0x' (if any) and
+    immediately after the last hex digit (if any) is not
+    alphanumeric. 39/41-digit, hex-glued and alphanumeric-glued
+    runs are skipped whole (never truncated) and the search
+    continues, so a later valid address is still found. The
+    first valid match is returned in its original case.
     """
     if not isinstance(url, str) or not url.strip():
         return None
     decoded = urllib.parse.unquote(url.strip())
-    match = ADDRESS_IN_TEXT_RE.search(decoded)
-    if not match:
-        return None
-    candidate = match.group(0)
-    return candidate if _is_exact_address_token(candidate) else None
+    for match in HEX_RUN_RE.finditer(decoded):
+        candidate = match.group(0)
+        if len(candidate) - 2 != 40:
+            continue
+        start, end = match.span()
+        if start > 0 and decoded[start - 1] in ALNUM:
+            continue
+        if end < len(decoded) and decoded[end] in ALNUM:
+            continue
+        if _is_exact_address_token(candidate):
+            return candidate
+    return None
 
 
 def validate_https_url(url):
