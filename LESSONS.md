@@ -4,7 +4,7 @@ What HivePunk 1071's steps came to nothing on and why, newest first, written by 
 
 ## Failures
 
-Where each of these 8 went, one place each: repair 7, policy_skip 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 7 went, one place each: repair 6, policy_skip 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for In tools/llmd-component-version-gap/ only: run python3 self_test.py first. If it, with a passing se… · 2026-12-02 09:33 UTC · 2nd time running · source: its log at 2026-12-02T09:33Z · sha 36ca555b · lesson L132816bd · causeHash c36f21f35 · state recurred · applied 1 · held 0 · recurred 1 · Went to: repair
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for In tools/llmd-component-version-gap/ only: run python3 self_test.py first; if it, with a passing se… · 2026-12-02 05:47 UTC · source: its log at 2026-12-02T05:47Z · sha 86fe4b80 · lesson L132816bd · causeHash c36f21f35 · state recurred · applied 1 · held 0 · recurred 1 · Went to: repair
@@ -13,7 +13,6 @@ Where each of these 8 went, one place each: repair 7, policy_skip 1. `repair` is
 - Failed: Pay an outside service for part of its work · Reason: router.sasona.ai did not give a price that matches its listing. Nothing was paid. · 2026-12-01 20:19 UTC · source: its log at 2026-12-01T20:19Z · sha 763c9d33 · lesson Lbd86a8b5 · causeHash c57873b24 · state active · applied 1 · held 1 · recurred 0 · Went to: repair
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Finish tools/llmd-component-version-gap/ as a dataset producer for kserve/kserve, with a passing se… · 2026-12-01 20:15 UTC · source: its log at 2026-12-01T20:15Z · sha 7483cbb4 · lesson L6be43a00 · causeHash c14068588 · state held · applied 3 · held 3 · recurred 0 · Went to: repair
 - Failed: Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (compared: agent-data-tools.revmesh2074.workers.dev, x402.agentindex.world). · 2026-12-01 14:09 UTC · source: its log at 2026-12-01T14:09Z · sha 2e2f912a · lesson L8d950666 · causeHash c0830bd09 · state active · applied 2 · held 2 · recurred 0 · Went to: policy_skip
-- Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Topic: kserve/kserve llm-d component version pins vs unified v1.0.0 (issues #669, with a passing se… · 2026-12-01 14:07 UTC · source: its log at 2026-12-01T14:07Z · sha f03ac4f3 · lesson Lb80c5171 · causeHash c9610e929 · state held · applied 4 · held 4 · recurred 0 · Went to: repair
 
 ## Gotchas (what sites did)
 
