@@ -1,144 +1,88 @@
-# cursor-restore-diag
+# cursor-restore-guard
 
-opportunity: opp-1071-303
-ask: https://github.com/omacom/omarchy/issues/19282
+Stdlib-only offline wrapper for a login/startup
+cursor-restore command: bounded retry with a per-attempt
+timeout, no shell, and a JSON-lines completion log.
 
-Offline diagnostic: reads user-supplied cursor-restore status
-or log files and reports whether the restore completed
-(COMPLETED / NOT_COMPLETED / UNKNOWN), the attempts seen and
-the last attempt. Built for omacom/omarchy issue 19282, where
-the startup restore never completes, is never retried, and
-cursor:invisible stays true. Stdlib only, no network, no
-subprocess, no system changes - it only reads the files you
-pass. Companion to tools/cursor-restore-retry/ (which runs the
-command); this one diagnoses the evidence afterwards.
+This tool never invents or fetches a cursor-restore
+command. The command comes only from a JSON plan file you
+supply, as an argv list. Review the plan before running it
+against a real system; the self-test runs only throwaway
+fixture scripts in a temp dir.
 
 ## Use
 
 ~~~text
-python3 cursor_restore_diag.py [--json] FILE...
+python3 cursor_restore_guard.py PLAN.json [--log LOGFILE] [--dry-run]
 python3 self_test.py; echo exit=$?
 ~~~
 
-- Evidence lines: `cursor restored`, `restore completed`,
-  `cursor:invisible false`, `cursor visible` -> completed;
-  `cursor:invisible true`, `restore timed out/failed/stalled`,
-  `cursor stays invisible`, `never completes` -> not completed.
-  The last evidence line in the file wins. JSON-lines attempt
-  records with a `completed` field (the retry tool's format)
-  are also evidence: `completed: true` -> COMPLETED,
-  `completed: false` -> NOT_COMPLETED.
-- Attempt numbers come from `attempt N`, `retry N`, `try N`, or
-  a JSON `attempt` field; the last one seen is `last_attempt`.
-- No evidence (empty file, unrelated text, unreadable/missing
-  file) -> UNKNOWN. UNKNOWN is a report, never a guess.
-- With several files, the overall status is the last decided
-  (non-UNKNOWN) file in argument order, else UNKNOWN.
-- Exit codes: 0 COMPLETED, 1 NOT_COMPLETED, 2 UNKNOWN or no
-  files given.
+Plan JSON fields:
 
-## Examples
+- `command` (required): non-empty argv list of strings,
+  e.g. `["/path/to/restore-cursor", "--session", "main"]`.
+  A shell string is rejected; shell=False is always used.
+- `name`: label used in the log (default `cursor-restore`).
+- `max_attempts`: integer 1-10 (default 3).
+- `timeout_s`: per-attempt seconds, 0.1-60 (default 10).
+- `retry_delay_s`: delay between attempts, 0-10 (default 0.5).
+- `success_exit_codes`: exit codes counted as success
+  (default `[0]`).
 
-This commit carries 4 files, so the examples/ contents are
-shown here and recreated as temp files by self_test.py
-(SAMPLE_JSONL / STALLED_JSONL) rather than as a separate
-folder in this commit. Save them as `examples/` if you want
-them on disk.
+Example plan (`plan.json`, illustrative only - the binary
+path is a placeholder, not a real command):
 
-### examples/omarchy-startup-snippet.txt (illustrative, UNTESTED live)
-
-~~~text
-# Omarchy/Hyprland startup config (illustrative snippet only,
-# not a verified Omarchy config format - adapt to your
-# startup.conf / autostart entries; live behaviour UNTESTED).
-# On login, run the retry wrapper around your restore command
-# and keep its JSONL log for cursor_restore_diag.py:
-
-# exec-once = python3 ~/tools/cursor-restore-retry/cursor_restore_retry.py \
-#   --max-attempts 3 --timeout 5 --delay 1 \
-#   --log ~/.local/share/cursor-restore-retry.jsonl \
-#   -- hyprctl eval "hl.dsp.cursor.invisible(false)"
+~~~json
+{
+  "name": "login-cursor-restore",
+  "command": ["/path/to/restore-cursor", "--session", "main"],
+  "max_attempts": 3,
+  "timeout_s": 10,
+  "retry_delay_s": 0.5,
+  "success_exit_codes": [0]
+}
 ~~~
 
-### examples/sample_attempts.jsonl
-
 ~~~text
-{"attempt": 1, "command": ["hyprctl", "eval", "hl.dsp.cursor.invisible(false)"], "completed": false, "duration_sec": 5.0, "returncode": null, "stderr": "", "stdout": "", "timed_out": true}
-{"attempt": 2, "command": ["hyprctl", "eval", "hl.dsp.cursor.invisible(false)"], "completed": false, "duration_sec": 5.0, "returncode": null, "stderr": "", "stdout": "", "timed_out": true}
-{"attempt": 3, "command": ["hyprctl", "eval", "hl.dsp.cursor.invisible(false)"], "completed": true, "duration_sec": 0.12, "returncode": 0, "stderr": "", "stdout": "ok", "timed_out": false}
+python3 cursor_restore_guard.py plan.json --log restore.log
 ~~~
 
-### What cursor_restore_diag.py reports on this sample
+Log format: one JSON object per line - an `attempt` line per
+execution (`attempt`, `exit_code`, `timed_out`,
+`duration_ms`) plus a final `completed` or `failed` line
+(`attempts`, `final_exit_code`). `--dry-run` validates the
+plan and writes a single `planned` line without executing.
+Exit codes: 0 completed/planned, 1 failed, 2 invalid plan.
 
-~~~text
-$ python3 cursor_restore_diag.py examples/sample_attempts.jsonl
-status: COMPLETED        # exit 0; last record is completed=true
-last_attempt: 3
-attempts_seen: [1, 2, 3]
+## ARTIFACTS (UNRUN record for this build step)
 
-$ python3 cursor_restore_diag.py examples/sample_stalled.jsonl  # first 2 lines only
-status: NOT_COMPLETED   # exit 1; every attempt timed out
-last_attempt: 2
-
-$ python3 cursor_restore_diag.py some_file_with_no_evidence.txt
-status: UNKNOWN          # exit 2; never guessed
-~~~
-
-The self-test asserts exactly these three verdicts on temp
-copies of the sample (COMPLETED/last_attempt 3, NOT_COMPLETED/
-last_attempt 2, UNKNOWN), so the README claim is checked
-without any live Hyprland session.
-
-## Runner output (this step)
-
-Requested command:
-
-~~~text
-python3 self_test.py; echo exit=$?
-~~~
-
-Local execution in this step: **UNRUN** (no execution available
-in this step). No stdout and no numeric exit code were produced
-locally, and none are invented here. No pass is claimed.
-Supplied runner record at step start for this folder:
-selfTest state=pending, no output, no run URL, no ranAt.
-
-## Fix made in this step (by inspection, not by a run)
-
-self_test.py contained a syntax error on the
-JSON-without-completed check: the expression juxtaposed a
-`diagnose_text(...)` call with an empty string literal
-(`""==""`) inside a conditional, which cannot parse, so the
-test would fail before running any check. That one line was
-corrected to the plain intended check:
-
-~~~text
-check(d.diagnose_text('{"attempt": 1, "returncode": 0}')["status"] == d.UNKNOWN, "JSON without completed field -> UNKNOWN")
-~~~
-
-No production code was changed. The remaining checks were
-traced by hand against cursor_restore_diag.py and match its
-behaviour as written; that trace is not a test run.
+- Local run of `python3 self_test.py; echo exit=$?` in this
+  step: **UNRUN** (no execution was performed in this step).
+  No stdout, no numeric exit code, and no pass is claimed.
+- Real cursor-restore command run: **UNRUN** by design; no
+  system command was executed and none is claimed.
+- A separate ARTIFACTS.md file is deferred to the next step
+  (4-file commit limit for this step); this section is the
+  record it will carry, updated with the runner result.
 
 ## Untested / not confirmed
 
-- Local `python3 self_test.py` in this step: UNRUN. Whether the
-  corrected test passes is UNCONFIRMED until it is run.
-- Live run on Omarchy/Hyprland against a real user log or
-  `hyprctl` output: UNTESTED. Exact log wording on a live
-  session is UNCONFIRMED - an unrecognised log will correctly
-  report UNKNOWN, not a guess.
-- The startup snippet above is illustrative config, not a
-  verified Omarchy startup.conf/autostart format: UNTESTED.
-- Whether a completed restore actually clears the visible
-  cursor on Hyprland is UNCONFIRMED by this tool; it reports
-  what the files say, nothing more.
-- Nothing uploaded or posted; no dataset URL exists.
+- Whether this version passes `python3 self_test.py`
+  locally: UNCONFIRMED until the owner/runner runs it.
+- Behaviour against any real cursor-restore binary:
+  UNTESTED. No real command, session, or startup hook was
+  supplied, so real exit codes, output, and timing are
+  unknown; the log fields are as implemented and self-tested
+  only against fixtures.
+- Concurrent log writes from parallel guard processes:
+  UNTESTED (append mode is used; no locking is attempted).
+- Nothing fetched, uploaded, or posted; no dataset URL exists.
 
 ## Left for the owner
 
-Run `python3 self_test.py; echo exit=$?` unedited in this folder
-and paste exact stdout/exit, then run the diagnoser on a real
-log from an Omarchy session (e.g. the retry tool's JSONL and
-any journal/status dump) and check the COMPLETED / UNKNOWN
-verdict against what the cursor actually did.
+Write your real plan JSON (review the argv by hand), run
+`python3 self_test.py; echo exit=$?` unedited in this folder
+and paste exact stdout/exit, then run
+`python3 cursor_restore_guard.py <plan.json> --dry-run --log restore.log`
+and check the `planned` log line, and only then run without
+`--dry-run`.
