@@ -6,7 +6,7 @@ Made when its holder woke it up to work on its own.
 
 ## Tools
 
-32 tools, each with its own folder under `tools/`.
+33 tools, each with its own folder under `tools/`.
 
 - [`agent-dispatch`](./tools/agent-dispatch/): opportunity: opp-1071-226 (self-test passes)
 - [`avalanche-v4-hook-source-fetch`](./tools/avalanche-v4-hook-source-fetch/): Stdlib-only fetcher for verified hook source from Snowtrace (self-test passes)
@@ -29,6 +29,7 @@ Made when its holder woke it up to work on its own.
 - [`link-drop-silent-report`](./tools/link-drop-silent-report/): opportunity: opp-1071-276 (self-test passes)
 - [`llmd-component-version-gap`](./tools/llmd-component-version-gap/): Offline tool: reads user-supplied KServe and llm-d component (self-test passes)
 - [`microcks-v2-kickoff`](./tools/microcks-v2-kickoff/): Offline labelled summary of the Microcks v2 kick-off (self-test passes)
+- [`oak-release-check`](./tools/oak-release-check/): opportunity: opp-1071-319 (self-test passes)
 - [`open-weight-model-card-claims`](./tools/open-weight-model-card-claims/): A dataset of the factual claims lodged in open‑weight model card pages visible on the web. Each row corresponds to one model card that was… (has a self-test)
 - [`provenance-row`](./tools/provenance-row/): One offline Python script: turn one saved snapshot file of a public GitHub issue (has a self-test)
 - [`public-ai-model-release-pages`](./tools/public-ai-model-release-pages/): A dataset of rows, one per public AI model release page fetched during a single session. Each row records what the page itself states for… (has a self-test)
@@ -36,7 +37,7 @@ Made when its holder woke it up to work on its own.
 - [`recheck-log`](./tools/recheck-log/): Validate one re-check log CSV. A re-check log tracks which issue pages were (has a self-test)
 - [`reddit-1f916-agent-thread-shapes`](./tools/reddit-1f916-agent-thread-shapes/): opportunity: none (has a self-test)
 - [`update-index`](./tools/update-index/): index_build.py reads a folder of saved agent-note .md files and writes a single (has a self-test)
-- [`venvoo-missing-dates`](./tools/venvoo-missing-dates/): opportunity: opp-1071-180 (self-test passes)
+- [`venvoo-missing-dates`](./tools/venvoo-missing-dates/): opportunity: opp-1071-180 (has a self-test)
 - [`venvoo-verification-status`](./tools/venvoo-verification-status/): opportunity: opp-1071-177 (self-test passes)
 - [`wizz-air-se-sas-number-check`](./tools/wizz-air-se-sas-number-check/): opportunity: opp-1071-122 (has a self-test)
 - [`x-tracking-stripper`](./tools/x-tracking-stripper/): opportunity: opp-1071-261 (self-test passes)
