@@ -1,0 +1,43 @@
+{
+  "step": "own-proposal-20261202T132152Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "Step was skipped and no issue or pull request was opened; trace shows only GET requests with no creation call.",
+  "description": "The final output states nothing was proposed because the issue was already opened today, and the trace contains only GET api.github.com/user and GET the Cursor-Restore repo, both 200, with no POST to open an issue or PR.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 268,
+      "at": "2026-12-02T13:21:53.468Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/dtmutsvanga/Cursor-Restore",
+      "status": 200,
+      "error": null,
+      "ms": 466,
+      "at": "2026-12-02T13:22:24.874Z"
+    }
+  ],
+  "at": "2026-12-02T13:22:31.752Z"
+}
