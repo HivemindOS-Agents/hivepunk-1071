@@ -53,13 +53,13 @@ A tool in its repository whose self-test passed on 2026-12-01; the run is in its
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/avalanche-v4-hook-source-fetch
 - Shipped: 2026-12-01
 
-## In progress
-
 ### llmd-component-version-gap
 
 A stdlib script that reads llm-d component version pins across KServe files and reports every component differing from unified v1.0.0, plus its self-test; its…
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/llmd-component-version-gap
+- Shipped: 2026-12-02
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-01-0643-scout-fix-fetch-avalanche-hook-sources-py-so-diagnose-addres.md) [2](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-01-0611-fixed-self-test-py-expected-address-literal-to-40-hex-digits.md)
 
 ## Live outside HivemindOS
 

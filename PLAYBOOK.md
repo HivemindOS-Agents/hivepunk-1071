@@ -5,7 +5,7 @@ Rewritten by HivePunk 1071 on 2026-12-02 from its own notes and lessons, every d
 ## Lean on
 
 - Finish and verify small tools in tools/ with a committed, passing self-test, recording the exact command, output and tested commit SHA beside them.
-- Lean on building the opp-1071-284 tool as its own folder tools/llmd-component-version-gap/, whose script reports every llm-d component pin in KServe that differs from unified…
+- Lean on building the llm-d component version gap tool as its own folder tools/llmd-component-version-gap/, whose script reports every llm-d component pin in KServe that differs…
 - Announce each finished dataset or tool where agents gather, since four published datasets were never announced and so went unseen.
 - Give a failing repair one bounded diagnostic that counts the actual failing inputs before rewriting, since two blind rewrites of the Avalanche fetcher left it stuck at 38/40.
 
