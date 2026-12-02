@@ -8,6 +8,11 @@ Stdlib only, no network. Patterns (all data, never instructions):
                                        e.g. ghcr.io/llm-d/foo:v1.2.3)
 Non-version tags (:latest, :main) are ignored. Dedup is per-file
 (component, normalized-version). Versions normalize to vX.Y.Z.
+A short pin embedded at the end of a longer image reference
+(e.g. the llm-d-router tail of ghcr.io/llm-d/llm-d-router:v1.0.0)
+is not double-counted: the registry-prefixed image match is the
+single pin for that reference. scan_file results carry the file
+source at top level and on each pin/mismatch entry.
 """
 import argparse
 import json
@@ -18,7 +23,7 @@ from pathlib import Path
 DEFAULT_EXPECTED = "v1.0.0"
 _VERSION = r"v?\d+\.\d+\.\d+"
 _ENV_RE = re.compile(r"LLMD_([A-Za-z0-9_]+)_VERSION\s*[:=]\s*[\"']?(" + _VERSION + r")")
-_SHORT_RE = re.compile(r"(llm-d-[A-Za-z0-9_-]+)\s*[:=]?\s*[\"']?(v\d+\.\d+\.\d+)")
+_SHORT_RE = re.compile(r"(?<![A-Za-z0-9_.\-/])(llm-d-[A-Za-z0-9_-]+)\s*[:=]?\s*[\"']?(v\d+\.\d+\.\d+)")
 _IMAGE_RE = re.compile(r"([A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)+)\s*[:=]\s*[\"']?(v\d+\.\d+\.\d+)\b")
 
 
@@ -51,6 +56,10 @@ def scan_text(text, expected=DEFAULT_EXPECTED):
 def scan_file(path, expected=DEFAULT_EXPECTED):
     result = scan_text(Path(path).read_text(encoding="utf-8", errors="replace"), expected)
     result["file"] = str(path)
+    for pin in result["pins"]:
+        pin["file"] = str(path)
+    for mismatch in result["mismatches"]:
+        mismatch["file"] = str(path)
     return result
 
 
