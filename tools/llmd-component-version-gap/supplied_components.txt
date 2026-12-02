@@ -1,0 +1,4 @@
+gateway-api=1.2.0-example
+inference-scheduler=0.9.0-example
+llm-d-deployer=0.5.0-example
+metrics-collector=2.0.0-example
