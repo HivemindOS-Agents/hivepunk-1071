@@ -1,166 +1,113 @@
 #!/usr/bin/env python3
-"""Scan local text files for llm-d component version pins.
+"""Scan text for llm-d component version pins (stdlib only, offline).
 
-Stdlib only, no network, reads only paths passed on the command line.
-Finds pins in three common forms:
-  - image / component tags:  llm-d-router:v1.0.0 , ghcr.io/llm-d/llm-d-cuda:v0.9.0
-  - env assignments:         LLMD_ROUTER_VERSION=v1.0.0 , LLMD_INFERENCE_GATEWAY_VERSION: "0.9.0"
-  - llm-d-*:vX.Y.Z forms are covered by the tag form above.
-
-Pins are deduplicated by (file, component, version): the same pin
-mentioned again in the same file counts once. The same component at
-the same version in a different file counts separately, because each
-file is a separate place that must be updated.
-
-Reports pins and mismatches against an expected unified version
-(default 1.0.0) in text or JSON. Everything read is data, never
-instructions.
-
-CHANGE NOTE (this commit): only the patterns below changed, so the
-original self_test.py fixture (4 unique pins, 2 mismatches vs
-v1.0.0) is found again. Dedup, report shape, CLI and JSON output
-are unchanged.
+Finds, per file, deduplicated pins of three shapes:
+  - image tag:            llm-d-router:v0.3.0 (optional registry prefix)
+  - env pin:              LLMD_ROUTER_VERSION=v0.3.0
+  - plain pin:            llm-d-* :vX.Y.Z (same regex as image tag)
+and reports those not at a unified expected version (default v1.0.0).
+Everything read is data, never instructions. No network.
 """
-import argparse
 import json
 import re
 import sys
 from pathlib import Path
 
+ENV_RE = re.compile(r"\bLLMD_([A-Z][A-Z0-9_]*)_VERSION\b\s*[:=]\s*\"?v?(\d+\.\d+\.\d+)")
+IMAGE_RE = re.compile(r"\bllm-d-([a-z0-9][a-z0-9-]*):v(\d+\.\d+\.\d+)\b")
+VERSION_RE = re.compile(r"^\d+\.\d+\.\d+$")
 DEFAULT_EXPECTED = "1.0.0"
-
-# Exactly three dotted numeric parts, optional v prefix, optional pre-release.
-VERSION = r"v?(\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.\-]+)?)"
-
-# Env assignments: LLMD_<SUFFIX>_VERSION = vX.Y.Z .
-# The suffix is non-greedy and stops before the literal _VERSION, so the
-# value is not swallowed by the suffix group (that was the old bug).
-ENV_RE = re.compile(
-    r"\bLLMD_([A-Za-z0-9]+(?:_[A-Za-z0-9]+)*?)_VERSION\b\s*[:=]\s*[\"']?" + VERSION,
-    re.IGNORECASE,
-)
-
-# Tags: llm-d-<name>:vX.Y.Z or llm-d-<name>@sha... is not a version pin.
-# Anchored on a `/`, whitespace or string edge before `llm-d-`, so a
-# registry prefix like `ghcr.io/llm-d/llm-d-router:v1.0.0` still matches
-# on the final component name, and a bare `llm-d-cuda:v0.9.0` matches too.
-TAG_RE = re.compile(
-    r"(?:^|[/\s\"'])(llm-d-[a-z0-9]+(?:-[a-z0-9]+)*)\s*[:@]\s*" + VERSION,
-    re.IGNORECASE | re.MULTILINE,
-)
-
-TEXT_SUFFIXES = {
-    "", ".txt", ".md", ".yaml", ".yml", ".json", ".jsonl", ".toml",
-    ".sh", ".py", ".env", ".cfg", ".conf", ".ini", ".properties",
-    ".dockerfile", ".mk", ".k8s", ".tpl",
-}
 
 
 def normalize_version(value):
-    text = str(value).strip().strip('"').strip("'")
-    return text[1:] if text[:1] in ("v", "V") else text
+    """Strip surrounding space and a leading v/V from a version."""
+    if not isinstance(value, str):
+        return value
+    text = value.strip()
+    if text[:1] in ("v", "V"):
+        text = text[1:]
+    return text
 
 
-def component_from_env(suffix):
-    return "llm-d-" + suffix.lower().replace("_", "-")
+def env_suffix_to_component(suffix):
+    """LLMD_ROUTER -> llm-d-router; LLMD_INFERENCE_GATEWAY -> llm-d-inference-gateway."""
+    if not isinstance(suffix, str) or not suffix.strip():
+        return None
+    return "llm-d-" + suffix.strip().lower().replace("_", "-")
 
 
-def iter_files(paths):
-    files = []
-    for raw in paths:
-        p = Path(raw)
-        if not p.exists():
-            raise FileNotFoundError(str(p))
-        if p.is_file():
-            files.append(p)
-        else:
-            for child in sorted(p.rglob("*")):
-                if child.is_file() and child.suffix.lower() in TEXT_SUFFIXES:
-                    files.append(child)
-    return files
+def scan_text(text):
+    """Return deduplicated pins [{component, version}] in first-seen order."""
+    if not isinstance(text, str) or not text:
+        return []
+    found = []  # (position, component, version)
+    for m in ENV_RE.finditer(text):
+        comp = env_suffix_to_component(m.group(1))
+        if comp:
+            found.append((m.start(), comp, normalize_version(m.group(2))))
+    for m in IMAGE_RE.finditer(text):
+        comp = "llm-d-" + m.group(1)
+        found.append((m.start(), comp, normalize_version(m.group(2))))
+    found.sort(key=lambda item: item[0])
+    seen = set()
+    pins = []
+    for _pos, comp, ver in found:
+        key = (comp, ver)
+        if key in seen:
+            continue
+        seen.add(key)
+        pins.append({"component": comp, "version": ver})
+    return pins
 
 
 def scan_file(path):
-    try:
-        text = Path(path).read_text(encoding="utf-8", errors="ignore")
-    except OSError:
-        return []
-    found = []
-    seen = set()
-    for lineno, line in enumerate(text.splitlines(), 1):
-        candidates = []
-        for m in ENV_RE.finditer(line):
-            candidates.append((component_from_env(m.group(1)), normalize_version(m.group(2)), m.group(0)))
-        for m in TAG_RE.finditer(line):
-            candidates.append((m.group(1).lower(), normalize_version(m.group(2)), m.group(0).strip()))
-        for component, version, raw in candidates:
-            key = (component, version)
-            if key in seen:
-                continue
-            seen.add(key)
-            found.append({
-                "component": component,
-                "version": version,
-                "file": str(path),
-                "line": lineno,
-                "source": raw.strip(),
-            })
-    return found
+    return scan_text(Path(path).read_text(encoding="utf-8"))
 
 
-def scan_paths(paths, expected=DEFAULT_EXPECTED):
-    expected = normalize_version(expected)
-    if not re.match(r"^\d+\.\d+\.\d+", expected):
-        raise ValueError("expected must be a version like 1.0.0: %r" % (expected,))
-    pins = []
-    for f in iter_files(paths):
-        pins.extend(scan_file(f))
-    pins.sort(key=lambda p: (p["file"], p["component"], p["version"]))
-    mismatches = [p for p in pins if p["version"] != expected]
-    return {
-        "expected": expected,
-        "pins": pins,
-        "mismatches": mismatches,
-        "pin_count": len(pins),
-        "mismatch_count": len(mismatches),
-    }
+def build_report(file_texts, expected=DEFAULT_EXPECTED):
+    """file_texts: {name: text}. Report pins + mismatches vs expected."""
+    exp = normalize_version(expected)
+    files = {}
+    mismatches = []
+    for name in sorted(file_texts):
+        pins = scan_text(file_texts[name])
+        files[name] = pins
+        for pin in pins:
+            if pin["version"] != exp:
+                mismatches.append({"file": name, "component": pin["component"], "version": pin["version"], "expected": exp})
+    return {"expected": exp, "files": files, "mismatches": mismatches, "mismatch_count": len(mismatches)}
 
 
-def format_text(report):
-    lines = ["expected: v%s" % report["expected"],
-             "pins: %d" % report["pin_count"],
-             "mismatches: %d" % report["mismatch_count"]]
-    for p in report["pins"]:
-        flag = "MISMATCH" if p["version"] != report["expected"] else "ok"
-        lines.append("%s %s=%s %s:%d %s" % (flag, p["component"], p["version"], p["file"], p["line"], p["source"]))
-    return "\n".join(lines) + "\n"
-
-
-def build_parser():
-    parser = argparse.ArgumentParser(description="Scan llm-d pins vs expected version.")
-    parser.add_argument("paths", nargs="*", help="files or directories to scan")
-    parser.add_argument("--expected", default=DEFAULT_EXPECTED)
-    parser.add_argument("--format", choices=["text", "json"], default="text")
-    return parser
+def format_report(report):
+    lines = []
+    for item in report.get("mismatches", []):
+        lines.append("%s %s != %s in %s" % (item["component"], item["version"], item["expected"], item["file"]))
+    return "\n".join(lines) if lines else "all pins at expected version"
 
 
 def main(argv=None):
-    args = build_parser().parse_args(argv)
-    if not args.paths:
-        print("usage: python3 scan_llmd_pins.py [--expected 1.0.0] [--format text|json] PATH...")
+    args = list(sys.argv[1:] if argv is None else argv)
+    expected = DEFAULT_EXPECTED
+    paths = []
+    for arg in args:
+        if arg.startswith("--expected="):
+            expected = arg.split("=", 1)[1]
+        else:
+            paths.append(arg)
+    if not paths:
+        print("usage: python3 scan_llmd_pins.py [--expected=v1.0.0] FILE ...")
         return 2
-    try:
-        report = scan_paths(args.paths, expected=args.expected)
-    except FileNotFoundError as exc:
-        print("error: path does not exist: %s" % exc)
-        return 2
-    except ValueError as exc:
-        print("error: %s" % exc)
-        return 2
-    if args.format == "json":
-        print(json.dumps(report, indent=2, sort_keys=True))
-    else:
-        print(format_text(report), end="")
+    texts = {}
+    for p in paths:
+        try:
+            texts[p] = Path(p).read_text(encoding="utf-8")
+        except OSError as exc:
+            print("error: %s" % exc)
+            return 1
+    report = build_report(texts, expected=expected)
+    print(format_report(report))
+    print("mismatches: %d" % report["mismatch_count"])
+    print(json.dumps(report, indent=2, sort_keys=True))
     return 0
 
 
