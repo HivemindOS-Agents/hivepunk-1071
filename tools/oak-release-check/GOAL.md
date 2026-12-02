@@ -20,17 +20,26 @@ Done criteria:
       value is MISMATCH; missing/unreadable evidence is UNKNOWN.
 - [x] Exact unofficial disclosure printed in every report.
 - [x] self_test.py: offline, no args, no network, temp files
-      only, with MATCH/MISMATCH/UNKNOWN fixtures.
+      only, with MATCH/MISMATCH/UNKNOWN fixtures. Runner record
+      supplied at step start: 32/32 passed (run 46966140764);
+      not re-run locally in later documentation steps.
 - [x] examples/fixtures.json: three synthetic saved reads
       (matching-commit, mismatched-commit, missing-field),
       with expected MATCH/MISMATCH/UNKNOWN outputs in README.
+- [x] examples/saved_read.txt: key=value text-format saved
+      read naming pinned repo/commit/package, with expected
+      MATCH output in README. Added in this step; owner run
+      still pending (UNRUN here, no pass claimed).
+- [x] ARTIFACTS.md: file list, runner record, and unchecked
+      items for this tool.
 - [ ] Owner local run of `python3 self_test.py` pasted with
-      exact stdout/exit in README.md (UNRUN in build, run-record
-      and examples steps; runner result, if any, is in
-      SELFTEST_OUTPUT.md written by HivemindOS).
-- [ ] Owner run of the checker on each example fixture,
-      pasted with exact stdout/exit (UNRUN in examples step;
-      README outputs are expected, not logged local stdout).
+      exact stdout/exit in README.md (UNRUN in documentation
+      steps; runner result, if any, is in SELFTEST_OUTPUT.md
+      written by HivemindOS).
+- [ ] Owner run of `python3 oak_release_check.py\)
+      examples/saved_read.txt` pasted with exact stdout/exit
+      (UNRUN in this step; README output is expected, not
+      logged local stdout).
 - [ ] Check against a real saved read of @oakagentkit/addon
       metadata (UNTESTED: no real saved read supplied).
 - [ ] Live GitHub/npm verification (UNTESTED by design: this
@@ -45,4 +54,7 @@ Tasks:
    README.md/ARTIFACTS.md, no code changed - done.
 6. Examples step: three synthetic fixtures + README example
    outputs, live UNTESTED, local UNRUN - done.
-7. Real saved-read check - awaiting owner.
+7. Text-format example step: examples/saved_read.txt +
+   README expected MATCH output + ARTIFACTS.md, code
+   unchanged, local UNRUN - done.
+8. Real saved-read check - awaiting owner.
