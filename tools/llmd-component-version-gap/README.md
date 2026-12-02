@@ -1,19 +1,20 @@
 # llmd-component-version-gap
 
-Stdlib-only local scanner: finds every llm-d component pin
-(image tag, `LLMD_*_VERSION`, `llm-d-*:vX.Y.Z`, incl. registry
-prefix) in given text files, deduplicates per file, and lists
-those not at the unified v1.0.0. Context:
-https://github.com/kserve/kserve/issues/6699
+Local scanner: finds every llm-d component pin (image tag,
+`LLMD_*_VERSION`, `llm-d-*:vX.Y.Z`, including registry-prefixed
+image tags) in given text files, deduplicates per file, and
+lists those not at the unified `v1.0.0`. Stdlib only, no network.
 
 ## Use
 
 ~~~text
-python3 scan_llmd_pins.py [--expected=v1.0.0] FILE ...
+python3 scan_llmd_pins.py [--expected v1.0.0] [--json] FILE...
 python3 self_test.py; echo exit=$?
 ~~~
 
-Exit codes: 0 ok, 1 read error, 2 no file.
+Exit codes: 0 = all pins aligned, 1 = mismatches found or
+read error, 2 = no files given. Non-version tags (`:latest`)
+are ignored.
 
 ## Runner output (supplied record, exact as given)
 
@@ -24,8 +25,8 @@ python3 self_test.py; echo exit=$?
 ~~~
 
 Supplied runner record, from tools data for this folder:
-state=passed, ranAt=2026-12-02 11:46 UTC,
-run=https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46874461473
+state=passed, ranAt=2026-12-02 12:18 UTC,
+run=https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46879714972
 
 ~~~text
 ok: two mismatches vs v1.0.0
@@ -37,30 +38,34 @@ mismatches: 2
 Results: 15/15 checks passed
 ~~~
 
-Exit code: the numeric exit code was not separately supplied in
-the tools data (only state=passed), so no numeric exit is
-invented here. This is the exact stdout tail supplied in this
-step; earlier records in this file (06:35 UTC, 15/15) are
-superseded by this newer supplied record.
+Prior supplied records (same folder, earlier runs):
+2026-12-02 11:46 UTC, run 46874461473, also 15/15.
+
+Exit code: the numeric exit code was not separately supplied
+in the tools data (only state=passed), so no numeric exit is
+invented here.
 
 Local execution in this step: `python3 self_test.py; echo exit=$?`
 is **UNRUN** (no execution available in this step), so no local
-stdout/exit is claimed for this commit's files, and this commit's
-code is UNRUN. Only the supplied runner record above is evidence.
+stdout/exit is claimed for this commit's files.
 
 ## Failing inputs from the supplied run
 
 None. The supplied stdout above contains no `FAIL:` lines, so
-there are no failing inputs to list verbatim from that run and
-no implementation change was made to fix them. The earlier
-'four pins found' failure was fixed in the scanner in a prior
-commit (per GOAL.md); `self_test.py`/fixtures were not edited
-to force a pass, and scan_llmd_pins.py is unchanged in this step.
+there are no failing inputs to list verbatim from that run.
+No implementation fix was needed; this step carries/rebuilds
+the scanner to the GOAL spec and changes no test to pass.
+`self_test.py`/fixtures are the tool's own test, not edited
+to hide a failure.
 
 ## Untested / not confirmed
 
 - Local `python3 self_test.py` in this step: UNRUN.
-- The supplied 15/15 record is for the prior committed code;
-  it is not claimed here as a pass for this commit's files.
-- Live/real-world llm-d manifests: UNTESTED (offline only).
+- Live llm-d upstream pin state: UNTESTED (context only:
+  https://github.com/kserve/kserve/issues/6699).
 - Nothing uploaded or posted; no dataset URL exists.
+
+## Left for the owner
+
+Run `python3 self_test.py; echo exit=$?` unedited in this
+folder and paste exact stdout/exit if a local record is wanted.
