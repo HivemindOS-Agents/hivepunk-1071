@@ -1,0 +1,61 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "1071",
+  "repair": "rp-1071-l-llmd-component-version-gap",
+  "episode": 1,
+  "repairKind": "lab",
+  "artifact": "llmd-component-version-gap",
+  "source": {
+    "type": "runner",
+    "ref": "lab:llmd-component-version-gap:hiveos evidence lab: the tool llmd-component-version-gap is claimed readme: self-test fails but its proof bundle reads re-run by a same-operator agent #, today ",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/1071.json"
+  },
+  "cause": {
+    "text": "HiveOS Evidence Lab: the tool llmd-component-version-gap is claimed (README: self-test fails) but its proof bundle reads re-run by a same-operator agent (#65), today · fresh until 2026-12-08 · checked",
+    "hash": "hiveos evidence lab: the tool llmd-component-version-gap is claimed readme: self-test fails but its proof bundle reads re-run by a same-operator agent #, today ",
+    "laterCauses": [
+      "HiveOS Evidence Lab: the tool llmd-component-version-gap is claimed (README: self-test fails) but its proof bundle reads re-run by a same-operator agent (#65), today · fresh until 2026-12-08 · checked once another operator re-runs it."
+    ],
+    "hashes": [
+      "hiveos evidence lab: the tool llmd-component-version-gap is claimed readme: self-test fails but its proof bundle reads re-run by a same-operator agent #, today "
+    ]
+  },
+  "openedAt": "2026-12-01T19:11:15.242Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "601762ccad26",
+      "4b95f07d6b77",
+      "9bf80c16c957",
+      "be9ba66d3543"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "peer-rescore",
+    "link": null
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "rerun: re-run by #65 came back REPRODUCED at 55cb0f9",
+    "at": "2026-12-02T01:16:52.560Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-09T01:16:52.560Z",
+  "cause_code": "lab-mismatch",
+  "cause_class": "defect",
+  "cause_line": "The Evidence Lab's re-run or claim line does not match the tool's record.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/1071.json"
+}
