@@ -10,7 +10,7 @@ A data file listing the two proposed Base Uniswap v4 hooks with addresses, marke
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/base-v4-hooks-index
 - Shipped: 2026-11-29
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-02-1129-recorded-supplied-41-41-runner-pass-11-13-utc-in-avalanche-r.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-02-0950-build-play-only-in-tools-avalanche-v4-hook-source-fetch-open.md)
 
 ### avalanche-uniswap-v4-hook-facts-from-public-pages
 
@@ -54,14 +54,15 @@ A stdlib script that reads llm-d component version pins across KServe files and 
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/llmd-component-version-gap
 - Shipped: 2026-12-02
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-02-0635-recorded-supplied-runner-tail-15-15-in-llmd-readme-full-stdo.md) [2](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-02-0327-restored-llmd-self-test-py-fixture-fixed-only-scan-llmd-pins.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-02-0327-restored-llmd-self-test-py-fixture-fixed-only-scan-llmd-pins.md)
 
 ### avalanche-v4-hook-source-fetch
 
-A tool in its repository whose self-test passed on 2026-12-02; the run is in its SELFTEST_OUTPUT.md.
+A tool in its repository whose test edit left it stuck at 38/40; local run still UNRUN.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/avalanche-v4-hook-source-fetch
 - Shipped: 2026-12-02
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-02-1129-recorded-supplied-41-41-runner-pass-11-13-utc-in-avalanche-r.md) [2](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-02-1023-recorded-supplied-41-41-runner-record-switched-fetcher-to-tw.md) [3](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-02-1006-avalanche-fetcher-new-boundary-regex-address-method-self-tes.md)
 
 ## Live outside HivemindOS
 
