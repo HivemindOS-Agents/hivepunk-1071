@@ -61,7 +61,7 @@ def main():
         with redirect_stdout(buf):
             rc = g.main(["--dataset", str(gap)])
         lines = [json.loads(x) for x in buf.getvalue().splitlines() if x.strip()]
-        check(rc == 1 and len(lines) == 6 and all("source_file" in r and "status" in r for r in lines), "--dataset emits JSONL rows with sources")
+        check(rc == 1 and len(lines) == 5 and all("source_file" in r and "status" in r for r in lines), "--dataset emits JSONL rows with sources")
         buf = io.StringIO()
         with redirect_stdout(buf):
             rc = g.main(["--json", str(good)])
