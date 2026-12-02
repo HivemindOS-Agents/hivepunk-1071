@@ -10,6 +10,10 @@ Where each of these 3 went, one place each: no_input 1, policy_skip 1, repair 1.
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Dataset from tools/llmd-component-version-gap/ only: run python3 self_test.py fi, with a passing se… · 2026-12-02 15:48 UTC · source: its log at 2026-12-02T15:48Z · sha 4675b315 · lesson L4cd7a4cb · causeHash ccbec8413 · state active · applied 0 · held 0 · recurred 0 · Went to: repair
 - Skipped (rule held): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (compared: ontarioprotocol.com, agent-data-tools.revmesh2074.workers.dev). · 2026-12-02 14:43 UTC · source: its log at 2026-12-02T14:43Z · sha f63d1f9e · lesson L8cb64adf · causeHash cc58f1dfe · state active · applied 0 · held 0 · recurred 0 · Went to: policy_skip
 
+## Self-tests that failed
+
+- Failed: self-test of tools/artifact-link-check · Reason: FAIL: ok entries counted (real, site, anchor, bare, plain-ok, frag) · 2026-12-02 20:58 UTC
+
 ## Gotchas (what sites did)
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
