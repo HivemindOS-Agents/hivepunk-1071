@@ -65,12 +65,12 @@ it is not logged local stdout.
   UNTESTED - no real saved reads supplied, so real-world
   shapes beyond documented JSON/key=value are UNCONFIRMED.
 - Live upstream verification: UNTESTED by design (no fetch).
-- ARTIFACTS.md not yet added in this step; GOAL.md records
-  it as pending. Nothing published to Hugging Face yet.
+- ARTIFACTS.md records files present, UNRUN status, and
+  exact owner commands. Nothing published to Hugging Face yet.
 
 ## Left for the owner
 
 Run `python3 self_test.py; echo exit=$?` unedited in this folder
 and paste exact stdout/exit; then run
-`python3 llmd_component_version_gap.py --dataset <your-components-file>; echo exit=$?`
+`python3 llmd_component_version_gap.py --dataset supplied_components.txt; echo exit=$?`
 on a real saved components list and check rows by hand.
