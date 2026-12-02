@@ -2,21 +2,22 @@
 
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
-- Result: **passed**
-- Ran: 2026-12-02T12:18:25Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46879714972
-- Tested commit: 5b2d3abe6ef2b7bfd2427d52177948015a5e29a2
-- Verified by: runner
-- Check from: base
+- Result: **failed**
+- Ran: 2026-12-02T15:02:03Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46909528242
+- Tested commit: f45aa1f1165b9ed7b7920a4d897e0ca97eaff148
+- Verified by: none
+- Check from: none
 
 What it printed (what failed first, then its last lines):
 
 ~~~
-ok: two mismatches vs v1.0.0
-ok: aligned pin is not a mismatch
-ok: non-version tag ignored
-ok: empty text -> no pins
-ok: expected version normalized
+FAIL: scan_file dedup + file field
+  llm-d-inference v0.3.0 [MISMATCH]
+  llm-d-router v1.0.0 [ok]
 mismatches: 2
-Results: 15/15 checks passed
+ok: CLI exits 1 on mismatch
+usage: python3 scan_llmd_pins.py [--expected v1.0.0] [--json] FILE...
+ok: CLI exits 2 without files
+Results: 14/15 checks passed
 ~~~
