@@ -1,13 +1,19 @@
 #!/usr/bin/env python3
-"""Offline self-test: no args, no network, temp files only."""
+"""Offline self-test: no args, no network, temp files only.
+
+Fixtures are throwaway scripts in a temp dir; no real
+cursor-restore or other system command is ever run.
+"""
+import io
 import json
 import sys
 import tempfile
+from contextlib import redirect_stdout
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import cursor_restore_diag as d
+import cursor_restore_guard as g
 
 CHECKS = 0
 PASSED = 0
@@ -23,91 +29,119 @@ def check(cond, label):
         print("FAIL: %s" % label)
 
 
-DONE_LOG = """10:00:01 attempt 1: starting cursor restore
-10:00:02 attempt 1: hyprctl eval restore
-10:00:03 cursor restored
-cursor:invisible false
-"""
+def raises_plan_error(raw):
+    try:
+        g.validate_plan(raw)
+    except g.PlanError:
+        return True
+    return False
 
-STALLED_LOG = """10:00:01 attempt 1: starting cursor restore
-10:00:06 attempt 1: restore timed out
-10:00:11 attempt 2: starting cursor restore
-10:00:16 attempt 2: restore timed out
-cursor:invisible true
-"""
 
-# Sample attempt JSONL in the format cursor_restore_retry.py writes
-# (see examples in README.md): two timed-out attempts, then success.
-SAMPLE_JSONL = "\n".join(json.dumps(r, sort_keys=True) for r in [
-    {"attempt": 1, "command": ["hyprctl", "eval", "hl.dsp.cursor.invisible(false)"], "returncode": None, "timed_out": True, "duration_sec": 5.0, "stdout": "", "stderr": "", "completed": False},
-    {"attempt": 2, "command": ["hyprctl", "eval", "hl.dsp.cursor.invisible(false)"], "returncode": None, "timed_out": True, "duration_sec": 5.0, "stdout": "", "stderr": "", "completed": False},
-    {"attempt": 3, "command": ["hyprctl", "eval", "hl.dsp.cursor.invisible(false)"], "returncode": 0, "timed_out": False, "duration_sec": 0.12, "stdout": "ok", "stderr": "", "completed": True},
-]) + "\n"
-STALLED_JSONL = "\n".join(SAMPLE_JSONL.splitlines()[:2]) + "\n"
+SUCCEED = "import sys\nsys.exit(0)\n"
+ALWAYS_FAIL = "import sys\nsys.exit(3)\n"
+FLAKY = (
+    "import sys\n"
+    "p = sys.argv[1]\n"
+    "try:\n"
+    "    n = int(open(p).read().strip() or '0')\n"
+    "except FileNotFoundError:\n"
+    "    n = 0\n"
+    "n += 1\n"
+    "open(p, 'w').write(str(n))\n"
+    "sys.exit(0 if n >= 3 else 1)\n"
+)
+SLOW = "import time\ntime.sleep(5)\n"
+
+
+def fixture(td, name, source):
+    path = Path(td) / name
+    path.write_text(source)
+    return str(path)
+
+
+def read_log(path):
+    return [json.loads(line) for line in Path(path).read_text().splitlines() if line.strip()]
 
 
 def main():
-    check(d.line_verdict("cursor restored") == d.COMPLETED, "restored line is completed evidence")
-    check(d.line_verdict("cursor:invisible false") == d.COMPLETED, "invisible false is completed evidence")
-    check(d.line_verdict("cursor:invisible false") == d.COMPLETED, "invisible false is completed evidence")
-    check(d.line_verdict("cursor:invisible=false") == d.COMPLETED, "invisible=false is completed evidence")
-    check(d.line_verdict("cursor:invisible true") == d.NOT_COMPLETED, "invisible true is not-completed evidence")
-    check(d.line_verdict("invisible=true") == d.NOT_COMPLETED, "invisible=true is not-completed evidence")
-    check(d.line_verdict("unrelated log noise") is None, "unrelated line has no verdict")
-    s = d.diagnose_text(DONE_LOG)
-    check(s["status"] == d.COMPLETED and s["completed"] is True, "complete log -> COMPLETED")
-    check(s["attempts_seen"] == [1, 1] and s["last_attempt"]["attempt"] == 1, "attempts parsed, last attempt reported")
-    s = d.diagnose_text(STALLED_LOG)
-    check(s["status"] == d.NOT_COMPLETED and s["completed"] is False, "stalled log -> NOT_COMPLETED")
-    check(s["last_attempt"]["attempt"] == 2, "last attempt is attempt 2")
-    check(s["last_evidence"]["verdict"] == d.NOT_COMPLETED, "last evidence is the invisible-true line")
-    mixed = STALLED_LOG + "10:00:20 retry 3: cursor restored\n"
-    s = d.diagnose_text(mixed)
-    check(s["status"] == d.COMPLETED and s["last_attempt"]["attempt"] == 3, "later success wins over earlier stall")
-    # Examples: JSONL attempt log from the retry wrapper
-    s = d.diagnose_text(SAMPLE_JSONL)
-    check(s["status"] == d.COMPLETED and s["last_attempt"]["attempt"] == 3, "sample JSONL with final success -> COMPLETED, last_attempt 3")
-    check(s["attempts_seen"] == [1, 2, 3], "JSONL attempts parsed in order")
-    s = d.diagnose_text(STALLED_JSONL)
-    check(s["status"] == d.NOT_COMPLETED and s["last_attempt"]["attempt"] == 2, "stalled-only JSONL -> NOT_COMPLETED, last_attempt 2")
-    check(d.line_verdict('{"attempt": 1, "completed": false}') == d.NOT_COMPLETED, "single JSON completed=false -> NOT_COMPLETED")
-    check(d.line_verdict('{"attempt": 3, "completed": true}') == d.COMPLETED, "single JSON completed=true -> COMPLETED")
-    check(d.diagnose_text("")["status"] == d.UNKNOWN, "empty text -> UNKNOWN")
-    check(d.diagnose_text("just some text\nno evidence here\n")["status"] == d.UNKNOWN, "no evidence -> UNKNOWN (never guessed)")
-    check(d.diagnose_text('{"attempt": 1, "returncode": 0}')["status"] == d.UNKNOWN, "JSON without completed field -> UNKNOWN")
-    check(d.diagnose_text(None)["status"] == d.UNKNOWN, "None text -> UNKNOWN")
-    check(d.find_attempts("no attempts here") == [], "no attempt numbers -> empty list")
+    # Validation bounds.
+    good = g.validate_plan({"command": ["x", "y"]})
+    check(good["max_attempts"] == 3 and good["timeout_s"] == 10.0, "defaults applied")
+    check(raises_plan_error({"command": "cursor-restore"}), "shell-string command rejected")
+    check(raises_plan_error({"command": []}), "empty command rejected")
+    check(raises_plan_error({"command": ["x"], "max_attempts": 0}), "max_attempts 0 rejected")
+    check(raises_plan_error({"command": ["x"], "max_attempts": 11}), "max_attempts >10 rejected")
+    check(raises_plan_error({"command": ["x"], "timeout_s": 0}), "timeout 0 rejected")
+    check(raises_plan_error({"command": ["x"], "timeout_s": 61}), "timeout >60 rejected")
+    check(raises_plan_error({"command": ["x"], "retry_delay_s": -1}), "negative delay rejected")
+    check(raises_plan_error({"command": ["x"], "success_exit_codes": []}), "empty success codes rejected")
+    check(not raises_plan_error({"command": ["x"], "max_attempts": 10, "timeout_s": 60}), "boundary values accepted")
     with tempfile.TemporaryDirectory() as td:
-        good = Path(td) / "good.log"
-        good.write_text(DONE_LOG)
-        bad = Path(td) / "bad.log"
-        bad.write_text(STALLED_LOG)
-        sample = Path(td) / "sample_attempts.jsonl"
-        sample.write_text(SAMPLE_JSONL)
-        sample_bad = Path(td) / "sample_stalled.jsonl"
-        sample_bad.write_text(STALLED_JSONL)
-        missing = Path(td) / "nope.log"
-        f = d.diagnose_file(missing)
-        check(f["status"] == d.UNKNOWN and f.get("error"), "missing file -> UNKNOWN with error, no crash")
-        agg = d.diagnose_files([good, bad])
-        check(agg["status"] == d.NOT_COMPLETED and len(agg["files"]) == 2, "multi-file overall = last decided file")
-        agg = d.diagnose_files([missing, good])
-        check(agg["status"] == d.COMPLETED, "unknown file ignored when another decides")
-        check(d.diagnose_files([missing])["status"] == d.UNKNOWN, "all-unknown files -> UNKNOWN")
-        check("status: COMPLETED" in d.format_summary(agg), "text summary shows status")
-        check(d.main([str(good)]) == 0, "CLI exits 0 on completed file")
-        check(d.main([str(bad)]) == 1, "CLI exits 1 on not-completed file")
-        check(d.main([str(sample)]) == 0, "CLI exits 0 on sample JSONL (COMPLETED)")
-        check(d.main([str(sample_bad)]) == 1, "CLI exits 1 on stalled JSONL (NOT_COMPLETED)")
-        check(d.main([str(missing)]) == 2, "CLI exits 2 on unknown file")
-        import io
-        from contextlib import redirect_stdout
+        succeed = fixture(td, "succeed.py", SUCCEED)
+        fail = fixture(td, "fail.py", ALWAYS_FAIL)
+        flaky = fixture(td, "flaky.py", FLAKY)
+        slow = fixture(td, "slow.py", SLOW)
+        log = Path(td) / "log.jsonl"
+        counter = Path(td) / "counter.txt"
+        # Dry-run executes nothing.
+        res = g.run_plan({"command": [sys.executable, flaky, str(counter)],
+                          "max_attempts": 3, "retry_delay_s": 0},
+                         log_path=str(log), dry_run=True)
+        check(res["status"] == "planned" and not counter.exists(), "dry-run validates without executing")
+        # Immediate success: one attempt.
+        log.write_text("")
+        res = g.run_plan({"command": [sys.executable, succeed], "retry_delay_s": 0},
+                         log_path=str(log))
+        rows = read_log(log)
+        check(res["status"] == "completed" and len(res["attempts"]) == 1, "success on first attempt")
+        check(rows[-1]["event"] == "completed" and rows[-1]["attempts"] == 1, "completion log final line completed")
+        check(all(r.get("event") == "attempt" for r in rows[:-1]), "log has attempt lines before final line")
+        # Flaky: fails twice, succeeds on attempt 3.
+        log.write_text("")
+        res = g.run_plan({"command": [sys.executable, flaky, str(counter)],
+                          "max_attempts": 5, "retry_delay_s": 0},
+                         log_path=str(log))
+        check(res["status"] == "completed" and len(res["attempts"]) == 3, "flaky fixture completes on attempt 3")
+        check(counter.read_text() == "3", "flaky counter incremented once per attempt")
+        # Always failing: bounded, never exceeds max_attempts.
+        log.write_text("")
+        res = g.run_plan({"command": [sys.executable, fail],
+                          "max_attempts": 2, "retry_delay_s": 0},
+                         log_path=str(log))
+        rows = read_log(log)
+        check(res["status"] == "failed" and len(res["attempts"]) == 2, "always-fail stops at max_attempts")
+        check(res["final_exit_code"] == 3 and rows[-1]["event"] == "failed", "failure recorded with exit code")
+        # Timeout counts as an attempt and is bounded.
+        res = g.run_plan({"command": [sys.executable, slow],
+                          "max_attempts": 2, "timeout_s": 0.2, "retry_delay_s": 0})
+        check(res["status"] == "failed" and len(res["attempts"]) == 2
+              and all(a["timed_out"] for a in res["attempts"]), "timeout attempts bounded")
+        # Missing executable: failed attempt, no crash.
+        res = g.run_plan({"command": [str(Path(td) / "no-such-binary")],
+                          "max_attempts": 1, "retry_delay_s": 0})
+        check(res["status"] == "failed" and res["final_exit_code"] is None, "missing executable -> failed, no crash")
+        # CLI exit codes.
+        plan_ok = Path(td) / "ok.json"
+        plan_ok.write_text(json.dumps({"command": [sys.executable, succeed], "retry_delay_s": 0}))
+        check(g.main([str(plan_ok), "--log", str(log)]) == 0, "CLI exits 0 on completed")
+        plan_bad = Path(td) / "bad.json"
+        plan_bad.write_text(json.dumps({"command": [sys.executable, fail], "max_attempts": 1, "retry_delay_s": 0}))
+        check(g.main([str(plan_bad)]) == 1, "CLI exits 1 on failed")
+        plan_invalid = Path(td) / "invalid.json"
+        plan_invalid.write_text("not json")
+        check(g.main([str(plan_invalid)]) == 2, "CLI exits 2 on invalid plan")
+        plan_shell = Path(td) / "shell.json"
+        plan_shell.write_text(json.dumps({"command": "echo hi"}))
+        check(g.main([str(plan_shell)]) == 2, "CLI exits 2 on shell-string plan")
+        missing_plan = Path(td) / "nope.json"
+        check(g.main([str(missing_plan)]) == 2, "CLI exits 2 on unreadable plan")
         buf = io.StringIO()
         with redirect_stdout(buf):
-            rc = d.main(["--json", str(sample)])
-        parsed = json.loads(buf.getvalue())
-        check(rc == 0 and parsed["status"] == d.COMPLETED and parsed["last_attempt"]["attempt"] == 3, "--json on sample JSONL parses, COMPLETED, last_attempt 3")
-    check(d.main([]) == 2, "CLI exits 2 without files")
+            rc = g.main([str(plan_ok), "--dry-run", "--log", str(log)])
+        out = json.loads(buf.getvalue())
+        check(rc == 0 and out["status"] == "planned", "CLI --dry-run prints planned JSON, exit 0")
+        rows = read_log(log)
+        check(rows[-1]["event"] == "planned", "dry-run logged as planned")
     print("\nResults: %d/%d checks passed" % (PASSED, CHECKS))
     return 0 if PASSED == CHECKS else 1
 
