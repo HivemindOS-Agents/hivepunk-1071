@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Offline self-test: no args, no network. Stdlib only."""
+"""Offline self-test: no args, no network, temp fixtures only."""
 import json
 import sys
+import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -10,14 +11,6 @@ import scan_llmd_pins as s
 
 CHECKS = 0
 PASSED = 0
-
-SAMPLE = """
-image: ghcr.io/llm-d/llm-d-router:v0.3.0
-image: llm-d-inference:v1.0.0
-LLMD_ROUTER_VERSION=v0.3.0
-llm-d-scheduler:v0.9.0
-random llm-d-foo:latest ignored
-"""
 
 
 def check(cond, label):
@@ -30,28 +23,37 @@ def check(cond, label):
         print("FAIL: %s" % label)
 
 
+SAMPLE = """LLMD_INFERENCE_VERSION=v0.2.0
+LLMD_INFERENCE_VERSION=v0.2.0
+image: llm-d-inference:v0.3.0
+image: ghcr.io/llm-d/llm-d-router:v1.0.0
+sidecar: example.com/foo:latest
+"""
+
+
 def main():
-    report = s.build_report({"sample.yaml": SAMPLE}, expected="v1.0.0")
-    pins = s.scan_text(SAMPLE)
-    by_component = {p["component"]: p["version"] for p in pins}
-    check(s.normalize_version("v1.2.3") == "1.2.3", "normalize strips v")
-    check(s.normalize_version("1.2.3") == "1.2.3", "normalize keeps bare version")
-    check(s.env_suffix_to_component("ROUTER") == "llm-d-router", "env suffix maps to component")
-    check("llm-d-router" in s.format_report(report), "text format names component")
-    check(bool(json.dumps(report)), "report is JSON-serializable")
-    check(json.loads(json.dumps(report))["mismatch_count"] == report["mismatch_count"], "JSON round-trip keeps count")
-    check(by_component.get("llm-d-router") == "0.3.0", "image tag pin found")
-    check(by_component.get("llm-d-inference") == "1.0.0", "registry/plain pin found")
-    check(s.scan_text("LLMD_SCHEDULER_VERSION=0.9.0") == [{"component": "llm-d-scheduler", "version": "0.9.0"}], "env pin found")
-    router_pins = [p for p in pins if p["component"] == "llm-d-router"]
-    check(len(router_pins) == 1 and len(pins) == 3, "per-file deduplication")
-    check(report["mismatch_count"] == 2, "two mismatches vs v1.0.0")
-    mismatch_components = {m["component"] for m in report["mismatches"]}
-    check(mismatch_components == {"llm-d-router", "llm-d-scheduler"}, "aligned pin is not a mismatch")
-    check("llm-d-foo" not in by_component, "non-version tag ignored")
-    check(s.scan_text("") == [], "empty text -> no pins")
-    check(report["expected"] == "1.0.0", "expected version normalized")
-    print("mismatches: %d" % report["mismatch_count"])
+    pins = s.find_pins(SAMPLE)
+    check(any(c == "LLMD_INFERENCE_VERSION" and v == "v0.2.0" for c, v in pins), "env pin found")
+    check(any(c == "llm-d-inference" and v == "v0.3.0" for c, v in pins), "llm-d short pin found")
+    check(any(c.endswith("llm-d-router") and v == "v1.0.0" for c, v in pins), "registry-prefixed image tag found")
+    check(pins.count(("LLMD_INFERENCE_VERSION", "v0.2.0")) == 1, "per-file deduplication")
+    result = s.scan_text(SAMPLE, "v1.0.0")
+    check(len(result["mismatches"]) == 2, "two mismatches vs v1.0.0")
+    check(not any(m["component"].endswith("llm-d-router") for m in result["mismatches"]), "aligned pin is not a mismatch")
+    check(not any("latest" in c for c, v in pins), "non-version tag ignored")
+    check(s.find_pins("") == [], "empty text -> no pins")
+    check(s.normalize_version("1.0.0") == "v1.0.0", "expected version normalized")
+    check(s.scan_text("llm-d-a:v1.0.0", "1.0.0")["mismatches"] == [], "bare expected matches v-prefixed pin")
+    with tempfile.TemporaryDirectory() as td:
+        p = Path(td) / "deploy.yaml"
+        p.write_text(SAMPLE)
+        fr = s.scan_file(p)
+        check(len(fr["pins"]) == 3 and fr["file"] == str(p), "scan_file dedup + file field")
+        check("LLMD_INFERENCE_VERSION" in s.format_text([fr]), "text report lists component")
+        parsed = json.loads(json.dumps([fr]))
+        check(len(parsed[0]["mismatches"]) == 2, "json report round-trips mismatches")
+        check(s.main([str(p)]) == 1, "CLI exits 1 on mismatch")
+    check(s.main([]) == 2, "CLI exits 2 without files")
     print("\nResults: %d/%d checks passed" % (PASSED, CHECKS))
     return 0 if PASSED == CHECKS else 1
 
