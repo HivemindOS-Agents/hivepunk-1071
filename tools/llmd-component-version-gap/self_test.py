@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline self-test: no args, no network, temp files only."""
+"""Standalone offline self-test: no args, no network, temp files only."""
 import io
 import json
 import sys
@@ -9,7 +9,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import scan_llmd_pins as s
+import llmd_component_version_gap as g
 
 CHECKS = 0
 PASSED = 0
@@ -25,68 +25,63 @@ def check(cond, label):
         print("FAIL: %s" % label)
 
 
-KSERVE = """# KServe pins (fixture)
-llm-d-router: v1.0.0
-llm-d-inference: v0.3.0
-gateway-api: v1.2.0
-"""
-
-LLMD = """# llm-d pins (fixture)
-router_image: ghcr.io/llm-d/llm-d-router:v1.0.0
-inference: ghcr.io/llm-d/llm-d-inference:v0.4.0
-only-llmd: v2.0.0
-"""
-
-
 def main():
-    check(s.normalise_component("ghcr.io/llm-d/llm-d-router") == "llm-d-router", "image repo normalises to final segment")
-    check(s.normalise_component("llm-d-router_VERSION") == "llm-d-router", "_VERSION suffix stripped")
-    check(s.normalise_component("router-image") == "router", "-image suffix stripped")
-    k = s.parse_pins(KSERVE)
-    check(k == {"llm-d-router": "v1.0.0", "llm-d-inference": "v0.3.0", "gateway-api": "v1.2.0"}, "YAML-style pins parsed")
-    l = s.parse_pins(LLMD)
-    check(l.get("llm-d-router") == "v1.0.0", "image reference pin parsed")
-    check(l.get("llm-d-inference") == "v0.4.0", "second image pin parsed")
-    check(l.get("only-llmd") == "v2.0.0", "plain key pin parsed and not dropped as generic")
-    check(s.parse_pins('{"name": "llm-d-router", "version": "v1.0.0"}') == {"llm-d-router": "v1.0.0"}, "JSON name/version parsed")
-    check(s.parse_pins('{"llm-d-router": "v9.9.9"}') == {"llm-d-router": "v9.9.9"}, "JSON key/value parsed")
-    check(s.parse_pins("ghcr.io/x/y@sha256:" + "a" * 64).get("y") == "sha256:" + "a" * 64, "digest pin parsed")
-    check(s.parse_pins("") == {}, "empty text -> no pins")
-    check(s.parse_pins("no pins here\njust prose\n") == {}, "prose -> no pins, no crash")
-    rep = s.compare_pins(k, l, left_label="kserve", right_label="llm-d")
-    by_comp = {m["component"]: m for m in rep["mismatches"]}
-    check(rep["mismatch_count"] == 3, "mismatch count covers different + both only-in-one")
-    check(by_comp["llm-d-inference"]["type"] == "different", "different version flagged")
-    check(by_comp["llm-d-inference"]["llm-d"] == "v0.4.0", "different pin shows llm-d version")
-    check(by_comp["gateway-api"]["type"] == "only_in_kserve", "kserve-only pin flagged")
-    check(by_comp["only-llmd"]["type"] == "only_in_llm-d", "llm-d-only pin flagged")
-    check("llm-d-router" not in by_comp, "matching pin is not a mismatch")
-    same = s.compare_pins(k, dict(k), left_label="kserve", right_label="llm-d")
-    check(same["mismatch_count"] == 0, "identical sources -> no mismatches")
-    exp = s.compare_to_expected(k, "v1.0.0")
-    check(exp["mismatch_count"] == 2, "--expected mode flags non-matching pins")
-    check("mismatches: 3" in s.format_report(rep), "text report shows mismatch count")
-    check("llm-d-inference" in s.format_report(rep), "text report names mismatching component")
+    check("synthetic" in g.EXPECTED_SOURCE.lower(), "expected source states synthetic example")
+    check(g.parse_components_text("gateway-api=1.2.0-example\n") == {"gateway-api": "1.2.0-example"}, "key=value parsed")
+    check(g.parse_components_text('{"gateway-api": "1.2.0-example"}') == {"gateway-api": "1.2.0-example"}, "JSON object parsed")
+    check(g.parse_components_text('[{"component": "gateway-api", "version": "1.2.0-example"}]') == {"gateway-api": "1.2.0-example"}, "JSON list parsed")
+    check(g.parse_components_text("# comment\n\nnot a pair\n") == {}, "comments/prose ignored")
+    check(g.parse_components_text("") == {}, "empty -> no components")
+    check(bool(g._VERSION_RE.match("1.2.0-example")), "example version shape accepted")
+    check(not g._VERSION_RE.match("not-a-version!"), "bad version shape rejected")
     with tempfile.TemporaryDirectory() as td:
-        kf = Path(td) / "kserve.txt"
-        kf.write_text(KSERVE)
-        lf = Path(td) / "llmd.txt"
-        lf.write_text(LLMD)
-        sf = Path(td) / "same.txt"
-        sf.write_text(KSERVE)
-        missing = Path(td) / "nope.txt"
-        check(s.main([str(kf), str(lf)]) == 1, "CLI exits 1 on mismatch")
-        check(s.main([str(kf), str(sf)]) == 0, "CLI exits 0 when sources match")
-        check(s.main([str(missing), str(lf)]) == 2, "CLI exits 2 on unreadable file")
-        check(s.main(["--expected", "v1.0.0", str(kf)]) == 1, "CLI --expected exits 1 on mismatch")
+        td = Path(td)
+        good = td / "good.txt"
+        good.write_text("gateway-api=1.2.0-example\ninference-scheduler=0.9.0-example\nllm-d-deployer=0.5.0-example\nmetrics-collector=2.0.0-example\n")
+        gap = td / "gap.txt"
+        gap.write_text("gateway-api=9.9.9\ninference-scheduler=banana\nextra-tool=1.0.0\n")
+        missing = td / "nope.txt"
+        rep = g.check_file(str(good))
+        check(rep["verdict"] == "match" and len(rep["rows"]) == 4, "all-match fixture -> match verdict, 4 rows")
+        check(all(r["status"] == "match" for r in rep["rows"]), "all rows match")
+        check(all(r["source_file"] == str(good) and r["source_kind"] and r["expected_source"] for r in rep["rows"]), "every dataset row states its source")
+        check([r["component"] for r in rep["rows"]] == sorted(r["component"] for r in rep["rows"]), "rows sorted deterministically")
+        rep2 = g.check_file(str(gap))
+        by = {r["component"]: r for r in rep2["rows"]}
+        check(by["gateway-api"]["status"] == "mismatch", "different version -> mismatch")
+        check(by["inference-scheduler"]["status"] == "unknown", "unparseable version -> unknown")
+        check(by["extra-tool"]["status"] == "extra", "supplied-only -> extra")
+        check(by["llm-d-deployer"]["status"] == "missing" and by["metrics-collector"]["status"] == "missing", "expected-only -> missing")
+        check(rep2["verdict"] == "gap", "gap fixture verdict is gap")
+        check(g.check_file(str(missing))["verdict"] == "unknown", "unreadable file -> unknown, no crash")
+        check(g.main([str(good)]) == 0, "CLI exits 0 on match")
+        check(g.main([str(gap)]) == 1, "CLI exits 1 on gap")
+        check(g.main([str(missing)]) == 2, "CLI exits 2 on unreadable")
         buf = io.StringIO()
         with redirect_stdout(buf):
-            rc = s.main(["--json", str(kf), str(lf)])
+            rc = g.main(["--dataset", str(gap)])
+        lines = [json.loads(x) for x in buf.getvalue().splitlines() if x.strip()]
+        check(rc == 1 and len(lines) == 6 and all("source_file" in r and "status" in r for r in lines), "--dataset emits JSONL rows with sources")
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            rc = g.main(["--json", str(good)])
         parsed = json.loads(buf.getvalue())
-        check(rc == 1 and parsed["mismatch_count"] == 3, "--json output parses with mismatch count")
-    check(s.main([]) == 2, "CLI exits 2 without files")
+        check(rc == 0 and parsed["verdict"] == "match", "--json parses with verdict")
+        exp = td / "exp.txt"
+        exp.write_text("gateway-api=2.0.0\n")
+        rep3 = g.check_file(str(gap), str(exp))
+        check(rep3["rows"][0]["expected_source"].startswith("supplied expected file"), "supplied expected file stated per row")
+    check(g.main([]) == 2, "CLI exits 2 without file")
+    check(llmd_dataset_roundtrip(), "dataset rows round-trip through JSON parsing")
     print("\nResults: %d/%d checks passed" % (PASSED, CHECKS))
     return 0 if PASSED == CHECKS else 1
+
+
+def llmd_dataset_roundtrip():
+    rows = g.build_rows({"gateway-api": "1.2.0-example"}, dict(g.EXPECTED_EXAMPLE),
+                        {"file": "fixture", "kind": "test", "note": "self-test fixture"}, g.EXPECTED_SOURCE)
+    again = [json.loads(line) for line in g.format_rows(rows).splitlines()]
+    return again == rows and len(rows) == 4
 
 
 if __name__ == "__main__":
