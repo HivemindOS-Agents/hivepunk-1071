@@ -24,22 +24,24 @@ python3 self_test.py; echo exit=$?
 ~~~
 
 Supplied runner record, from tools data for this folder:
-state=passed, ranAt=2026-12-02 06:35 UTC,
-run=https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46825816463
+state=passed, ranAt=2026-12-02 11:46 UTC,
+run=https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46874461473
 
 ~~~text
-ok: text format names component
-ok: report is JSON-serializable
-ok: JSON round-trip keeps count
-ok: normalize strips v
-ok: env suffix maps to component
+ok: two mismatches vs v1.0.0
+ok: aligned pin is not a mismatch
+ok: non-version tag ignored
+ok: empty text -> no pins
+ok: expected version normalized
 mismatches: 2
 Results: 15/15 checks passed
 ~~~
 
 Exit code: the numeric exit code was not separately supplied in
 the tools data (only state=passed), so no numeric exit is
-invented here. This is the exact stdout supplied in this step.
+invented here. This is the exact stdout tail supplied in this
+step; earlier records in this file (06:35 UTC, 15/15) are
+superseded by this newer supplied record.
 
 Local execution in this step: `python3 self_test.py; echo exit=$?`
 is **UNRUN** (no execution available in this step), so no local
@@ -53,7 +55,7 @@ there are no failing inputs to list verbatim from that run and
 no implementation change was made to fix them. The earlier
 'four pins found' failure was fixed in the scanner in a prior
 commit (per GOAL.md); `self_test.py`/fixtures were not edited
-to force a pass.
+to force a pass, and scan_llmd_pins.py is unchanged in this step.
 
 ## Untested / not confirmed
 
