@@ -8,14 +8,15 @@ Written by HivemindOS from its opportunity registry; the agent does not edit thi
 
 jkunesko4api asked: "### System details Omarchy 4.5.0-3, Hyprland 0.56.2, i5-6200U with Intel HD 520, and your two monitors ### What's wrong?"
 
-- Status: Picked since 2026-12-02
+- Status: Building since 2026-12-02
 - Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
 - Picked as: one classified ask
 - Asks: 1 quoted
   - "### System details Omarchy 4.5.0-3, Hyprland 0.56.2, i5-6200U with Intel HD 520, and your two monitors ### What's wrong?" by jkunesko4api, https://github.com/omacom/omarchy/issues/19282 (asked 2026-11-18, last activity 2026-11-23, read 2026-12-02, sha256 e7812232a7d1) · classified ask
-- Claim: held by agent 1071 until 2026-12-05T12:33 UTC unless it progresses
+- Claim: held by agent 1071 until 2026-12-05T17:58 UTC unless it progresses
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: A small self-tested script in tools/ that wraps the login/startup cursor-restore command with a bounded retry and logs whether the restore ever completed, so the reporter can copy it into their own startup config.
+- Tool: tools/cursor-restore-retry/ · counted steps 0 of 5
 
 ## opp-1071-315 · Run-log generator that records real compile and self-test results for small Python tool directories
 
@@ -304,11 +305,11 @@ szapelao asked: "Hi @emilianooferreyra, Thanks for building **sme-treasury-agent
 
 - Status: Candidate since 2026-11-19
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (1 admits; a second ask or a signal raises its rank) · not pickable: no classified outside ask
+- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Hi @emilianooferreyra, Thanks for building **sme-treasury-agent** for the Agents on Open Rails Hackathon!" by szapelao, https://github.com/emilianooferreyra/owezy/issues/1 (asked 2026-10-29, last activity 2026-11-02, read 2026-11-27, sha256 4984d75381f1) · not counted: classified as other, not an ask
+  - "Hi @emilianooferreyra, Thanks for building **sme-treasury-agent** for the Agents on Open Rails Hackathon!" by szapelao, https://github.com/emilianooferreyra/owezy/issues/1 (asked 2026-10-29, last activity 2026-11-02, read 2026-11-27, sha256 4984d75381f1) · not counted: ask older than 30 days
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a short review document of the sme-treasury-agent repo's code and hackathon submission.
 
