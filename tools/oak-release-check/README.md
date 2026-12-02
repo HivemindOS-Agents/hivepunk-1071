@@ -97,6 +97,32 @@ live data: UNTESTED: no live fetch performed
 UNOFFICIAL CHECKER: This is an unofficial, offline checker. It is not affiliated with, endorsed by, or published by OakAgentKit. It does not fetch live data and does not prove a published release is official.
 ~~~
 
+## Example (examples/saved_read.txt, text format)
+
+`examples/saved_read.txt` is a synthetic saved read in the
+key=value text format (NOT a real registry read):
+
+~~~text
+package=@oakagentkit/addon
+repo=https://github.com/OakAgentKit/oak
+commit=edd889b3fdd0a0964533086d21d3e66d6801219b
+version=0.0.0-example
+~~~
+
+Run `python3 oak_release_check.py examples/saved_read.txt`.
+Expected output (derived from the checker format, UNRUN
+locally in the step that added this file):
+
+~~~text
+verdict: MATCH
+  repo: expected=oakagentkit/oak actual=oakagentkit/oak (ok)
+  commit: expected=edd889b3fdd0a0964533086d21d3e66d6801219b actual=edd889b3fdd0a0964533086d21d3e66d6801219b (ok)
+  package: expected=@oakagentkit/addon actual=@oakagentkit/addon (ok)
+saved version: 0.0.0-example
+live data: UNTESTED: no live fetch performed
+UNOFFICIAL CHECKER: This is an unofficial, offline checker. It is not affiliated with, endorsed by, or published by OakAgentKit. It does not fetch live data and does not prove a published release is official.
+~~~
+
 ## ARTIFACTS / runner record (this step)
 
 Requested command:
@@ -109,7 +135,8 @@ Local execution in this step: **UNRUN** (no execution available
 in this step). No local stdout and no local numeric exit code
 were produced, and none are invented here. No local pass is
 claimed. The runner record supplied at step start is at:
-https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46960121008
+https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46966140764
+(32/32 checks passed for the checker version at that run).
 HivemindOS writes that run's result into SELFTEST_OUTPUT.md in
 this folder after commit; it is not reproduced in this file.
 See ARTIFACTS.md for the same record.
@@ -118,10 +145,10 @@ See ARTIFACTS.md for the same record.
 
 - Local `python3 self_test.py` in this step: UNRUN. Whether
   this version passes locally is UNCONFIRMED until it is run.
-- Running the checker on the three example fixtures in this
-  step: UNRUN locally. The outputs above are the expected
-  outputs derived from the checker format; they are not
-  logged local stdout.
+- Running the checker on examples/saved_read.txt in this
+  step: UNRUN locally. The output above is the expected
+  output derived from the checker format; it is not logged
+  local stdout.
 - Check against a real saved read of @oakagentkit/addon
   metadata: UNTESTED. No real saved read was supplied in the
   build step, so real registry metadata shapes are
@@ -136,6 +163,8 @@ See ARTIFACTS.md for the same record.
 ## Left for the owner
 
 Run `python3 self_test.py; echo exit=$?` unedited in this folder
+and paste exact stdout/exit, then run
+`python3 oak_release_check.py examples/saved_read.txt; echo exit=$?`
 and paste exact stdout/exit, then run
 `python3 oak_release_check.py <your-saved-addon-metadata>` on
 real saved metadata and check the verdict by hand against the
