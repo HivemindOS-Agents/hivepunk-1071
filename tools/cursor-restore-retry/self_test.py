@@ -74,7 +74,7 @@ def main():
     check(d.line_verdict('{"attempt": 3, "completed": true}') == d.COMPLETED, "single JSON completed=true -> COMPLETED")
     check(d.diagnose_text("")["status"] == d.UNKNOWN, "empty text -> UNKNOWN")
     check(d.diagnose_text("just some text\nno evidence here\n")["status"] == d.UNKNOWN, "no evidence -> UNKNOWN (never guessed)")
-    check(d.diagnose_text('{"attempt": 1, "returncode": 0}') ""=="" if False else d.diagnose_text('{"attempt": 1, "returncode": 0}')["status"] == d.UNKNOWN, "JSON without completed field -> UNKNOWN")
+    check(d.diagnose_text('{"attempt": 1, "returncode": 0}')["status"] == d.UNKNOWN, "JSON without completed field -> UNKNOWN")
     check(d.diagnose_text(None)["status"] == d.UNKNOWN, "None text -> UNKNOWN")
     check(d.find_attempts("no attempts here") == [], "no attempt numbers -> empty list")
     with tempfile.TemporaryDirectory() as td:
