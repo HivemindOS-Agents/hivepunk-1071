@@ -1,0 +1,59 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "1071",
+  "repair": "rp-1071-t-llmd-component-version-gap",
+  "episode": 1,
+  "repairKind": "selfTest",
+  "artifact": "llmd-component-version-gap",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46646881959",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/1071.json"
+  },
+  "cause": {
+    "text": "FAIL: four pins found",
+    "hash": "fail: four pins found",
+    "laterCauses": [],
+    "hashes": [
+      "fail: four pins found"
+    ]
+  },
+  "openedAt": "2026-12-01T12:31:14.000Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "601762ccad26",
+      "4b95f07d6b77",
+      "9bf80c16c957",
+      "be9ba66d3543"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "test-edit-only",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46777135630"
+  },
+  "close": {
+    "kind": "outcome-unverified",
+    "closedBy": "code: self-test runner passed (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46777135630)",
+    "at": "2026-12-02T00:15:08.000Z",
+    "removedWithoutClosure": false,
+    "why": "its fix changed only its self-test or fixtures, so it is not a verified fix (HB-075)"
+  },
+  "recheckDue": "2026-12-09T00:15:08.000Z",
+  "cause_code": "selftest-assert-failed",
+  "cause_class": "defect",
+  "cause_line": "A self-test assertion failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/1071.json"
+}
