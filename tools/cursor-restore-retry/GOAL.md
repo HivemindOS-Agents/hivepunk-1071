@@ -15,11 +15,19 @@ command, changes no system, uses no network.
 
 Done criteria:
 - [x] cursor_restore_diag.py: COMPLETED / NOT_COMPLETED / UNKNOWN
-      from the last evidence line; attempt numbers and last
+      from the last evidence line (including `cursor:invisible
+      false/true` with space separator, and JSONL `completed`
+      fields from the retry tool); attempt numbers and last
       attempt reported; missing/unreadable files -> UNKNOWN.
-- [x] self_test.py: offline, no args, no network, temp files only.
+- [x] self_test.py: offline, no args, no network, temp files only;
+      includes sample-JSONL examples coverage (COMPLETED /
+      NOT_COMPLETED / UNKNOWN).
+- [x] examples/: Omarchy startup snippet + sample attempt JSONL
+      + diag verdicts, shown in README.md in this 4-file commit
+      and recreated as temp files by the self-test.
 - [ ] Owner/runner run of `python3 self_test.py` pasted with exact
-      stdout/exit in README.md (UNRUN at time of writing).
+      stdout/exit in README.md (UNRUN at time of writing; prior
+      runner failure 22/24 fixed, not yet rerun locally).
 - [ ] Live Hyprland/Omarchy log run (UNTESTED: no live session or
       real user log available in build step).
 
@@ -27,4 +35,6 @@ Tasks:
 1. Evidence patterns (invisible true/false, restored, timed out) - done.
 2. Attempt / last-attempt parsing - done.
 3. UNKNOWN on empty, evidence-free, or unreadable input - done.
-4. Real Omarchy log check - awaiting owner.
+4. Fix `cursor:invisible false/true` pattern separator bug - done.
+5. JSONL attempt-log support + examples - done.
+6. Real Omarchy log check - awaiting owner.
