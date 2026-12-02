@@ -30,16 +30,19 @@ Done criteria:
       read naming pinned repo/commit/package, with expected
       MATCH output in README. Added in this step; owner run
       still pending (UNRUN here, no pass claimed).
-- [x] ARTIFACTS.md: file list, runner record, and unchecked
-      items for this tool.
-- [ ] Owner local run of `python3 self_test.py` pasted with
-      exact stdout/exit in README.md (UNRUN in documentation
-      steps; runner result, if any, is in SELFTEST_OUTPUT.md
-      written by HivemindOS).
-- [ ] Owner run of `python3 oak_release_check.py\)
-      examples/saved_read.txt` pasted with exact stdout/exit
-      (UNRUN in this step; README output is expected, not
-      logged local stdout).
+- [x] ARTIFACTS.md: files present, saved_read.txt example
+      with expected MATCH output, self-test as UNRUN locally
+      (no pass claimed), live registry as UNTESTED, and exact
+      owner commands `python3 self_test.py; echo exit=$?` and
+      `python3 oak_release_check.py examples/saved_read.txt; echo exit=$?`.
+- [ ] Owner local run of `python3 self_test.py; echo exit=$?`
+      pasted with exact stdout/exit in README.md (UNRUN in
+      documentation steps; runner result, if any, is in
+      SELFTEST_OUTPUT.md written by HivemindOS).
+- [ ] Owner run of `python3 oak_release_check.py examples/saved_read.txt; echo exit=$?`
+      pasted with exact stdout/exit (UNRUN in this step;
+      README/ARTIFACTS output is expected, not logged
+      local stdout).
 - [ ] Check against a real saved read of @oakagentkit/addon
       metadata (UNTESTED: no real saved read supplied).
 - [ ] Live GitHub/npm verification (UNTESTED by design: this
@@ -57,4 +60,8 @@ Tasks:
 7. Text-format example step: examples/saved_read.txt +
    README expected MATCH output + ARTIFACTS.md, code
    unchanged, local UNRUN - done.
-8. Real saved-read check - awaiting owner.
+8. ARTIFACTS.md step: files present, saved_read.txt example,
+   self-test UNRUN locally (no pass claimed), live registry
+   UNTESTED, exact owner commands recorded; GOAL.md status
+   updated to match, no checker code changed - done.
+9. Real saved-read check - awaiting owner.
