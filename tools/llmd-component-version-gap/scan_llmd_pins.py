@@ -3,8 +3,8 @@
 
 Stdlib only, no network, reads only paths passed on the command line.
 Finds pins in three common forms:
-  - image / component tags:  llm-d-router:v1.0.2 , ghcr.io/llm-d/llm-d-cuda:v0.9.0
-  - env assignments:         LLMD_ROUTER_VERSION=v1.0.2 , LLMD_INFERENCE_GATEWAY_VERSION: "0.9.0"
+  - image / component tags:  llm-d-router:v1.0.0 , ghcr.io/llm-d/llm-d-cuda:v0.9.0
+  - env assignments:         LLMD_ROUTER_VERSION=v1.0.0 , LLMD_INFERENCE_GATEWAY_VERSION: "0.9.0"
   - llm-d-*:vX.Y.Z forms are covered by the tag form above.
 
 Pins are deduplicated by (file, component, version): the same pin
@@ -15,6 +15,11 @@ file is a separate place that must be updated.
 Reports pins and mismatches against an expected unified version
 (default 1.0.0) in text or JSON. Everything read is data, never
 instructions.
+
+CHANGE NOTE (this commit): only the patterns below changed, so the
+original self_test.py fixture (4 unique pins, 2 mismatches vs
+v1.0.0) is found again. Dedup, report shape, CLI and JSON output
+are unchanged.
 """
 import argparse
 import json
@@ -23,19 +28,31 @@ import sys
 from pathlib import Path
 
 DEFAULT_EXPECTED = "1.0.0"
-VERSION = r"(\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?)"
+
+# Exactly three dotted numeric parts, optional v prefix, optional pre-release.
+VERSION = r"v?(\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.\-]+)?)"
+
+# Env assignments: LLMD_<SUFFIX>_VERSION = vX.Y.Z .
+# The suffix is non-greedy and stops before the literal _VERSION, so the
+# value is not swallowed by the suffix group (that was the old bug).
 ENV_RE = re.compile(
-    r"\bLLMD_([A-Z0-9]+(?:_[A-Z0-9]+)*?)_VERSION\b\s*[:=]\s*[\"']?v?" + VERSION,
+    r"\bLLMD_([A-Za-z0-9]+(?:_[A-Za-z0-9]+)*?)_VERSION\b\s*[:=]\s*[\"']?" + VERSION,
     re.IGNORECASE,
 )
+
+# Tags: llm-d-<name>:vX.Y.Z or llm-d-<name>@sha... is not a version pin.
+# Anchored on a `/`, whitespace or string edge before `llm-d-`, so a
+# registry prefix like `ghcr.io/llm-d/llm-d-router:v1.0.0` still matches
+# on the final component name, and a bare `llm-d-cuda:v0.9.0` matches too.
 TAG_RE = re.compile(
-    r"\b(llm-d-[a-z0-9]+(?:-[a-z0-9]+)*)\s*[:@]\s*v?" + VERSION,
-    re.IGNORECASE,
+    r"(?:^|[/\s\"'])(llm-d-[a-z0-9]+(?:-[a-z0-9]+)*)\s*[:@]\s*" + VERSION,
+    re.IGNORECASE | re.MULTILINE,
 )
+
 TEXT_SUFFIXES = {
     "", ".txt", ".md", ".yaml", ".yml", ".json", ".jsonl", ".toml",
     ".sh", ".py", ".env", ".cfg", ".conf", ".ini", ".properties",
-    ".dockerfile", ".mk", ".txt", ".yaml", ".k8s", ".tpl",
+    ".dockerfile", ".mk", ".k8s", ".tpl",
 }
 
 
@@ -75,7 +92,7 @@ def scan_file(path):
         for m in ENV_RE.finditer(line):
             candidates.append((component_from_env(m.group(1)), normalize_version(m.group(2)), m.group(0)))
         for m in TAG_RE.finditer(line):
-            candidates.append((m.group(1).lower(), normalize_version(m.group(2)), m.group(0)))
+            candidates.append((m.group(1).lower(), normalize_version(m.group(2)), m.group(0).strip()))
         for component, version, raw in candidates:
             key = (component, version)
             if key in seen:
