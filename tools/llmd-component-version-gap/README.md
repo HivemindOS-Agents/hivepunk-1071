@@ -1,79 +1,76 @@
 # llmd-component-version-gap
 
-Offline tool: reads user-supplied KServe and llm-d component
-pin files and reports every pin that differs between the two
-sources (different version, or present in only one source).
-Stdlib only, no network, no subprocess, no system changes -
-it only reads the files you pass. It never fetches real
-KServe/llm-d files; supply local copies/snapshots yourself.
+Offline, stdlib-only checker that compares a supplied list of
+component versions against an expected-version table and
+produces dataset rows (one JSON object per component) with
+the source stated in every row. No network, no subprocess,
+no system changes; it reads only files you pass. It never
+fetches live data.
+
+Warning: the built-in expected table is SYNTHETIC EXAMPLE
+data (gateway-api 1.2.0-example, etc.), not a claim about
+any real llm-d release. Rows only become evidence about a
+real release when you supply a real expected file with
+`--expected-file` and a real components file.
 
 ## Use
 
 ~~~text
-python3 scan_llmd_pins.py [--json] KSERVE_FILE LLMD_FILE
-python3 scan_llmd_pins.py [--json] --expected v1.0.0 FILE
+python3 llmd_component_version_gap.py [--json|--dataset] [--expected-file F] COMPONENTS_FILE
 python3 self_test.py; echo exit=$?
 ~~~
 
-- Pin formats understood: YAML/env/Makefile `key: value` or
-  `key=value`, JSON/JSONL objects, image references
-  (`ghcr.io/llm-d/llm-d-router:v1.0.0`, digest form), and
-  plain `component v1.0.0` lines. Comments/blank lines skipped.
-- Components match across sources by final path segment, so
-  different registries/namespaces for the same component still
-  compare. Suffixes `_VERSION`, `-image`, etc. are stripped.
-- Exit codes: 0 no mismatches, 1 mismatches found, 2 usage or
-  unreadable file. `--json` prints the full report as JSON.
+- COMPONENTS_FILE: JSON object/list or key=value / name: version
+  text lines. Comments (#, //) and blank lines ignored.
+- Statuses: match, mismatch, missing (expected only), extra
+  (supplied only), unknown (unparseable version).
+- Exit codes: 0 all match, 1 any gap, 2 usage/unreadable.
+- `--dataset` prints dataset rows as JSONL (one row per line).
 
-## Example
+## Dataset rows
 
-~~~text
-$ python3 scan_llmd_pins.py kserve_pins.txt llmd_pins.txt
-  llm-d-router v1.0.0 [ok]
-  llm-d-inference v0.3.0 [MISMATCH]
-    llm-d: v0.4.0
-mismatches: 3
-  llm-d-inference (different): kserve=v0.3.0 llm-d=v0.4.0
-  ...
-~~~
+Each row has: component, expected, observed, status,
+source_file, source_kind, source_note, expected_source.
+Rows are sorted by component for deterministic regeneration
+from the same inputs. The source is stated per row (not only
+per file) so a row can be traced without the original file.
 
-(The self-test asserts the mismatches count, the different /
-only-in-one classification, and CLI exit codes 0/1/2 on temp
-fixture files with exactly these shapes.)
+### Worked example (expected output, UNRUN locally)
 
-## Runner output (this step)
-
-Requested command:
+For a supplied file containing:
 
 ~~~text
-python3 self_test.py; echo exit=$?
+gateway-api=1.2.0-example
+inference-scheduler=9.9.9
 ~~~
 
-Local execution in this step: **UNRUN** (no execution available
-in this step). No stdout and no numeric exit code were produced
-locally, and none are invented here. No pass is claimed.
-Supplied runner record at step start for this folder showed a
-prior version passing 15/15; that is not a run of this
-rewritten version.
+`python3 llmd_component_version_gap.py --dataset <file>`
+should emit rows including (sorted, sources abbreviated):
+
+~~~text
+{"component": "gateway-api", "expected": "1.2.0-example", "observed": "1.2.0-example", "status": "match", "source_file": "<supplied file>", "source_kind": "supplied components file", "source_note": "user-supplied read; not fetched live", "expected_source": "built-in synthetic example table ...; not a real release read"}
+{"component": "inference-scheduler", "expected": "0.9.0-example", "observed": "9.9.9", "status": "mismatch", ...}
+{"component": "llm-d-deployer", "expected": "0.5.0-example", "observed": null, "status": "missing", ...}
+{"component": "metrics-collector", "expected": "2.0.0-example", "observed": null, "status": "missing", ...}
+~~~
+
+This example output is derived from the row format above;
+it is not logged local stdout.
 
 ## Untested / not confirmed
 
-- Local `python3 self_test.py` in this step: UNRUN. Whether
-  this rewritten version passes is UNCONFIRMED until it is run.
-- Run against real KServe/llm-d pin files: UNTESTED. No real
-  pin files were supplied in the build step, so real-world pin
-  formats (e.g. Helm values, kustomize patches, Go module
-  pins) are UNCONFIRMED - unrecognised shapes simply yield no
-  pins for those lines, never a fabricated comparison.
-- Whether final-path-segment matching is the right component
-  identity for every real image pair is UNCONFIRMED for real
-  files; it is documented above so mismatches can be checked.
-- Nothing fetched, uploaded or posted; no dataset URL exists.
+- Local run in this step: UNRUN (no execution available).
+  No pass is claimed; `self_test.py` must be run to confirm.
+- Real llm-d component set and real expected versions:
+  UNTESTED - no real saved reads supplied, so real-world
+  shapes beyond documented JSON/key=value are UNCONFIRMED.
+- Live upstream verification: UNTESTED by design (no fetch).
+- ARTIFACTS.md not yet added in this step; GOAL.md records
+  it as pending. Nothing published to Hugging Face yet.
 
 ## Left for the owner
 
 Run `python3 self_test.py; echo exit=$?` unedited in this folder
-and paste exact stdout/exit, then run
-`python3 scan_llmd_pins.py <your-kserve-pins> <your-llmd-pins>`
-on real local pin files and check the reported gaps against
-the files by hand.
+and paste exact stdout/exit; then run
+`python3 llmd_component_version_gap.py --dataset <your-components-file>; echo exit=$?`
+on a real saved components list and check rows by hand.
