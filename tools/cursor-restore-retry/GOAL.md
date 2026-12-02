@@ -1,42 +1,46 @@
-# GOAL - cursor-restore-diag
+# GOAL - cursor-restore-guard
 
-Checkable goal: a small self-tested offline script in tools/
-reads user-supplied cursor-restore status/log files for
-omacom/omarchy issue 19282 and reports whether the restore
-completed, the last attempt seen, and UNKNOWN when evidence is
-missing - complementing tools/cursor-restore-retry/ (which runs
-the command) by diagnosing logs after the fact.
-Ask: https://github.com/omacom/omarchy/issues/19282
+Why chosen: a login/startup cursor-restore step is easy to
+fire blindly and hard to audit afterwards. This tool wraps
+a caller-supplied cursor-restore command in a bounded,
+logged attempt loop so a failed restore leaves a completion
+record instead of silent repeated launches, without this
+tool ever running a real system command by itself.
 
-Symptom covered: the startup cursor restore starts but never
-completes, is never retried, and cursor:invisible stays true.
-This tool only parses files the caller passes; it runs no
-command, changes no system, uses no network.
+Checkable goal: a small self-tested offline tool in
+tools/cursor-restore-guard/ that reads a JSON plan naming an
+argv-list command, runs it at most N bounded times with a
+per-attempt timeout, and appends a JSON-lines completion log
+describing every attempt and the final outcome.
 
 Done criteria:
-- [x] cursor_restore_diag.py: COMPLETED / NOT_COMPLETED / UNKNOWN
-      from the last evidence line (including `cursor:invisible
-      false/true` with space separator, and JSONL `completed`
-      fields from the retry tool); attempt numbers and last
-      attempt reported; missing/unreadable files -> UNKNOWN.
-- [x] self_test.py: offline, no args, no network, temp files only;
-      includes sample-JSONL examples coverage (COMPLETED /
-      NOT_COMPLETED / UNKNOWN). Syntax error in the
-      JSON-without-completed check found by inspection and
-      fixed in the latest step; run still UNRUN.
-- [x] examples/: Omarchy startup snippet + sample attempt JSONL
-      + diag verdicts, shown in README.md in this 4-file commit
-      and recreated as temp files by the self-test.
-- [ ] Owner/runner run of `python3 self_test.py` pasted with exact
-      stdout/exit in README.md (UNRUN at time of writing).
-- [ ] Live Hyprland/Omarchy log run (UNTESTED: no live session or
-      real user log available in build step).
+- [x] cursor_restore_guard.py: stdlib only, no network,
+      no shell (argv list only, never shell=True), no system
+      changes apart from the wrapped command and the log file
+      the caller names.
+- [x] Plan validation: command must be a non-empty argv list
+      of strings; max_attempts 1-10; timeout_s 0.1-60;
+      retry_delay_s 0-10; success exit codes subset of 0-255.
+      Invalid plans exit 2 with no execution.
+- [x] Bounded retry: at most max_attempts executions; stops
+      early on a success exit code; timeouts count as attempts.
+- [x] Completion log: one JSON line per attempt plus a final
+      completed/failed line, with plan name, attempt number,
+      exit code or timeout flag, duration, and final status.
+- [x] --dry-run validates and logs the plan without executing.
+- [x] self_test.py: offline, no args, no network, fixtures in
+      a temp dir only, runs standalone in this folder.
+- [x] README.md: usage, plan format, worked example, untested.
+- [ ] Runner/owner run of `python3 self_test.py; echo exit=$?`
+      recorded with exact stdout/exit (UNRUN in build step).
+- [ ] Real cursor-restore command supplied by owner and
+      reviewed before any real use (UNTESTED by design here).
+- [ ] ARTIFACTS.md split out next step (its UNRUN record is
+      in README.md this step due to a 4-file commit limit).
 
-Tasks:
-1. Evidence patterns (invisible true/false, restored, timed out) - done.
-2. Attempt / last-attempt parsing - done.
-3. UNKNOWN on empty, evidence-free, or unreadable input - done.
-4. Fix `cursor:invisible false/true` pattern separator bug - done.
-5. JSONL attempt-log support + examples - done.
-6. Fix self_test.py syntax error on JSON-without-completed check - done (by inspection, UNRUN).
-7. Real Omarchy log check - awaiting owner.
+Tasks (5):
+1. Plan parser + validation bounds - done.
+2. Bounded retry loop with timeout, no shell - done.
+3. Completion log (attempt lines + final line) - done.
+4. Standalone self-test on offline fixtures - done, UNRUN locally.
+5. Owner supplies real command, runs self-test, pastes output - pending.
