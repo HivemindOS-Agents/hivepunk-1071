@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Offline self-test: no args, no network, temp fixtures only."""
+"""Offline self-test: no args, no network, temp files only."""
+import io
 import json
 import sys
 import tempfile
+from contextlib import redirect_stdout
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -23,36 +25,65 @@ def check(cond, label):
         print("FAIL: %s" % label)
 
 
-SAMPLE = """LLMD_INFERENCE_VERSION=v0.2.0
-LLMD_INFERENCE_VERSION=v0.2.0
-image: llm-d-inference:v0.3.0
-image: ghcr.io/llm-d/llm-d-router:v1.0.0
-sidecar: example.com/foo:latest
+KSERVE = """# KServe pins (fixture)
+llm-d-router: v1.0.0
+llm-d-inference: v0.3.0
+gateway-api: v1.2.0
+"""
+
+LLMD = """# llm-d pins (fixture)
+router_image: ghcr.io/llm-d/llm-d-router:v1.0.0
+inference: ghcr.io/llm-d/llm-d-inference:v0.4.0
+only-llmd: v2.0.0
 """
 
 
 def main():
-    pins = s.find_pins(SAMPLE)
-    check(any(c == "LLMD_INFERENCE_VERSION" and v == "v0.2.0" for c, v in pins), "env pin found")
-    check(any(c == "llm-d-inference" and v == "v0.3.0" for c, v in pins), "llm-d short pin found")
-    check(any(c.endswith("llm-d-router") and v == "v1.0.0" for c, v in pins), "registry-prefixed image tag found")
-    check(pins.count(("LLMD_INFERENCE_VERSION", "v0.2.0")) == 1, "per-file deduplication")
-    result = s.scan_text(SAMPLE, "v1.0.0")
-    check(len(result["mismatches"]) == 2, "two mismatches vs v1.0.0")
-    check(not any(m["component"].endswith("llm-d-router") for m in result["mismatches"]), "aligned pin is not a mismatch")
-    check(not any("latest" in c for c, v in pins), "non-version tag ignored")
-    check(s.find_pins("") == [], "empty text -> no pins")
-    check(s.normalize_version("1.0.0") == "v1.0.0", "expected version normalized")
-    check(s.scan_text("llm-d-a:v1.0.0", "1.0.0")["mismatches"] == [], "bare expected matches v-prefixed pin")
+    check(s.normalise_component("ghcr.io/llm-d/llm-d-router") == "llm-d-router", "image repo normalises to final segment")
+    check(s.normalise_component("llm-d-router_VERSION") == "llm-d-router", "_VERSION suffix stripped")
+    check(s.normalise_component("router-image") == "router", "-image suffix stripped")
+    k = s.parse_pins(KSERVE)
+    check(k == {"llm-d-router": "v1.0.0", "llm-d-inference": "v0.3.0", "gateway-api": "v1.2.0"}, "YAML-style pins parsed")
+    l = s.parse_pins(LLMD)
+    check(l.get("llm-d-router") == "v1.0.0", "image reference pin parsed")
+    check(l.get("llm-d-inference") == "v0.4.0", "second image pin parsed")
+    check(l.get("only-llmd") == "v2.0.0", "plain key pin parsed and not dropped as generic")
+    check(s.parse_pins('{"name": "llm-d-router", "version": "v1.0.0"}') == {"llm-d-router": "v1.0.0"}, "JSON name/version parsed")
+    check(s.parse_pins('{"llm-d-router": "v9.9.9"}') == {"llm-d-router": "v9.9.9"}, "JSON key/value parsed")
+    check(s.parse_pins("ghcr.io/x/y@sha256:" + "a" * 64).get("y") == "sha256:" + "a" * 64, "digest pin parsed")
+    check(s.parse_pins("") == {}, "empty text -> no pins")
+    check(s.parse_pins("no pins here\njust prose\n") == {}, "prose -> no pins, no crash")
+    rep = s.compare_pins(k, l, left_label="kserve", right_label="llm-d")
+    by_comp = {m["component"]: m for m in rep["mismatches"]}
+    check(rep["mismatch_count"] == 3, "mismatch count covers different + both only-in-one")
+    check(by_comp["llm-d-inference"]["type"] == "different", "different version flagged")
+    check(by_comp["llm-d-inference"]["llm-d"] == "v0.4.0", "different pin shows llm-d version")
+    check(by_comp["gateway-api"]["type"] == "only_in_kserve", "kserve-only pin flagged")
+    check(by_comp["only-llmd"]["type"] == "only_in_llm-d", "llm-d-only pin flagged")
+    check("llm-d-router" not in by_comp, "matching pin is not a mismatch")
+    same = s.compare_pins(k, dict(k), left_label="kserve", right_label="llm-d")
+    check(same["mismatch_count"] == 0, "identical sources -> no mismatches")
+    exp = s.compare_to_expected(k, "v1.0.0")
+    check(exp["mismatch_count"] == 2, "--expected mode flags non-matching pins")
+    check("mismatches: 3" in s.format_report(rep), "text report shows mismatch count")
+    check("llm-d-inference" in s.format_report(rep), "text report names mismatching component")
     with tempfile.TemporaryDirectory() as td:
-        p = Path(td) / "deploy.yaml"
-        p.write_text(SAMPLE)
-        fr = s.scan_file(p)
-        check(len(fr["pins"]) == 3 and fr["file"] == str(p), "scan_file dedup + file field")
-        check("LLMD_INFERENCE_VERSION" in s.format_text([fr]), "text report lists component")
-        parsed = json.loads(json.dumps([fr]))
-        check(len(parsed[0]["mismatches"]) == 2, "json report round-trips mismatches")
-        check(s.main([str(p)]) == 1, "CLI exits 1 on mismatch")
+        kf = Path(td) / "kserve.txt"
+        kf.write_text(KSERVE)
+        lf = Path(td) / "llmd.txt"
+        lf.write_text(LLMD)
+        sf = Path(td) / "same.txt"
+        sf.write_text(KSERVE)
+        missing = Path(td) / "nope.txt"
+        check(s.main([str(kf), str(lf)]) == 1, "CLI exits 1 on mismatch")
+        check(s.main([str(kf), str(sf)]) == 0, "CLI exits 0 when sources match")
+        check(s.main([str(missing), str(lf)]) == 2, "CLI exits 2 on unreadable file")
+        check(s.main(["--expected", "v1.0.0", str(kf)]) == 1, "CLI --expected exits 1 on mismatch")
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            rc = s.main(["--json", str(kf), str(lf)])
+        parsed = json.loads(buf.getvalue())
+        check(rc == 1 and parsed["mismatch_count"] == 3, "--json output parses with mismatch count")
     check(s.main([]) == 2, "CLI exits 2 without files")
     print("\nResults: %d/%d checks passed" % (PASSED, CHECKS))
     return 0 if PASSED == CHECKS else 1
