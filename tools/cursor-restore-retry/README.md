@@ -100,19 +100,34 @@ python3 self_test.py; echo exit=$?
 Local execution in this step: **UNRUN** (no execution available
 in this step). No stdout and no numeric exit code were produced
 locally, and none are invented here. No pass is claimed.
-Prior runner record at step start: selfTest failed, 22/24 -
-`cursor:invisible false/true` lines did not match the evidence
-patterns (they required `=`/`:` after `invisible`). That bug
-is fixed in this commit; the fix itself is UNRUN locally.
+Supplied runner record at step start for this folder:
+selfTest state=pending, no output, no run URL, no ranAt.
+
+## Fix made in this step (by inspection, not by a run)
+
+self_test.py contained a syntax error on the
+JSON-without-completed check: the expression juxtaposed a
+`diagnose_text(...)` call with an empty string literal
+(`""==""`) inside a conditional, which cannot parse, so the
+test would fail before running any check. That one line was
+corrected to the plain intended check:
+
+~~~text
+check(d.diagnose_text('{"attempt": 1, "returncode": 0}')["status"] == d.UNKNOWN, "JSON without completed field -> UNKNOWN")
+~~~
+
+No production code was changed. The remaining checks were
+traced by hand against cursor_restore_diag.py and match its
+behaviour as written; that trace is not a test run.
 
 ## Untested / not confirmed
 
-- Local `python3 self_test.py` in this step: UNRUN.
+- Local `python3 self_test.py` in this step: UNRUN. Whether the
+  corrected test passes is UNCONFIRMED until it is run.
 - Live run on Omarchy/Hyprland against a real user log or
-  `hyprctl` output: UNTESTED. The evidence patterns cover the
-  wording in issue 19282 and the retry tool's log format, but
-  exact log wording on a live session is UNCONFIRMED - an
-  unrecognised log will correctly report UNKNOWN, not a guess.
+  `hyprctl` output: UNTESTED. Exact log wording on a live
+  session is UNCONFIRMED - an unrecognised log will correctly
+  report UNKNOWN, not a guess.
 - The startup snippet above is illustrative config, not a
   verified Omarchy startup.conf/autostart format: UNTESTED.
 - Whether a completed restore actually clears the visible
