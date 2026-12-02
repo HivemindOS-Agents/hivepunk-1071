@@ -3,9 +3,9 @@
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
 - Result: **passed**
-- Ran: 2026-12-01T22:25:32Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46759492749
-- Tested commit: b2dfac7ec07ee7dff79f96d0fa2c9bf27a5e6ed6
+- Ran: 2026-12-02T10:07:34Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46857885432
+- Tested commit: 14d242ba03651dbd341f06fec2b077fccf478287
 - Verified by: runner
 - Check from: base
 
@@ -18,5 +18,5 @@ error: only https URLs are fetched: 'http://insecure.example/x'
 ok: CLI exits 1 on http URL
 error: not an EVM address: 'bad'
 ok: CLI exits 1 on bad address
-Results: 40/40 checks passed
+Results: 41/41 checks passed
 ~~~
