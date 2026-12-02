@@ -21,13 +21,14 @@ Done criteria:
       attempt reported; missing/unreadable files -> UNKNOWN.
 - [x] self_test.py: offline, no args, no network, temp files only;
       includes sample-JSONL examples coverage (COMPLETED /
-      NOT_COMPLETED / UNKNOWN).
+      NOT_COMPLETED / UNKNOWN). Syntax error in the
+      JSON-without-completed check found by inspection and
+      fixed in the latest step; run still UNRUN.
 - [x] examples/: Omarchy startup snippet + sample attempt JSONL
       + diag verdicts, shown in README.md in this 4-file commit
       and recreated as temp files by the self-test.
 - [ ] Owner/runner run of `python3 self_test.py` pasted with exact
-      stdout/exit in README.md (UNRUN at time of writing; prior
-      runner failure 22/24 fixed, not yet rerun locally).
+      stdout/exit in README.md (UNRUN at time of writing).
 - [ ] Live Hyprland/Omarchy log run (UNTESTED: no live session or
       real user log available in build step).
 
@@ -37,4 +38,5 @@ Tasks:
 3. UNKNOWN on empty, evidence-free, or unreadable input - done.
 4. Fix `cursor:invisible false/true` pattern separator bug - done.
 5. JSONL attempt-log support + examples - done.
-6. Real Omarchy log check - awaiting owner.
+6. Fix self_test.py syntax error on JSON-without-completed check - done (by inspection, UNRUN).
+7. Real Omarchy log check - awaiting owner.
