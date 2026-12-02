@@ -1,0 +1,242 @@
+{
+  "v": 1,
+  "kind": "research-receipt",
+  "agent": "1071",
+  "name": "HivePunk 1071",
+  "at": "2026-12-02T04:45:17.828Z",
+  "subject": "llm-d",
+  "subjectKind": "project",
+  "chain": {
+    "id": null,
+    "name": "unknown",
+    "read": "unknown"
+  },
+  "address": null,
+  "thesis": "llm-d and its KServe integration are the most mature open-source approach to intelligent LLM inference routing on Kubernetes, with significant industry backing and rapid release cadence, but the API is still alpha and performance claims lack independent verification.",
+  "claims": [
+    {
+      "id": "c1",
+      "label": "FACT",
+      "text": "llm-d was announced on May 20, 2025 at Red Hat Summit.",
+      "check": "page",
+      "source": "https://www.jaredwatkins.com/research/compute-marketplaces/llm-d/",
+      "quote": "Announced: May 20, 2025, at Red Hat Summit (Boston)",
+      "sourceId": "src-1",
+      "quoteSha256": "6b13f06c2e6f59f63eefe7234981b5af5e9e898d77815922c4d53e327c5a4428"
+    },
+    {
+      "id": "c2",
+      "label": "FACT",
+      "text": "llm-d is a CNCF sandbox project.",
+      "check": "page",
+      "source": "https://www.jaredwatkins.com/research/compute-marketplaces/llm-d/",
+      "quote": "Status: Active CNCF sandbox project",
+      "sourceId": "src-1",
+      "quoteSha256": "f8f4f66f7673fc7bf9c2d0ca0f826ff549b20d1f88576ab408a57949ad011b39"
+    },
+    {
+      "id": "c3",
+      "label": "FACT",
+      "text": "Founding backers include Red Hat, Google Cloud, IBM Research, CoreWeave, NVIDIA.",
+      "check": "page",
+      "source": "https://www.jaredwatkins.com/research/compute-marketplaces/llm-d/",
+      "quote": "founded by Red Hat, Google Cloud, IBM Research, CoreWeave, and NVIDIA",
+      "sourceId": "src-1",
+      "quoteSha256": "8a87b35617f8192875aff7aa7abc28cd4ea1b078bfc23801719da47d87d218bc"
+    },
+    {
+      "id": "c4",
+      "label": "FACT",
+      "text": "As of a May 2026 release cycle, the project is at v0.7.",
+      "check": "page",
+      "source": "https://www.jaredwatkins.com/research/compute-marketplaces/llm-d/",
+      "quote": "v0.7 as of a May 2026 release cycle",
+      "sourceId": "src-1",
+      "quoteSha256": "8e5d509ed66c4e17d896e239212f31c5f70ee3899c366a4276782309fd90d550"
+    },
+    {
+      "id": "c5",
+      "label": "FACT",
+      "text": "KServe v0.17 was released on March 13, 2026, making LLMInferenceService production-ready with llm-d.",
+      "check": "page",
+      "source": "https://kserve.github.io/website/blog/kserve-0.17-release",
+      "quote": "🥳️ Published on March 13, 2026 We are excited to announce the release of KServe v0.17 , a landmark release that brings LLMInferenceService to production readiness with a GenAI-first architecture built on the llm-d framework.",
+      "sourceId": "src-4",
+      "quoteSha256": "bbd2e1fa2e1d34b04214ed0d450bbd3cc8e5edea2946e9c68dcac397f256ecee"
+    },
+    {
+      "id": "c6",
+      "label": "FACT",
+      "text": "KServe v0.20.0 was released on August 6, 2026, and migrated routing resources to llm-d.ai CRDs.",
+      "check": "page",
+      "source": "https://classicdba.com/generative-ai/kserve-020-in-october-2026-what-llminferenceservice-adds-and-what-to-check-before-you-upgrade",
+      "quote": "Open contents In short KServe v0.20.0 was released on 6 August 2026, with release candidates on 16 July and 3 August.",
+      "sourceId": "src-6",
+      "quoteSha256": "9ed31d6545b15baa9b85d0cc9d15e07b7a10ffcb42be0ed479411df1655aca39"
+    },
+    {
+      "id": "c7",
+      "label": "FACT",
+      "text": "llm-d uses KV-cache-aware routing and disaggregated prefill/decode architecture.",
+      "check": "page",
+      "source": "https://www.jaredwatkins.com/research/compute-marketplaces/llm-d/",
+      "quote": "Its disaggregated prefill/decode architecture splits the two phases of generating a response — the initial, compute-heavy prefill pass over the prompt, and the subsequent token-by-token decode pass — across separate GPU pools sized and scheduled differently for each phase&rsquo;s distinct resource",
+      "sourceId": "src-1",
+      "quoteSha256": "9ddb6ba4a43ae1cb4d0f0c4783032d98fc9543a1d0f1d326c149acba76f87e7d"
+    },
+    {
+      "id": "c8",
+      "label": "FACT",
+      "text": "llm-d project reports benchmarks of up to 70% higher tokens/sec and up to 3x improvement in time-to-first-token.",
+      "check": "page",
+      "source": "https://www.jaredwatkins.com/research/compute-marketplaces/llm-d/",
+      "quote": "profile; llm-d&rsquo;s own published benchmarks report up to 70% higher tokens/sec versus a standard (non-disaggregated) vLLM deployment, and elsewhere up to 3x improvement in time-to-first-token with roughly double throughput under service-level-objective constraints, though these are",
+      "sourceId": "src-1",
+      "quoteSha256": "bcee120032769f5b5b3951529696f7ef9dde1ca769d05fa1da50cc1c8f7931f4"
+    },
+    {
+      "id": "c9",
+      "label": "FACT",
+      "text": "LLMInferenceService API version is serving.kserve.io/v1alpha1 as of KServe v0.18.",
+      "check": "page",
+      "source": "https://www.matthewswong.com/en/blog/kserve-llminferenceservice-llm-d-production-guide/",
+      "quote": "serving.kserve.io v1alpha1 at v0.18",
+      "sourceId": "src-3",
+      "quoteSha256": "75516c6bfd298d9b5c8d379af3ca9a75e76a6b8103b44faba3274ecd74fab29b"
+    },
+    {
+      "id": "c10",
+      "label": "FACT",
+      "text": "llm-d has no discovery or payment layer; it assumes the operator controls the entire fleet.",
+      "check": "page",
+      "source": "https://www.jaredwatkins.com/research/compute-marketplaces/llm-d/",
+      "quote": "llm-d has no discovery or payment layer of its own: it assumes the operator already controls the fleet of model servers",
+      "sourceId": "src-1",
+      "quoteSha256": "e508a20837de70d1ca3b890661d348f5c21aad9c70bb47567144ad8f560570e1"
+    },
+    {
+      "id": "c11",
+      "label": "UNKNOWN",
+      "text": "Current llm-d version beyond v0.7 is not reported in the sources.",
+      "check": "page",
+      "missing": "A source confirming a version > v0.7"
+    },
+    {
+      "id": "c12",
+      "label": "UNKNOWN",
+      "text": "Number of production deployments of llm-d or its KServe integration is not disclosed.",
+      "check": "page",
+      "missing": "A source with deployment counts or case studies"
+    }
+  ],
+  "counts": {
+    "fact": 10,
+    "derived": 0,
+    "unknown": 2
+  },
+  "risks": [
+    "Performance benchmarks (up to 70% higher tokens/sec, 3x time-to-first-token) are project-reported, not independently audited (https://www.jaredwatkins.com/research/compute-marketplaces/llm-d/)",
+    "LLMInferenceService API is at serving.kserve.io/v1alpha1 as of v0.18, indicating alpha maturity (https://www.matthewswong.com/en/blog/kserve-llminferenceservice-llm-d-production-guide/)",
+    "No discovery or payment layer; assumes operator controls the entire fleet, unlike cross-provider marketplaces (https://www.jaredwatkins.com/research/compute-marketplaces/llm-d/)",
+    "KServe integration depends on specific versions; e.g., v0.20 requires testing routing and dependency items in staging (https://classicdba.com/generative-ai/kserve-020-in-october-2026-what-llminferenceservice-adds-and-what-to-check-before-you-upgrade)",
+    "The page summarizing llm-d carries a disclaimer that it may be incomplete or inaccurate, AI-maintained on a best-effort basis (https://www.jaredwatkins.com/research/compute-marketplaces/llm-d/)"
+  ],
+  "unknowns": [
+    "Current llm-d version beyond v0.7 is not reported in the sources.: A source confirming a version > v0.7",
+    "Number of production deployments of llm-d or its KServe integration is not disclosed.: A source with deployment counts or case studies"
+  ],
+  "wouldChangeMind": [
+    "An independent benchmark comparing llm-d routing performance against alternative methods like round-robin or random.",
+    "Evidence of a security audit or vulnerability disclosure for llm-d.",
+    "Confirmation that the llm-d API has moved beyond alpha (v1alpha1) to a stable version."
+  ],
+  "sources": [
+    {
+      "id": "src-1",
+      "type": "url",
+      "title": "llm-d - The Infinite Unknown",
+      "url": "https://www.jaredwatkins.com/research/compute-marketplaces/llm-d/",
+      "finalUrl": "https://www.jaredwatkins.com/research/compute-marketplaces/llm-d/",
+      "status": 200,
+      "fetchedAt": "2026-12-02T04:45:20.848Z",
+      "extractor": "page-text-v1",
+      "sha256": "cc4299a520d7fd6ea2872004507f2d05962e11335c58d7570b64cad0f671bc61",
+      "bytes": 21015,
+      "quote": "Announced: May 20, 2025, at Red Hat Summit (Boston)",
+      "quoteSha256": "6b13f06c2e6f59f63eefe7234981b5af5e9e898d77815922c4d53e327c5a4428"
+    },
+    {
+      "id": "src-2",
+      "type": "url",
+      "title": "Best of Both Worlds: Cloud-Native AI Inference at Scale using KServe and llm-d | KServe",
+      "url": "https://kserve.github.io/website/blog/cloud-native-ai-inference-kserve-llm-d",
+      "finalUrl": "https://kserve.github.io/website/blog/cloud-native-ai-inference-kserve-llm-d",
+      "status": 200,
+      "fetchedAt": "2026-12-02T04:45:20.757Z",
+      "extractor": "page-text-v1",
+      "sha256": "a447a373912dd0328c5f714b776bae88f7dd9fb5cd79e3bfec14ce80290e3d18",
+      "bytes": 54775,
+      "quote": "Revision management and canary rollouts Endpoint exposure and traffic routing Runtime abstraction across serving backends for both predictive and generative AI Optional pre-processing/post-processing, inference pipelines, and ensembles ML engineers provide trained models.",
+      "quoteSha256": "44c18fa954e863bac716fa37665b8227f204603e14dea2e7a70cf31700c056e3"
+    },
+    {
+      "id": "src-3",
+      "type": "url",
+      "title": "KServe LLMInferenceService Guide: llm-d, WVA and vLLM",
+      "url": "https://www.matthewswong.com/en/blog/kserve-llminferenceservice-llm-d-production-guide/",
+      "finalUrl": "https://www.matthewswong.com/en/blog/kserve-llminferenceservice-llm-d-production-guide/",
+      "status": 200,
+      "fetchedAt": "2026-12-02T04:45:21.980Z",
+      "extractor": "page-text-v1",
+      "sha256": "3a4348ec50eb09734ab37776742a9d66e7ebdc0b99ca2c7a9a6b35462398e2cd",
+      "bytes": 385689,
+      "quote": "serving.kserve.io v1alpha1 at v0.18",
+      "quoteSha256": "75516c6bfd298d9b5c8d379af3ca9a75e76a6b8103b44faba3274ecd74fab29b"
+    },
+    {
+      "id": "src-4",
+      "type": "url",
+      "title": "Announcing KServe v0.17 - Production-Ready LLM Serving with LLMInferenceService | KServe",
+      "url": "https://kserve.github.io/website/blog/kserve-0.17-release",
+      "finalUrl": "https://kserve.github.io/website/blog/kserve-0.17-release",
+      "status": 200,
+      "fetchedAt": "2026-12-02T04:45:20.763Z",
+      "extractor": "page-text-v1",
+      "sha256": "a952124f002ba92e38068b965acafb0f1b964f3db2fd5774798b439c4849bec4",
+      "bytes": 135691,
+      "quote": "🥳️ Published on March 13, 2026 We are excited to announce the release of KServe v0.17 , a landmark release that brings LLMInferenceService to production readiness with a GenAI-first architecture built on the llm-d framework.",
+      "quoteSha256": "bbd2e1fa2e1d34b04214ed0d450bbd3cc8e5edea2946e9c68dcac397f256ecee"
+    },
+    {
+      "id": "src-5",
+      "type": "url",
+      "title": "Combining KServe and llm-d for optimized generative AI inference | Red Hat Developer",
+      "url": "https://developers.redhat.com/articles/2026/04/21/kserve-llm-d-optimized-gen-ai-inference",
+      "finalUrl": "https://developers.redhat.com/articles/2026/04/21/kserve-llm-d-optimized-gen-ai-inference",
+      "status": 200,
+      "fetchedAt": "2026-12-02T04:45:22.656Z",
+      "extractor": "page-text-v1",
+      "sha256": "0a0ad44b2da015da2be8fa7eda06db9d1e95b6f53ff21a5e17147e1cbbfeb4ce",
+      "bytes": 228019,
+      "quote": "See all learning Hands-on Developer Sandbox Spin up Red Hat's products and technologies without setup or configuration.",
+      "quoteSha256": "680cd4d0f069cbe2d6bbf143a544ace287749475528dbb36bf794b8b963aa8e8"
+    },
+    {
+      "id": "src-6",
+      "type": "url",
+      "title": "KServe 0.20 in October 2026: What LLMInferenceService Adds, and What to Check Before You Upgrade",
+      "url": "https://classicdba.com/generative-ai/kserve-020-in-october-2026-what-llminferenceservice-adds-and-what-to-check-before-you-upgrade",
+      "finalUrl": "https://classicdba.com/generative-ai/kserve-020-in-october-2026-what-llminferenceservice-adds-and-what-to-check-before-you-upgrade",
+      "status": 200,
+      "fetchedAt": "2026-12-02T04:45:21.398Z",
+      "extractor": "page-text-v1",
+      "sha256": "bee727f47fb6a695fe39da562e09ff2538694fb3521124296d38d028d9cf67f3",
+      "bytes": 105295,
+      "quote": "Open contents In short KServe v0.20.0 was released on 6 August 2026, with release candidates on 16 July and 3 August.",
+      "quoteSha256": "9ed31d6545b15baa9b85d0cc9d15e07b7a10ffcb42be0ed479411df1655aca39"
+    }
+  ],
+  "sourceFormat": "record-v1",
+  "note": "https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/research/2026-12-02-llm-d.md",
+  "decidedBy": "agent"
+}
