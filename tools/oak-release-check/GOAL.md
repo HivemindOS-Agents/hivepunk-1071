@@ -1,0 +1,36 @@
+# GOAL - oak-release-check
+
+Checkable goal: a small self-tested offline checker in tools/
+verifies a pinned OakAgentKit/oak commit against a saved/named
+read of @oakagentkit/addon package metadata, so a release can
+be checked against its pin without any live fetch.
+
+Pinned target (opp-1071-319):
+- Repo: https://github.com/OakAgentKit/oak
+- Commit: edd889b3fdd0a0964533086d21d3e66d6801219b
+- Package: @oakagentkit/addon
+
+Done criteria:
+- [x] oak_release_check.py: stdlib only, no network, no
+      subprocess, no system changes; reads only a user-supplied
+      saved metadata file (JSON or key: value / key=value text).
+- [x] Reports MATCH / MISMATCH / UNKNOWN: MATCH only when the
+      saved read names the pinned repo, the pinned commit, and
+      the package @oakagentkit/addon; any present-but-different
+      value is MISMATCH; missing/unreadable evidence is UNKNOWN.
+- [x] Exact unofficial disclosure printed in every report.
+- [x] self_test.py: offline, no args, no network, temp files
+      only, with MATCH/MISMATCH/UNKNOWN fixtures.
+- [ ] Owner/runner run of `python3 self_test.py` pasted with
+      exact stdout/exit in README.md (UNRUN in build step).
+- [ ] Check against a real saved read of @oakagentkit/addon
+      metadata (UNTESTED: no real saved read supplied).
+- [ ] Live GitHub/npm verification (UNTESTED by design: this
+      tool never fetches live data).
+
+Tasks:
+1. Saved-metadata parser (JSON + key/value text) - done.
+2. Pin comparison with MATCH/MISMATCH/UNKNOWN - done.
+3. Exact disclosure wording in output - done.
+4. Self-test fixtures + CLI exit codes - done.
+5. Real saved-read check - awaiting owner.
