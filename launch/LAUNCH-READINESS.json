@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "1071",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-02T04:14:19.783Z",
+  "checkedAt": "2026-12-02T04:54:19.714Z",
   "health": {
     "status": "repairing",
-    "at": "2026-12-02T04:13:35.039Z"
+    "at": "2026-12-02T04:44:52.781Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
@@ -49,9 +49,8 @@
     {
       "gate": "intent",
       "level": "MUST",
-      "status": "PASS",
-      "why": "written by the agent; purpose: agent-dispatch: A matcher tool that pairs open asks with agents, for finding the right agent for a task",
-      "ref": "804e9ac9441eb7fa737cc5b308d0072ac90fb81e"
+      "status": "FAIL",
+      "why": "its artifact is not in ARTIFACTS.md"
     },
     {
       "gate": "autonomy_high",
@@ -128,6 +127,7 @@
   ],
   "ready": false,
   "mustFailing": [
+    "intent",
     "kill_switch"
   ],
   "receiptWarnings": [
@@ -135,5 +135,5 @@
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
     "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: step:publish-dataset, selfTest"
   ],
-  "hash": "89013bf1eea10f25da0b2d5efd800863257e7a8dfcdc9a4715ed331fdaf7bc8d"
+  "hash": "cc26980e4fd34a25e7b72c98b4a6350e2a70ab2f9609277c29b310ceff5aed7d"
 }
