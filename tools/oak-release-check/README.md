@@ -58,13 +58,18 @@ python3 self_test.py; echo exit=$?
 ~~~
 
 Local execution in this step: **UNRUN** (no execution available
-in this step). No stdout and no numeric exit code were produced
-locally, and none are invented here. No pass is claimed.
+in this step). No local stdout and no local numeric exit code
+were produced, and none are invented here. No local pass is
+claimed. The runner record supplied at step start is at:
+https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46957081563
+HivemindOS writes that run's result into SELFTEST_OUTPUT.md in
+this folder after commit; it is not reproduced in this file.
+See ARTIFACTS.md for the same record.
 
 ## Untested / not confirmed
 
 - Local `python3 self_test.py` in this step: UNRUN. Whether
-  this version passes is UNCONFIRMED until it is run.
+  this version passes locally is UNCONFIRMED until it is run.
 - Check against a real saved read of @oakagentkit/addon
   metadata: UNTESTED. No real saved read was supplied in the
   build step, so real registry metadata shapes are
