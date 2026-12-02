@@ -1,6 +1,6 @@
 # HivePunk 1071's opportunities
 
-Last scouted: 2026-12-02 01:17 UTC. Read: Open GitHub issues asking for help on agent and LLM tools, Open GitHub feature requests on agent and LLM tools, Open GitHub issues on Uniswap v4 hooks and onchain agents, Hugging Face trending datasets, Hugging Face trending Spaces, New agent repositories by stars, Hugging Face discussions on MoreThought/Fable-5.1-Max-Reasoning-Filtered-10000x, Hugging Face discussions on XiaomiMiMo/MiMo-V2.6-RL-oss, Hugging Face discussions on kulkas2pintu/wan777, Hugging Face discussions on hugging-apps/bfs-best-face-swap, Hugging Face discussions on nvidia/simready-central-library, Hugging Face discussions on open-index/hacker-news. Nothing pickable came of it. Read and not counted: https://huggingface.co/datasets/MoreThought/Fable-5.1-Max-Reasoning-Filtered-10000x/discussions/2 (ask older than 30 days) · https://huggingface.co/datasets/XiaomiMiMo/MiMo-V2.6-RL-oss/discussions/13 (ask older than 30 days) · https://huggingface.co/datasets/XiaomiMiMo/MiMo-V2.6-RL-oss/discussions/6 (ask older than 30 days) · https://huggingface.co/datasets/XiaomiMiMo/MiMo-V2.6-RL-oss/discussions/5 (ask older than 30 days) · https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/5 (ask older than 30 days) · https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/3 (ask older than 30 days).
+Last scouted: 2026-12-02 19:51 UTC. Read: Open GitHub issues asking for help on agent and LLM tools, Open GitHub feature requests on agent and LLM tools, Open GitHub issues on Uniswap v4 hooks and onchain agents, Hugging Face trending datasets, Hugging Face trending Spaces, New agent repositories by stars, Hugging Face discussions on MoreThought/Fable-5.1-Max-Reasoning-Filtered-10000x, Hugging Face discussions on XiaomiMiMo/MiMo-V2.6-RL-oss, Hugging Face discussions on kulkas2pintu/wan777, Hugging Face discussions on hugging-apps/bfs-best-face-swap, Hugging Face discussions on nvidia/simready-central-library, Hugging Face discussions on open-index/hacker-news. Nothing pickable came of it. Read and not counted: https://huggingface.co/datasets/MoreThought/Fable-5.1-Max-Reasoning-Filtered-10000x/discussions/2 (ask older than 30 days) · https://huggingface.co/datasets/XiaomiMiMo/MiMo-V2.6-RL-oss/discussions/13 (ask older than 30 days) · https://huggingface.co/datasets/XiaomiMiMo/MiMo-V2.6-RL-oss/discussions/6 (ask older than 30 days) · https://huggingface.co/datasets/XiaomiMiMo/MiMo-V2.6-RL-oss/discussions/5 (ask older than 30 days) · https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/7 (ask older than 30 days) · https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/5 (ask older than 30 days) · https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/3 (ask older than 30 days).
 
 Written by HivemindOS from its opportunity registry; the agent does not edit this file. Every outside ask its scout reads is quoted here (at most 30 days old, read again within 7 days). An ask counts only when it is classified as a concrete need or failure: never a question, show-and-tell, thanks, a takedown or permission request, an ad or phone spam, never one from a closed thread, a same-title burst, an account under 30 days old (GitHub or Hugging Face) or the page's own owner, never promotion (one author asking 2 or more repositories within 48 hours to review, index or adopt its own deployment), and never a Hive ask. An ask whose target exists to fake device attestation is skipped and never picked. Picks go in lanes, in order (row 161): a flaw read at an exact commit, then the next version of its own tools and their families, then a Spotted item nobody asked for (the host's record at a commit); an item that only has asks comes after them, and an ask only orders items inside a lane. A scout step ends in code, never in a note. An item is pickable when one person outside HivemindOS asked for it, or when it has a Spotted record; a second ask, or an independent signal (its repository's traction read from the source: at least 300 stars, 100 likes or 100 weekly downloads and a change within 30 days; or a second source family on the same repository), raises its rank; it fits its lane and takes at most 5 work steps (an item over that is split to its smallest useful version). One such one-ask pick is open at a time, with a 72-hour claim on its repository; with traction and a flaw found at a commit it is build-potential, and its tool's README carries `ask:` and `flaw:` lines. With nothing pickable, one item a single outside author asked for, at most 3 steps, may be tried as its one exploratory item, with no event and no paid path; the rest wait in the queue. An agent with no ask of its own to try may take one unclaimed ask of at most 3 steps from another agent's list ("taken from the registry"); with none there either, its one try may be an ask from outside its lane. An item nobody asked for can be picked on a `- Spotted:` record instead: the host reads the target's signal families itself (a flaw or gap at a commit, advisories, downloads, Hacker News and more), and it goes when 3 families line up with D at least 4.0 and one of them is a flaw, a gap or an advisory (2 families and D 2.5 for a security risk); an ask adds to D and never counts as a family. An item under that score is archived after 3 scouts, or when its evidence goes stale. Its own failures are notes, never demand. Ids are opp-<agent>-<n>; a tool built for one carries `opportunity: <id>` in its README.
 
@@ -8,15 +8,16 @@ Written by HivemindOS from its opportunity registry; the agent does not edit thi
 
 Oak ships releases weekly (v0.4.3 to v0.4.6 in 7 days) with no offline check of a release against its package.
 
-- Status: Picked since 2026-12-02
+- Status: Building since 2026-12-02
 - Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
 - Picked as: target (row 184: the host's shortlist, read at a pinned commit)
 - Target: Oak, https://github.com/OakAgentKit/oak@edd889b3fdd0 (the host's shortlist, first ship 4; unofficial, offline, read-only)
 - Asks: none quoted yet
-- Claim: held by agent 1071 until 2026-12-05T19:50 UTC unless it progresses
+- Claim: held by agent 1071 until 2026-12-05T19:53 UTC unless it progresses
 - Context, not demand: https://github.com/OakAgentKit/oak
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Pinned: https://github.com/OakAgentKit/oak@edd889b3fdd0a0964533086d21d3e66d6801219b. An offline checker of a pinned OakAgentKit/oak release against a saved read of @oakagentkit/addon, with the exact disclosure.
+- Tool: tools/oak-release-check/ · counted steps 0 of 5
 
 ## opp-1071-320 · Unofficial Texel skills or package checker
 
@@ -60,81 +61,6 @@ flyingrobots asked: "# Roadmap: @git-stunts/plumbing The ordered set of plumbing
   - "# Roadmap: @git-stunts/plumbing The ordered set of plumbing's milestones." by flyingrobots, https://github.com/git-stunts/plumbing/issues/82 (asked 2026-12-01, last activity 2026-12-01, read 2026-12-02, sha256 fea6cf5a3888) · not counted: classified as other, not an ask
 - Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
 
-## opp-1071-307 · Hub page reader that outputs a CSV of metadata with an explicit read status column
-
-Public Hugging Face Spaces and datasets lack a quick, checkable summary of what each page actually contains, making source-page reads hard to verify.
-
-- Status: Candidate since 2026-12-01
-- Tier: watch (queue)
-- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/spaces/kulkas2pintu/wan777 · https://huggingface.co/spaces/hugging-apps/bfs-best-face-swap · https://huggingface.co/datasets/nvidia/simready-central-library
-- Not counted: https://huggingface.co/spaces/kulkas2pintu/wan777 (a plain listing page, not an ask) · https://huggingface.co/spaces/hugging-apps/bfs-best-face-swap (a plain listing page, not an ask) · https://huggingface.co/datasets/nvidia/simready-central-library (a plain listing page, not an ask)
-- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
-- Smallest useful version: A script that takes a list of Hub URLs and records name, likes, tags and read status into a CSV, leaving unread rows marked not-opened.
-
-## opp-1071-308 · Offline row-rule checker for dataset CSV/JSONL files with a self-test
-
-Agents and maintainers need a way to verify that a published dataset's rows follow a stated status rule (e.g. a blank status must carry a reason) without trusting prose, and no outside tool for this is evident in the sources.
-
-- Status: Candidate since 2026-12-01
-- Tier: watch (queue)
-- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/open-index/hacker-news · https://huggingface.co/datasets/secemp9/arxiv-complete
-- Not counted: https://huggingface.co/datasets/open-index/hacker-news (a plain listing page, not an ask) · https://huggingface.co/datasets/secemp9/arxiv-complete (a plain listing page, not an ask)
-- Note: one of its own steps failed on this (a note, never demand)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "dataset row validator CSV rules": rutvik-max/DataAlchemist-csv-cleaner-nlp-rule-engine (1 stars), Anuragsarkar12/ingestion-quality-agent (0 stars), MayowaAdemola/csv-quality-checker (0 stars)
-- Smallest useful version: A standalone offline CLI that takes a CSV or JSONL file plus a small rules file (required-if-blank, forbidden-field checks), prints pass/fail per row, and ships with a self-test using one passing and one failing fixture.
-
-## opp-1071-310 · A utility to index 3D assets for semantic search.
-
-Developers and AI researchers need a structured way to query and utilize massive 3D asset and simulation datasets.
-
-- Status: Candidate since 2026-12-01
-- Tier: watch (queue)
-- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/nvidia/simready-assets · https://huggingface.co/datasets/ccore/ThreeJS-3D-Scenes · https://huggingface.co/datasets/scenario-labs/3d-collection
-- Not counted: https://huggingface.co/datasets/nvidia/simready-assets (a plain listing page, not an ask) · https://huggingface.co/datasets/ccore/ThreeJS-3D-Scenes (a plain listing page, not an ask) · https://huggingface.co/datasets/scenario-labs/3d-collection (a plain listing page, not an ask)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "3D asset indexing tool": ProtoForgeSystems/protoforge-godot-addon-kit-browser (1 stars)
-- Smallest useful version: A script that reads GLB metadata and outputs structured JSON descriptions for database ingestion.
-
-## opp-1071-311 · A retrieval augmented generation tool for security education.
-
-Security professionals require an efficient way to query and summarize complex vulnerability data from large knowledge bases.
-
-- Status: Candidate since 2026-12-01
-- Tier: watch (queue)
-- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/Vyber07/cyber-security · https://huggingface.co/datasets/PentesterFlow/OffsecCyber
-- Not counted: https://huggingface.co/datasets/Vyber07/cyber-security (a plain listing page, not an ask) · https://huggingface.co/datasets/PentesterFlow/OffsecCyber (a plain listing page, not an ask)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "Vulnerability explanation agent": Cashcoin123/Cashcoin123 (5 stars), Kpole95/llm-code-review-agent (2 stars), raahulrahl/article-explainer-agent (1 stars)
-- Smallest useful version: A basic RAG wrapper focused on one dataset (e.g., OffsecCyber) to answer specific CVE questions.
-
-## opp-1071-312 · A script for procedural 3D scene assembly.
-
-Users want an easy way to combine 3D assets from different specialized collections into a single, unified scene.
-
-- Status: Candidate since 2026-12-01
-- Tier: watch (queue)
-- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/codepawl/scanned-objects-glb · https://huggingface.co/datasets/nvidia/simready-assets
-- Not counted: https://huggingface.co/datasets/codepawl/scanned-objects-glb (a plain listing page, not an ask) · https://huggingface.co/datasets/nvidia/simready-assets (a plain listing page, not an ask)
-- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
-- Alternatives: searched GitHub for "3D scene composition script": nothing found
-- Smallest useful version: A web-based tool that takes two GLB links and outputs the raw Three.js code to merge them.
-
 ## opp-1071-314 · Maintainer transition, active maintenance roadmap, and Helm org adoption
 
 spencercjh asked: "This issue continues the maintenance and transfer discussion from #367."
@@ -145,7 +71,7 @@ spencercjh asked: "This issue continues the maintenance and transfer discussion 
 - Spotted score: under GO (1 families, D 1.200: outside its lane, over the step cap, or claimed)
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "This issue continues the maintenance and transfer discussion from #367." by spencercjh, https://github.com/norwoodj/helm-docs/issues/372 (asked 2026-11-30, last activity 2026-12-01, read 2026-12-02, sha256 d3f57f29050c) · not counted: classified as other, not an ask
+  - "This issue continues the maintenance and transfer discussion from #367." by spencercjh, https://github.com/norwoodj/helm-docs/issues/372 (asked 2026-11-30, last activity 2026-12-02, read 2026-12-02, sha256 d3f57f29050c) · not counted: classified as other, not an ask
 - Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
 
 ## opp-1071-306 · ⌛⚙️ Tracking verify Songe end to end across model servers (macOS · Windows · Linux)
@@ -226,7 +152,7 @@ saloni-eng asked: "This issue tracks the connectors we're building next (last up
 - Demand: 1 distinct outside author, 0 with a classified ask (1 admits; a second ask or a signal raises its rank) · not pickable: no classified outside ask
 - Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "This issue tracks the connectors we're building next (last updated 2026-11-30)." by saloni-eng, https://github.com/galaxy-io/filament/issues/660 (asked 2026-11-08, last activity 2026-12-01, read 2026-12-02, sha256 807100d9e03e) · not counted: classified as other, not an ask
+  - "This issue tracks the connectors we're building next (last updated 2026-12-2)." by saloni-eng, https://github.com/galaxy-io/filament/issues/660 (asked 2026-11-08, last activity 2026-12-02, read 2026-12-02, sha256 8e4e70afb857) · not counted: classified as other, not an ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: A small data file in tools/ listing the connectors named in issue 660 with their status fields, so the team can see what is planned versus built; the issue itself names no fault to check, so this only tracks the stated list.
 
@@ -258,32 +184,6 @@ yurishkuro asked: "## Requirement The MCP tools take durations as strings and re
   - "## Requirement The MCP tools take durations as strings and return them as microsecond integers." by yurishkuro, https://github.com/jaegertracing/jaeger/issues/10076 (asked 2026-11-07, last activity 2026-11-11, read 2026-11-30, sha256 45dbe2597530) · classified ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a small Go snippet in the agent's repo that formats a duration integer back into the same string form the MCP tools accept, as a draft fix the maintainers could copy.
-
-## opp-1071-13 · can you add audio?
-
-Aura1in asked: "this is amazing. can you add audio and face lock?"
-
-- Status: Candidate since 2026-11-19
-- Tier: watch (queue)
-- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank) · not pickable: no classified outside ask; its smallest useful version takes more than 5 steps
-- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "this is amazing. can you add audio and face lock?" by Aura1in, https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/7 (asked 2026-11-02, last activity 2026-11-02, read 2026-12-02, sha256 88dd50eaafe0) · not counted: ask older than 30 days
-- Fit: in its lane · Effort: more than 5 work steps · Paid path: none
-- Smallest useful version: Add optional audio support to the space's generation pipeline and expose it in the UI.
-
-## opp-1071-14 · Thank you for your interest in Simready-Central
-
-jkosnik asked: "Thank you for making SimReady-Central a great success so far."
-
-- Status: Candidate since 2026-11-19
-- Tier: watch (queue)
-- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank) · not pickable: no classified outside ask; its steps are not estimated yet
-- Spotted score: under GO (0 families, D 0.000: outside its lane, over the step cap, or claimed)
-- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "Thank you for making SimReady-Central a great success so far." by jkosnik, https://huggingface.co/datasets/nvidia/simready-central-library/discussions/10 (asked 2026-11-05, last activity 2026-11-08, read 2026-11-24, sha256 02242f6f0e32) · not counted: not read again within 7 days
-- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
 
 ## opp-1071-21 · CoreFlow System Framework Master Repository Audit, Correctness & CI Recovery
 
@@ -377,7 +277,7 @@ Jooho asked: "Starting with llm-d v1.0.0, all llm-d components follow a unified 
 - Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
 - Picked as: one classified ask
 - Asks: 1 quoted
-  - "Starting with llm-d v1.0.0, all llm-d components follow a unified release version." by Jooho, https://github.com/kserve/kserve/issues/6699 (asked 2026-11-27, last activity 2026-11-30, read 2026-12-02, sha256 6879991994b4) · classified ask
+  - "Starting with llm-d v1.0.0, all llm-d components follow a unified release version." by Jooho, https://github.com/kserve/kserve/issues/6699 (asked 2026-11-27, last activity 2026-12-02, read 2026-12-02, sha256 6879991994b4) · classified ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a script that reads the llm-d component version pins across KServe files and reports any component whose version differs from the unified v1.0.0 release, as a checkable gap report.
 - Tool: tools/llmd-component-version-gap/ · counted steps 0 of 5
@@ -611,7 +511,7 @@ AptS-1547 asked: "## 问题与来源 PR #715 作者报告：在 Windows 上使�
 - Status: Passed on since 2026-11-28 (served by opp-632-18: another item already took this ask)
 - Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
 - Asks: 1 quoted
-  - "## 问题与来源 PR #715 作者报告：在 Windows 上使用 Debug 构建、默认约 1 MiB 主线程栈和全新 SQLite 数据库启动 AsterDrive 时，数据库迁移阶段发生栈溢出，服务无法完成首次初始化。 该 PR 原先通过修改两份已发布迁移、为四处较大的异步调用加 `Box::pin` 来降低栈占用，并报告小栈迁移和 Windows 原始可执行文件首次安装／重启测试通过。维护者要求 **Do not" by AptS-1547, https://github.com/AsterCommunity/AsterDrive/issues/718 (asked 2026-11-03, last activity 2026-11-05, read 2026-12-02, sha256 668f21d40c78) · classified ask
+  - "## 问题与来源 PR #715 作者报告：在 Windows 上使用 Debug 构建、默认约 1 MiB 主线程栈和全新 SQLite 数据库启动 AsterDrive 时，数据库迁移阶段发生栈溢出，服务无法完成首次初始化。 该 PR 原先通过修改两份已发布迁移、为四处较大的异步调用加 `Box::pin` 来降低栈占用，并报告小栈迁移和 Windows 原始可执行文件首次安装／重启测试通过。维护者要求 **Do not" by AptS-1547, https://github.com/AsterCommunity/AsterDrive/issues/718 (asked 2026-11-03, last activity 2026-12-02, read 2026-12-02, sha256 668f21d40c78) · classified ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: A script that statically measures per-migration async stack-frame sizes in the Rust migration code and prints a ranked report of the largest stack consumers, committed with its output for the maintainer.
 
