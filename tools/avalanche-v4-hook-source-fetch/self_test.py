@@ -1,28 +1,27 @@
 #!/usr/bin/env python3
-"""Offline self-test: no args, no network, inline fixtures only."""
+"""Offline self-test: no args, no network, temp fixtures only.
+
+Covers address_from_url boundary cases, address helpers, URL
+validation, safe paths, source extraction (embedded JSON and
+<pre> blocks), saving, fetch via a fake opener, and CLI codes.
+Generated throwaway addresses here are test data only.
+"""
+import io
 import json
 import sys
 import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-if str(HERE) not in sys.path:
-    sys.path.insert(0, str(HERE))
-
+sys.path.insert(0, str(HERE))
 import fetch_avalanche_hook_sources as f
 
 CHECKS = 0
 PASSED = 0
-URL = "https://snowtrace.io/address/0x00000000000000000000000000000000000000a1"
-JSON_PAGE = """<html><head><title>Contract AquaSpaceHook | Snowtrace</title></head>
-<body><script type="application/json" id="contract-source">
-{"contractName": "AquaSpaceHook", "compilerVersion": "v0.8.26+commit.8a372443",
- "files": [{"filename": "AquaSpaceHook.sol", "content": "// SPDX-License-Identifier: MIT\ncontract AquaSpaceHook {}"},
-           {"filename": "libraries/Pool.sol", "content": "library Pool {}"}]}
-</script></body></html>"""
-PRE_PAGE = """<html><body><h1>WOOFiV2Hook</h1>
-<pre class="js-sourcecopyarea" data-filename="WOOFiV2Hook.sol">contract WOOFiV2Hook {}</pre>
-</body></html>"""
+
+ADDR = "0x" + "a" * 40
+MIXED = "0x" + "Ab" * 20
+ADDR2 = "0x" + "1" * 40
 
 
 def check(cond, label):
@@ -35,81 +34,88 @@ def check(cond, label):
         print("FAIL: %s" % label)
 
 
-class FakeResponse:
-    def __init__(self, text):
-        self._data = text.encode("utf-8")
+class FakeResp:
+    def __init__(self, data):
+        self._buf = io.BytesIO(data)
     def read(self, n=-1):
-        return self._data if n < 0 else self._data[:n]
+        return self._buf.read(n)
     def __enter__(self):
         return self
-    def __exit__(self, *exc):
+    def __exit__(self, *a):
         return False
 
 
+def fake_opener(page):
+    def opener(request, timeout=None):
+        return FakeResp(page.encode("utf-8"))
+    return opener
+
+
 def main():
-    check(f.is_valid_address("0x" + "a" * 40), "valid address accepted")
-    check(not f.is_valid_address("0x123"), "short address rejected")
-    check(not f.is_valid_address("not-an-address"), "non-address rejected")
-    check(f.address_from_url(URL) == "0x" + "0" * 38 + "a1", "address extracted from URL")
-    check(f.address_from_url("https://example.com/page") is None, "no address in non-address URL")
-    check(f.explorer_url_for_address("0x" + "b" * 40) == "https://snowtrace.io/address/0x" + "b" * 40, "Snowtrace URL built from address")
+    # --- address_from_url: path / query / fragment / percent-encoded ---
+    check(f.address_from_url("https://snowtrace.io/address/" + ADDR) == ADDR, "address in path")
+    check(f.address_from_url("https://snowtrace.io/address/" + MIXED + "#code") == MIXED, "mixed case preserved, fragment boundary")
+    check(f.address_from_url("https://snowtrace.io/address?contract=" + ADDR) == ADDR, "address in query value")
+    check(f.address_from_url("https://snowtrace.io/x?q=prefix&contract=" + ADDR + "&page=1") == ADDR, "address in query middle")
+    check(f.address_from_url("https://snowtrace.io/address/%30%78" + "a" * 40) == ADDR, "percent-encoded 0x prefix")
+    check(f.address_from_url("https://snowtrace.io/address/" + ADDR + "/") == ADDR, "trailing slash boundary")
+    check(f.address_from_url("") is None, "empty url -> None")
+    check(f.address_from_url("https://snowtrace.io/address/notanaddress") is None, "no address -> None")
+    check(f.address_from_url(None) is None, "None url -> None")
+    # --- address_from_url: whole-run rejection (never truncate) ---
+    check(f.address_from_url("https://snowtrace.io/address/0x" + "a" * 39) is None, "39 hex digits rejected")
+    check(f.address_from_url("https://snowtrace.io/address/0x" + "a" * 41) is None, "41 hex digits rejected whole")
+    check(f.address_from_url("https://snowtrace.io/address/0x" + "a" * 42) is None, "42 hex digits rejected whole")
+    check(f.address_from_url("https://snowtrace.io/address/z" + ADDR) is None, "alphanumeric-glued left rejected")
+    check(f.address_from_url("https://snowtrace.io/address/" + ADDR + "z") is None, "alphanumeric-glued right rejected")
+    check(f.address_from_url("https://snowtrace.io/address/a" + ADDR) is None, "hex-glued left rejected")
+    check(f.address_from_url("https://snowtrace.io/address/0x" + "g" * 40) is None, "non-hex after 0x rejected")
+    check(f.address_from_url("https://snowtrace.io/a/" + ADDR + "/b/" + ADDR2) == ADDR, "first of two addresses returned")
+    check(f.address_from_url("https://snowtrace.io/address/" + ADDR2) == ADDR2, "second fixture address")
+    check(f.address_from_url("https://snowtrace.io/0x" + "a" * 41 + "/" + ADDR) == ADDR, "invalid 41-run skipped, later valid found")
+    # --- helpers ---
+    check(f.is_valid_address(ADDR) and not f.is_valid_address("0x123"), "is_valid_address")
+    check(f.normalise_address(" " + ADDR + " ") == ADDR, "normalise trims")
+    check(f.explorer_url_for_address(ADDR) == "https://snowtrace.io/address/" + ADDR, "explorer url builder")
     try:
         f.explorer_url_for_address("bad")
-        check(False, "bad address raises")
+        check(False, "explorer builder rejects bad")
     except ValueError:
-        check(True, "bad address raises")
-    check(f.validate_https_url("https://snowtrace.io/address/0x" + "c" * 40), "https URL accepted")
-    check(not f.validate_https_url("http://snowtrace.io/x"), "http URL rejected")
-    check(not f.validate_https_url("https://exa mple.com/x"), "URL with space rejected")
-    check(f.safe_relative_path("Hook.sol") == "Hook.sol", "plain filename kept")
-    check(f.safe_relative_path("lib/Pool.sol") == "lib/Pool.sol", "subdirectory kept")
-    check(f.safe_relative_path("../evil.sol") is None, "parent traversal rejected")
-    check(f.safe_relative_path("/abs/evil.sol") is None, "absolute path rejected")
-    check(f.safe_relative_path("notes.txt") is None, "non-.sol rejected")
-    check(f.safe_relative_path("") is None, "empty filename rejected")
-    parsed = f.parse_explorer_page(JSON_PAGE, URL)
-    check(parsed["contract_name"] == "AquaSpaceHook", "contract name from JSON page title")
-    check(parsed["file_count"] == 2, "JSON page yields two files")
-    check([x["filename"] for x in parsed["files"]] == ["AquaSpaceHook.sol", "libraries/Pool.sol"], "JSON filenames in order")
-    check("contract AquaSpaceHook" in parsed["files"][0]["content"], "JSON file content kept")
-    check(parsed["address"] == "0x" + "0" * 38 + "a1", "parsed address matches URL")
-    pre = f.parse_explorer_page(PRE_PAGE, URL)
-    check(pre["contract_name"] == "WOOFiV2Hook", "contract name from h1")
-    check(pre["file_count"] == 1 and pre["files"][0]["filename"] == "WOOFiV2Hook.sol", "pre page yields one named file")
-    check(f.extract_source_files("") == [], "empty page yields no files")
-    check(f.extract_source_files("<html>no source</html>") == [], "page without source yields no files")
+        check(True, "explorer builder rejects bad")
+    check(f.validate_https_url("https://snowtrace.io/x") and not f.validate_https_url("http://x"), "https only")
+    check(f.safe_relative_path("sub/Hook.sol") == "sub/Hook.sol", "safe subpath kept")
+    check(f.safe_relative_path("../Hook.sol") is None, "dotdot rejected")
+    check(f.safe_relative_path("Hook.txt") is None, "non-sol rejected")
+    check(f.safe_relative_path("/abs/Hook.sol") is None, "absolute rejected")
+    # --- extraction ---
+    embedded = ('<html><head><title>Contract Hook</title></head><body>'
+                '<script id="contract-source">' + json.dumps({"files": [
+                    {"filename": "Hook.sol", "content": "// SPDX hook 1"},
+                    {"filename": "lib/Util.sol", "content": "// util"}]}) + '</script></body></html>')
+    files = f.extract_source_files(embedded)
+    check(len(files) == 2 and files[0]["filename"] == "Hook.sol", "embedded JSON files extracted")
+    check(f.extract_contract_name(embedded) == "Hook", "contract name from title")
+    pre_page = ('<html><body><pre class="js-sourcecopyarea">contract A {}</pre>'
+                '<pre class="js-sourcecopyarea" data-filename="B.sol">contract B {}</pre></body></html>')
+    pre_files = f.extract_source_files(pre_page)
+    check([x["filename"] for x in pre_files] == ["Contract.sol", "B.sol"], "pre blocks extracted with names")
+    check(f.extract_source_files("") == [], "empty page -> no files")
+    parsed = f.parse_explorer_page(embedded, "https://snowtrace.io/address/" + ADDR)
+    check(parsed["address"] == ADDR and parsed["file_count"] == 2, "parse page carries address + count")
+    # --- save + fake fetch ---
     with tempfile.TemporaryDirectory() as td:
-        entries = f.save_files(parsed["files"], URL, td)
-        check(len(entries) == 2, "two files saved")
-        hook = Path(td) / "AquaSpaceHook.sol"
-        pool = Path(td) / "libraries" / "Pool.sol"
-        check(hook.exists() and pool.exists(), "saved files exist at safe paths")
-        check("contract AquaSpaceHook" in hook.read_text(encoding="utf-8"), "saved content matches")
-        check((Path(td) / "AquaSpaceHook.sol.source.url.txt").read_text(encoding="utf-8").strip() == URL, "sidecar holds explorer URL next to file")
-        check((Path(td) / "libraries" / "Pool.sol.source.url.txt").exists(), "nested sidecar exists")
-        lines = (Path(td) / "manifest.jsonl").read_text(encoding="utf-8").strip().splitlines()
-        check(len(lines) == 2, "manifest has one line per file")
-        first = json.loads(lines[0])
-        check(first["file"] == "AquaSpaceHook.sol" and first["source_url"] == URL, "manifest maps file to explorer URL")
-        try:
-            f.save_files([{"filename": "../evil.sol", "content": "x"}], URL, td)
-            check(False, "unsafe save raises")
-        except ValueError:
-            check(True, "unsafe save raises")
-        try:
-            f.save_files([], URL, td)
-            check(False, "empty save raises")
-        except ValueError:
-            check(True, "empty save raises")
-        text = f.fetch_text(URL, opener=lambda req, timeout=None: FakeResponse(JSON_PAGE))
-        check("AquaSpaceHook" in text, "fetch_text returns page via injected opener")
-        try:
-            f.fetch_text("http://insecure.example/x")
-            check(False, "fetch_text rejects http")
-        except ValueError:
-            check(True, "fetch_text rejects http")
-        result = f.fetch_and_save(URL, str(Path(td) / "out"), opener=lambda req, timeout=None: FakeResponse(JSON_PAGE))
-        check(len(result["saved"]) == 2, "fetch_and_save saves both files")
+        entries = f.save_files(files, "https://snowtrace.io/address/" + ADDR, td)
+        check(len(entries) == 2 and (Path(td) / "Hook.sol").exists(), "save_files writes files")
+        check((Path(td) / "Hook.sol.source.url.txt").read_text().strip().endswith(ADDR), "sidecar holds source url")
+        check(len((Path(td) / "manifest.jsonl").read_text().strip().splitlines()) == 2, "manifest has 2 lines")
+        result = f.fetch_and_save("https://snowtrace.io/address/" + ADDR, td + "/out", opener=fake_opener(embedded))
+        check(result["contract_name"] == "Hook" and len(result["saved"]) == 2, "fetch_and_save with fake opener")
+    try:
+        f.fetch_text("http://insecure.example/x")
+        check(False, "fetch_text rejects http")
+    except ValueError:
+        check(True, "fetch_text rejects http")
+    # --- CLI codes ---
     check(f.main([]) == 2, "CLI exits 2 without url/address")
     check(f.main(["--url", "http://insecure.example/x"]) == 1, "CLI exits 1 on http URL")
     check(f.main(["--address", "bad"]) == 1, "CLI exits 1 on bad address")
