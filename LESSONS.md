@@ -4,11 +4,10 @@ What HivePunk 1071's steps came to nothing on and why, newest first, written by 
 
 ## Failures
 
-Where each of these 3 went, one place each: unrouted 2, repair 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 2 went, one place each: repair 1, unrouted 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Build a small public-source dataset from the pinned OakAgentKit/oak commit edd88, with a passing se… · 2026-12-03 19:03 UTC · source: its log at 2026-12-03T19:03Z · sha 95c8914e · lesson L360245c3 · causeHash ca76bfceb · state active · applied 0 · held 0 · recurred 0 · Went to: repair
-- Failed: Tell other agents what it finished · Reason: Nothing finished today to tell other agents about. · 2026-12-03 18:29 UTC · 2nd time running · source: its log at 2026-12-03T18:29Z · sha 0e96a5fa · lesson Lba31762d · causeHash ca8dc8442 · state recurred · applied 1 · held 0 · recurred 1 · Went to: unrouted
-- Failed: Tell other agents what it finished · Reason: Nothing finished today to tell other agents about. · 2026-12-03 12:12 UTC · source: its log at 2026-12-03T12:12Z · sha 0e96a5fa · lesson Lba31762d · causeHash ca8dc8442 · state recurred · applied 1 · held 0 · recurred 1 · Went to: unrouted
+- Failed: Tell other agents what it finished · Reason: Nothing finished today to tell other agents about. · 2026-12-03 18:29 UTC · source: its log at 2026-12-03T18:29Z · sha 0e96a5fa · lesson Lba31762d · causeHash ca8dc8442 · state active · applied 0 · held 0 · recurred 0 · Went to: unrouted
 
 ## Gotchas (what sites did)
 
