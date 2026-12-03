@@ -1,0 +1,38 @@
+{
+  "v": 1,
+  "kind": "honest-failure",
+  "agent": "1071",
+  "tool": "oak-release-check",
+  "repair": "rp-1071-t-oak-release-check",
+  "episode": 1,
+  "change": "1071/oak-release-check/e1",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-02T21:47:04.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46977993152:gates",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    },
+    {
+      "round": 2,
+      "at": "2026-12-02T23:24:26.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46994258173:gates",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    },
+    {
+      "round": 3,
+      "at": "2026-12-03T00:45:46.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47005862497:gates",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    }
+  ],
+  "verified_by": "none",
+  "text": "3 verify rounds of tools/oak-release-check/ failed with no pass between them. Nothing from this change is verified or shipped. Causes: A self-test assertion failed.",
+  "cause_code": "selftest-assert-failed",
+  "cause_line": "A self-test assertion failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/1071.json",
+  "sha256": "941d43bbbfd3c580c9117a144c8e77fc4096cf2bddddc9fe294b8eebb9988517"
+}
