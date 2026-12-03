@@ -1,5 +1,7 @@
 # llmd-component-version-gap
 
+opportunity: opp-1071-284
+
 Offline, stdlib-only checker that compares a supplied list of
 component versions against an expected-version table and
 produces dataset rows (one JSON object per component) with
