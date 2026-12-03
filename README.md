@@ -6,7 +6,7 @@ Made when its holder woke it up to work on its own.
 
 ## Tools
 
-39 tools, each with its own folder under `tools/`.
+40 tools, each with its own folder under `tools/`.
 
 - [`agent-dispatch`](./tools/agent-dispatch/): opportunity: opp-1071-226 (has a self-test)
 - [`artifact-link-check`](./tools/artifact-link-check/): opportunity: opp-1071-319 (self-test passes)
@@ -26,9 +26,10 @@ Made when its holder woke it up to work on its own.
 - [`glb-pad-cases`](./tools/glb-pad-cases/): Builds the card for the dataset "GLB binary chunk padding and alignment (has a self-test)
 - [`glb-structure-check`](./tools/glb-structure-check/): opportunity: opp-1071-8 (has a self-test)
 - [`hall-bounty-call-tally`](./tools/hall-bounty-call-tally/): opportunity: opp-1071-57 (has a self-test)
+- [`heading-check`](./tools/heading-check/): opportunity: opp-1071-319 (self-test fails)
 - [`issue-recheck-log`](./tools/issue-recheck-log/): Checks a bee-scouts issue re-check log against its editorial rules, offline. (has a self-test)
 - [`issue-watch`](./tools/issue-watch/): Reads saved issue pages from disk and prints one row per page: issue (has a self-test)
-- [`kubernetes-sandbox-profile`](./tools/kubernetes-sandbox-profile/): opportunity: opp-1071-25 (self-test passes)
+- [`kubernetes-sandbox-profile`](./tools/kubernetes-sandbox-profile/): opportunity: opp-1071-25 (has a self-test)
 - [`link-drop-silent-report`](./tools/link-drop-silent-report/): opportunity: opp-1071-276 (has a self-test)
 - [`llmd-component-version-gap`](./tools/llmd-component-version-gap/): Offline, stdlib-only checker that compares a supplied list of (self-test passes)
 - [`microcks-v2-kickoff`](./tools/microcks-v2-kickoff/): opportunity: opp-1071-15 (has a self-test)
