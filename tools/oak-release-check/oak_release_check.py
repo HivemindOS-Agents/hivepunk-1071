@@ -1,92 +1,134 @@
 #!/usr/bin/env python3
-"""Offline checker of a pinned OakAgentKit/oak release vs a saved read.
+"""Offline checker of a pinned OakAgentKit/oak release.
 
-Reads only a caller-supplied saved-read file (key=value text);
-no network, no subprocess, no package fetch. Verifies package,
-repo URL and commit against the pinned values below and prints
-an exact disclosure. Exit: 0 MATCH, 1 mismatch, 2 usage/unreadable.
-Stdlib only.
+Reads a saved read of @oakagentkit/addon (key=value lines, e.g.
+examples/saved_read.txt) and checks it against the pinned
+OakAgentKit/oak commit. Stdlib only, no network, read-only:
+it never fetches, publishes, or writes the saved read.
+
+Saved-read format (one key=value per line, # comments allowed):
+  package=@oakagentkit/addon
+  repo=https://github.com/OakAgentKit/oak
+  commit=edd889b3fdd0a0964533086d21d3e66d6801219b
+  version=<non-empty>
+  disclosure=<exact disclosure text, echoed verbatim>
+
+Usage:
+  python3 oak_release_check.py PATH [--expect-disclosure TEXT] [--json]
+Exit codes: 0 MATCH, 1 MISMATCH or invalid read, 2 usage error.
 """
+import json
 import sys
 from pathlib import Path
 
 PINNED_COMMIT = "edd889b3fdd0a0964533086d21d3e66d6801219b"
-PINNED_REPO = "https://github.com/OakAgentKit/oak"
+EXPECTED_REPO = "https://github.com/OakAgentKit/oak"
 EXPECTED_PACKAGE = "@oakagentkit/addon"
-DISCLOSURE = ("Unofficial offline check only: compares a saved read against "
-              "the pinned OakAgentKit/oak commit " + PINNED_COMMIT + "; "
-              "not an official OakAgentKit release claim and not a live "
-              "registry/package fetch. Saved version is as written in the "
-              "supplied file.")
+REQUIRED_KEYS = ("package", "repo", "commit", "version", "disclosure")
 
 
 def parse_saved_read(text):
-    out = {}
+    """Parse key=value text into a dict; raises ValueError on dup/bad lines."""
     if not isinstance(text, str):
-        text = "" if text is None else str(text)
-    for line in text.splitlines():
-        s = line.strip()
-        if not s or s.startswith("#"):
+        raise ValueError("saved read must be text")
+    data = {}
+    for lineno, raw in enumerate(text.splitlines(), 1):
+        line = raw.strip()
+        if not line or line.startswith("#"):
             continue
-        if "=" not in s:
-            continue
-        k, v = s.split("=", 1)
-        out[k.strip().lower()] = v.strip().strip("\"'")
-    return out
+        if "=" not in line:
+            raise ValueError("line %d: expected key=value" % lineno)
+        key, value = line.split("=", 1)
+        key, value = key.strip(), value.strip()
+        if not key:
+            raise ValueError("line %d: empty key" % lineno)
+        if key in data:
+            raise ValueError("line %d: duplicate key %r" % (lineno, key))
+        data[key] = value
+    return data
 
 
-def parse_file(path):
+def _check(name, expected, actual):
+    ok = actual == expected
+    return {"name": name, "expected": expected, "actual": actual, "ok": ok}
+
+
+def check_data(data, expected_disclosure=None):
+    """Check a parsed dict; returns {verdict, checks, disclosure}."""
+    checks = []
+    for key in REQUIRED_KEYS:
+        present = key in data and data[key] != ""
+        checks.append({"name": "present:%s" % key, "expected": "present and non-empty",
+                       "actual": data.get(key, "<missing>"), "ok": present})
+    checks.append(_check("package", EXPECTED_PACKAGE, data.get("package", "<missing>")))
+    checks.append(_check("repo", EXPECTED_REPO, data.get("repo", "<missing>")))
+    checks.append(_check("commit", PINNED_COMMIT, data.get("commit", "<missing>")))
+    if expected_disclosure is not None:
+        checks.append(_check("disclosure_exact", expected_disclosure,
+                             data.get("disclosure", "<missing>")))
+    verdict = "MATCH" if all(c["ok"] for c in checks) else "MISMATCH"
+    return {"verdict": verdict, "checks": checks,
+            "disclosure": data.get("disclosure", ""),
+            "package": data.get("package", ""), "repo": data.get("repo", ""),
+            "commit": data.get("commit", ""), "version": data.get("version", "")}
+
+
+def check_text(text, expected_disclosure=None):
     try:
-        text = Path(path).read_text(encoding="utf-8", errors="replace")
+        data = parse_saved_read(text)
+    except ValueError as exc:
+        return {"verdict": "MISMATCH", "checks": [{"name": "parse", "expected": "valid key=value",
+                "actual": str(exc), "ok": False}], "disclosure": "",
+                "package": "", "repo": "", "commit": "", "version": ""}
+    return check_data(data, expected_disclosure)
+
+
+def check_file(path, expected_disclosure=None):
+    try:
+        text = Path(path).read_text(encoding="utf-8")
     except OSError as exc:
-        return {}, "%s: %s" % (type(exc).__name__, exc)
-    return parse_saved_read(text), None
+        return {"verdict": "MISMATCH", "checks": [{"name": "read", "expected": "readable file",
+                "actual": "%s: %s" % (type(exc).__name__, exc), "ok": False}],
+                "disclosure": "", "package": "", "repo": "", "commit": "", "version": ""}
+    return check_text(text, expected_disclosure)
 
 
-def check_saved(data):
-    """Return (verdict, reasons list) for parsed saved-read dict."""
-    reasons = []
-    if not data:
-        return "UNKNOWN", ["no parsed fields in saved read"]
-    if data.get("package") != EXPECTED_PACKAGE:
-        reasons.append("package=%r expected %r" % (data.get("package"), EXPECTED_PACKAGE))
-    if data.get("repo") != PINNED_REPO:
-        reasons.append("repo=%r expected %r" % (data.get("repo"), PINNED_REPO))
-    if data.get("commit") != PINNED_COMMIT:
-        reasons.append("commit=%r expected pinned %r" % (data.get("commit"), PINNED_COMMIT))
-    if not data.get("version"):
-        reasons.append("missing version")
-    return ("MATCH" if not reasons else "MISMATCH"), reasons
-
-
-def check_file(path):
-    data, err = parse_file(path)
-    if err:
-        return {"verdict": "UNKNOWN", "error": err, "data": {}, "reasons": [err]}
-    verdict, reasons = check_saved(data)
-    return {"verdict": verdict, "error": None, "data": data, "reasons": reasons}
-
-
-def format_report(report, path):
-    lines = ["verdict: %s" % report["verdict"], "file: %s" % path,
-             "disclosure: %s" % DISCLOSURE,
-             "saved version: %s" % (report["data"].get("version") or "(none)")]
-    for r in report["reasons"]:
-        lines.append("reason: %s" % r)
+def format_result(result):
+    lines = ["verdict: %s" % result["verdict"],
+             "package: %s" % result["package"],
+             "repo: %s" % result["repo"],
+             "commit: %s" % result["commit"],
+             "version: %s" % result["version"],
+             "disclosure: %s" % result["disclosure"]]
+    for c in result["checks"]:
+        lines.append("%s: %s" % ("ok" if c["ok"] else "FAIL", c["name"]))
     return "\n".join(lines)
 
 
 def main(argv=None):
     args = list(sys.argv[1:] if argv is None else argv)
-    if len(args) != 1:
-        print("usage: python3 oak_release_check.py SAVED_READ_FILE")
-        print("disclosure: %s" % DISCLOSURE)
+    path, expected_disclosure, as_json = None, None, False
+    i = 0
+    while i < len(args):
+        a = args[i]
+        if a == "--json":
+            as_json = True
+            i += 1
+        elif a == "--expect-disclosure" and i + 1 < len(args):
+            expected_disclosure = args[i + 1]
+            i += 2
+        elif not a.startswith("-") and path is None:
+            path = a
+            i += 1
+        else:
+            print("usage: python3 oak_release_check.py PATH [--expect-disclosure TEXT] [--json]")
+            return 2
+    if path is None:
+        print("usage: python3 oak_release_check.py PATH [--expect-disclosure TEXT] [--json]")
         return 2
-    report = check_file(args[0])
-    print(format_report(report, args[0]))
-    if report["error"]:
-        return 2
-    return 0 if report["verdict"] == "MATCH" else 1
+    result = check_file(path, expected_disclosure)
+    print(json.dumps(result, indent=2, sort_keys=True) if as_json else format_result(result))
+    return 0 if result["verdict"] == "MATCH" else 1
 
 
 if __name__ == "__main__":
