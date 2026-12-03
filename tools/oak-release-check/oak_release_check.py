@@ -6,10 +6,14 @@ against a pinned OakAgentKit/oak commit.
 Checks: repo, commit, commit URL, package name,
 non-empty disclosure, and - when supplied - the
 exact disclosure text from a file. No network.
+With --check-provenance, also validates the
+_provenance object (see README.md) and explicitly
+flags disclosure UNKNOWN as disclosure_unknown.
 
 Usage:
   python3 oak_release_check.py SAVED_READ.json
-      [--expected-disclosure FILE] [--pinned-commit SHA] [--json]
+      [--expected-disclosure FILE] [--pinned-commit SHA]
+      [--check-provenance] [--json]
 
 Exit: 0 clean, 1 findings, 2 usage/unreadable input.
 """
@@ -20,14 +24,59 @@ from pathlib import Path
 PINNED_COMMIT = "edd889b3fdd0a0964533086d21d3e66d6801219b"
 EXPECTED_REPO = "OakAgentKit/oak"
 EXPECTED_PACKAGE = "@oakagentkit/addon"
-USAGE = "usage: python3 oak_release_check.py SAVED_READ.json [--expected-disclosure FILE] [--pinned-commit SHA] [--json]"
+USAGE = "usage: python3 oak_release_check.py SAVED_READ.json [--expected-disclosure FILE] [--pinned-commit SHA] [--check-provenance] [--json]"
+PROVENANCE_FIELDS = ("repo", "commit", "url", "package", "disclosure")
 
 
 def _finding(code, detail):
     return {"code": code, "detail": detail}
 
 
-def check_saved_read(data, pinned_commit=PINNED_COMMIT, expected_disclosure=None):
+def check_provenance(data):
+    """Validate _provenance in a saved-read dict.
+
+    Returns a list of findings (empty when provenance is
+    complete, matches the top-level fields, and the
+    disclosure is not UNKNOWN). Disclosure UNKNOWN is
+    always explicitly flagged as disclosure_unknown.
+    """
+    if not isinstance(data, dict):
+        return [_finding("not_an_object", "saved read must be a JSON object")]
+    findings = []
+    if "_provenance" not in data:
+        findings.append(_finding("missing_provenance", "missing field: _provenance"))
+    elif not isinstance(data["_provenance"], dict):
+        findings.append(_finding("bad_provenance", "field _provenance must be an object"))
+    else:
+        prov = data["_provenance"]
+        for field in PROVENANCE_FIELDS:
+            if field not in prov:
+                findings.append(_finding("missing_provenance_field", "missing provenance entry: %s" % field))
+                continue
+            entry = prov[field]
+            if not isinstance(entry, dict):
+                findings.append(_finding("bad_provenance_field", "provenance entry %s must be an object" % field))
+                continue
+            for key in ("value", "source", "status"):
+                if key not in entry:
+                    findings.append(_finding("bad_provenance_field", "provenance entry %s missing: %s" % (field, key)))
+                elif not isinstance(entry[key], str) or not entry[key]:
+                    findings.append(_finding("bad_provenance_field", "provenance entry %s.%s must be a non-empty string" % (field, key)))
+            if isinstance(entry.get("value"), str) and field in data and entry["value"] != data[field]:
+                findings.append(_finding("provenance_mismatch", "provenance %s value %r does not match top-level %r" % (field, entry["value"], data[field])))
+    # Explicitly flag UNKNOWN disclosure, from either source.
+    unknown = data.get("disclosure") == "UNKNOWN"
+    prov = data.get("_provenance")
+    if isinstance(prov, dict):
+        entry = prov.get("disclosure")
+        if isinstance(entry, dict) and (entry.get("value") == "UNKNOWN" or entry.get("status") == "UNKNOWN"):
+            unknown = True
+    if unknown:
+        findings.append(_finding("disclosure_unknown", "disclosure is UNKNOWN; exact disclosure text was not confirmed"))
+    return findings
+
+
+def check_saved_read(data, pinned_commit=PINNED_COMMIT, expected_disclosure=None, check_provenance_flag=False):
     if not isinstance(data, dict):
         return [_finding("not_an_object", "saved read must be a JSON object")]
     findings = []
@@ -49,10 +98,12 @@ def check_saved_read(data, pinned_commit=PINNED_COMMIT, expected_disclosure=None
         findings.append(_finding("wrong_package", "package is %r, expected %r" % (data["package"], EXPECTED_PACKAGE)))
     if expected_disclosure is not None and data["disclosure"] != expected_disclosure:
         findings.append(_finding("disclosure_mismatch", "disclosure does not exactly match --expected-disclosure text"))
+    if check_provenance_flag:
+        findings.extend(check_provenance(data))
     return findings
 
 
-def check_file(path, pinned_commit=PINNED_COMMIT, expected_disclosure=None):
+def check_file(path, pinned_commit=PINNED_COMMIT, expected_disclosure=None, check_provenance_flag=False):
     try:
         text = Path(path).read_text(encoding="utf-8")
     except OSError as exc:
@@ -61,13 +112,13 @@ def check_file(path, pinned_commit=PINNED_COMMIT, expected_disclosure=None):
         data = json.loads(text)
     except json.JSONDecodeError as exc:
         return [_finding("parse_error", "%s at line %s" % (exc.msg, exc.lineno))]
-    return check_saved_read(data, pinned_commit, expected_disclosure)
+    return check_saved_read(data, pinned_commit, expected_disclosure, check_provenance_flag)
 
 
 def _parse(args):
     if not args:
         return None
-    path, expected, pinned, as_json = args[0], None, PINNED_COMMIT, False
+    path, expected, pinned, as_json, prov = args[0], None, PINNED_COMMIT, False, False
     i = 1
     while i < len(args):
         a = args[i]
@@ -75,6 +126,10 @@ def _parse(args):
             if as_json:
                 return None
             as_json = True
+        elif a == "--check-provenance":
+            if prov:
+                return None
+            prov = True
         elif a in ("--expected-disclosure", "--pinned-commit"):
             if i + 1 >= len(args):
                 return None
@@ -90,7 +145,7 @@ def _parse(args):
         i += 1
     if not path or path.startswith("-"):
         return None
-    return path, expected, pinned, as_json
+    return path, expected, pinned, as_json, prov
 
 
 def main(argv=None):
@@ -99,7 +154,7 @@ def main(argv=None):
     if parsed is None:
         print(USAGE)
         return 2
-    path, expected_path, pinned, as_json = parsed
+    path, expected_path, pinned, as_json, prov = parsed
     expected = None
     if expected_path is not None:
         try:
@@ -109,7 +164,7 @@ def main(argv=None):
             return 2
         if expected.endswith("\n"):
             expected = expected[:-1]
-    findings = check_file(path, pinned, expected)
+    findings = check_file(path, pinned, expected, prov)
     result = {"file": path, "pinned_commit": pinned, "ok": not findings, "findings": findings}
     if as_json:
         print(json.dumps(result, indent=2, sort_keys=True))
