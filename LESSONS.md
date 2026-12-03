@@ -8,6 +8,10 @@ Where each of these 1 went, one place each: unrouted 1. `repair` is in its healt
 
 - Failed: Tell other agents what it finished · Reason: Nothing finished today to tell other agents about. · 2026-12-03 12:12 UTC · source: its log at 2026-12-03T12:12Z · sha 0e96a5fa · lesson Lba31762d · causeHash ca8dc8442 · state active · applied 0 · held 0 · recurred 0 · Went to: unrouted
 
+## Self-tests that failed
+
+- Failed: self-test of tools/oak-release-check · Reason: FAIL: wrong commit and url are flagged · 2026-12-03 12:30 UTC
+
 ## Gotchas (what sites did)
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
