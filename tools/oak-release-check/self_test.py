@@ -4,8 +4,10 @@
 Checks the checker against the in-folder standalone fixture
 saved_read_example.json (repo/commit/url/package/disclosure,
 pinned commit edd889b3fdd0a0964533086d21d3e66d6801219b), plus
-wrong-commit and CLI --json cases. The disclosure text is an
-example placeholder, not a claim about the real disclosure.
+wrong-commit, CLI --json, and --check-provenance cases
+(including saved_read_real.json disclosure UNKNOWN flagging).
+The disclosure text is an example placeholder, not a claim
+about the real disclosure.
 """
 import io
 import json
@@ -22,6 +24,7 @@ CHECKS = PASSED = 0
 PIN = c.PINNED_COMMIT
 EXAMPLE_DISCLOSURE = "EXAMPLE ONLY: unofficial checker example disclosure text."
 FIXTURE_PATH = HERE / "saved_read_example.json"
+REAL_PATH = HERE / "saved_read_real.json"
 SAVED_READ_EXAMPLE = {
     "repo": "OakAgentKit/oak",
     "commit": PIN,
@@ -29,6 +32,10 @@ SAVED_READ_EXAMPLE = {
     "package": "@oakagentkit/addon",
     "disclosure": EXAMPLE_DISCLOSURE,
 }
+
+
+def _provenance_for(data):
+    return {f: {"value": data[f], "source": "self-test", "status": "confirmed"} for f in ("repo", "commit", "url", "package", "disclosure")}
 
 
 def check(cond, label):
@@ -77,6 +84,25 @@ def main():
     bad = {k: v for k, v in SAVED_READ_EXAMPLE.items() if k != "disclosure"}
     check(codes(c.check_saved_read(bad)) == ["missing_field"], "missing disclosure field is flagged")
     check(codes(c.check_saved_read([1, 2])) == ["not_an_object"], "non-object saved read is flagged")
+    # --check-provenance coverage
+    clean_prov = dict(SAVED_READ_EXAMPLE, _provenance=_provenance_for(SAVED_READ_EXAMPLE))
+    check(c.check_provenance(clean_prov) == [], "clean provenance passes check_provenance")
+    check(c.check_saved_read(clean_prov, check_provenance_flag=True) == [], "clean provenance passes with --check-provenance library flag")
+    check(codes(c.check_provenance(SAVED_READ_EXAMPLE)) == ["missing_provenance"], "missing _provenance is flagged")
+    mismatch = dict(clean_prov, _provenance={k: dict(v) for k, v in clean_prov["_provenance"].items()})
+    mismatch["_provenance"]["commit"]["value"] = "0" * 40
+    check("provenance_mismatch" in codes(c.check_provenance(mismatch)), "provenance value mismatch is flagged")
+    check(REAL_PATH.is_file(), "in-folder saved_read_real.json exists")
+    real = json.loads(REAL_PATH.read_text(encoding="utf-8"))
+    check(real.get("disclosure") == "UNKNOWN", "saved_read_real.json disclosure is UNKNOWN")
+    check("_provenance" in real, "saved_read_real.json has _provenance")
+    check("disclosure_unknown" in codes(c.check_provenance(real)), "saved_read_real.json provenance explicitly flags disclosure UNKNOWN")
+    check("disclosure_unknown" in codes(c.check_saved_read(real, check_provenance_flag=True)), "saved_read_real.json with check_provenance flag flags disclosure UNKNOWN")
+    check("disclosure_unknown" not in codes(c.check_saved_read(real)), "without --check-provenance, saved_read_real.json is not flagged for UNKNOWN disclosure")
+    rc, out = cli([str(REAL_PATH), "--check-provenance", "--json"])
+    check(rc == 1 and json.loads(out)["ok"] is False and "disclosure_unknown" in codes(json.loads(out)["findings"]), "CLI --check-provenance --json on saved_read_real.json exits 1 with disclosure_unknown")
+    rc, out = cli([str(REAL_PATH), "--check-provenance"])
+    check(rc == 1 and "disclosure_unknown" in out, "CLI --check-provenance text on saved_read_real.json exits 1 and names disclosure_unknown")
     with tempfile.TemporaryDirectory() as td:
         td = Path(td)
         saved = td / "saved_read_example.json"
@@ -87,6 +113,10 @@ def main():
         check(rc == 0 and ": ok" in out, "CLI exits 0 on the example fixture with exact disclosure")
         rc, out = cli([str(saved), "--json"])
         check(rc == 0 and json.loads(out)["ok"] is True, "CLI --json exits 0 and reports ok")
+        prov_saved = td / "prov.json"
+        prov_saved.write_text(json.dumps(clean_prov, indent=2), encoding="utf-8")
+        rc, out = cli([str(prov_saved), "--check-provenance", "--json"])
+        check(rc == 0 and json.loads(out)["ok"] is True, "CLI --check-provenance exits 0 on clean provenance")
         wrong = td / "wrong.json"
         wrong.write_text(json.dumps(dict(SAVED_READ_EXAMPLE, commit="1" * 40)), encoding="utf-8")
         rc, out = cli([str(wrong)])
@@ -103,6 +133,8 @@ def main():
         check(rc == 2 and "usage:" in out, "CLI exits 2 with no arguments")
         rc, out = cli([str(saved), "--json", "--json"])
         check(rc == 2, "CLI exits 2 on duplicated --json")
+        rc, out = cli([str(saved), "--check-provenance", "--check-provenance"])
+        check(rc == 2, "CLI exits 2 on duplicated --check-provenance")
         rc, out = cli([str(saved), "--bogus"])
         check(rc == 2, "CLI exits 2 on unknown flag")
     print("\nResults: %d/%d checks passed" % (PASSED, CHECKS))
