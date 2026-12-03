@@ -22,6 +22,19 @@ def _clean(value):
     return _WS_RE.sub(" ", str(value)).strip()
 
 
+def _field(item, key, default):
+    if not isinstance(item, dict):
+        return default
+    value = item.get(key, default)
+    if value is None or str(value) == "":
+        return default
+    return value
+
+
+def _sort_key(item):
+    return str(_field(item, "name", "")).lower()
+
+
 def load_items(path):
     """Return (items, error). Items are normalised dicts."""
     try:
@@ -63,8 +76,8 @@ def _md_cell(text):
 
 def format_table(items):
     lines = ["| Name | Kind | URL | Description |", "| --- | --- | --- | --- |"]
-    for it in sorted(items, key=lambda x: x["name"].lower()):
-        lines.append("| %s | %s | %s | %s |" % (_md_cell(it["name"]), _md_cell(it["kind"]), _md_cell(it["url"]), _md_cell(it["description"])))
+    for it in sorted(items, key=_sort_key):
+        lines.append("| %s | %s | %s | %s |" % (_md_cell(_field(it, "name", "")), _md_cell(_field(it, "kind", "dataset")), _md_cell(_field(it, "url", "")), _md_cell(_field(it, "description", "- \u2014"))))
     return "\n".join(lines) + "\n"
 
 
@@ -72,10 +85,14 @@ def format_post(items, title="Dataset / tool share pack"):
     lines = [title, "=" * len(title), "",
              "Offline share draft generated from a caller-supplied local list.",
              "Review and edit before sharing; nothing here was fetched or posted.", ""]
-    for it in sorted(items, key=lambda x: x["name"].lower()):
-        lines.append("- %s (%s): %s" % (it["name"], it["kind"], it["url"]))
-        if it["description"] != "- \u2014":
-            lines.append("  %s" % it["description"])
+    for it in sorted(items, key=_sort_key):
+        name = _field(it, "name", "")
+        kind = _field(it, "kind", "dataset")
+        url = _field(it, "url", "")
+        desc = _field(it, "description", "- \u2014")
+        lines.append("- %s (%s): %s" % (name, kind, url))
+        if desc != "- \u2014":
+            lines.append("  %s" % desc)
     lines += ["", "Count: %d item(s)." % len(items)]
     return "\n".join(lines) + "\n"
 
