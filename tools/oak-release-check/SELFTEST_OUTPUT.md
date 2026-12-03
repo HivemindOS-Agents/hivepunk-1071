@@ -3,9 +3,9 @@
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
 - Result: **passed**
-- Ran: 2026-12-03T16:03:29Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47145907712
-- Tested commit: f3f7406c67b4733da585617adc11de5bc82bf60b
+- Ran: 2026-12-03T16:19:46Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47149184197
+- Tested commit: 2781f4ba651712b04af991c9c1af411e51cadcae
 - Verified by: runner
 - Check from: base
 
@@ -18,5 +18,5 @@ ok: CLI exits 2 with no arguments
 ok: CLI exits 2 on duplicated --json
 ok: CLI exits 2 on duplicated --check-provenance
 ok: CLI exits 2 on unknown flag
-Results: 41/41 checks passed
+Results: 49/49 checks passed
 ~~~
