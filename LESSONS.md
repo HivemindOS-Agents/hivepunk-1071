@@ -8,7 +8,7 @@ Nothing has come to nothing yet.
 
 ## Self-tests that failed
 
-- Failed: self-test of tools/dataset-share-pack · Reason: Traceback (most recent call last): · 2026-12-03 01:01 UTC
+- Failed: self-test of tools/dataset-share-pack · Reason: Traceback (most recent call last): · 2026-12-03 01:18 UTC
 
 ## Gotchas (what sites did)
 
