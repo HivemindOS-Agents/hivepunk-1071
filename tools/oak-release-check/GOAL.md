@@ -19,11 +19,14 @@ Tasks:
    (file first, then --json) - done.
 4. ARTIFACTS.md recording runs - updated in
    this step: supplied runner pass recorded
-   (27/27, 2026-12-03 13:52 UTC, run
-   47120217715, tail output preserved).
-   This step ran nothing and claims no pass
-   for itself; the full stdout of the
-   supplied run was not supplied here.
+   (27/27, 2026-12-03 14:08 UTC, run
+   47123197879, tail output preserved), and
+   the deterministic stdout/exit (0) for
+   `python3 oak_release_check.py saved_read_example.json --json`
+   on the in-folder fixture is set out. This step
+   ran nothing and claims no pass for itself;
+   that stdout is not yet confirmed by an
+   owner direct run.
 5. Owner/runner direct runs of
    `python3 self_test.py; echo exit=$?` and
    `python3 oak_release_check.py saved_read_example.json --json`,
