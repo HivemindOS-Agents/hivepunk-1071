@@ -34,12 +34,13 @@ Tasks (4):
 ## ARTIFACTS (UNRUN - no pass claimed)
 
 Files in this folder: dataset_share_pack.py, self_test.py,
-README.md, GOAL.md (this file, including this ARTIFACTS
-section). Local self-test status: UNRUN - no execution was
-available in this step, so no local stdout, no numeric
-exit=$? line, and no pass are claimed or invented here.
-Live/link status: UNTESTED by design (no fetch performed).
-Nothing was fetched, posted, or published.
+README.md, GOAL.md (this file), ARTIFACTS.md. Local self-test
+status: UNRUN - no execution was available in this step, so
+no local stdout, no numeric exit=$? line, and no pass are
+claimed or invented here. See ARTIFACTS.md for the same list
+and status. Live/link status: UNTESTED by design (no fetch
+performed). Nothing was fetched, posted, or published.
+Code and test expectations were not changed in this step.
 
 Exact owner command:
 
