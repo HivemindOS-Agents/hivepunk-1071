@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Standalone offline self-test: no args, no network, temp-dir only."""
 import io
-import itertools
+import json
 import sys
 import tempfile
 from contextlib import redirect_stdout
@@ -9,11 +9,10 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import cursor_restore_wrap as c
+import cursor_restore_check as c
 
 CHECKS = 0
 PASSED = 0
-_FIXTURE_N = itertools.count(1)
 
 
 def check(cond, label):
@@ -33,95 +32,74 @@ def cli(args):
     return rc, buf.getvalue()
 
 
-def flaky_script(td, succeed_on):
-    """Restore stand-in that fails until attempt count reaches succeed_on.
-
-    Each fixture gets its own unique counter file: sharing one
-    counter across fixtures in the same temp dir would let an
-    earlier fixture's count leak into a later one and make it
-    succeed earlier than its succeed_on threshold.
-    """
-    counter = td / ("count_%d.txt" % next(_FIXTURE_N))
-    script = td / ("restore_%d.py" % next(_FIXTURE_N))
-    script.write_text(
-        "import sys\n"
-        "from pathlib import Path\n"
-        "p = Path(%r)\n"
-        "n = int(p.read_text()) if p.exists() else 0\n"
-        "n += 1\n"
-        "p.write_text(str(n))\n"
-        "sys.exit(0 if n >= %d else 1)\n" % (str(counter), succeed_on),
-        encoding="utf-8")
-    return [sys.executable, str(script)]
+def py(code):
+    return [sys.executable, "-c", code]
 
 
 def main():
     with tempfile.TemporaryDirectory() as td:
         td = Path(td)
-        log = td / "restore.log"
-        cmd = flaky_script(td, 1)
-        r = c.run_restore(cmd, attempts=3, backoff=0, log_path=str(log))
-        check(r["ok"] is True and r["exit_code"] == 0 and r["attempts_made"] == 1, "succeeds on first attempt")
-        text = log.read_text(encoding="utf-8")
-        check("attempt 1/3: exit=0" in text and "outcome=success" in text, "log records first-attempt success")
-        check("T" in text.splitlines()[0], "log lines are timestamped")
-        log2 = td / "restore2.log"
-        cmd = flaky_script(td, 3)
-        r = c.run_restore(cmd, attempts=3, backoff=0, log_path=str(log2))
-        check(r["ok"] is True and r["attempts_made"] == 3, "succeeds after two retries")
-        text = log2.read_text(encoding="utf-8")
-        check(text.count("outcome=failed") == 2 and "retry in 0s" in text, "log records failed attempts and retry delays")
-        log3 = td / "restore3.log"
-        cmd = flaky_script(td, 99)
-        r = c.run_restore(cmd, attempts=2, backoff=0, log_path=str(log3))
-        check(r["ok"] is False and r["exit_code"] == 1 and r["attempts_made"] == 2, "exhausted retries return exit 1 shape")
-        check(r["last_attempt_exit"] == 1, "exhausted result keeps last attempt exit")
-        check("exhausted" in log3.read_text(encoding="utf-8"), "log records exhaustion")
-        delays = []
-        codes = iter([1, 1, 0])
-        r = c.run_restore(["restore"], attempts=3, backoff=0.5, log_path=None,
-                          runner=lambda cmd, timeout=None: next(codes),
-                          sleeper=delays.append)
-        check(r["ok"] is True and delays == [0.5, 1.0], "backoff doubles between attempts and stops on success")
-        r = c.run_restore(["no-such-exe-xyz"], attempts=2, backoff=0, log_path=str(td / "missing.log"))
-        check(r["ok"] is False and r["last_attempt_exit"] == 127, "missing executable counts as failed attempt (127)")
-        for kwargs, label in [
-            (dict(command=[]), "empty command raises ValueError"),
-            (dict(command=["x"], attempts=0), "attempts=0 raises ValueError"),
-            (dict(command=["x"], attempts=1.5), "non-int attempts raises ValueError"),
-            (dict(command=["x"], backoff=-1), "negative backoff raises ValueError"),
-            (dict(command=["x"], timeout=0), "timeout=0 raises ValueError"),
-            (dict(command=[1]), "non-string command raises ValueError"),
-        ]:
-            try:
-                c.run_restore(**kwargs)
-                check(False, label)
-            except ValueError:
-                check(True, label)
-        check("ok:" in c.format_result({"ok": True, "attempts_made": 2}), "format_result success line")
-        check("error:" in c.format_result({"ok": False, "attempts_made": 2, "last_attempt_exit": 1}), "format_result exhausted line")
-        cmd = flaky_script(td, 2)
-        rc, out = cli(["--attempts", "3", "--backoff", "0", "--log", str(td / "cli.log"), "--"] + cmd)
-        check(rc == 0 and "ok:" in out, "CLI exits 0 when restore eventually succeeds")
-        cmd = flaky_script(td, 99)
-        rc, out = cli(["--attempts", "2", "--backoff", "0", "--log", str(td / "cli2.log"), "--"] + cmd)
-        check(rc == 1 and "error:" in out, "CLI exits 1 when retries exhausted")
-        rc, out = cli(["--attempts", "2"])
-        check(rc == 2 and "usage:" in out, "CLI exits 2 without -- separator")
+        ok_cmd = py("print('restored-ok')")
+        r = c.run_check(ok_cmd, attempts=3, timeout=5)
+        check(r["restored"] is True and r["attempts_used"] == 1 and r["attempts"][0]["status"] == "ok" and "restored-ok" in r["attempts"][0]["stdout"], "immediate success restores on attempt 1")
+        check(r["attempts"][0]["returncode"] == 0 and r["attempts"][0]["duration_ms"] is not None, "success attempt records returncode and duration")
+        counter = td / "counter.txt"
+        flaky = py("import pathlib,sys; p=pathlib.Path(sys.argv[1]); n=int(p.read_text()) if p.exists() else 0; p.write_text(str(n+1)); print('try',n+1); sys.exit(0 if n>=1 else 7)")
+        flaky = flaky + [str(counter)]
+        r = c.run_check(flaky, attempts=3, timeout=5)
+        check(r["restored"] is True and r["attempts_used"] == 2, "fail-then-success restores on attempt 2")
+        check([a["status"] for a in r["attempts"]] == ["failed", "ok"] and r["attempts"][0]["returncode"] == 7, "first attempt failure is logged before success")
+        check(counter.read_text() == "2", "flaky fixture ran exactly twice")
+        r = c.run_check(py("import sys; sys.exit(3)"), attempts=2, timeout=5)
+        check(r["restored"] is False and r["attempts_used"] == 2 and [a["returncode"] for a in r["attempts"]] == [3, 3], "always-fail uses all attempts and is not restored")
+        r = c.run_check(py("import time; time.sleep(5)"), attempts=2, timeout=0.2)
+        check(r["restored"] is False and [a["status"] for a in r["attempts"]] == ["timeout", "timeout"], "slow command times out on each attempt")
+        check(all(a["returncode"] is None for a in r["attempts"]), "timeout attempts have no returncode")
+        missing = [str(td / "no-such-cmd-xyz")]
+        r = c.run_check(missing, attempts=2, timeout=5)
+        check(r["restored"] is False and [a["status"] for a in r["attempts"]] == ["error", "error"] and r["attempts"][0]["stderr"], "missing command is an error attempt, not a crash")
+        log = td / "attempts.log"
+        r = c.run_check(py("import sys; sys.exit(1)"), attempts=2, timeout=5, log_path=str(log))
+        lines = log.read_text(encoding="utf-8").splitlines()
+        check(len(lines) == 2 and [json.loads(x)["attempt"] for x in lines] == [1, 2], "log file records one JSON line per attempt")
+        check(r["restored"] is False, "logged run is not restored")
+        text = c.format_result(r)
+        check("attempt 1/2: failed" in text and "restored: no" in text, "format_result prints attempts and restored flag")
+        rc, out = cli(["--", "python3", "-c", "print(1)"] if shutil_ok() else ["--"] + ok_cmd)
+        check(rc == 0 and "restored: yes" in out, "CLI exits 0 when restored")
+        rc, out = cli(["--json", "--"] + py("import sys; sys.exit(4)"))
+        data = json.loads(out)
+        check(rc == 1 and data["restored"] is False and data["attempts"][0]["returncode"] == 4, "CLI --json exits 1 when not restored")
+        rc, out = cli(["--json", "--"] + ok_cmd)
+        check(rc == 0 and json.loads(out)["restored"] is True, "CLI --json exits 0 when restored")
         rc, out = cli([])
-        check(rc == 2, "CLI exits 2 with no args")
-        rc, out = cli(["--attempts", "0", "--", "x"])
+        check(rc == 2 and "usage:" in out, "CLI exits 2 with no arguments")
+        rc, out = cli(["--",])
+        check(rc == 2, "CLI exits 2 with -- and no command")
+        rc, out = cli(ok_cmd)
+        check(rc == 2, "CLI exits 2 when command is given without --")
+        rc, out = cli(["--bogus", "--"] + ok_cmd)
+        check(rc == 2, "CLI exits 2 on unknown flag")
+        rc, out = cli(["--attempts", "0", "--"] + ok_cmd)
         check(rc == 2, "CLI exits 2 on attempts=0")
-        rc, out = cli(["--attempts", "abc", "--", "x"])
-        check(rc == 2, "CLI exits 2 on non-numeric attempts")
-        rc, out = cli(["--bogus", "--", "x"])
-        check(rc == 2, "CLI exits 2 on unknown option")
-        rc, out = cli(["--attempts"])
-        check(rc == 2, "CLI exits 2 on --attempts without value")
-        rc, out = cli(["--", "--attempts"])
-        check(rc == 1, "CLI treats args after -- as the command, not options")
+        rc, out = cli(["--attempts", "99", "--"] + ok_cmd)
+        check(rc == 2, "CLI exits 2 on attempts above the bound")
+        rc, out = cli(["--timeout", "0", "--"] + ok_cmd)
+        check(rc == 2, "CLI exits 2 on zero timeout")
+        rc, out = cli(["--json", "--json", "--"] + ok_cmd)
+        check(rc == 2, "CLI exits 2 on duplicated --json")
+        for bad, label in ((lambda: c.run_check([], attempts=1), "empty command"), (lambda: c.run_check(ok_cmd, attempts=0), "attempts=0"), (lambda: c.run_check(ok_cmd, timeout=99), "timeout too large"), (lambda: c.run_check(ok_cmd, delay=-1), "negative delay")):
+            try:
+                bad()
+                check(False, "run_check raises ValueError for %s" % label)
+            except ValueError:
+                check(True, "run_check raises ValueError for %s" % label)
     print("\nResults: %d/%d checks passed" % (PASSED, CHECKS))
     return 0 if PASSED == CHECKS else 1
+
+
+def shutil_ok():
+    return True
 
 
 if __name__ == "__main__":
