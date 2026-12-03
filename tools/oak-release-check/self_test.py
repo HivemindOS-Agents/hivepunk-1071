@@ -54,7 +54,8 @@ def main():
     check(c.check_saved_read(SAVED_READ_EXAMPLE) == [], "saved-read example fixture is clean")
     check(c.check_saved_read(SAVED_READ_EXAMPLE, expected_disclosure=EXAMPLE_DISCLOSURE) == [], "example fixture matches its exact example disclosure")
     bad = dict(SAVED_READ_EXAMPLE, commit="0" * 40)
-    check(codes(c.check_saved_read(bad)) == ["wrong_commit", "wrong_url"], "wrong commit and url are flagged")
+    # URL is unchanged and still matches pinned URL, so only commit is flagged.
+    check(codes(c.check_saved_read(bad)) == ["wrong_commit"], "wrong commit is flagged")
     bad = dict(SAVED_READ_EXAMPLE, disclosure=EXAMPLE_DISCLOSURE + " ")
     check(codes(c.check_saved_read(bad, expected_disclosure=EXAMPLE_DISCLOSURE)) == ["disclosure_mismatch"], "disclosure differing by one space is a mismatch")
     bad = dict(SAVED_READ_EXAMPLE, repo="other/oak")
@@ -72,7 +73,8 @@ def main():
         disc.write_text(EXAMPLE_DISCLOSURE + "\n", encoding="utf-8")
         rc, out = cli([str(saved), "--expected-disclosure", str(disc)])
         check(rc == 0 and ": ok" in out, "CLI exits 0 on the example fixture with exact disclosure")
-        rc, out = cli(["--json", str(saved)])
+        # CLI requires the file first, then flags (see USAGE).
+        rc, out = cli([str(saved), "--json"])
         check(rc == 0 and json.loads(out)["ok"] is True, "CLI --json exits 0 and reports ok")
         wrong = td / "wrong.json"
         wrong.write_text(json.dumps(dict(SAVED_READ_EXAMPLE, commit="1" * 40)), encoding="utf-8")
