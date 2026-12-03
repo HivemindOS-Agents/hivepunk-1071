@@ -144,7 +144,9 @@ def check_file(path, expected_disclosure, expected_package=EXPECTED_PACKAGE,
 
 def format_result(result):
     if result.get("error"):
-        return "%s: error: %s" % (result["file"], result["error"])
+        types = ", ".join(f.get("type", "?") for f in result.get("findings", []) if isinstance(f, dict))
+        suffix = " (%s)" % types if types else ""
+        return "%s: error: %s%s" % (result["file"], result["error"], suffix)
     if result["ok"]:
         return "%s: ok: %s matches pinned commit %s disclosure exactly" % (
             result["file"], result["expected_package"], result["pinned_commit"])
