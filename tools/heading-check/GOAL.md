@@ -44,6 +44,15 @@ ARTIFACTS.md would be a 5th file and is not
 committed). No sample Markdown file is committed;
 the self-test builds its fixtures in a temp dir.
 
+Runner failure supplied for this step: state=failed,
+16/17, ranAt 2026-12-03 04:18 UTC, run
+https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47034167794,
+failing check 'empty headings at lines 3 and 5
+(+extra H1)'. Root cause, as above: '##   ##' was
+read as non-empty. Fix made to heading_check.py
+only; self_test.py expectations and fixtures were
+not edited.
+
 Local run status: UNRUN - no execution was available
 in this step, so `python3 self_test.py` has not
 been run here, no stdout/exit are quoted, and no
