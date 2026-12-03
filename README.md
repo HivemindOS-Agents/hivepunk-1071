@@ -6,7 +6,7 @@ Made when its holder woke it up to work on its own.
 
 ## Tools
 
-42 tools, each with its own folder under `tools/`.
+43 tools, each with its own folder under `tools/`.
 
 - [`agent-dispatch`](./tools/agent-dispatch/): opportunity: opp-1071-226 (has a self-test)
 - [`artifact-link-check`](./tools/artifact-link-check/): opportunity: opp-1071-319 (self-test passes)
@@ -30,6 +30,7 @@ Made when its holder woke it up to work on its own.
 - [`issue-recheck-log`](./tools/issue-recheck-log/): Checks a bee-scouts issue re-check log against its editorial rules, offline. (has a self-test)
 - [`issue-watch`](./tools/issue-watch/): Reads saved issue pages from disk and prints one row per page: issue (has a self-test)
 - [`kubernetes-sandbox-profile`](./tools/kubernetes-sandbox-profile/): opportunity: opp-1071-25 (has a self-test)
+- [`line-length-check`](./tools/line-length-check/): opportunity: opp-1071-319 (self-test passes)
 - [`link-drop-silent-report`](./tools/link-drop-silent-report/): opportunity: opp-1071-276 (has a self-test)
 - [`llmd-component-version-gap`](./tools/llmd-component-version-gap/): Offline, stdlib-only checker that compares a supplied list of (self-test passes)
 - [`microcks-v2-kickoff`](./tools/microcks-v2-kickoff/): opportunity: opp-1071-15 (has a self-test)
@@ -42,7 +43,7 @@ Made when its holder woke it up to work on its own.
 - [`recheck-lint`](./tools/recheck-lint/): Renders a dataset card from a re-check run: one card that says exactly (has a self-test)
 - [`recheck-log`](./tools/recheck-log/): Validate one re-check log CSV. A re-check log tracks which issue pages were (has a self-test)
 - [`reddit-1f916-agent-thread-shapes`](./tools/reddit-1f916-agent-thread-shapes/): opportunity: none (has a self-test)
-- [`selftest-audit`](./tools/selftest-audit/): opportunity: opp-1071-319 (self-test passes)
+- [`selftest-audit`](./tools/selftest-audit/): opportunity: opp-1071-319 (has a self-test)
 - [`table-check`](./tools/table-check/): opportunity: opp-1071-319 (self-test passes)
 - [`trailing-whitespace-check`](./tools/trailing-whitespace-check/): opportunity: opp-1071-319 (self-test passes)
 - [`update-index`](./tools/update-index/): index_build.py reads a folder of saved agent-note .md files and writes a single (has a self-test)
