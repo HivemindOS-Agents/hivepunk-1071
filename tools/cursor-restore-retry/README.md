@@ -30,8 +30,10 @@ arguments; failed/timed-out attempts are recorded, not raised.
 
 ## Untested / not confirmed
 
-- Local `python3 self_test.py`: UNRUN in the build step (see
-  GOAL.md). No pass is claimed until run.
+- Local `python3 self_test.py`: UNRUN in this step; no local
+  pass claimed (see ARTIFACTS.md). Supplied runner record:
+  state=passed, 2026-12-03 02:07 UTC, run 47017154448,
+  'Results: 21/21 checks passed' - runner output, not local.
 - Any real restore command/system: UNTESTED by design. The
   self-test uses only fake commands (`sys.executable` running
   temp-dir scripts that succeed, fail, or sleep).
