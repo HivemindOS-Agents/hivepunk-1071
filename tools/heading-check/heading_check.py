@@ -35,6 +35,13 @@ def _fence_marker(line):
     return None
 
 
+def _clean_body(raw):
+    stripped = raw.strip()
+    if stripped and all(ch == "#" for ch in stripped):
+        return ""
+    return CLOSING_RE.sub("", raw).strip()
+
+
 def extract_headings(text):
     """Return [{'line': n, 'level': int, 'text': str}...]."""
     if not isinstance(text, str):
@@ -58,7 +65,7 @@ def extract_headings(text):
         if not m:
             continue
         level = len(m.group(1))
-        body = CLOSING_RE.sub("", m.group(2)).strip()
+        body = _clean_body(m.group(2))
         headings.append({"line": lineno, "level": level, "text": body})
     return headings
 
