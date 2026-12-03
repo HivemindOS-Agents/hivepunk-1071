@@ -5,7 +5,8 @@ Checks the checker against the in-folder standalone fixture
 saved_read_example.json (repo/commit/url/package/disclosure,
 pinned commit edd889b3fdd0a0964533086d21d3e66d6801219b), plus
 wrong-commit, CLI --json, and --check-provenance cases
-(including saved_read_real.json disclosure UNKNOWN flagging).
+(including saved_read_real.json disclosure UNKNOWN flagging
+and saved_read_known.json example-sourced disclosure passing).
 The disclosure text is an example placeholder, not a claim
 about the real disclosure.
 """
@@ -25,6 +26,7 @@ PIN = c.PINNED_COMMIT
 EXAMPLE_DISCLOSURE = "EXAMPLE ONLY: unofficial checker example disclosure text."
 FIXTURE_PATH = HERE / "saved_read_example.json"
 REAL_PATH = HERE / "saved_read_real.json"
+KNOWN_PATH = HERE / "saved_read_known.json"
 SAVED_READ_EXAMPLE = {
     "repo": "OakAgentKit/oak",
     "commit": PIN,
@@ -102,6 +104,16 @@ def main():
     check(rc == 1 and json.loads(out)["ok"] is False and "disclosure_unknown" in codes(json.loads(out)["findings"]), "CLI --check-provenance --json on saved_read_real.json exits 1 with disclosure_unknown")
     rc, out = cli([str(REAL_PATH), "--check-provenance"])
     check(rc == 1 and "disclosure_unknown" in out, "CLI --check-provenance text on saved_read_real.json exits 1 and names disclosure_unknown")
+    check(KNOWN_PATH.is_file(), "in-folder saved_read_known.json exists")
+    known = json.loads(KNOWN_PATH.read_text(encoding="utf-8"))
+    check(known.get("disclosure") == EXAMPLE_DISCLOSURE, "saved_read_known.json disclosure is the sourced example text")
+    check(known.get("disclosure") != real.get("disclosure"), "saved_read_known.json disclosure differs from saved_read_real.json UNKNOWN")
+    check("EXAMPLE ONLY" in known.get("_example_note", ""), "saved_read_known.json is clearly labelled EXAMPLE ONLY")
+    check(c.check_provenance(known) == [], "saved_read_known.json provenance passes check_provenance")
+    check(c.check_saved_read(known, check_provenance_flag=True) == [], "saved_read_known.json passes with check_provenance flag")
+    check(c.check_file(str(KNOWN_PATH), check_provenance_flag=True) == [], "saved_read_known.json is clean via check_file with provenance")
+    rc, out = cli([str(KNOWN_PATH), "--check-provenance", "--json"])
+    check(rc == 0 and json.loads(out)["ok"] is True, "CLI --check-provenance --json on saved_read_known.json exits 0 and reports ok")
     with tempfile.TemporaryDirectory() as td:
         td = Path(td)
         saved = td / "saved_read_example.json"
