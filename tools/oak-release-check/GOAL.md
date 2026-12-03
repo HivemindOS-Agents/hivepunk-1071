@@ -18,9 +18,15 @@ Done criteria:
 - [x] Standalone `self_test.py` with temp-dir
       fixtures only (fixture disclosure text is
       labelled test-only; no real addon read was
-      fetched in this step).
+      fetched in this step). Supplied HivemindOS
+      run 2026-12-03 10:35 UTC: state passed,
+      29/29 checks; see ARTIFACTS.md for limits.
 - [x] README with exact use, saved-read format
       and example commands, marked untested.
+- [x] Supplied committed self-test run recorded
+      in ARTIFACTS.md; no checker/self-test bug
+      found, so no code or expected literals
+      were changed in this step.
 - [ ] Owner local run recorded with exact full
       stdout and exit code from
       `python3 self_test.py; echo exit=$?`
@@ -34,11 +40,17 @@ Tasks:
    caller-supplied expected text file - done.
 3. Declaration presence/duplicate/kind checks
    with findings and --json - done.
-4. Owner local run with exact stdout/exit and a
+4. Record supplied self-test result in
+   ARTIFACTS.md and update this GOAL - done in
+   this step; checker and self-test unchanged.
+5. Owner local run with exact stdout/exit and a
    real saved-read run at the pinned commit with
    the real disclosure text - pending.
 
-ARTIFACTS: UNRUN - no local run, no pass claimed.
-Left for the owner: run the self-test and the
-example in README.md unedited and paste exact
-stdout/exit and the outputs.
+ARTIFACTS: see ARTIFACTS.md in this folder.
+Local run: UNRUN in this step. Supplied
+HivemindOS self-test: passed 29/29 (see
+ARTIFACTS.md). Left for the owner: run the
+self-test and the example in README.md
+unedited and paste exact stdout/exit and the
+outputs.
