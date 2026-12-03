@@ -26,13 +26,18 @@ Tasks:
    disclosure_unknown firing on
    saved_read_real.json, supplied runner
    records (41/41 at 2026-12-03 15:14 UTC,
-   run 47135984403, and 41/41 at 2026-12-03
-   15:30 UTC, run 47139262625, plus earlier
-   27/27 runs), and plainly states direct
-   runs UNRUN. Note: its current content was
-   not supplied in the SUMMARY step, so one
-   SUMMARY.md reference line there is left
-   for the owner.
+   run 47135984403, 41/41 at 2026-12-03
+   15:30 UTC, run 47139262625, 41/41 at
+   2026-12-03 15:46 UTC, run 47142607689,
+   plus earlier 27/27 runs), and plainly states
+   direct runs UNRUN. Updated in this step to
+   add a one-line reference to SUMMARY.md and
+   its plain-language disclosure reading for
+   @oakagentkit/addon at pinned commit -
+   done; note its previous content was not
+   supplied in this step, so ARTIFACTS.md was
+   reconstructed from earlier records and
+   the owner should verify it.
 5. Real saved-read fixture - saved_read_real.json
    carries every value with its source;
    disclosure is UNKNOWN because it could not
@@ -50,7 +55,9 @@ Tasks:
    `python3 oak_release_check.py saved_read_real.json --json`
    and `python3 oak_release_check.py saved_read_real.json --check-provenance --json`
    with exact full stdout/exit pasted into
-   ARTIFACTS.md - pending (UNRUN).
+   ARTIFACTS.md - pending (UNRUN). This step
+   ran no command itself and claims no new
+   pass.
 8. SUMMARY.md plain-language reading - added:
    disclosure UNKNOWN until owner reads the
    pinned commit, how to run checker and
