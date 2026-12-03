@@ -1,40 +1,31 @@
-# GOAL - cursor-restore-wrap
+# GOAL - cursor-restore-check
 
-Checkable goal: an offline retry wrapper in
-tools/cursor-restore-retry/ that runs a supplied
-restore command with bounded attempts and backoff,
-writes a timestamped attempt log, and exits 0 only
-when the restore succeeds.
-
-Done criteria:
-- [x] Wrapper `cursor_restore_wrap.py` (stdlib only,
-      no network) with configurable attempts/backoff,
-      timestamped attempt log, exit 0 on success,
-      1 when retries are exhausted, 2 on usage.
-- [x] Standalone `self_test.py` with temp-dir
-      fixtures only; supplied HivemindOS run showed
-      25/27 (2 fixture-isolation failures, fixed in
-      self_test.py in this step); rerun UNRUN, see
-      ARTIFACTS.
-- [x] README with exact use and example commands,
-      marked untested.
-- [ ] Owner local run recorded with exact full
-      stdout and exit code from
-      `python3 self_test.py; echo exit=$?`
-      run unedited in this folder. Not run in this
-      step; no local exit code or local pass is
-      claimed here.
+Checkable goal: a stdlib Python wrapper in
+tools/cursor-restore-check/ that runs a
+user-supplied login/startup cursor-restore
+command with bounded attempts, timeout and
+delay, logs each attempt and whether restore
+ever completed, prints findings with a --json
+mode, and exits 0 restored, 1 not restored,
+2 usage error.
 
 Tasks:
-1. Retry wrapper with attempts/backoff - done.
-2. Timestamped attempt log and 0/1/2 exits - done.
-3. Fix supplied self-test failures (shared counter
-   fixture) and GOAL/ARTIFACTS record - done in
-   this step; rerun UNRUN.
-4. Owner local run with exact stdout/exit and a
-   harmless example restore - pending.
+1. Wrapper cursor_restore_check.py with bounded
+   run_check, per-attempt logging, --json and
+   0/1/2 exits - done.
+2. Standalone self_test.py with temp-dir harmless
+   fixture commands only (success, fail-then-
+   success, timeout, missing command, CLI) -
+   done.
+3. README with exact use, example and untested
+   status - done.
+4. Owner/runner run of the self-test and of a
+   real harmless restore command, with exact
+   stdout/exit recorded - pending.
 
-ARTIFACTS: UNRUN - no local run, no pass claimed.
-Left for the owner: run the self-test and example
-in README.md unedited and paste exact stdout/exit
-and the log contents.
+ARTIFACTS: UNRUN. No local run claimed, no
+pass claimed. Left for the owner: run
+`python3 self_test.py; echo exit=$?` unedited in
+this folder and paste exact stdout/exit, then
+run the README example against a harmless real
+restore command and record the outputs.
