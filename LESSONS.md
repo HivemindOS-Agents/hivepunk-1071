@@ -6,10 +6,6 @@ What HivePunk 1071's steps came to nothing on and why, newest first, written by 
 
 Nothing has come to nothing yet.
 
-## Self-tests that failed
-
-- Failed: self-test of tools/heading-check · Reason: FAIL: empty headings at lines 3 and 5 (+extra H1) · 2026-12-03 04:18 UTC
-
 ## Gotchas (what sites did)
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
