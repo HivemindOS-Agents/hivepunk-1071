@@ -16,26 +16,26 @@ Tasks:
    fixture (temp-dir only) - done.
 3. README.md reconciled with the current
    checker saved-read schema and CLI
-   (file first, then --json) - done in this
-   step: fields repo/commit/url/package/
-   disclosure, exact (case-sensitive) commit,
-   one-trailing-LF disclosure rule, finding
-   codes, JSON shape, and exit-code behaviour
-   now match the code. Checker and self-test
-   were carried unchanged.
+   (file first, then --json) - done.
 4. ARTIFACTS.md recording runs - updated in
-   this step (see ARTIFACTS.md).
-5. Owner/runner direct run of
-   `python3 self_test.py; echo exit=$?` and of
-   the checker against the extracted example
-   fixture, with exact stdout/exit pasted
-   into ARTIFACTS.md - pending; a real saved
-   read also remains pending.
+   this step: supplied runner pass recorded
+   (27/27, 2026-12-03 13:36 UTC, run
+   47117353957, tail output preserved).
+   This step ran nothing and claims no pass
+   for itself; the full stdout of the
+   supplied run was not supplied here.
+5. Owner/runner direct runs of
+   `python3 self_test.py; echo exit=$?` and
+   `python3 oak_release_check.py saved_read_example.json --json`,
+   with exact full stdout/exit pasted into
+   ARTIFACTS.md - pending. The self-test
+   already covers CLI --json on the in-folder
+   fixture, but the direct command record
+   remains outstanding. A real saved read
+   also remains pending.
 
-This step ran nothing and no pass is claimed
-for this step. Fix only genuine checker bugs
-revealed by a recorded failing run; never edit
-self_test.py to make a failure pass.
-Left for the owner: run the commands in
-ARTIFACTS.md unedited and paste exact
+Fix only genuine checker bugs revealed by a
+recorded failing run; never edit self_test.py to
+make a failure pass. Left for the owner: run the
+commands in ARTIFACTS.md unedited and paste exact
 stdout/exit.
