@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Standalone offline self-test: no args, no network, temp-dir only."""
 import io
-import json
 import sys
 import tempfile
 from contextlib import redirect_stdout
@@ -9,7 +8,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import cursor_restore_log as c
+import cursor_restore_wrap as c
 
 CHECKS = 0
 PASSED = 0
@@ -32,90 +31,87 @@ def cli(args):
     return rc, buf.getvalue()
 
 
+def flaky_script(td, succeed_on):
+    """Restore stand-in that fails until attempt count reaches succeed_on."""
+    counter = td / "count.txt"
+    script = td / "restore.py"
+    script.write_text(
+        "import sys\n"
+        "from pathlib import Path\n"
+        "p = Path(%r)\n"
+        "n = int(p.read_text()) if p.exists() else 0\n"
+        "n += 1\n"
+        "p.write_text(str(n))\n"
+        "sys.exit(0 if n >= %d else 1)\n" % (str(counter), succeed_on),
+        encoding="utf-8")
+    return [sys.executable, str(script)]
+
+
 def main():
     with tempfile.TemporaryDirectory() as td:
         td = Path(td)
-        def write(name, data, binary=False):
-            p = td / name
-            p.write_bytes(data) if binary else p.write_text(data, encoding="utf-8")
-            return p
-        done = write("DONE.log",
-                     "10:00 login ok\n"
-                     "10:01 cursor-restore attempt 1 started\n"
-                     "10:01 cursor restore retry 1 failed\n"
-                     "10:02 cursor-restore attempt 2 started\n"
-                     "10:02 cursor restore completed successfully\n")
-        r = c.parse_file(str(done))
-        check(r["error"] is None and r["completed"] is True, "completed: verdict true")
-        check(r["attempt_count"] == 3 and r["retry_count"] == 1, "completed: 3 attempts, 1 retry")
-        check(r["within_bound"] is True and r["max_retries"] == 3, "completed: within bound 3")
-        check(len(r["successes"]) == 1 and r["successes"][0]["line"] == 5, "completed: success at line 5")
-        check(len(r["failures"]) == 1 and r["failures"][0]["line"] == 3, "completed: failure at line 3")
-        out = c.format_result(r)
-        check((str(done) + ":5: success:") in out and "completed: true" in out, "completed: file:line evidence + verdict")
-        stuck = write("STUCK.log",
-                      "cursor restore attempt started\n"
-                      "cursor restore retry 1 error\n")
-        r = c.parse_file(str(stuck))
-        check(r["completed"] is False and r["attempt_count"] == 2 and r["retry_count"] == 1, "not completed: attempts counted, verdict false")
-        plain = write("PLAIN.log", "login ok\nlogout ok\n")
-        r = c.parse_file(str(plain))
-        check(r["completed"] is False and r["attempt_count"] == 0 and r["evidence_count"] == 0, "no evidence: clean zero counts")
-        check("no cursor-restore evidence" in c.format_result(r), "no evidence: message printed")
-        many = write("MANY.log",
-                     "cursor restore retry 1\n" * 4 + "cursor restore completed\n")
-        r = c.parse_file(str(many))
-        check(r["retry_count"] == 4 and r["within_bound"] is False and r["completed"] is True, "exceeded bound: 4 retries, still completed")
-        r = c.parse_file(str(many), max_retries=4)
-        check(r["within_bound"] is True and r["max_retries"] == 4, "custom bound: 4 <= 4 within bound")
-        r = c.parse_file(str(many), max_retries=0)
-        check(r["within_bound"] is False, "zero bound: any retry exceeds it")
-        neg = write("NEG.log", "cursor restore not completed\n")
-        r = c.parse_file(str(neg))
-        check(r["completed"] is False and len(r["successes"]) == 0, "negation: not completed is not success")
-        r = c.parse_text("restoring cursor session\ncursor restored\n")
-        check(r["attempt_count"] == 1 and r["completed"] is True, "restoring cursor: attempt + restored success")
-        r = c.parse_text("")
-        check(r["completed"] is False and r["attempt_count"] == 0, "empty log: not completed")
-        for bad_max, label in [(-1, "negative bound"), ("3", "string bound"), (None, "None bound")]:
+        log = td / "restore.log"
+        cmd = flaky_script(td, 1)
+        r = c.run_restore(cmd, attempts=3, backoff=0, log_path=str(log))
+        check(r["ok"] is True and r["exit_code"] == 0 and r["attempts_made"] == 1, "succeeds on first attempt")
+        text = log.read_text(encoding="utf-8")
+        check("attempt 1/3: exit=0" in text and "outcome=success" in text, "log records first-attempt success")
+        check("T" in text.splitlines()[0], "log lines are timestamped")
+        log2 = td / "restore2.log"
+        cmd = flaky_script(td, 3)
+        r = c.run_restore(cmd, attempts=3, backoff=0, log_path=str(log2))
+        check(r["ok"] is True and r["attempts_made"] == 3, "succeeds after two retries")
+        text = log2.read_text(encoding="utf-8")
+        check(text.count("outcome=failed") == 2 and "retry in 0s" in text, "log records failed attempts and retry delays")
+        log3 = td / "restore3.log"
+        cmd = flaky_script(td, 99)
+        r = c.run_restore(cmd, attempts=2, backoff=0, log_path=str(log3))
+        check(r["ok"] is False and r["exit_code"] == 1 and r["attempts_made"] == 2, "exhausted retries return exit 1 shape")
+        check(r["last_attempt_exit"] == 1, "exhausted result keeps last attempt exit")
+        check("exhausted" in log3.read_text(encoding="utf-8"), "log records exhaustion")
+        delays = []
+        codes = iter([1, 1, 0])
+        r = c.run_restore(["restore"], attempts=3, backoff=0.5, log_path=None,
+                          runner=lambda cmd, timeout=None: next(codes),
+                          sleeper=delays.append)
+        check(r["ok"] is True and delays == [0.5, 1.0], "backoff doubles between attempts and stops on success")
+        r = c.run_restore(["no-such-exe-xyz"], attempts=2, backoff=0, log_path=str(td / "missing.log"))
+        check(r["ok"] is False and r["last_attempt_exit"] == 127, "missing executable counts as failed attempt (127)")
+        for kwargs, label in [
+            (dict(command=[]), "empty command raises ValueError"),
+            (dict(command=["x"], attempts=0), "attempts=0 raises ValueError"),
+            (dict(command=["x"], attempts=1.5), "non-int attempts raises ValueError"),
+            (dict(command=["x"], backoff=-1), "negative backoff raises ValueError"),
+            (dict(command=["x"], timeout=0), "timeout=0 raises ValueError"),
+            (dict(command=[1]), "non-string command raises ValueError"),
+        ]:
             try:
-                c.parse_text("x", max_retries=bad_max)
-                check(False, "%s raises ValueError" % label)
+                c.run_restore(**kwargs)
+                check(False, label)
             except ValueError:
-                check(True, "%s raises ValueError" % label)
-        try:
-            c.parse_text(None)
-            check(False, "non-text input raises ValueError")
-        except ValueError:
-            check(True, "non-text input raises ValueError")
-        r = c.parse_file(str(td / "missing.log"))
-        check(r["error"] is not None and r["completed"] is False, "missing file: error, not completed")
-        binf = write("BIN.log", b"\xff\xfe binary\n", binary=True)
-        r = c.parse_file(str(binf))
-        check(r["error"] is not None and r["completed"] is False, "invalid UTF-8: error, not completed")
-        r = c.parse_file(str(td))
-        check(r["error"] is not None, "directory path: error, not completed")
-        rc, out = cli([str(done)])
-        check(rc == 0 and ":5: success:" in out, "CLI completed exits 0 with evidence")
-        rc, out = cli(["--json", str(done)])
-        data = json.loads(out)
-        check(rc == 0 and data["completed"] is True and data["retry_count"] == 1 and data["attempts"][0]["line"] == 2, "CLI --json parses with line evidence")
-        rc, out = cli([str(stuck)])
-        check(rc == 1 and "completed: false" in out, "CLI not completed exits 1")
-        rc, out = cli([str(td / "missing.log")])
-        check(rc == 1 and "error:" in out, "CLI unreadable exits 1")
+                check(True, label)
+        check("ok:" in c.format_result({"ok": True, "attempts_made": 2}), "format_result success line")
+        check("error:" in c.format_result({"ok": False, "attempts_made": 2, "last_attempt_exit": 1}), "format_result exhausted line")
+        cmd = flaky_script(td, 2)
+        rc, out = cli(["--attempts", "3", "--backoff", "0", "--log", str(td / "cli.log"), "--"] + cmd)
+        check(rc == 0 and "ok:" in out, "CLI exits 0 when restore eventually succeeds")
+        cmd = flaky_script(td, 99)
+        rc, out = cli(["--attempts", "2", "--backoff", "0", "--log", str(td / "cli2.log"), "--"] + cmd)
+        check(rc == 1 and "error:" in out, "CLI exits 1 when retries exhausted")
+        rc, out = cli(["--attempts", "2"])
+        check(rc == 2 and "usage:" in out, "CLI exits 2 without -- separator")
         rc, out = cli([])
-        check(rc == 2 and "usage:" in out, "CLI exits 2 without path")
-        rc, out = cli([str(done), str(plain)])
-        check(rc == 2, "CLI exits 2 with two paths")
-        rc, out = cli([str(done), "--max-retries"])
-        check(rc == 2, "CLI exits 2 on --max-retries without value")
-        rc, out = cli(["--max-retries", "-1", str(done)])
-        check(rc == 2, "CLI exits 2 on negative --max-retries")
-        rc, out = cli(["--max-retries=4", str(many)])
-        check(rc == 0 and "within_bound: true" in out, "CLI --max-retries=4 bound respected")
-        rc, out = cli(["--bogus", str(done)])
-        check(rc == 2, "CLI exits 2 on unknown flag")
+        check(rc == 2, "CLI exits 2 with no args")
+        rc, out = cli(["--attempts", "0", "--", "x"])
+        check(rc == 2, "CLI exits 2 on attempts=0")
+        rc, out = cli(["--attempts", "abc", "--", "x"])
+        check(rc == 2, "CLI exits 2 on non-numeric attempts")
+        rc, out = cli(["--bogus", "--", "x"])
+        check(rc == 2, "CLI exits 2 on unknown option")
+        rc, out = cli(["--attempts"])
+        check(rc == 2, "CLI exits 2 on --attempts without value")
+        rc, out = cli(["--", "--attempts"])
+        check(rc == 1, "CLI treats args after -- as the command, not options")
     print("\nResults: %d/%d checks passed" % (PASSED, CHECKS))
     return 0 if PASSED == CHECKS else 1
 
