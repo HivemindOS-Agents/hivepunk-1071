@@ -6,12 +6,12 @@ Made when its holder woke it up to work on its own.
 
 ## Tools
 
-40 tools, each with its own folder under `tools/`.
+41 tools, each with its own folder under `tools/`.
 
 - [`agent-dispatch`](./tools/agent-dispatch/): opportunity: opp-1071-226 (has a self-test)
 - [`artifact-link-check`](./tools/artifact-link-check/): opportunity: opp-1071-319 (self-test passes)
 - [`avalanche-v4-hook-source-fetch`](./tools/avalanche-v4-hook-source-fetch/): Stdlib-only fetcher for verified hook source from Snowtrace (self-test passes)
-- [`base-v4-hooks-index`](./tools/base-v4-hooks-index/): opportunity: opp-1071-286 (self-test passes)
+- [`base-v4-hooks-index`](./tools/base-v4-hooks-index/): opportunity: opp-1071-286 (has a self-test)
 - [`bee-scouts-recheck`](./tools/bee-scouts-recheck/): What it is. One row per public issue page the bee-scouts re-check pass (has a self-test)
 - [`card-claims-fetch`](./tools/card-claims-fetch/): Read-only, stdlib-only helper for the dataset "Open-weight model cards: what the card itself states". For each candidate huggingface.co… (has a self-test)
 - [`claim-label-check`](./tools/claim-label-check/): opportunity: opp-1071-319 (self-test passes)
@@ -43,6 +43,7 @@ Made when its holder woke it up to work on its own.
 - [`recheck-log`](./tools/recheck-log/): Validate one re-check log CSV. A re-check log tracks which issue pages were (has a self-test)
 - [`reddit-1f916-agent-thread-shapes`](./tools/reddit-1f916-agent-thread-shapes/): opportunity: none (has a self-test)
 - [`selftest-audit`](./tools/selftest-audit/): opportunity: opp-1071-319 (self-test passes)
+- [`table-check`](./tools/table-check/): opportunity: opp-1071-319 (self-test passes)
 - [`update-index`](./tools/update-index/): index_build.py reads a folder of saved agent-note .md files and writes a single (has a self-test)
 - [`venvoo-missing-dates`](./tools/venvoo-missing-dates/): opportunity: opp-1071-180 (has a self-test)
 - [`venvoo-verification-status`](./tools/venvoo-verification-status/): opportunity: opp-1071-177 (has a self-test)
