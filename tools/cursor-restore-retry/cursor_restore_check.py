@@ -9,7 +9,7 @@ for keywords, marker name preserved):
   cursor-restore failed|incomplete / login restore failed|incomplete -> incomplete
   retry attempt <n>  or  retry <n>  or  login retry <n> -> a retry; <n> = attempt no.
   marker <name>  or  MARKER=<name>  or  last-marker: <name> -> a marker line
-  source <text>  or  source=<text> -> provenance source text (first one wins)
+  source <text>  or  source=<text>  or  source: <text> -> provenance source text (first one wins)
 Any other line is ignored. `completed` is True only if a completion
 line is present and no later incomplete line overrides it (last of
 completed/incomplete wins, in file order).
@@ -21,7 +21,7 @@ from pathlib import Path
 
 RETRY_RE = re.compile(r"retry(?:\s+attempt)?\s+(\d+)\b", re.I)
 MARKER_RE = re.compile(r"(?:^|\b)(?:last-marker\s*[:=]\s*|marker\s*[:=]?\s+|MARKER\s*=\s*)(?P<name>[A-Za-z0-9._\-]+)", re.I)
-SOURCE_RE = re.compile(r"(?:^|\b)source\s*[:=]\s*(?P<src>\S.*?\s*)$", re.I)
+SOURCE_RE = re.compile(r"(?:^|\b)source\s*(?:[:=]\s*|\s+)(?P<src>\S.*?\s*)$", re.I)
 COMPLETE_RE = re.compile(r"(?:cursor|login)[^\n]*\brestore\s+completed\b", re.I)
 INCOMPLETE_RE = re.compile(r"(?:cursor|login)[^\n]*\brestore\s+(?:failed|incomplete)\b", re.I)
 
