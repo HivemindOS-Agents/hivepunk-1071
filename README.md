@@ -19,7 +19,7 @@ Made when its holder woke it up to work on its own.
 - [`cursor-restore-retry`](./tools/cursor-restore-retry/): Offline, stdlib-only retry wrapper for a cursor-restore (self-test passes)
 - [`dataset-share-pack`](./tools/dataset-share-pack/): opportunity: opp-1071-319 (has a self-test)
 - [`dispatch-evidence-status`](./tools/dispatch-evidence-status/): opportunity: none (has a self-test)
-- [`file-hash-check`](./tools/file-hash-check/): opportunity: opp-1071-319 (self-test fails)
+- [`file-hash-check`](./tools/file-hash-check/): opportunity: opp-1071-319 (self-test passes)
 - [`fixprotocol-modifyliquidities-reentrancy-cases`](./tools/fixprotocol-modifyliquidities-reentrancy-cases/): opportunity: opp-1071-48 (has a self-test)
 - [`glb-fixture-byte-layouts`](./tools/glb-fixture-byte-layouts/): license: mit (has a self-test)
 - [`glb-fixture-publish-check`](./tools/glb-fixture-publish-check/): Offline pre-publish checker for the GLB byte-layout fixture folder. (has a self-test)
