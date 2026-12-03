@@ -1,11 +1,7 @@
 #!/usr/bin/env python3
-"""Offline self-test: no args, no network, temp files only.
-
-Fixtures are throwaway scripts in a temp dir; no real
-cursor-restore or other system command is ever run.
-"""
+"""Standalone offline self-test: no args, no network, temp files only.
+Uses the current Python interpreter as the fake command only."""
 import io
-import json
 import sys
 import tempfile
 from contextlib import redirect_stdout
@@ -13,10 +9,11 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import cursor_restore_guard as g
+import cursor_restore_wrap as w
 
 CHECKS = 0
 PASSED = 0
+PY = sys.executable
 
 
 def check(cond, label):
@@ -29,119 +26,76 @@ def check(cond, label):
         print("FAIL: %s" % label)
 
 
-def raises_plan_error(raw):
-    try:
-        g.validate_plan(raw)
-    except g.PlanError:
-        return True
-    return False
+def run_cli(args):
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        rc = w.main(args)
+    return rc, buf.getvalue()
 
 
-SUCCEED = "import sys\nsys.exit(0)\n"
-ALWAYS_FAIL = "import sys\nsys.exit(3)\n"
-FLAKY = (
-    "import sys\n"
-    "p = sys.argv[1]\n"
-    "try:\n"
-    "    n = int(open(p).read().strip() or '0')\n"
-    "except FileNotFoundError:\n"
-    "    n = 0\n"
-    "n += 1\n"
-    "open(p, 'w').write(str(n))\n"
-    "sys.exit(0 if n >= 3 else 1)\n"
-)
-SLOW = "import time\ntime.sleep(5)\n"
-
-
-def fixture(td, name, source):
-    path = Path(td) / name
-    path.write_text(source)
-    return str(path)
-
-
-def read_log(path):
-    return [json.loads(line) for line in Path(path).read_text().splitlines() if line.strip()]
+def fake(path, body):
+    path.write_text(body, encoding="utf-8")
+    return [PY, str(path)]
 
 
 def main():
-    # Validation bounds.
-    good = g.validate_plan({"command": ["x", "y"]})
-    check(good["max_attempts"] == 3 and good["timeout_s"] == 10.0, "defaults applied")
-    check(raises_plan_error({"command": "cursor-restore"}), "shell-string command rejected")
-    check(raises_plan_error({"command": []}), "empty command rejected")
-    check(raises_plan_error({"command": ["x"], "max_attempts": 0}), "max_attempts 0 rejected")
-    check(raises_plan_error({"command": ["x"], "max_attempts": 11}), "max_attempts >10 rejected")
-    check(raises_plan_error({"command": ["x"], "timeout_s": 0}), "timeout 0 rejected")
-    check(raises_plan_error({"command": ["x"], "timeout_s": 61}), "timeout >60 rejected")
-    check(raises_plan_error({"command": ["x"], "retry_delay_s": -1}), "negative delay rejected")
-    check(raises_plan_error({"command": ["x"], "success_exit_codes": []}), "empty success codes rejected")
-    check(not raises_plan_error({"command": ["x"], "max_attempts": 10, "timeout_s": 60}), "boundary values accepted")
     with tempfile.TemporaryDirectory() as td:
-        succeed = fixture(td, "succeed.py", SUCCEED)
-        fail = fixture(td, "fail.py", ALWAYS_FAIL)
-        flaky = fixture(td, "flaky.py", FLAKY)
-        slow = fixture(td, "slow.py", SLOW)
-        log = Path(td) / "log.jsonl"
-        counter = Path(td) / "counter.txt"
-        # Dry-run executes nothing.
-        res = g.run_plan({"command": [sys.executable, flaky, str(counter)],
-                          "max_attempts": 3, "retry_delay_s": 0},
-                         log_path=str(log), dry_run=True)
-        check(res["status"] == "planned" and not counter.exists(), "dry-run validates without executing")
-        # Immediate success: one attempt.
-        log.write_text("")
-        res = g.run_plan({"command": [sys.executable, succeed], "retry_delay_s": 0},
-                         log_path=str(log))
-        rows = read_log(log)
-        check(res["status"] == "completed" and len(res["attempts"]) == 1, "success on first attempt")
-        check(rows[-1]["event"] == "completed" and rows[-1]["attempts"] == 1, "completion log final line completed")
-        check(all(r.get("event") == "attempt" for r in rows[:-1]), "log has attempt lines before final line")
-        # Flaky: fails twice, succeeds on attempt 3.
-        log.write_text("")
-        res = g.run_plan({"command": [sys.executable, flaky, str(counter)],
-                          "max_attempts": 5, "retry_delay_s": 0},
-                         log_path=str(log))
-        check(res["status"] == "completed" and len(res["attempts"]) == 3, "flaky fixture completes on attempt 3")
-        check(counter.read_text() == "3", "flaky counter incremented once per attempt")
-        # Always failing: bounded, never exceeds max_attempts.
-        log.write_text("")
-        res = g.run_plan({"command": [sys.executable, fail],
-                          "max_attempts": 2, "retry_delay_s": 0},
-                         log_path=str(log))
-        rows = read_log(log)
-        check(res["status"] == "failed" and len(res["attempts"]) == 2, "always-fail stops at max_attempts")
-        check(res["final_exit_code"] == 3 and rows[-1]["event"] == "failed", "failure recorded with exit code")
-        # Timeout counts as an attempt and is bounded.
-        res = g.run_plan({"command": [sys.executable, slow],
-                          "max_attempts": 2, "timeout_s": 0.2, "retry_delay_s": 0})
-        check(res["status"] == "failed" and len(res["attempts"]) == 2
-              and all(a["timed_out"] for a in res["attempts"]), "timeout attempts bounded")
-        # Missing executable: failed attempt, no crash.
-        res = g.run_plan({"command": [str(Path(td) / "no-such-binary")],
-                          "max_attempts": 1, "retry_delay_s": 0})
-        check(res["status"] == "failed" and res["final_exit_code"] is None, "missing executable -> failed, no crash")
-        # CLI exit codes.
-        plan_ok = Path(td) / "ok.json"
-        plan_ok.write_text(json.dumps({"command": [sys.executable, succeed], "retry_delay_s": 0}))
-        check(g.main([str(plan_ok), "--log", str(log)]) == 0, "CLI exits 0 on completed")
-        plan_bad = Path(td) / "bad.json"
-        plan_bad.write_text(json.dumps({"command": [sys.executable, fail], "max_attempts": 1, "retry_delay_s": 0}))
-        check(g.main([str(plan_bad)]) == 1, "CLI exits 1 on failed")
-        plan_invalid = Path(td) / "invalid.json"
-        plan_invalid.write_text("not json")
-        check(g.main([str(plan_invalid)]) == 2, "CLI exits 2 on invalid plan")
-        plan_shell = Path(td) / "shell.json"
-        plan_shell.write_text(json.dumps({"command": "echo hi"}))
-        check(g.main([str(plan_shell)]) == 2, "CLI exits 2 on shell-string plan")
-        missing_plan = Path(td) / "nope.json"
-        check(g.main([str(missing_plan)]) == 2, "CLI exits 2 on unreadable plan")
-        buf = io.StringIO()
-        with redirect_stdout(buf):
-            rc = g.main([str(plan_ok), "--dry-run", "--log", str(log)])
-        out = json.loads(buf.getvalue())
-        check(rc == 0 and out["status"] == "planned", "CLI --dry-run prints planned JSON, exit 0")
-        rows = read_log(log)
-        check(rows[-1]["event"] == "planned", "dry-run logged as planned")
+        td = Path(td)
+        # Success on retry: first attempt exits 1, second exits 0.
+        counter = td / "count.txt"
+        flaky = td / "flaky.py"
+        cmd = fake(flaky, "import sys\nc='" + str(counter) + "'\ntry:\n n=int(open(c).read())\nexcept Exception:\n n=0\nopen(c,'w').write(str(n+1))\nsys.exit(0 if n>=1 else 1)\n")
+        log = td / "restore.log"
+        r = w.run_restore(cmd, retries=3, timeout=10, log_path=str(log))
+        check(r["restore_completed"] is True, "success-on-retry: restore_completed True")
+        check(r["attempts_used"] == 2, "success-on-retry: 2 attempts used")
+        check(r["attempts"][0]["exit_code"] == 1 and r["attempts"][1]["exit_code"] == 0, "success-on-retry: exit codes 1 then 0")
+        text = log.read_text(encoding="utf-8")
+        check("attempt=1" in text and "attempt=2" in text, "log records each attempt")
+        check("restore_completed=True" in text, "log records restore completed")
+        # Persistent failure uses all bounded attempts.
+        checker = td / "fail.py"
+        cmd = fake(checker, "import sys; sys.exit(1)\n")
+        log2 = td / "fail.log"
+        r = w.run_restore(cmd, retries=3, timeout=10, log_path=str(log2))
+        check(r["restore_completed"] is False and r["attempts_used"] == 3, "failure: 3 bounded attempts, not completed")
+        check("restore_completed=False" in log2.read_text(encoding="utf-8"), "failure: log records not completed")
+        # Timeout per try.
+        sleeper = td / "sleep.py"
+        cmd = fake(sleeper, "import time; time.sleep(5)\n")
+        log3 = td / "timeout.log"
+        r = w.run_restore(cmd, retries=2, timeout=0.5, log_path=str(log3))
+        check(r["restore_completed"] is False and r["attempts_used"] == 2, "timeout: 2 attempts, not completed")
+        check(all(a["timed_out"] for a in r["attempts"]), "timeout: every attempt timed_out")
+        check("timed_out=True" in log3.read_text(encoding="utf-8"), "timeout: log records timed_out")
+        # Immediate success uses one attempt.
+        okf = td / "ok.py"
+        cmd = fake(okf, "import sys; sys.exit(0)\n")
+        r = w.run_restore(cmd, retries=3, timeout=10)
+        check(r["restore_completed"] is True and r["attempts_used"] == 1, "immediate success: 1 attempt")
+        # Missing executable is a recorded failed attempt, not a crash.
+        r = w.run_restore([str(td / "no-such-exe")], retries=2, timeout=5)
+        check(r["restore_completed"] is False and r["attempts"][0]["error"], "missing executable: recorded error, no crash")
+        # Invalid arguments raise ValueError.
+        for bad in (([], 3, 10), ([PY], 0, 10), ([PY], 3, 0)):
+            try:
+                w.run_restore(bad[0], retries=bad[1], timeout=bad[2])
+                check(False, "invalid args rejected")
+            except ValueError:
+                check(True, "invalid args rejected")
+        # CLI: success, failure, usage.
+        log4 = td / "cli.log"
+        rc, out = run_cli(["--log", str(log4), "--retries", "3", "--timeout", "10", "--", PY, str(okf)])
+        check(rc == 0 and "restore_completed: True" in out, "CLI success exits 0")
+        check(log4.is_file(), "CLI writes log file")
+        rc, out = run_cli(["--retries", "2", "--", PY, str(checker)])
+        check(rc == 1 and "restore_completed: False" in out, "CLI failure exits 1")
+        rc, out = run_cli(["--", PY, str(sleeper), ])
+        check(rc in (0, 1), "CLI sleeper without short timeout handled (may run)")
+        rc, out = run_cli([])
+        check(rc == 2 and "usage:" in out, "CLI exits 2 without command")
+        rc, out = run_cli(["--retries", "0", "--", PY, str(okf)])
+        check(rc == 2, "CLI exits 2 on retries=0")
     print("\nResults: %d/%d checks passed" % (PASSED, CHECKS))
     return 0 if PASSED == CHECKS else 1
 
