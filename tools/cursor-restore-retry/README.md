@@ -1,49 +1,69 @@
-# cursor-restore-wrap
+# cursor-restore-log
 
-Wraps a caller-supplied command with bounded retries (default
-3 attempts), a per-try timeout (default 10 seconds) and a log
-file recording each attempt and whether the restore completed.
-Stdlib only. It runs only the command you pass after `--`.
+opportunity: opp-1071-319
+
+Offline, stdlib-only parser for a saved login/startup
+log. It finds cursor-restore attempts, counts bounded
+retries, and reports whether restore completed, with
+file:line evidence for every finding. No network,
+read-only: it never edits the log it reads.
 
 ## Use
 
 ~~~text
-python3 cursor_restore_wrap.py [--log LOG] [--retries N] [--timeout SECONDS] -- COMMAND [ARGS...]
+python3 cursor_restore_log.py PATH [--max-retries N] [--json]
 python3 self_test.py; echo exit=$?
 ~~~
 
-- `--retries N`: total attempts, minimum 1 (default 3). Retries
-  stop early on the first exit code 0.
-- `--timeout SECONDS`: per-try timeout (default 10). A timed-out
-  try counts as a failed attempt and the next try starts.
-- `--log LOG`: appends one line per attempt (attempt number,
-  started_at, exit_code, timed_out, error) plus a final
-  `restore_completed=True/False` line. Without `--log`, results
-  are only printed.
-- Exit codes: 0 restore completed, 1 not completed after all
-  attempts, 2 usage/invalid arguments.
+- Exactly one log PATH is accepted.
+- `--max-retries N` sets the retry bound (default 3;
+  must be an integer >= 0). The bound is reported as
+  `within_bound`; it does not change the exit code.
+- Exit 0 = restore completed, 1 = not completed or
+  unreadable file (including invalid UTF-8 or a
+  directory), 2 = usage error.
+- Example output for a completed log `DONE.log`:
+  `DONE.log:5: success: 10:02 cursor restore completed successfully`
+  `DONE.log: completed: true; attempts: 3; retries: 1/3 (within_bound: true)`
+- `--json`: machine-readable counts, verdict, and
+  `attempts` / `retries` / `successes` / `failures` /
+  `evidence` lists, each item with `line`, `kind`, `text`.
 
-Library use: `run_restore(command_list, retries=3, timeout=10.0, log_path=None)`
-returns a dict with `attempts`, `attempts_used` and
-`restore_completed`. It raises ValueError only for invalid
-arguments; failed/timed-out attempts are recorded, not raised.
+## What is counted
+
+Case-insensitive patterns, documented in the module
+docstring: an attempt pairs a cursor-restore phrase
+with attempt/retry/try/start/begin/initiat*/restoring
+(or restoring with cursor); a retry is an attempt line
+that explicitly says retry/retries/retrying; completion
+pairs the phrase with complet*/succeeded/success*/
+finished/done/restored (lines saying "not completed"
+or "failed" never count); an attempt line containing
+fail/error is also logged as a failure.
+
+Library use: `parse_text(text, max_retries=3)`,
+`parse_file(path, max_retries=3)`,
+`format_result(result)`. Bad input raises `ValueError`.
 
 ## Untested / not confirmed
 
-- Local `python3 self_test.py`: UNRUN in this step; no local
-  pass claimed (see ARTIFACTS.md). Supplied runner record:
-  state=passed, 2026-12-03 02:07 UTC, run 47017154448,
-  'Results: 21/21 checks passed' - runner output, not local.
-- Any real restore command/system: UNTESTED by design. The
-  self-test uses only fake commands (`sys.executable` running
-  temp-dir scripts that succeed, fail, or sleep).
-- stdin is not forwarded to the wrapped command (stdout/stderr
-  are captured, last 500 chars kept per attempt in the result).
-- Concurrent writers to the same log file are not locked.
+- Local `python3 self_test.py`: UNRUN in this step; no
+  local pass claimed (see GOAL.md ARTIFACTS).
+- The pattern set is defined here and has not been
+  checked against any real login/startup log; real
+  logs may word cursor-restore lines differently
+  (e.g. abbreviations, timestamps in the same field,
+  or localized messages), which could miss attempts.
+- Logs encoded in a non-UTF-8 encoding are reported
+  unreadable rather than parsed.
+- Success is a log claim only: the parser cannot
+  confirm the restore actually happened.
 
 ## Left for the owner
 
-Run `python3 self_test.py; echo exit=$?` unedited in this
-folder and paste exact stdout/exit. Then test against a real
-command you choose, e.g. a harmless version command, and
-inspect the log before using it for any real restore.
+Run `python3 self_test.py; echo exit=$?` unedited in
+this folder and paste exact stdout/exit. Then run the
+parser on a saved login/startup log of your own and
+confirm whether the reported attempts, retry count,
+and completed verdict match your own reading of that
+log.
