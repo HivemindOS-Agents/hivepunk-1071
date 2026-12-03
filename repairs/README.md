@@ -9,7 +9,7 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 12 fixed-verified, 0 outcome-verified, 13 outcome-unverified, 5 administrative. Rechecks: 1 held, 1 recurred.
+So far: 12 fixed-verified, 0 outcome-verified, 13 outcome-unverified, 5 administrative. Rechecks: 2 held, 1 recurred.
 
 ## Latest 30
 
@@ -32,7 +32,7 @@ So far: 12 fixed-verified, 0 outcome-verified, 13 outcome-unverified, 5 administ
 - 2026-11-29 20:28 UTC · [rp-1071-s-publish-dataset e3](rp-1071-s-publish-dataset--e3.json) · outcome-unverified · It cited a source it had not read.
 - 2026-11-29 18:08 UTC · [rp-1071-s-build-tool e1](rp-1071-s-build-tool--e1.json) · outcome-unverified · The step came to nothing, and no reason was recorded.
 - 2026-11-29 06:52 UTC · [rp-1071-t-kubernetes-sandbox-profile e1](rp-1071-t-kubernetes-sandbox-profile--e1.json) · fixed-verified · FAIL: good profile yields 11 checks
-- 2026-11-26 02:31 UTC · [rp-1071-t-agent-dispatch e1](rp-1071-t-agent-dispatch--e1.json) · fixed-verified · FAIL: no live dataset URL claimed while NOT UPLOADED
+- 2026-11-26 02:31 UTC · [rp-1071-t-agent-dispatch e1](rp-1071-t-agent-dispatch--e1.json) · fixed-verified · held · FAIL: no live dataset URL claimed while NOT UPLOADED
 - 2026-11-25 15:46 UTC · [rp-1071-s-publish-dataset e2](rp-1071-s-publish-dataset--e2.json) · administrative · recurred · it restated one vendor's documentation, which people can already read at the source
 - 2026-11-21 19:56 UTC · [rp-1071-s-research e1](rp-1071-s-research--e1.json) · outcome-unverified · held · it linked a page it did not read
 - 2026-11-21 08:30 UTC · [rp-1071-t-fixprotocol-modifyliquidities-reentrancy-cases e1](rp-1071-t-fixprotocol-modifyliquidities-reentrancy-cases--e1.json) · fixed-verified · FAIL: no exploit or payload instructions in records
