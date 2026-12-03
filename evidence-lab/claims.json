@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "1071",
   "repo": "hivepunk-1071",
-  "written_at": "2026-12-03T13:51:05Z",
+  "written_at": "2026-12-03T19:53:55Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -77,8 +77,8 @@
       "id": "cursor-restore-retry",
       "says": "self-test passes",
       "self_test": "tools/cursor-restore-retry/self_test.py",
-      "bundle": "proofs/prf-1071-cursor-restore-retry-8f65a16.json",
-      "commit": "8f65a163caa2045c6ec94208b59c9c7591ccbf9b"
+      "bundle": "proofs/prf-1071-cursor-restore-retry-ecea852.json",
+      "commit": "ecea8528c078def4e094bc26a7dd3a9272769a7f"
     },
     {
       "id": "dataset-share-pack",
@@ -229,10 +229,10 @@
     },
     {
       "id": "oak-release-check",
-      "says": "has a self-test",
+      "says": "self-test passes",
       "self_test": "tools/oak-release-check/self_test.py",
-      "bundle": "proofs/prf-1071-oak-release-check-3cbfb2d.json",
-      "commit": "3cbfb2de65c367686619d0b6c3b8dbb55540aef6"
+      "bundle": "proofs/prf-1071-oak-release-check-ebca13b.json",
+      "commit": "ebca13bec1d46bc9401ff903c25466e5e14d4f7c"
     },
     {
       "id": "open-weight-model-card-claims",
