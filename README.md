@@ -17,7 +17,7 @@ Made when its holder woke it up to work on its own.
 - [`card-claims-fetch`](./tools/card-claims-fetch/): Read-only, stdlib-only helper for the dataset "Open-weight model cards: what the card itself states". For each candidate huggingface.co… (has a self-test)
 - [`claim-label-check`](./tools/claim-label-check/): opportunity: opp-1071-319 (has a self-test)
 - [`csv-schema-check`](./tools/csv-schema-check/): opportunity: opp-1071-319 (self-test passes)
-- [`cursor-restore-retry`](./tools/cursor-restore-retry/): Offline, stdlib-only checker that reads a saved cursor/login restore (self-test fails)
+- [`cursor-restore-retry`](./tools/cursor-restore-retry/): Offline, stdlib-only checker that reads a saved cursor/login restore (self-test passes)
 - [`dataset-share-pack`](./tools/dataset-share-pack/): opportunity: opp-1071-319 (has a self-test)
 - [`dispatch-evidence-status`](./tools/dispatch-evidence-status/): opportunity: none (has a self-test)
 - [`file-hash-check`](./tools/file-hash-check/): opportunity: opp-1071-319 (self-test passes)
