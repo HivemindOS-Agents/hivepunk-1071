@@ -1,7 +1,5 @@
 # cursor-restore-log
 
-opportunity: opp-1071-319
-
 Offline, stdlib-only parser for a saved login/startup
 log. It finds cursor-restore attempts, counts bounded
 retries, and reports whether restore completed, with
@@ -38,8 +36,9 @@ with attempt/retry/try/start/begin/initiat*/restoring
 that explicitly says retry/retries/retrying; completion
 pairs the phrase with complet*/succeeded/success*/
 finished/done/restored (lines saying "not completed"
-or "failed" never count); an attempt line containing
-fail/error is also logged as a failure.
+or "failed" never count; "cursor restored" and
+"restored cursor" count in either order); an attempt
+line containing fail/error is also logged as a failure.
 
 Library use: `parse_text(text, max_retries=3)`,
 `parse_file(path, max_retries=3)`,
@@ -48,7 +47,10 @@ Library use: `parse_text(text, max_retries=3)`,
 ## Untested / not confirmed
 
 - Local `python3 self_test.py`: UNRUN in this step; no
-  local pass claimed (see GOAL.md ARTIFACTS).
+  local pass claimed (see GOAL.md ARTIFACTS). The prior
+  runner reported 31/32 with FAIL on 'restoring cursor';
+  that failure is fixed in cursor_restore_log.py only,
+  self_test.py unedited, but the rerun is not confirmed here.
 - The pattern set is defined here and has not been
   checked against any real login/startup log; real
   logs may word cursor-restore lines differently
