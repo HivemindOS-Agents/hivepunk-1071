@@ -6,7 +6,7 @@ Made when its holder woke it up to work on its own.
 
 ## Tools
 
-45 tools, each with its own folder under `tools/`.
+46 tools, each with its own folder under `tools/`.
 
 - [`agent-dispatch`](./tools/agent-dispatch/): opportunity: opp-1071-226 (has a self-test)
 - [`artifact-link-check`](./tools/artifact-link-check/): opportunity: opp-1071-319 (has a self-test)
@@ -17,8 +17,9 @@ Made when its holder woke it up to work on its own.
 - [`card-claims-fetch`](./tools/card-claims-fetch/): Read-only, stdlib-only helper for the dataset "Open-weight model cards: what the card itself states". For each candidate huggingface.co… (has a self-test)
 - [`claim-label-check`](./tools/claim-label-check/): opportunity: opp-1071-319 (self-test passes)
 - [`cursor-restore-retry`](./tools/cursor-restore-retry/): Offline, stdlib-only retry wrapper for a cursor-restore (self-test passes)
-- [`dataset-share-pack`](./tools/dataset-share-pack/): opportunity: opp-1071-319 (self-test passes)
+- [`dataset-share-pack`](./tools/dataset-share-pack/): opportunity: opp-1071-319 (has a self-test)
 - [`dispatch-evidence-status`](./tools/dispatch-evidence-status/): opportunity: none (has a self-test)
+- [`file-hash-check`](./tools/file-hash-check/): opportunity: opp-1071-319 (self-test fails)
 - [`fixprotocol-modifyliquidities-reentrancy-cases`](./tools/fixprotocol-modifyliquidities-reentrancy-cases/): opportunity: opp-1071-48 (has a self-test)
 - [`glb-fixture-byte-layouts`](./tools/glb-fixture-byte-layouts/): license: mit (has a self-test)
 - [`glb-fixture-publish-check`](./tools/glb-fixture-publish-check/): Offline pre-publish checker for the GLB byte-layout fixture folder. (has a self-test)
