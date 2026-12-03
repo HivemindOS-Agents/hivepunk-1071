@@ -33,9 +33,13 @@ heading, horizontal rule or table separator, is treated
 as a claim if, after stripping a list/blockquote marker,
 it contains a claim verb (is/are/was/were/has/have/had/
 can/will/shows/means/equals/costs/takes/makes/contains/
-needs/requires/reports/states), a digit or `%`, or ends
-with `.`. This is a labelling aid, not a truth check:
-it does not verify any claim or its source.
+needs/requires/reports/states), a digit or `%`, or a
+sentence period `.` anywhere in the line (so a sentence
+ending in a period before a trailing FACT/source label
+still counts - this was the fix for the runner failure on
+`All good. FACT source: checked`, which has no listed
+verb or digit). This is a labelling aid, not a truth
+check: it does not verify any claim or its source.
 
 Library use: `scan_text(text)`, `scan_file(path)` return
 `{total_lines, claim_lines, labelled, unlabeled, ...}`.
@@ -44,7 +48,12 @@ Library use: `scan_text(text)`, `scan_file(path)` return
 
 - Local `python3 self_test.py`: UNRUN in this step; no
   local pass claimed (see GOAL.md ARTIFACTS section).
-  No runner record was supplied for this tool in this step.
+  Supplied runner record for the pre-fix code:
+  state=failed, 2026-12-03 03:13 UTC, run 47025897601,
+  'Results: 18/19 checks passed', failing check
+  'dirty: counts'. The fix above addresses that check in
+  the checker only, but it has not been run locally or
+  by a runner yet, so no new pass is claimed.
 - Semantic accuracy: the claim heuristic is regex-based
   and untested against real-world prose, other languages,
   or Markdown dialects beyond the temp-dir fixtures in
