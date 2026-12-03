@@ -28,7 +28,7 @@
     },
     "disclosure": {
       "value": "UNKNOWN",
-      "source": "UNKNOWN - web lookup attempted in this step from https://github.com/OakAgentKit/oak@edd889b3fdd0a0964533086d21d3e66d6801219b; no exact disclosure text was found or confirmed from here",
+      "source": "UNKNOWN - re-checked in this step against the pinned URL https://github.com/OakAgentKit/oak@edd889b3fdd0a0964533086d21d3e66d6801219b for the public package files of @oakagentkit/addon; no exact disclosure text was found or confirmed from here, so no exact text is claimed",
       "status": "UNKNOWN",
       "missing": "Exact disclosure text from the public package files for @oakagentkit/addon at commit edd889b3fdd0a0964533086d21d3e66d6801219b, and the verified source URL of the file it was read from. Replace UNKNOWN only with that exact text plus its source URL; otherwise keep UNKNOWN."
     },
