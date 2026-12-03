@@ -14,9 +14,10 @@ Pinned: `OakAgentKit/oak@edd889b3fdd0a0964533086d21d3e66d6801219b`
 ## Use
 
 ~~~text
-python3 oak_release_check.py SAVED_READ.json [--expected-disclosure EXPECTED.txt] [--pinned-commit SHA] [--json]
+python3 oak_release_check.py SAVED_READ.json [--expected-disclosure EXPECTED.txt] [--pinned-commit SHA] [--check-provenance] [--json]
 python3 oak_release_check.py saved_read_example.json --json
 python3 oak_release_check.py saved_read_real.json --json
+python3 oak_release_check.py saved_read_real.json --check-provenance --json
 python3 self_test.py; echo exit=$?
 ~~~
 
@@ -25,6 +26,10 @@ The file argument comes first; flags follow it.
 commit (and therefore the expected commit URL)
 for that run. `--expected-disclosure FILE`
 reads the expected disclosure text from FILE.
+`--check-provenance` validates the saved read's
+`_provenance` object (below); duplicating
+`--check-provenance` or `--json` is a usage
+error (exit 2).
 
 `saved_read_example.json` in this folder is a
 standalone fixture matching the current
@@ -33,8 +38,9 @@ checker schema (see below), pinned to
 Its disclosure is clearly-labelled example
 text, not the real disclosure. The self-test
 checks the checker against that in-folder
-file, a wrong-commit variant, and CLI
-`--json` on that file.
+file, a wrong-commit variant, CLI
+`--json` on that file, and `--check-provenance`
+cases.
 
 `saved_read_real.json` in this folder is the
 real saved-read fixture for `@oakagentkit/addon`
@@ -83,30 +89,53 @@ Extra fields are allowed and ignored. Checks:
   There is no CRLF normalisation and no
   trimming of spaces.
 
+With `--check-provenance`, `_provenance` must
+be an object with an entry for each of
+`repo`, `commit`, `url`, `package`,
+`disclosure`, each an object with non-empty
+string `value`, `source` and `status`, and
+each `value` must match the top-level field.
+A disclosure of `UNKNOWN` (top-level or in
+provenance `value`/`status`) is explicitly
+flagged as `disclosure_unknown` - this is
+expected to fire on saved_read_real.json
+until its disclosure is completed from the
+pinned commit, so that command exits 1.
+
 Text output is one line per finding plus a
 summary. Finding codes: `not_an_object`,
 `missing_field`, `bad_field`, `wrong_repo`,
 `wrong_commit`, `wrong_url`, `wrong_package`,
 `disclosure_mismatch`, `unreadable`,
-`parse_error`. With `--json` the result is
-one JSON object with keys `file`,
+`parse_error`, plus provenance codes with
+`--check-provenance`: `missing_provenance`,
+`bad_provenance`, `missing_provenance_field`,
+`bad_provenance_field`, `provenance_mismatch`,
+`disclosure_unknown`. With `--json` the result
+is one JSON object with keys `file`,
 `pinned_commit`, `ok`, and `findings`.
 
 Exit codes: 0 = clean, 1 = any finding
 (including unreadable / not-valid-JSON saved
-read), 2 = usage error.
+read, and `disclosure_unknown` under
+`--check-provenance`), 2 = usage error.
 
 Library use: `check_saved_read(data,
 pinned_commit=PINNED_COMMIT,
-expected_disclosure=None)` and
-`check_file(path, ...)`; `main(argv)` is the CLI.
+expected_disclosure=None, check_provenance_flag=False)`,
+`check_file(path, ...)`, `check_provenance(data)`,
+and `main(argv)` is the CLI.
 
 ## Untested / not confirmed
 
 - This step ran nothing: no command above was
   run here and no pass is claimed for this
   step. See ARTIFACTS.md for the supplied
-  runner record and the UNRUN direct runs.
+  runner records and the UNRUN direct runs.
+  In particular `--check-provenance` was not
+  run directly here; it is covered only by
+  the extended self_test.py, whose run in
+  this step is also UNRUN.
 - No real saved read of `@oakagentkit/addon`
   at the pinned commit was fetched or
   examined here, so the real disclosure
@@ -119,6 +148,10 @@ Read the pinned commit's public package files,
 complete saved_read_real.json with the exact
 disclosure text and its source URL (or keep
 `UNKNOWN`), run `python3 self_test.py; echo exit=$?`
-unedited and `python3 oak_release_check.py saved_read_real.json --json`
+unedited, `python3 oak_release_check.py saved_read_real.json --json`
+and `python3 oak_release_check.py saved_read_real.json --check-provenance --json`
 in this folder, paste exact stdout/exit into
-ARTIFACTS.md, and update GOAL.md.
+ARTIFACTS.md (not updated in this step: its
+current content was not supplied and the
+4-file limit required whole-file repeats),
+and update GOAL.md.
