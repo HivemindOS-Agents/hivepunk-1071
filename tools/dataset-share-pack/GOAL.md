@@ -23,9 +23,13 @@ Done criteria:
 - [x] Runner failure fixed in the tool (not in tests):
       format_table/format_post now default missing
       kind/description instead of KeyError. See ARTIFACTS.md.
+- [x] Supplied runner rerun after the fix: state=passed,
+      2026-12-03 01:34 UTC, run 47012624891, tail ending
+      'Results: 22/22 checks passed'. See ARTIFACTS.md for
+      the verbatim supplied output and its limits.
 - [ ] Owner local rerun of `python3 self_test.py; echo exit=$?`
-      recorded with exact stdout/exit (UNRUN in this step;
-      no pass claimed - see ARTIFACTS below).
+      recorded with exact full stdout/exit and tested commit
+      (UNRUN locally in this step; no local pass claimed).
 - [ ] No post published until the owner reviews the draft.
 
 Tasks (4):
@@ -39,13 +43,17 @@ Tasks (4):
 
 Files in this folder: dataset_share_pack.py, self_test.py,
 README.md, GOAL.md (this file), ARTIFACTS.md. Runner record
-supplied at step start: state=failed, 2026-12-03 01:18 UTC,
-run 47010366996, KeyError: 'kind'. Local rerun status:
-UNRUN - no execution was available in this step, so no local
-stdout, no numeric exit=$? line, and no pass are claimed or
-invented here. See ARTIFACTS.md for the verbatim record.
-Tested commit: not supplied in the step input, so none is
-invented here. Nothing was fetched, posted, or published.
+supplied at step start for this step: state=passed,
+2026-12-03 01:34 UTC, run 47012624891, output tail ending
+'Results: 22/22 checks passed' (full verbatim supplied
+lines in ARTIFACTS.md). Local rerun status: UNRUN - no
+execution was available in this step, so no local full
+stdout, no numeric exit=$? line, and no local pass are
+claimed or invented here. Tested commit: not supplied in
+the step input, so none is invented here. Prior runner
+failure (2026-12-03 01:18 UTC, run 47010366996, KeyError:
+'kind') and its tool fix are also recorded in ARTIFACTS.md.
+Nothing was fetched, posted, or published.
 
 Exact owner command:
 
@@ -54,7 +62,7 @@ python3 self_test.py; echo exit=$?
 ~~~
 
 Left for owner: run that command unedited in this folder
-and paste exact stdout/exit and the tested commit hash;
+and paste exact full stdout/exit and the tested commit hash;
 then run
 `python3 dataset_share_pack.py INPUT.json --out out; echo exit=$?`
 on a real caller-supplied list and review the two outputs.
