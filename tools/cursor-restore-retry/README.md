@@ -68,12 +68,14 @@ python3 self_test.py; echo exit=$?
 
 ## Untested / not confirmed
 
-- UNRUN locally in the step that wrote this tool:
-  no command above has been run here and no pass
-  is claimed. The self-test is designed to run
-  offline with temp-dir fixtures only, but that
-  is unconfirmed until the owner runs it and
-  pastes exact stdout/exit.
+- Supplied runner result: passed, 27/27 checks,
+  at 2026-12-03 11:56 UTC, run
+  https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47100703243
+  (last supplied lines: `Results: 27/27 checks passed`).
+- No local run is claimed in this step: no command
+  above has been run here, so a local pass is
+  UNCONFIRMED until the owner runs it and pastes
+  exact stdout/exit.
 - It only proves the supplied command exited 0
   in time; it does not verify any real cursor or
   application state. Confirm a restored verdict
