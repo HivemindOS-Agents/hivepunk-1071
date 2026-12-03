@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Standalone offline self-test: no args, no network, temp-dir only."""
 import io
+import itertools
 import sys
 import tempfile
 from contextlib import redirect_stdout
@@ -12,6 +13,7 @@ import cursor_restore_wrap as c
 
 CHECKS = 0
 PASSED = 0
+_FIXTURE_N = itertools.count(1)
 
 
 def check(cond, label):
@@ -32,9 +34,15 @@ def cli(args):
 
 
 def flaky_script(td, succeed_on):
-    """Restore stand-in that fails until attempt count reaches succeed_on."""
-    counter = td / "count.txt"
-    script = td / "restore.py"
+    """Restore stand-in that fails until attempt count reaches succeed_on.
+
+    Each fixture gets its own unique counter file: sharing one
+    counter across fixtures in the same temp dir would let an
+    earlier fixture's count leak into a later one and make it
+    succeed earlier than its succeed_on threshold.
+    """
+    counter = td / ("count_%d.txt" % next(_FIXTURE_N))
+    script = td / ("restore_%d.py" % next(_FIXTURE_N))
     script.write_text(
         "import sys\n"
         "from pathlib import Path\n"
