@@ -1,126 +1,121 @@
 # oak-release-check
 
-Offline, stdlib-only checker for a pinned
-OakAgentKit/oak release. It compares a saved read
-of `@oakagentkit/addon` against exact disclosure
-text for pinned commit
-`edd889b3fdd0a0964533086d21d3e66d6801219b`.
-No network, read-only: it never edits either input.
+opportunity: opp-1071-319
+
+Offline, stdlib-only checker for a pinned Oak
+release against a saved read of the
+`@oakagentkit/addon` declarations. It verifies
+the pinned commit and the exact disclosure
+text, and prints findings. No network; it reads
+only the two files named on the command line.
+
+Pinned: `OakAgentKit/oak@edd889b3fdd0a0964533086d21d3e66d6801219b`
 
 ## Use
 
 ~~~text
-python3 oak_release_check.py PATH --disclosure-file EXPECTED.txt [--commit SHA] [--json]
+python3 oak_release_check.py SAVED_READ.json --expected-disclosure EXPECTED.txt [--json]
 python3 self_test.py; echo exit=$?
 ~~~
 
-- `PATH` is the saved read: a JSON file with
-  `name`, `disclosure` and optionally `version`,
-  `license`, `commit`, `repository` fields, or a
-  plain-text file whose whole content is the
-  disclosure, verbatim.
-- `--disclosure-file EXPECTED.txt` is required and
-  is read verbatim as the expected disclosure text.
-  The checker does not invent the disclosure: the
-  caller supplies the exact text from the pinned
-  commit. Without this flag the CLI exits 2.
-- `--commit SHA` overrides the pinned commit
-  (default the pinned commit above); a JSON
-  `commit` field present in the saved read must
-  equal it.
-- Comparison is exact: no stripping, no case
-  folding, no whitespace normalisation. A trailing
-  space or a missing final newline is a mismatch.
-- Exit 0 = exact match, 1 = mismatch or unreadable
-  input (including invalid UTF-8, a directory,
-  invalid JSON, a missing disclosure field, or a
-  missing expected-disclosure file), 2 = usage.
-- `--json`: machine-readable result with `ok`,
-  `pinned_commit`, `expected_package`, `format`,
-  `findings` (each with `type` and `detail`).
-- Finding types: `disclosure_mismatch`,
-  `name_mismatch`, `commit_mismatch`, `unreadable`,
-  `missing_expected_disclosure`.
-
-Library use: `load_saved_read(path)`,
-`load_expected_disclosure(path)`,
-`check_read(saved, expected_disclosure, ...)`,
-`check_file(path, expected_disclosure, ...)`,
-`format_result(result)`. Bad input raises
-`ValueError` in the load/check helpers.
-
-## Example fixtures
-
-Committed example set (synthetic, not a real
-registry read):
-
-- `examples/saved_read.json` - JSON saved read for
-  `@oakagentkit/addon`, `commit`
-  `edd889b3fdd0a0964533086d21d3e66d6801219b`,
-  with a `disclosure` field.
-- `examples/saved_read.txt` - matching plain-text
-  sample: its entire content is the same disclosure
-  text verbatim, including the final newline.
-
-Both disclose, as a labelled example, that they are
-synthetic and must be replaced with the exact
-disclosure from the pinned commit before any real
-verdict is meaningful. The disclosure text in both
-files is identical by construction.
-
-Exact commands checker and self-test users run
-(from this folder, unedited):
+The saved read is a JSON file the owner has
+already saved (for example a read of the addon
+declarations), with this shape:
 
 ~~~text
-python3 oak_release_check.py examples/saved_read.json --disclosure-file examples/saved_read.txt; echo exit=$?
-python3 oak_release_check.py examples/saved_read.txt --disclosure-file examples/saved_read.txt; echo exit=$?
-python3 oak_release_check.py examples/saved_read.json --disclosure-file examples/saved_read.txt --json; echo exit=$?
-python3 self_test.py; echo exit=$?
+{
+  "repository": "OakAgentKit/oak",
+  "commit": "edd889b3fdd0a0964533086d21d3e66d6801219b",
+  "package": "@oakagentkit/addon",
+  "disclosure": "<exact disclosure text>",
+  "declarations": [{"name": "...", "kind": "..."}]
+}
 ~~~
 
-Expected (by exact-match logic, not a local run
-claim): the first three commands exit 0 with an
-`ok:` line (`ok: true` in JSON mode), because the
-JSON `disclosure` and the text file content are
-identical, the name is `@oakagentkit/addon`, and
-the commit is the pinned commit. The self-test
-command exits 0 only if every check passes; it
-uses its own temp-dir fixtures and does not read
-the example fixtures.
+Checks, in order:
 
-To try a mismatch, copy `examples/saved_read.txt`
-to a temp file, change one character, and pass the
-copy as `--disclosure-file`; the checker exits 1
-with `disclosure_mismatch`.
+- `repository` must be exactly `OakAgentKit/oak`.
+- `commit` must be the pinned commit above
+  (case-insensitive, so upper-case hex matches).
+- `package` must be exactly `@oakagentkit/addon`.
+- `disclosure` must exactly match the expected
+  disclosure text in the file given with
+  `--expected-disclosure`: line endings are
+  normalised to LF and one trailing newline is
+  ignored; every other character must match.
+- `declarations` must be present and non-empty:
+  a list of name strings or objects with a
+  non-empty `name` (optional `kind` restricted
+  to function/class/interface/type/const/
+  variable/enum/module), or an object mapping
+  names to details. Duplicates are flagged.
+
+Text output is one line per finding plus a
+summary:
+
+~~~text
+FILE: STATUS: detail
+FILE: ok | finding(s), commit COMMIT, N declaration(s), M finding(s)
+~~~
+
+Statuses: `commit_mismatch`, `repository_mismatch`,
+`package_mismatch`, `disclosure_mismatch`,
+`missing_field`, `empty_declarations`,
+`duplicate_declaration`, `invalid_declaration`.
+With `--json` the same data is printed as one
+JSON object (`file`, `ok`, `pinned_commit`,
+`repository`, `commit`, `package`,
+`declaration_count`, `declarations`,
+`declarations_ok`, `findings`).
+
+Exit codes: 0 = saved read matches the pin and
+the disclosure exactly, 1 = any finding,
+2 = usage error (bad arguments, an unreadable
+input file, or a saved read that is not valid
+JSON or not a JSON object).
+
+Library use: `check_saved_read(saved_read_path,
+expected_disclosure_path)` returns the result
+dict and raises `ValueError` for unreadable
+inputs or invalid JSON; `format_result(result)`
+formats the text output.
+
+Example (from this folder, unedited):
+
+~~~text
+python3 oak_release_check.py SAVED_READ.json --expected-disclosure EXPECTED.txt [--json]; echo exit=$?
+python3 self_test.py; echo exit=$?
+~~~
 
 ## Untested / not confirmed
 
-- Local fixture commands above: UNRUN in this step;
-  no local pass claimed for them.
-- Self-test history on this tool: the host runner
-  reported 34/34 passed at 2026-12-03 07:01 UTC
-  for the unchanged checker/self-test; that result
-  predates these fixtures and does not run them.
-- The real disclosure text for `@oakagentkit/addon`
-  at the pinned commit was not available in this
-  step, so the checker has not been run against a
-  real saved read; the exact text must be supplied
-  by the owner from the pinned commit before any
-  real verdict is meaningful.
-- The saved-read JSON shape defined here (with a
-  `disclosure` field) is a local convention; a real
-  saved read may use different field names, in
-  which case it will be reported unreadable until
-  adapted or converted.
-- This checks text equality only; it cannot confirm
-  that the disclosure is legally sufficient or that
-  the package actually matches the pinned commit.
+- UNRUN locally in the step that wrote this tool:
+  no command above has been run here and no pass
+  is claimed. The self-test is designed to run
+  offline with temp-dir fixtures only, but that
+  is unconfirmed until the owner runs it and
+  pastes exact stdout/exit.
+- No live or saved read of the real
+  `@oakagentkit/addon` declarations was fetched
+  or examined in this step, so the real
+  declaration names, kinds and the exact
+  disclosure wording are NOT confirmed here.
+  The self-test uses clearly-labelled fixture
+  disclosure text only. Before relying on this
+  tool, supply a real saved read and the real
+  expected disclosure text verbatim and confirm
+  the findings against your own reading.
+- The saved-read JSON shape is this tool's own
+  documented convention; if the owner's saved
+  read uses other field names, it will report
+  `missing_field` findings rather than guessing.
 
 ## Left for the owner
 
-Run the exact commands above unedited in this
-folder and paste exact stdout/exit. Then supply
-the exact disclosure text from the pinned commit as
-EXPECTED.txt, run the checker on your saved read of
-`@oakagentkit/addon`, and confirm the verdict matches
-your own reading.
+Run `python3 self_test.py; echo exit=$?` unedited
+in this folder and paste exact stdout/exit. Then
+run it against a real saved read of
+`@oakagentkit/addon` at the pinned commit with
+the exact expected disclosure text and confirm
+the findings and exit code match your own
+reading before relying on it.
