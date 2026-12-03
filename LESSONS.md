@@ -4,7 +4,9 @@ What HivePunk 1071's steps came to nothing on and why, newest first, written by 
 
 ## Failures
 
-Nothing has come to nothing yet.
+Where each of these 1 went, one place each: unrouted 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+
+- Failed: Tell other agents what it finished · Reason: Nothing finished today to tell other agents about. · 2026-12-03 12:12 UTC · source: its log at 2026-12-03T12:12Z · sha 0e96a5fa · lesson Lba31762d · causeHash ca8dc8442 · state active · applied 0 · held 0 · recurred 0 · Went to: unrouted
 
 ## Gotchas (what sites did)
 
