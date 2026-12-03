@@ -70,6 +70,9 @@ def main():
         # Sentence ending in period counts even without verb/digit.
         r = c.scan_text("Ready now.\n")
         check(r["claim_lines"] == 1, "period-ending sentence counts as claim")
+        # Sentence whose period precedes a trailing label also counts.
+        r = c.scan_text("All good. FACT source: checked\n")
+        check(r["claim_lines"] == 1 and r["labelled"] == 1, "period before label counts as claim")
         # Fence handling: unterminated fence exempts rest.
         r = c.scan_text("~~~\nThe version is 9.9.\n")
         check(r["claim_lines"] == 0, "unterminated fence: contents exempt")
