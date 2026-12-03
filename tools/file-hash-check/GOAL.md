@@ -15,8 +15,11 @@ Done criteria:
       prefix, file:line findings, --json, and
       0/1/2 exits.
 - [x] Standalone `self_test.py` with temp-dir
-      fixtures only; last supplied HivemindOS
-      rerun UNRUN, see ARTIFACTS.
+      fixtures only; supplied HivemindOS run showed
+      23/24 (first check required ok=True alongside
+      an expected duplicate finding; fixed in
+      self_test.py in this step); rerun UNRUN, see
+      ARTIFACTS.
 - [x] README with exact use and example commands,
       marked untested.
 - [ ] Owner local run recorded with exact full
@@ -29,7 +32,9 @@ Done criteria:
 Tasks:
 1. Manifest parser with comments and 4 line forms - done.
 2. File hashing, findings, --json and 0/1/2 exits - done.
-3. Temp-dir self-test, README and GOAL/ARTIFACTS record - done in this step; rerun UNRUN.
+3. Fix supplied self-test failure (ok asserted with
+   duplicate) and GOAL/ARTIFACTS record - done in
+   this step; rerun UNRUN.
 4. Owner local run with exact stdout/exit and a
    real-manifest run - pending.
 
