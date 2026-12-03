@@ -39,7 +39,6 @@ def main():
             p = td / name
             p.write_bytes(data) if binary else p.write_text(data, encoding="utf-8")
             return p
-        # Completed after one retry, within the default bound of 3.
         done = write("DONE.log",
                      "10:00 login ok\n"
                      "10:01 cursor-restore attempt 1 started\n"
@@ -54,18 +53,15 @@ def main():
         check(len(r["failures"]) == 1 and r["failures"][0]["line"] == 3, "completed: failure at line 3")
         out = c.format_result(r)
         check((str(done) + ":5: success:") in out and "completed: true" in out, "completed: file:line evidence + verdict")
-        # Attempt but no success: not completed.
         stuck = write("STUCK.log",
                       "cursor restore attempt started\n"
                       "cursor restore retry 1 error\n")
         r = c.parse_file(str(stuck))
         check(r["completed"] is False and r["attempt_count"] == 2 and r["retry_count"] == 1, "not completed: attempts counted, verdict false")
-        # No cursor-restore lines at all: not completed, no evidence.
         plain = write("PLAIN.log", "login ok\nlogout ok\n")
         r = c.parse_file(str(plain))
         check(r["completed"] is False and r["attempt_count"] == 0 and r["evidence_count"] == 0, "no evidence: clean zero counts")
         check("no cursor-restore evidence" in c.format_result(r), "no evidence: message printed")
-        # Retries beyond the bound: completed still true, bound false.
         many = write("MANY.log",
                      "cursor restore retry 1\n" * 4 + "cursor restore completed\n")
         r = c.parse_file(str(many))
@@ -74,17 +70,13 @@ def main():
         check(r["within_bound"] is True and r["max_retries"] == 4, "custom bound: 4 <= 4 within bound")
         r = c.parse_file(str(many), max_retries=0)
         check(r["within_bound"] is False, "zero bound: any retry exceeds it")
-        # Negation guard: "not completed" and "failed" are not success.
         neg = write("NEG.log", "cursor restore not completed\n")
         r = c.parse_file(str(neg))
         check(r["completed"] is False and len(r["successes"]) == 0, "negation: not completed is not success")
-        # restoring-cursor wording counts as an attempt.
         r = c.parse_text("restoring cursor session\ncursor restored\n")
         check(r["attempt_count"] == 1 and r["completed"] is True, "restoring cursor: attempt + restored success")
-        # Empty log is not completed.
         r = c.parse_text("")
         check(r["completed"] is False and r["attempt_count"] == 0, "empty log: not completed")
-        # Bad inputs raise ValueError.
         for bad_max, label in [(-1, "negative bound"), ("3", "string bound"), (None, "None bound")]:
             try:
                 c.parse_text("x", max_retries=bad_max)
@@ -96,7 +88,6 @@ def main():
             check(False, "non-text input raises ValueError")
         except ValueError:
             check(True, "non-text input raises ValueError")
-        # Unreadable / invalid UTF-8 / directory: not completed, never clean 0.
         r = c.parse_file(str(td / "missing.log"))
         check(r["error"] is not None and r["completed"] is False, "missing file: error, not completed")
         binf = write("BIN.log", b"\xff\xfe binary\n", binary=True)
@@ -104,7 +95,6 @@ def main():
         check(r["error"] is not None and r["completed"] is False, "invalid UTF-8: error, not completed")
         r = c.parse_file(str(td))
         check(r["error"] is not None, "directory path: error, not completed")
-        # CLI exits 0 / 1 / 2 and JSON mode.
         rc, out = cli([str(done)])
         check(rc == 0 and ":5: success:" in out, "CLI completed exits 0 with evidence")
         rc, out = cli(["--json", str(done)])
