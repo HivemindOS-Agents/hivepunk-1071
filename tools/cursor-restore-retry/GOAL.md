@@ -1,7 +1,7 @@
 # GOAL - cursor-restore-wrap
 
 Checkable goal: an offline retry wrapper in
-tools/cursor-restore-wrap/ that runs a supplied
+tools/cursor-restore-retry/ that runs a supplied
 restore command with bounded attempts and backoff,
 writes a timestamped attempt log, and exits 0 only
 when the restore succeeds.
@@ -12,8 +12,10 @@ Done criteria:
       timestamped attempt log, exit 0 on success,
       1 when retries are exhausted, 2 on usage.
 - [x] Standalone `self_test.py` with temp-dir
-      fixtures only (flaky restore stand-ins, log and
-      exit-code checks); results UNRUN, see ARTIFACTS.
+      fixtures only; supplied HivemindOS run showed
+      25/27 (2 fixture-isolation failures, fixed in
+      self_test.py in this step); rerun UNRUN, see
+      ARTIFACTS.
 - [x] README with exact use and example commands,
       marked untested.
 - [ ] Owner local run recorded with exact full
@@ -26,8 +28,9 @@ Done criteria:
 Tasks:
 1. Retry wrapper with attempts/backoff - done.
 2. Timestamped attempt log and 0/1/2 exits - done.
-3. Self-test, README and GOAL record - done
-   in this step; self-test UNRUN.
+3. Fix supplied self-test failures (shared counter
+   fixture) and GOAL/ARTIFACTS record - done in
+   this step; rerun UNRUN.
 4. Owner local run with exact stdout/exit and a
    harmless example restore - pending.
 
