@@ -31,12 +31,14 @@ Done criteria:
 - [x] self_test.py: offline, no args, no network, fixtures in
       a temp dir only, runs standalone in this folder.
 - [x] README.md: usage, plan format, worked example, untested.
-- [x] ARTIFACTS.md: created this step recording files present,
-      local self-test as UNRUN with no pass claimed, live
-      status UNTESTED, and the exact owner command.
+- [x] ARTIFACTS.md: created, then updated with the supplied
+      runner self-test record (state=passed, 2026-12-02 23:56
+      UTC, run 46999078651, tail ending 'Results: 27/27 checks
+      passed'). Full stdout, numeric exit, and tested-commit
+      hash were not in the supplied output and are not invented.
 - [ ] Owner run of `python3 self_test.py; echo exit=$?`
-      recorded with exact stdout/exit (UNRUN locally in this step;
-      no local pass claimed).
+      recorded with exact stdout/exit and tested commit
+      (UNRUN locally in this step; no local pass claimed).
 - [ ] Real cursor-restore command supplied by owner and
       reviewed before any real use (UNTESTED by design here).
 
@@ -44,5 +46,6 @@ Tasks (5):
 1. Plan parser + validation bounds - done.
 2. Bounded retry loop with timeout, no shell - done.
 3. Completion log (attempt lines + final line) - done.
-4. Standalone self-test on offline fixtures - done, UNRUN locally.
+4. Standalone self-test on offline fixtures - done; runner
+   pass recorded 27/27, owner local run still pending.
 5. Owner supplies real command, runs self-test, pastes output - pending.
