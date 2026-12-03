@@ -42,10 +42,18 @@ Library use: `check_text(text, expected_disclosure=None)`,
 ## Untested / not confirmed
 
 - Local runs: UNRUN in this step; no local pass claimed
-  (see GOAL.md ARTIFACTS section). Earlier supplied runner
-  record for examples/saved_read.txt: state=passed,
-  2026-12-03 00:45 UTC, run 47005862497, 27/27 - that was
-  a runner record, not a local run in this step.
+  (see GOAL.md ARTIFACTS section). Supplied runner record:
+  state=passed, 2026-12-03 02:40 UTC, run 47021592580,
+  'Results: 25/25 checks passed' - runner output tail only,
+  not a local run; full stdout and numeric exit=$? were
+  not supplied and are not invented. Earlier runner record
+  2026-12-03 00:45 UTC, run 47005862497, 27/27 was also
+  a runner record, not a local run.
+- Checker on examples/saved_read.txt: UNRUN locally. The
+  file as supplied in this step has no disclosure line, so
+  by the required-keys logic the expected verdict is
+  MISMATCH (missing disclosure) - not yet confirmed by
+  an actual run; the owner run will confirm it.
 - The true upstream disclosure wording for
   @oakagentkit/addon was not fetched or confirmed here
   (offline by design); pass the exact text you saved via
