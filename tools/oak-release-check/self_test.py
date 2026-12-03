@@ -84,7 +84,6 @@ def main():
     bad = {k: v for k, v in SAVED_READ_EXAMPLE.items() if k != "disclosure"}
     check(codes(c.check_saved_read(bad)) == ["missing_field"], "missing disclosure field is flagged")
     check(codes(c.check_saved_read([1, 2])) == ["not_an_object"], "non-object saved read is flagged")
-    # --check-provenance coverage
     clean_prov = dict(SAVED_READ_EXAMPLE, _provenance=_provenance_for(SAVED_READ_EXAMPLE))
     check(c.check_provenance(clean_prov) == [], "clean provenance passes check_provenance")
     check(c.check_saved_read(clean_prov, check_provenance_flag=True) == [], "clean provenance passes with --check-provenance library flag")
