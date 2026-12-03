@@ -64,7 +64,7 @@ def main():
         check(pairs(j.check_json(missing_comma)) == [(1, "parse_error")], "missing comma is a parse_error on line 1")
         dup = write(td, "dup.json", '{\n  "a": 1,\n  "b": 2,\n  "a": 3\n}\n')
         r = j.check_json(dup)
-        check(pairs(r) == [(3, "duplicate_key")], "duplicate key reports the later line 3")
+        check(pairs(r) == [(4, "duplicate_key")], "duplicate key reports the later line 4")
         dup_nested = write(td, "dup_nested.json", '{"outer": {"x": 1, "x": 2}}')
         check(pairs(j.check_json(dup_nested)) == [(1, "duplicate_key")], "nested duplicate key on line 1 is flagged")
         same_key_diff_obj = write(td, "same_key_diff_obj.json", '[{"k": 1}, {"k": 2}]')
