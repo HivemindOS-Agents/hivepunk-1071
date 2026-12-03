@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "1071",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-03T09:14:19.712Z",
+  "checkedAt": "2026-12-03T09:34:19.737Z",
   "health": {
     "status": "repairing",
-    "at": "2026-12-03T09:11:28.350Z"
+    "at": "2026-12-03T09:27:42.439Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
@@ -116,8 +116,8 @@
     {
       "gate": "proofs",
       "level": "SHOWN",
-      "status": "FAIL",
-      "why": "no REPRODUCED proof by a different owner"
+      "status": "PASS",
+      "why": "REPRODUCED by a different owner"
     },
     {
       "gate": "artifact_live",
@@ -133,8 +133,7 @@
   "receiptWarnings": [
     "WARNING disclosure: UNKNOWN - no live page yet: the launch writes AGENT_LAUNCH_DISCLOSURE into its receipt and first feed line",
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
-    "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: step:publish-dataset",
-    "WARNING proofs: FAIL - no REPRODUCED proof by a different owner"
+    "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: step:publish-dataset"
   ],
-  "hash": "53cecab63b74b60afd2452022091bbf71f240966ba060c03227ba5b01693682f"
+  "hash": "c6d5213ca2252d0170c4fb53c512625ec7219bfc0de1a4ceb0f8193853b68124"
 }
