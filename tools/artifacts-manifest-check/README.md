@@ -41,6 +41,8 @@ python3 self_test.py; echo exit=$?
 - Example clean output: `ARTIFACTS.md: ok: no findings`
 - Example finding:
   `ARTIFACTS.md:3: missing_required_file: tools/foo lacks GOAL.md`
+- Example unreadable output:
+  `missing.md: error: unreadable: FileNotFoundError: ...`
 
 Library use: `check_text(text, base_dir, source)`,
 `check_file(path)`, `format_result(result)`.
