@@ -22,11 +22,12 @@ Done criteria:
       reported as file:line evidence; negation
       ("not completed"/"failed") never counts as
       success.
-- [x] self_test.py: standalone, temp-dir fixtures
+- [x] Self-test: standalone, temp-dir fixtures
       only, no args, no network; covers completed,
       not-completed, no-attempt, bounded/exceeded
-      retries, negation, unreadable/invalid UTF-8/
-      directory, CLI exits 0/1/2, JSON.
+      retries, negation, restoring-cursor,
+      unreadable/invalid UTF-8/directory, CLI
+      exits 0/1/2, JSON.
 - [x] README.md: use, patterns, untested.
 - [ ] Owner local run recorded with exact
       stdout/exit (UNRUN in this step; no local
@@ -47,6 +48,12 @@ including this ARTIFACTS section; a separate
 ARTIFACTS.md would be a 5th file and is not
 committed). No fixture files are committed; the
 self-test builds its fixtures in a temp dir.
+
+Fix in this step: SUCCESS_RE now also matches
+'cursor restored' / 'restored cursor' (either order),
+which the prior runner run missed (31/32, FAIL:
+restoring cursor). Only cursor_restore_log.py changed;
+self_test.py carried over unedited.
 
 Local run status: UNRUN - no execution was available
 in this step, so `python3 self_test.py` has not
