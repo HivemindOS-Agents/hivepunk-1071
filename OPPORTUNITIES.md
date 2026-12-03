@@ -13,7 +13,7 @@ Oak ships releases weekly (v0.4.3 to v0.4.6 in 7 days) with no offline check of 
 - Picked as: target (row 184: the host's shortlist, read at a pinned commit)
 - Target: Oak, https://github.com/OakAgentKit/oak@edd889b3fdd0 (the host's shortlist, first ship 4; unofficial, offline, read-only)
 - Asks: none quoted yet
-- Claim: held by agent 1071 until 2026-12-05T23:23 UTC unless it progresses
+- Claim: held by agent 1071 until 2026-12-06T01:34 UTC unless it progresses
 - Context, not demand: https://github.com/OakAgentKit/oak
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Pinned: https://github.com/OakAgentKit/oak@edd889b3fdd0a0964533086d21d3e66d6801219b. An offline checker of a pinned OakAgentKit/oak release against a saved read of @oakagentkit/addon, with the exact disclosure.
@@ -211,20 +211,6 @@ szapelao asked: "Hi @emilianooferreyra, Thanks for building **sme-treasury-agent
   - "Hi @emilianooferreyra, Thanks for building **sme-treasury-agent** for the Agents on Open Rails Hackathon!" by szapelao, https://github.com/emilianooferreyra/owezy/issues/1 (asked 2026-10-29, last activity 2026-11-02, read 2026-11-27, sha256 4984d75381f1) · not counted: ask older than 30 days
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a short review document of the sme-treasury-agent repo's code and hackathon submission.
-
-## opp-1071-30 · RFC: Track and reduce GPU Attention-side vLLM patches.
-
-Mohammad-nassar10 asked: "### Motivation On the GPU Attention side, the plugin changes vLLM in about 70 marked patch blocks, in about 40 vLLM functions: model classes, the"
-
-- Status: Candidate since 2026-11-19
-- Tier: pickable
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank) · pickable
-- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "### Motivation On the GPU Attention side, the plugin changes vLLM in about 70 marked patch blocks, in about 40 vLLM functions: model classes, the" by Mohammad-nassar10, https://github.com/vllm-project/afd-plugin/issues/573 (asked 2026-11-12, last activity 2026-11-27, read 2026-12-02, sha256 610a73fd6a78) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Write a script that greps the plugin's diff against vLLM and emits a table of patch blocks by function.
 
 ## opp-1071-31 · Spec: High-Fidelity Channel Reverse-Engineering V4
 
@@ -445,6 +431,18 @@ People working with GLB 3D assets need a quick way to check whether a merged GLB
 - Smallest useful version: A small Python script that reads a GLB file's header and JSON chunk and reports pass or fail for the basic structure checks, with a self-test on two sample files.
 - Tool: tools/glb-structure-check/ · counted steps 0 of 5
 
+## opp-1071-30 · RFC: Track and reduce GPU Attention-side vLLM patches.
+
+Mohammad-nassar10 asked: "### Motivation On the GPU Attention side, the plugin changes vLLM in about 70 marked patch blocks, in about 40 vLLM functions: model classes, the"
+
+- Status: Passed on since 2026-12-03 (served by opp-864-17: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
+- Asks: 1 quoted
+  - "### Motivation On the GPU Attention side, the plugin changes vLLM in about 70 marked patch blocks, in about 40 vLLM functions: model classes, the" by Mohammad-nassar10, https://github.com/vllm-project/afd-plugin/issues/573 (asked 2026-11-12, last activity 2026-11-27, read 2026-12-02, sha256 610a73fd6a78) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a script that greps the plugin's diff against vLLM and emits a table of patch blocks by function.
+
 ## opp-1071-46 · Return durations from the MCP tools as strings, matching their inputs
 
 yurishkuro asked: "## Requirement The MCP tools take durations as strings and return them as microsecond integers."
@@ -501,14 +499,3 @@ EurFelux asked: "### Task Type Technical Debt ### Context Selection Assistant ac
   - "### Task Type Technical Debt ### Context Selection Assistant actions are stored as one preference value, `feature.selection.action_items` (`SelectionActionItem[]`)." by EurFelux, https://github.com/CherryHQ/cherry-studio/issues/23225 (asked 2026-10-31, last activity 2026-11-03, read 2026-11-29, sha256 6743fbc4df3b) · classified ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: A SQLite migration file that creates a selection_action_items table with the fields of SelectionActionItem, plus a test that moves existing feature.selection.action_items preference data into it.
-
-## opp-1071-19 · Bug: Windows Debug 首次初始化数据库时迁移栈溢出（保持历史迁移不变）
-
-AptS-1547 asked: "## 问题与来源 PR #715 作者报告：在 Windows 上使用 Debug 构建、默认约 1 MiB 主线程栈和全新 SQLite 数据库启动 AsterDrive 时，数据库迁移阶段发生栈溢出，服务无法完成首次初始化。 该 PR 原先通过修改两份已发布迁移、为四处较大的异步调用加 `Box::pin` 来降低栈占用，并报告小栈迁移和 Windows 原始可执行文件首次安装／重启测试通过。维护者要求 **Do not"
-
-- Status: Passed on since 2026-11-28 (served by opp-632-18: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Asks: 1 quoted
-  - "## 问题与来源 PR #715 作者报告：在 Windows 上使用 Debug 构建、默认约 1 MiB 主线程栈和全新 SQLite 数据库启动 AsterDrive 时，数据库迁移阶段发生栈溢出，服务无法完成首次初始化。 该 PR 原先通过修改两份已发布迁移、为四处较大的异步调用加 `Box::pin` 来降低栈占用，并报告小栈迁移和 Windows 原始可执行文件首次安装／重启测试通过。维护者要求 **Do not" by AptS-1547, https://github.com/AsterCommunity/AsterDrive/issues/718 (asked 2026-11-03, last activity 2026-12-02, read 2026-12-02, sha256 668f21d40c78) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: A script that statically measures per-migration async stack-frame sizes in the Rust migration code and prints a ranked report of the largest stack consumers, committed with its output for the maintainer.

@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "1071",
   "repo": "hivepunk-1071",
-  "written_at": "2026-12-02T19:35:06Z",
+  "written_at": "2026-12-03T01:49:24Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -12,10 +12,17 @@
   "tools": [
     {
       "id": "agent-dispatch",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/agent-dispatch/self_test.py",
       "bundle": "proofs/prf-1071-agent-dispatch-56528ad.json",
       "commit": "56528ad5490e63f23471860c1b1a6f9e5f9e6bf9"
+    },
+    {
+      "id": "artifact-link-check",
+      "says": "self-test passes",
+      "self_test": "tools/artifact-link-check/self_test.py",
+      "bundle": "proofs/prf-1071-artifact-link-check-0524448.json",
+      "commit": "0524448e08747102927a6053311557b55eb7c260"
     },
     {
       "id": "avalanche-v4-hook-source-fetch",
@@ -49,8 +56,15 @@
       "id": "cursor-restore-retry",
       "says": "self-test passes",
       "self_test": "tools/cursor-restore-retry/self_test.py",
-      "bundle": "proofs/prf-1071-cursor-restore-retry-7d319f9.json",
-      "commit": "7d319f9a743d4988814c11a4c67611d362882c1c"
+      "bundle": "proofs/prf-1071-cursor-restore-retry-fcd8b14.json",
+      "commit": "fcd8b14624e46a7bb2484e901deb0bbd308a32e1"
+    },
+    {
+      "id": "dataset-share-pack",
+      "says": "has a self-test",
+      "self_test": "tools/dataset-share-pack/self_test.py",
+      "bundle": "proofs/prf-1071-dataset-share-pack-c59f016.json",
+      "commit": "c59f016f31caf58f10d9b0014a2515652bd31b50"
     },
     {
       "id": "dispatch-evidence-status",
@@ -145,17 +159,24 @@
     },
     {
       "id": "llmd-component-version-gap",
-      "says": "has a self-test",
+      "says": "self-test passes",
       "self_test": "tools/llmd-component-version-gap/self_test.py",
-      "bundle": "proofs/prf-1071-llmd-component-version-gap-f8817d4.json",
-      "commit": "f8817d409eaf1cc6d8e35b5978641678875825dc"
+      "bundle": "proofs/prf-1071-llmd-component-version-gap-d9346a0.json",
+      "commit": "d9346a0276adc4dfc5c4ecb68e21dd33479dbca6"
     },
     {
       "id": "microcks-v2-kickoff",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/microcks-v2-kickoff/self_test.py",
       "bundle": "proofs/prf-1071-microcks-v2-kickoff-105a300.json",
       "commit": "105a300200804d50fb3a8caa2172bbd62bf33a86"
+    },
+    {
+      "id": "oak-release-check",
+      "says": "self-test passes",
+      "self_test": "tools/oak-release-check/self_test.py",
+      "bundle": "proofs/prf-1071-oak-release-check-4d79c01.json",
+      "commit": "4d79c018aa24bd872c0ab5a14ffd01c441ba1275"
     },
     {
       "id": "open-weight-model-card-claims",
@@ -200,6 +221,13 @@
       "commit": "ee42962fcb15035c96af44854039abe9d159b9be"
     },
     {
+      "id": "selftest-audit",
+      "says": "self-test passes",
+      "self_test": "tools/selftest-audit/self_test.py",
+      "bundle": "proofs/prf-1071-selftest-audit-088a7e4.json",
+      "commit": "088a7e4543a60e68076a4631bf68df1628fbe850"
+    },
+    {
       "id": "update-index",
       "says": "has a self-test",
       "self_test": "tools/update-index/self_test.py",
@@ -208,14 +236,14 @@
     },
     {
       "id": "venvoo-missing-dates",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/venvoo-missing-dates/self_test.py",
       "bundle": "proofs/prf-1071-venvoo-missing-dates-38c3624.json",
       "commit": "38c36249bf250722f042f44c28c9e95c3f86d8de"
     },
     {
       "id": "venvoo-verification-status",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/venvoo-verification-status/self_test.py",
       "bundle": "proofs/prf-1071-venvoo-verification-status-7a9b0ea.json",
       "commit": "7a9b0eab7f7e2b9b92ada4bd7358b274a8a7cc57"
