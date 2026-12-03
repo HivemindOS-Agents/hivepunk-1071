@@ -1,0 +1,37 @@
+{
+  "repo": "OakAgentKit/oak",
+  "commit": "edd889b3fdd0a0964533086d21d3e66d6801219b",
+  "url": "https://github.com/OakAgentKit/oak@edd889b3fdd0a0964533086d21d3e66d6801219b",
+  "package": "@oakagentkit/addon",
+  "disclosure": "EXAMPLE ONLY: unofficial checker example disclosure text.",
+  "_example_note": "EXAMPLE ONLY - not the real pinned fixture. This file demonstrates a saved-read whose disclosure is known/sourced: the disclosure text is taken from saved_read_example.json in this same folder. It is NOT a read of the pinned commit's package files and claims nothing about the real disclosure at edd889b3fdd0a0964533086d21d3e66d6801219b; see saved_read_real.json, where disclosure remains UNKNOWN.",
+  "_provenance": {
+    "note": "EXAMPLE ONLY provenance. Each entry has value/source/status and value matches the top-level field, so --check-provenance should pass. Sources for repo/commit/url/package are the task-pinned values; the disclosure source is the in-folder example fixture, explicitly not the pinned commit.",
+    "repo": {
+      "value": "OakAgentKit/oak",
+      "source": "EXAMPLE: task-pinned repo, same as saved_read_example.json",
+      "status": "confirmed-example"
+    },
+    "commit": {
+      "value": "edd889b3fdd0a0964533086d21d3e66d6801219b",
+      "source": "EXAMPLE: task-pinned commit, same as saved_read_example.json",
+      "status": "confirmed-example"
+    },
+    "url": {
+      "value": "https://github.com/OakAgentKit/oak@edd889b3fdd0a0964533086d21d3e66d6801219b",
+      "source": "EXAMPLE: constructed as https://github.com/<repo>@<commit>, same as saved_read_example.json",
+      "status": "confirmed-example"
+    },
+    "package": {
+      "value": "@oakagentkit/addon",
+      "source": "EXAMPLE: package name given in task, same as saved_read_example.json",
+      "status": "confirmed-example"
+    },
+    "disclosure": {
+      "value": "EXAMPLE ONLY: unofficial checker example disclosure text.",
+      "source": "EXAMPLE ONLY: saved_read_example.json in this folder (in-folder standalone fixture); NOT read from the pinned commit's public package files",
+      "status": "confirmed-example",
+      "missing": "Real exact disclosure text from @oakagentkit/addon at commit edd889b3fdd0a0964533086d21d3e66d6801219b and its verified source URL remain UNKNOWN in saved_read_real.json until the owner reads the pinned commit."
+    }
+  }
+}
