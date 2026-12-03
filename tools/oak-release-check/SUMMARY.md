@@ -34,7 +34,7 @@ python3 oak_release_check.py saved_read_real.json --check-provenance --json
 
 ## Results status
 
-- Supplied runner result (supplied data only, not run in this step): self-test passed 49/49, 2026-12-03 16:36 UTC, run 47152421787. Earlier supplied results: 49/49 on 2026-12-03 16:19 UTC run 47149184197; 41/41 on 2026-12-03 15:14, 15:30 and 15:46 UTC.
+- Supplied runner result (supplied data only, not run in this step): self-test passed 49/49, 2026-12-03 16:52 UTC, run 47155649769. Earlier supplied results: 49/49 on 2026-12-03 16:36 UTC run 47152421787; 49/49 on 2026-12-03 16:19 UTC run 47149184197; 41/41 on 2026-12-03 15:14, 15:30 and 15:46 UTC.
 - Direct runs in this step: **UNRUN**. No command was run here, no new pass is claimed, and no exact full stdout/exit for the commands above is recorded from this step. ARTIFACTS.md was reconstructed from earlier records and must be verified by the owner.
 
 ## Left for the owner
