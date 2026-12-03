@@ -8,6 +8,8 @@ errors, duplicate object keys, empty files,
 trailing non-whitespace after the top-level
 value, and top-level values that are not
 objects or arrays. No network; read-only.
+Leading whitespace before the top-level value
+is allowed.
 
 ## Use
 
@@ -80,12 +82,17 @@ python3 self_test.py; echo exit=$?
 
 ## Untested / not confirmed
 
-- UNRUN locally in the step that wrote this
-  tool: no command above has been run here and
-  no pass is claimed. The self-test is designed
-  to run offline with temp-dir fixtures only,
-  but that is unconfirmed until the owner runs
-  it and pastes exact stdout/exit.
+- The supplied runner result at 2026-12-03
+  11:23 UTC was 30/32 (run
+  https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47095456531),
+  failing on a padded clean object and on the
+  duplicate-key line. Those two failures were
+  fixed in this step (decode from the first
+  non-whitespace offset; corrected test line
+  expectation), but a passing re-run is not
+  confirmed here: no command above has been
+  run in this step and no pass is claimed
+  until the owner or runner re-runs it.
 - Duplicate-key line reporting is the
   approximation described above. Confirm the
   findings match your own reading before
