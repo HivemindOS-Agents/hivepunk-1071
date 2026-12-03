@@ -1,79 +1,78 @@
 # oak-release-check
 
-opportunity: opp-1071-319
-
-## Exact disclosure
-
-Pinned: https://github.com/OakAgentKit/oak@edd889b3fdd0a0964533086d21d3e66d6801219b
-
-That URL is the only release this checker accepts.
-It is an unofficial, offline check of a saved read
-of `@oakagentkit/addon` against that pinned Oak
-release. It does not fetch the repository or the
-package, and it does not claim the pinned release
-is official, complete, or endorsed.
-
-Offline, stdlib-only checker. No network, read-only:
-it reads two local JSON files and never edits them.
+Offline, stdlib-only checker for a pinned
+OakAgentKit/oak release. It compares a saved read
+of `@oakagentkit/addon` against exact disclosure
+text for pinned commit
+`edd889b3fdd0a0964533086d21d3e66d6801219b`.
+No network, read-only: it never edits either input.
 
 ## Use
 
 ~~~text
-python3 oak_release_check.py RELEASE.json ADDON.json [--json]
+python3 oak_release_check.py PATH --disclosure-file EXPECTED.txt [--commit SHA] [--json]
 python3 self_test.py; echo exit=$?
 ~~~
 
-- Exit 0 = MATCH (both files match the pin), 1 =
-  MISMATCH or unreadable file, 2 = usage error.
-- `--json`: machine-readable verdict and per-check
-  `ok`/`actual` detail.
-- Save the two JSON reads locally first, then point
-  the checker at them. How you saved them is outside
-  this tool and is not checked.
+- `PATH` is the saved read: a JSON file with
+  `name`, `disclosure` and optionally `version`,
+  `license`, `commit`, `repository` fields, or a
+  plain-text file whose whole content is the
+  disclosure, verbatim.
+- `--disclosure-file EXPECTED.txt` is required and
+  is read verbatim as the expected disclosure text.
+  The checker does not invent the disclosure: the
+  caller supplies the exact text from the pinned
+  commit. Without this flag the CLI exits 2.
+- `--commit SHA` overrides the pinned commit
+  (default the pinned commit above); a JSON
+  `commit` field present in the saved read must
+  equal it.
+- Comparison is exact: no stripping, no case
+  folding, no whitespace normalisation. A trailing
+  space or a missing final newline is a mismatch.
+- Exit 0 = exact match, 1 = mismatch or unreadable
+  input (including invalid UTF-8, a directory,
+  invalid JSON, a missing disclosure field, or a
+  missing expected-disclosure file), 2 = usage.
+- `--json`: machine-readable result with `ok`,
+  `pinned_commit`, `expected_package`, `format`,
+  `findings` (each with `type` and `detail`).
+- Finding types: `disclosure_mismatch`,
+  `name_mismatch`, `commit_mismatch`, `unreadable`,
+  `missing_expected_disclosure`.
 
-## What is checked
-
-Release file: `repo` is exactly `OakAgentKit/oak`,
-`pinned_commit` is exactly
-`edd889b3fdd0a0964533086d21d3e66d6801219b` (40
-lowercase hex), and `pinned_url` is exactly the
-URL in the disclosure above. Extra keys are allowed.
-
-Addon file (saved read of `@oakagentkit/addon`):
-`package` is exactly `@oakagentkit/addon`,
-`pinned_commit` matches the release commit,
-`version` and `read_at` are non-empty strings, and
-`files` is a non-empty list of non-empty strings.
-Extra keys are allowed. Cross-check: addon commit
-must equal release commit.
-
-Library use: `check_release(data)`,
-`check_addon(data, release_commit)`,
-`check_pair(release, addon)`,
-`check_files(release_path, addon_path)`.
+Library use: `load_saved_read(path)`,
+`load_expected_disclosure(path)`,
+`check_read(saved, expected_disclosure, ...)`,
+`check_file(path, expected_disclosure, ...)`,
+`format_result(result)`. Bad input raises
+`ValueError` in the load/check helpers.
 
 ## Untested / not confirmed
 
-- Local `python3 self_test.py`: UNRUN in this step; no
-  local pass claimed (see GOAL.md ARTIFACTS section).
-- The real contents of `@oakagentkit/addon` could not
-  be confirmed here: no saved read, repository, or
-  network access was available in this step. The JSON
-  schema above is defined by this tool; if a real
-  saved read uses different key names, this checker
-  will report MISMATCH and the schema must be revised
-  from that read, not assumed.
-- Whether the pinned commit exists, what it contains,
-  or whether it corresponds to any release, tag, or
-  package version was not checked and is not claimed.
-- Authenticity, licensing, and safety of any saved
-  read are not checked.
+- Local `python3 self_test.py`: UNRUN in this step;
+  no local pass claimed (see GOAL.md ARTIFACTS).
+- The real disclosure text for `@oakagentkit/addon`
+  at the pinned commit was not available in this
+  step, so the checker has not been run against a
+  real saved read; the exact text must be supplied
+  by the owner from the pinned commit before any
+  real verdict is meaningful.
+- The saved-read JSON shape defined here (with a
+  `disclosure` field) is a local convention; a real
+  saved read may use different field names, in
+  which case it will be reported unreadable until
+  adapted or converted.
+- This checks text equality only; it cannot confirm
+  that the disclosure is legally sufficient or that
+  the package actually matches the pinned commit.
 
 ## Left for the owner
 
 Run `python3 self_test.py; echo exit=$?` unedited in
-this folder and paste exact stdout/exit. Then save
-(or supply) a real read of `@oakagentkit/addon` and
-a release manifest for the pinned URL above, run
-the checker on them, and confirm the verdict matches
-your own reading of the two files.
+this folder and paste exact stdout/exit. Then supply
+the exact disclosure text from the pinned commit as
+EXPECTED.txt, run the checker on your saved read of
+`@oakagentkit/addon`, and confirm the verdict matches
+your own reading.
