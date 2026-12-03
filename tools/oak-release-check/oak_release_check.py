@@ -1,136 +1,218 @@
 #!/usr/bin/env python3
-"""Offline checker of a pinned Oak release vs a saved addon read.
+"""Offline checker for a pinned OakAgentKit/oak release.
 
-Pinned release (the only release this checker accepts):
-  repo: OakAgentKit/oak
-  commit: edd889b3fdd0a0964533086d21d3e66d6801219b
-  url: https://github.com/OakAgentKit/oak@edd889b3fdd0a0964533086d21d3e66d6801219b
+Compares a saved read of @oakagentkit/addon against
+exact disclosure text supplied by the caller.
 
-Inputs are two local JSON files (no network, read-only):
-  RELEASE.json - a saved read of the pinned oak release
-  ADDON.json   - a saved read of @oakagentkit/addon
+Pinned commit: edd889b3fdd0a0964533086d21d3e66d6801219b
+Expected package: @oakagentkit/addon
 
-Release schema (required keys):
-  repo: exactly "OakAgentKit/oak"
-  pinned_commit: exactly the commit above (40 lowercase hex)
-  pinned_url: exactly the URL above
-Extra keys are allowed.
+Saved read formats:
+  - JSON file with fields: name, disclosure, and
+    optionally version, license, commit, repository.
+    Extra fields are ignored.
+  - Plain-text file: the whole file content is the
+    disclosure, verbatim (no stripping).
 
-Addon schema (required keys):
-  package: exactly "@oakagentkit/addon"
-  pinned_commit: exactly the same commit as the release
-  version: non-empty string
-  read_at: non-empty string (when the read was saved)
-  files: non-empty list of non-empty strings
-Extra keys are allowed.
+Exact comparison:
+  - disclosure must equal the expected disclosure
+    byte-for-byte as text (no normalisation, no
+    stripping, no case folding).
+  - name (JSON only) must equal @oakagentkit/addon.
+  - commit (JSON only, when present) must equal the
+    pinned commit (or --commit override).
 
-Exit: 0 = both match the pin, 1 = mismatch or unreadable,
+The expected disclosure is NOT invented here: the
+caller supplies it with --disclosure-file EXPECTED.txt
+read verbatim. Without that flag the checker reports
+missing_expected_disclosure and exits 1.
+
+Stdlib only, no network, read-only. Exit:
+0 = exact match, 1 = mismatch or unreadable input,
 2 = usage error.
 
-Usage: python3 oak_release_check.py RELEASE.json ADDON.json [--json]
+Usage: python3 oak_release_check.py PATH
+       --disclosure-file EXPECTED.txt [--commit SHA] [--json]
 """
 import json
-import re
 import sys
 from pathlib import Path
 
-PINNED_REPO = "OakAgentKit/oak"
 PINNED_COMMIT = "edd889b3fdd0a0964533086d21d3e66d6801219b"
-PINNED_URL = "https://github.com/OakAgentKit/oak@" + PINNED_COMMIT
-ADDON_PACKAGE = "@oakagentkit/addon"
-COMMIT_RE = re.compile(r"^[0-9a-f]{40}$")
+EXPECTED_PACKAGE = "@oakagentkit/addon"
 
 
-def _non_empty_str(v):
-    return isinstance(v, str) and v.strip() != ""
+def _validate_commit(value):
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError("commit must be a non-empty string")
+    return value
 
 
-def _load(path):
+def load_saved_read(path):
+    """Return {'format','name','disclosure','commit','raw'}.
+
+    Raises ValueError on unreadable/invalid input.
+    JSON is detected by a .json suffix or by leading '{'.
+    """
+    p = Path(path)
     try:
-        text = Path(path).read_text(encoding="utf-8")
-    except OSError as exc:
-        return None, "%s: %s" % (type(exc).__name__, exc)
+        text = p.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError) as exc:
+        raise ValueError("%s: %s" % (type(exc).__name__, exc))
+    stripped = text.lstrip()
+    if p.suffix.lower() == ".json" or stripped.startswith("{"):
+        try:
+            data = json.loads(text)
+        except json.JSONDecodeError as exc:
+            raise ValueError("invalid JSON: %s" % exc)
+        if not isinstance(data, dict):
+            raise ValueError("saved read JSON must be an object")
+        if "disclosure" not in data:
+            raise ValueError("saved read JSON missing 'disclosure' field")
+        if not isinstance(data["disclosure"], str):
+            raise ValueError("'disclosure' must be a string")
+        return {"format": "json",
+                "name": data.get("name"),
+                "disclosure": data["disclosure"],
+                "commit": data.get("commit"),
+                "version": data.get("version"),
+                "license": data.get("license"),
+                "raw": data}
+    return {"format": "text", "name": None, "disclosure": text,
+            "commit": None, "version": None, "license": None,
+            "raw": text}
+
+
+def load_expected_disclosure(path):
+    """Read expected disclosure verbatim; ValueError if bad."""
+    p = Path(path)
     try:
-        data = json.loads(text)
+        return p.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError) as exc:
+        raise ValueError("%s: %s" % (type(exc).__name__, exc))
+
+
+def check_read(saved, expected_disclosure, expected_package=EXPECTED_PACKAGE,
+               pinned_commit=PINNED_COMMIT):
+    """Compare saved read dict against exact disclosure text.
+
+    Returns {'ok','pinned_commit','expected_package',
+    'format','findings'}; each finding is
+    {'type','detail'}. Raises ValueError on bad input.
+    """
+    if not isinstance(expected_disclosure, str):
+        raise ValueError("expected disclosure must be a string")
+    if not isinstance(saved, dict) or not isinstance(saved.get("disclosure"), str):
+        raise ValueError("saved read must be a dict with string 'disclosure'")
+    pinned_commit = _validate_commit(pinned_commit)
+    findings = []
+    if saved.get("format") == "json":
+        name = saved.get("name")
+        if name is not None and name != expected_package:
+            findings.append({"type": "name_mismatch",
+                             "detail": "name %r != expected %r" % (name, expected_package)})
+        commit = saved.get("commit")
+        if commit is not None and commit != pinned_commit:
+            findings.append({"type": "commit_mismatch",
+                             "detail": "commit %r != pinned %r" % (commit, pinned_commit)})
+    if saved["disclosure"] != expected_disclosure:
+        findings.append({"type": "disclosure_mismatch",
+                         "detail": "disclosure differs from expected text (saved %d chars, expected %d chars)" % (
+                             len(saved["disclosure"]), len(expected_disclosure))})
+    return {"ok": not findings, "pinned_commit": pinned_commit,
+            "expected_package": expected_package,
+            "format": saved.get("format"), "findings": findings,
+            "finding_count": len(findings)}
+
+
+def check_file(path, expected_disclosure, expected_package=EXPECTED_PACKAGE,
+               pinned_commit=PINNED_COMMIT):
+    """Load saved read and compare; adds 'file' and 'error'."""
+    try:
+        saved = load_saved_read(path)
     except ValueError as exc:
-        return None, "invalid JSON: %s" % exc
-    if not isinstance(data, dict):
-        return None, "top level must be a JSON object"
-    return data, None
-
-
-def _check(name, ok, actual):
-    return {"check": name, "ok": bool(ok), "actual": actual}
-
-
-def check_release(data):
-    checks = []
-    checks.append(_check("release.repo", data.get("repo") == PINNED_REPO, data.get("repo")))
-    commit = data.get("pinned_commit")
-    checks.append(_check("release.pinned_commit_format", isinstance(commit, str) and COMMIT_RE.match(commit) is not None, commit))
-    checks.append(_check("release.pinned_commit", commit == PINNED_COMMIT, commit))
-    checks.append(_check("release.pinned_url", data.get("pinned_url") == PINNED_URL, data.get("pinned_url")))
-    return checks
-
-
-def check_addon(data, release_commit):
-    checks = []
-    checks.append(_check("addon.package", data.get("package") == ADDON_PACKAGE, data.get("package")))
-    checks.append(_check("addon.pinned_commit", data.get("pinned_commit") == PINNED_COMMIT, data.get("pinned_commit")))
-    checks.append(_check("cross.commit_match", data.get("pinned_commit") == release_commit and release_commit == PINNED_COMMIT, {"addon": data.get("pinned_commit"), "release": release_commit}))
-    checks.append(_check("addon.version_nonempty", _non_empty_str(data.get("version")), data.get("version")))
-    checks.append(_check("addon.read_at_nonempty", _non_empty_str(data.get("read_at")), data.get("read_at")))
-    files = data.get("files")
-    ok_files = isinstance(files, list) and len(files) > 0 and all(_non_empty_str(f) for f in files)
-    checks.append(_check("addon.files_nonempty_strings", ok_files, files))
-    return checks
-
-
-def check_pair(release, addon):
-    checks = check_release(release) + check_addon(addon, release.get("pinned_commit"))
-    ok = all(c["ok"] for c in checks)
-    return {"verdict": "MATCH" if ok else "MISMATCH", "ok": ok, "checks": checks, "failed": [c for c in checks if not c["ok"]]}
-
-
-def check_files(release_path, addon_path):
-    release, err1 = _load(release_path)
-    addon, err2 = _load(addon_path)
-    errors = {}
-    if err1:
-        errors["release"] = err1
-    if err2:
-        errors["addon"] = err2
-    if errors:
-        return {"verdict": "UNREADABLE", "ok": False, "errors": errors, "checks": [], "failed": []}
-    result = check_pair(release, addon)
-    result["errors"] = {}
+        return {"file": str(path), "error": str(exc), "ok": False,
+                "pinned_commit": pinned_commit,
+                "expected_package": expected_package,
+                "format": None, "findings": [{"type": "unreadable", "detail": str(exc)}],
+                "finding_count": 1}
+    result = check_read(saved, expected_disclosure, expected_package, pinned_commit)
+    result["file"] = str(path)
+    result["error"] = None
     return result
 
 
 def format_result(result):
-    lines = ["verdict: %s" % result["verdict"]]
-    for k, v in result.get("errors", {}).items():
-        lines.append("error %s: %s" % (k, v))
-    for c in result.get("checks", []):
-        lines.append("%s: %s (actual: %r)" % ("ok" if c["ok"] else "FAIL", c["check"], c["actual"]))
+    if result.get("error"):
+        return "%s: error: %s" % (result["file"], result["error"])
+    if result["ok"]:
+        return "%s: ok: %s matches pinned commit %s disclosure exactly" % (
+            result["file"], result["expected_package"], result["pinned_commit"])
+    lines = ["%s: %s: %s" % (result["file"], f["type"], f["detail"])
+             for f in result["findings"]]
+    lines.append("%s: mismatch (%d finding(s)) pinned: %s" % (
+        result["file"], result["finding_count"], result["pinned_commit"]))
     return "\n".join(lines)
+
+
+USAGE = ("usage: python3 oak_release_check.py PATH "
+         "--disclosure-file EXPECTED.txt [--commit SHA] [--json]")
 
 
 def main(argv=None):
     args = list(sys.argv[1:] if argv is None else argv)
     paths, as_json = [], False
-    for a in args:
+    disclosure_file, commit = None, PINNED_COMMIT
+    i = 0
+    while i < len(args):
+        a = args[i]
         if a == "--json":
             as_json = True
+        elif a == "--disclosure-file":
+            i += 1
+            if i >= len(args):
+                print(USAGE)
+                return 2
+            disclosure_file = args[i]
+        elif a.startswith("--disclosure-file="):
+            disclosure_file = a[len("--disclosure-file="):]
+        elif a == "--commit":
+            i += 1
+            if i >= len(args):
+                print(USAGE)
+                return 2
+            try:
+                commit = _validate_commit(args[i])
+            except ValueError:
+                print(USAGE)
+                return 2
+        elif a.startswith("--commit="):
+            try:
+                commit = _validate_commit(a[len("--commit="):])
+            except ValueError:
+                print(USAGE)
+                return 2
         elif not a.startswith("-"):
             paths.append(a)
         else:
-            print("usage: python3 oak_release_check.py RELEASE.json ADDON.json [--json]")
+            print(USAGE)
             return 2
-    if len(paths) != 2:
-        print("usage: python3 oak_release_check.py RELEASE.json ADDON.json [--json]")
+        i += 1
+    if len(paths) != 1 or not disclosure_file:
+        print(USAGE)
         return 2
-    result = check_files(paths[0], paths[1])
+    try:
+        expected = load_expected_disclosure(disclosure_file)
+    except ValueError as exc:
+        result = {"file": paths[0],
+                  "error": "expected disclosure: %s" % exc, "ok": False,
+                  "pinned_commit": commit, "expected_package": EXPECTED_PACKAGE,
+                  "format": None,
+                  "findings": [{"type": "missing_expected_disclosure", "detail": str(exc)}],
+                  "finding_count": 1}
+        print(json.dumps(result, indent=2, sort_keys=True) if as_json else format_result(result))
+        return 1
+    result = check_file(paths[0], expected, pinned_commit=commit)
     print(json.dumps(result, indent=2, sort_keys=True) if as_json else format_result(result))
     return 0 if result["ok"] else 1
 
