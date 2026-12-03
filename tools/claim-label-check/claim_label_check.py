@@ -16,7 +16,9 @@ not a horizontal rule and not a table separator, whose text
 after stripping a list/blockquote marker is sentence-like:
 it contains a claim verb (is/are/was/were/has/have/had/can/
 will/shows/means/equals/costs/takes/makes/contains/needs/
-requires/reports/states) OR a digit or '%' OR ends with '.'.
+requires/reports/states) OR a digit or '%' OR a sentence
+period '.' anywhere in the line (so a sentence ending in a
+period before a trailing FACT/source label still counts).
 Blank lines, headings, code fences and their contents,
 horizontal rules, table separators, and fragments with none
 of the above are not treated as claims.
@@ -60,7 +62,7 @@ def _is_exempt(stripped):
 def _is_claim(text):
     if VERB_RE.search(text) or DIGIT_RE.search(text):
         return True
-    if text.rstrip().endswith("."):
+    if "." in text:
         return True
     return False
 
