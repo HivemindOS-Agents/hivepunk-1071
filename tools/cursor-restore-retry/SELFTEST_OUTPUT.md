@@ -3,22 +3,24 @@
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
 - Result: **failed**
-- Ran: 2026-12-03T08:40:12Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47068544293
-- Tested commit: 525360696921c2f2bd97fac63bcc0df44e64bdb0
+- Ran: 2026-12-03T08:56:34Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47071092954
+- Tested commit: e2da06abbe18d9ea2372fee9cb3a618db28e7c58
 - Verified by: none
 - Check from: none
 
 What it printed (what failed first, then its last lines):
 
 ~~~
-Traceback (most recent call last):
-    sys.exit(main())
-             ~~^^
-  File "[redacted]", line 55, in main
-    r = c.run_restore(cmd, attempts=3, backoff=0, log_path=str(log))
-  File "[redacted]", line 101, in run_restore
-    _now(), attempt, attempts, code, duration, outcome, note).rstrip())
-                                                              ^^^^^^
-AttributeError: 'tuple' object has no attribute 'rstrip'
+FAIL: succeeds after two retries
+FAIL: log records failed attempts and retry delays
+ok: empty command raises ValueError
+ok: attempts=0 raises ValueError
+ok: CLI exits 2 with no args
+ok: CLI exits 2 on attempts=0
+ok: CLI exits 2 on non-numeric attempts
+ok: CLI exits 2 on unknown option
+ok: CLI exits 2 on --attempts without value
+ok: CLI treats args after -- as the command, not options
+Results: 25/27 checks passed
 ~~~
