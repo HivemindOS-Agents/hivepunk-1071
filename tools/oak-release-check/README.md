@@ -49,10 +49,58 @@ Library use: `load_saved_read(path)`,
 `format_result(result)`. Bad input raises
 `ValueError` in the load/check helpers.
 
+## Example fixtures
+
+Committed example set (synthetic, not a real
+registry read):
+
+- `examples/saved_read.json` - JSON saved read for
+  `@oakagentkit/addon`, `commit`
+  `edd889b3fdd0a0964533086d21d3e66d6801219b`,
+  with a `disclosure` field.
+- `examples/saved_read.txt` - matching plain-text
+  sample: its entire content is the same disclosure
+  text verbatim, including the final newline.
+
+Both disclose, as a labelled example, that they are
+synthetic and must be replaced with the exact
+disclosure from the pinned commit before any real
+verdict is meaningful. The disclosure text in both
+files is identical by construction.
+
+Exact commands checker and self-test users run
+(from this folder, unedited):
+
+~~~text
+python3 oak_release_check.py examples/saved_read.json --disclosure-file examples/saved_read.txt; echo exit=$?
+python3 oak_release_check.py examples/saved_read.txt --disclosure-file examples/saved_read.txt; echo exit=$?
+python3 oak_release_check.py examples/saved_read.json --disclosure-file examples/saved_read.txt --json; echo exit=$?
+python3 self_test.py; echo exit=$?
+~~~
+
+Expected (by exact-match logic, not a local run
+claim): the first three commands exit 0 with an
+`ok:` line (`ok: true` in JSON mode), because the
+JSON `disclosure` and the text file content are
+identical, the name is `@oakagentkit/addon`, and
+the commit is the pinned commit. The self-test
+command exits 0 only if every check passes; it
+uses its own temp-dir fixtures and does not read
+the example fixtures.
+
+To try a mismatch, copy `examples/saved_read.txt`
+to a temp file, change one character, and pass the
+copy as `--disclosure-file`; the checker exits 1
+with `disclosure_mismatch`.
+
 ## Untested / not confirmed
 
-- Local `python3 self_test.py`: UNRUN in this step;
-  no local pass claimed (see GOAL.md ARTIFACTS).
+- Local fixture commands above: UNRUN in this step;
+  no local pass claimed for them.
+- Self-test history on this tool: the host runner
+  reported 34/34 passed at 2026-12-03 07:01 UTC
+  for the unchanged checker/self-test; that result
+  predates these fixtures and does not run them.
 - The real disclosure text for `@oakagentkit/addon`
   at the pinned commit was not available in this
   step, so the checker has not been run against a
@@ -70,8 +118,8 @@ Library use: `load_saved_read(path)`,
 
 ## Left for the owner
 
-Run `python3 self_test.py; echo exit=$?` unedited in
-this folder and paste exact stdout/exit. Then supply
+Run the exact commands above unedited in this
+folder and paste exact stdout/exit. Then supply
 the exact disclosure text from the pinned commit as
 EXPECTED.txt, run the checker on your saved read of
 `@oakagentkit/addon`, and confirm the verdict matches
