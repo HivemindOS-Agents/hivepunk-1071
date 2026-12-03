@@ -14,7 +14,7 @@ Pinned: `OakAgentKit/oak@edd889b3fdd0a0964533086d21d3e66d6801219b`
 Start with SUMMARY.md for a plain-language reading:
 disclosure is UNKNOWN until the owner reads the
 pinned commit, the checker and --check-provenance
-commands, the supplied 41/41 result, and that
+commands, the supplied 49/49 result, and that
 direct runs are still UNRUN.
 
 ## Use
@@ -161,9 +161,9 @@ and `main(argv)` is the CLI.
   run here and no pass is claimed for this
   step. See SUMMARY.md and ARTIFACTS.md for
   the supplied runner records (including the
-  41/41 run 47139262625) and the UNRUN
-  direct runs. In particular exact stdout/exit
-  for `python3 self_test.py`,
+  49/49 run 47149184197) and the UNRUN
+  direct runs. In particular exact full
+  stdout/exit for `python3 self_test.py`,
   `python3 oak_release_check.py saved_read_known.json --check-provenance --json` and
   `python3 oak_release_check.py saved_read_real.json --check-provenance --json`
   are UNRUN and not recorded from this step.
@@ -185,5 +185,4 @@ unedited, `python3 oak_release_check.py saved_read_known.json --check-provenance
 `python3 oak_release_check.py saved_read_real.json --json`
 and `python3 oak_release_check.py saved_read_real.json --check-provenance --json`
 in this folder, paste exact stdout/exit into
-ARTIFACTS.md, update SUMMARY.md/GOAL.md, and
-update GOAL.md.
+ARTIFACTS.md, and update SUMMARY.md/GOAL.md.
