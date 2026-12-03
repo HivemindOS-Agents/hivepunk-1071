@@ -161,9 +161,9 @@ and `main(argv)` is the CLI.
   run here and no pass is claimed for this
   step. See SUMMARY.md and ARTIFACTS.md for
   the supplied runner records (including the
-  49/49 run 47149184197) and the UNRUN
-  direct runs. In particular exact full
-  stdout/exit for `python3 self_test.py`,
+  49/49 run 47158776657 at 2026-12-03 17:08 UTC)
+  and the UNRUN direct runs. In particular
+  exact full stdout/exit for `python3 self_test.py`,
   `python3 oak_release_check.py saved_read_known.json --check-provenance --json` and
   `python3 oak_release_check.py saved_read_real.json --check-provenance --json`
   are UNRUN and not recorded from this step.
@@ -185,4 +185,4 @@ unedited, `python3 oak_release_check.py saved_read_known.json --check-provenance
 `python3 oak_release_check.py saved_read_real.json --json`
 and `python3 oak_release_check.py saved_read_real.json --check-provenance --json`
 in this folder, paste exact stdout/exit into
-ARTIFACTS.md, and update SUMMARY.md/GOAL.md.
+ARTIFACTS.md (including run 47158776657), and update SUMMARY.md/GOAL.md.
