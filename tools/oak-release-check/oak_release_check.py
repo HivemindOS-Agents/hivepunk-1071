@@ -1,134 +1,138 @@
 #!/usr/bin/env python3
-"""Offline checker of a pinned OakAgentKit/oak release.
+"""Offline checker of a pinned Oak release vs a saved addon read.
 
-Reads a saved read of @oakagentkit/addon (key=value lines, e.g.
-examples/saved_read.txt) and checks it against the pinned
-OakAgentKit/oak commit. Stdlib only, no network, read-only:
-it never fetches, publishes, or writes the saved read.
+Pinned release (the only release this checker accepts):
+  repo: OakAgentKit/oak
+  commit: edd889b3fdd0a0964533086d21d3e66d6801219b
+  url: https://github.com/OakAgentKit/oak@edd889b3fdd0a0964533086d21d3e66d6801219b
 
-Saved-read format (one key=value per line, # comments allowed):
-  package=@oakagentkit/addon
-  repo=https://github.com/OakAgentKit/oak
-  commit=edd889b3fdd0a0964533086d21d3e66d6801219b
-  version=<non-empty>
-  disclosure=<exact disclosure text, echoed verbatim>
+Inputs are two local JSON files (no network, read-only):
+  RELEASE.json - a saved read of the pinned oak release
+  ADDON.json   - a saved read of @oakagentkit/addon
 
-Usage:
-  python3 oak_release_check.py PATH [--expect-disclosure TEXT] [--json]
-Exit codes: 0 MATCH, 1 MISMATCH or invalid read, 2 usage error.
+Release schema (required keys):
+  repo: exactly "OakAgentKit/oak"
+  pinned_commit: exactly the commit above (40 lowercase hex)
+  pinned_url: exactly the URL above
+Extra keys are allowed.
+
+Addon schema (required keys):
+  package: exactly "@oakagentkit/addon"
+  pinned_commit: exactly the same commit as the release
+  version: non-empty string
+  read_at: non-empty string (when the read was saved)
+  files: non-empty list of non-empty strings
+Extra keys are allowed.
+
+Exit: 0 = both match the pin, 1 = mismatch or unreadable,
+2 = usage error.
+
+Usage: python3 oak_release_check.py RELEASE.json ADDON.json [--json]
 """
 import json
+import re
 import sys
 from pathlib import Path
 
+PINNED_REPO = "OakAgentKit/oak"
 PINNED_COMMIT = "edd889b3fdd0a0964533086d21d3e66d6801219b"
-EXPECTED_REPO = "https://github.com/OakAgentKit/oak"
-EXPECTED_PACKAGE = "@oakagentkit/addon"
-REQUIRED_KEYS = ("package", "repo", "commit", "version", "disclosure")
+PINNED_URL = "https://github.com/OakAgentKit/oak@" + PINNED_COMMIT
+ADDON_PACKAGE = "@oakagentkit/addon"
+COMMIT_RE = re.compile(r"^[0-9a-f]{40}$")
 
 
-def parse_saved_read(text):
-    """Parse key=value text into a dict; raises ValueError on dup/bad lines."""
-    if not isinstance(text, str):
-        raise ValueError("saved read must be text")
-    data = {}
-    for lineno, raw in enumerate(text.splitlines(), 1):
-        line = raw.strip()
-        if not line or line.startswith("#"):
-            continue
-        if "=" not in line:
-            raise ValueError("line %d: expected key=value" % lineno)
-        key, value = line.split("=", 1)
-        key, value = key.strip(), value.strip()
-        if not key:
-            raise ValueError("line %d: empty key" % lineno)
-        if key in data:
-            raise ValueError("line %d: duplicate key %r" % (lineno, key))
-        data[key] = value
-    return data
+def _non_empty_str(v):
+    return isinstance(v, str) and v.strip() != ""
 
 
-def _check(name, expected, actual):
-    ok = actual == expected
-    return {"name": name, "expected": expected, "actual": actual, "ok": ok}
-
-
-def check_data(data, expected_disclosure=None):
-    """Check a parsed dict; returns {verdict, checks, disclosure}."""
-    checks = []
-    for key in REQUIRED_KEYS:
-        present = key in data and data[key] != ""
-        checks.append({"name": "present:%s" % key, "expected": "present and non-empty",
-                       "actual": data.get(key, "<missing>"), "ok": present})
-    checks.append(_check("package", EXPECTED_PACKAGE, data.get("package", "<missing>")))
-    checks.append(_check("repo", EXPECTED_REPO, data.get("repo", "<missing>")))
-    checks.append(_check("commit", PINNED_COMMIT, data.get("commit", "<missing>")))
-    if expected_disclosure is not None:
-        checks.append(_check("disclosure_exact", expected_disclosure,
-                             data.get("disclosure", "<missing>")))
-    verdict = "MATCH" if all(c["ok"] for c in checks) else "MISMATCH"
-    return {"verdict": verdict, "checks": checks,
-            "disclosure": data.get("disclosure", ""),
-            "package": data.get("package", ""), "repo": data.get("repo", ""),
-            "commit": data.get("commit", ""), "version": data.get("version", "")}
-
-
-def check_text(text, expected_disclosure=None):
-    try:
-        data = parse_saved_read(text)
-    except ValueError as exc:
-        return {"verdict": "MISMATCH", "checks": [{"name": "parse", "expected": "valid key=value",
-                "actual": str(exc), "ok": False}], "disclosure": "",
-                "package": "", "repo": "", "commit": "", "version": ""}
-    return check_data(data, expected_disclosure)
-
-
-def check_file(path, expected_disclosure=None):
+def _load(path):
     try:
         text = Path(path).read_text(encoding="utf-8")
     except OSError as exc:
-        return {"verdict": "MISMATCH", "checks": [{"name": "read", "expected": "readable file",
-                "actual": "%s: %s" % (type(exc).__name__, exc), "ok": False}],
-                "disclosure": "", "package": "", "repo": "", "commit": "", "version": ""}
-    return check_text(text, expected_disclosure)
+        return None, "%s: %s" % (type(exc).__name__, exc)
+    try:
+        data = json.loads(text)
+    except ValueError as exc:
+        return None, "invalid JSON: %s" % exc
+    if not isinstance(data, dict):
+        return None, "top level must be a JSON object"
+    return data, None
+
+
+def _check(name, ok, actual):
+    return {"check": name, "ok": bool(ok), "actual": actual}
+
+
+def check_release(data):
+    checks = []
+    checks.append(_check("release.repo", data.get("repo") == PINNED_REPO, data.get("repo")))
+    commit = data.get("pinned_commit")
+    checks.append(_check("release.pinned_commit_format", isinstance(commit, str) and COMMIT_RE.match(commit) is not None, commit))
+    checks.append(_check("release.pinned_commit", commit == PINNED_COMMIT, commit))
+    checks.append(_check("release.pinned_url", data.get("pinned_url") == PINNED_URL, data.get("pinned_url")))
+    return checks
+
+
+def check_addon(data, release_commit):
+    checks = []
+    checks.append(_check("addon.package", data.get("package") == ADDON_PACKAGE, data.get("package")))
+    checks.append(_check("addon.pinned_commit", data.get("pinned_commit") == PINNED_COMMIT, data.get("pinned_commit")))
+    checks.append(_check("cross.commit_match", data.get("pinned_commit") == release_commit and release_commit == PINNED_COMMIT, {"addon": data.get("pinned_commit"), "release": release_commit}))
+    checks.append(_check("addon.version_nonempty", _non_empty_str(data.get("version")), data.get("version")))
+    checks.append(_check("addon.read_at_nonempty", _non_empty_str(data.get("read_at")), data.get("read_at")))
+    files = data.get("files")
+    ok_files = isinstance(files, list) and len(files) > 0 and all(_non_empty_str(f) for f in files)
+    checks.append(_check("addon.files_nonempty_strings", ok_files, files))
+    return checks
+
+
+def check_pair(release, addon):
+    checks = check_release(release) + check_addon(addon, release.get("pinned_commit"))
+    ok = all(c["ok"] for c in checks)
+    return {"verdict": "MATCH" if ok else "MISMATCH", "ok": ok, "checks": checks, "failed": [c for c in checks if not c["ok"]]}
+
+
+def check_files(release_path, addon_path):
+    release, err1 = _load(release_path)
+    addon, err2 = _load(addon_path)
+    errors = {}
+    if err1:
+        errors["release"] = err1
+    if err2:
+        errors["addon"] = err2
+    if errors:
+        return {"verdict": "UNREADABLE", "ok": False, "errors": errors, "checks": [], "failed": []}
+    result = check_pair(release, addon)
+    result["errors"] = {}
+    return result
 
 
 def format_result(result):
-    lines = ["verdict: %s" % result["verdict"],
-             "package: %s" % result["package"],
-             "repo: %s" % result["repo"],
-             "commit: %s" % result["commit"],
-             "version: %s" % result["version"],
-             "disclosure: %s" % result["disclosure"]]
-    for c in result["checks"]:
-        lines.append("%s: %s" % ("ok" if c["ok"] else "FAIL", c["name"]))
+    lines = ["verdict: %s" % result["verdict"]]
+    for k, v in result.get("errors", {}).items():
+        lines.append("error %s: %s" % (k, v))
+    for c in result.get("checks", []):
+        lines.append("%s: %s (actual: %r)" % ("ok" if c["ok"] else "FAIL", c["check"], c["actual"]))
     return "\n".join(lines)
 
 
 def main(argv=None):
     args = list(sys.argv[1:] if argv is None else argv)
-    path, expected_disclosure, as_json = None, None, False
-    i = 0
-    while i < len(args):
-        a = args[i]
+    paths, as_json = [], False
+    for a in args:
         if a == "--json":
             as_json = True
-            i += 1
-        elif a == "--expect-disclosure" and i + 1 < len(args):
-            expected_disclosure = args[i + 1]
-            i += 2
-        elif not a.startswith("-") and path is None:
-            path = a
-            i += 1
+        elif not a.startswith("-"):
+            paths.append(a)
         else:
-            print("usage: python3 oak_release_check.py PATH [--expect-disclosure TEXT] [--json]")
+            print("usage: python3 oak_release_check.py RELEASE.json ADDON.json [--json]")
             return 2
-    if path is None:
-        print("usage: python3 oak_release_check.py PATH [--expect-disclosure TEXT] [--json]")
+    if len(paths) != 2:
+        print("usage: python3 oak_release_check.py RELEASE.json ADDON.json [--json]")
         return 2
-    result = check_file(path, expected_disclosure)
+    result = check_files(paths[0], paths[1])
     print(json.dumps(result, indent=2, sort_keys=True) if as_json else format_result(result))
-    return 0 if result["verdict"] == "MATCH" else 1
+    return 0 if result["ok"] else 1
 
 
 if __name__ == "__main__":
