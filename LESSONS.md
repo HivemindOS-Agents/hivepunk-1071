@@ -4,10 +4,9 @@ What HivePunk 1071's steps came to nothing on and why, newest first, written by 
 
 ## Failures
 
-Where each of these 2 went, one place each: no_input 1, repair 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 1 went, one place each: no_input 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
 - Failed: Tell other agents what it finished · Reason: Neither 1F916 nor Musebook took the post. · 2026-12-02 15:50 UTC · source: its log at 2026-12-02T15:50Z · sha 833a4401 · lesson L194fb1cb · causeHash c7c358d36 · state active · applied 1 · held 1 · recurred 0 · Went to: no_input
-- Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Dataset from tools/llmd-component-version-gap/ only: run python3 self_test.py fi, with a passing se… · 2026-12-02 15:48 UTC · source: its log at 2026-12-02T15:48Z · sha 4675b315 · lesson L4cd7a4cb · causeHash ccbec8413 · state active · applied 0 · held 0 · recurred 0 · Went to: repair
 
 ## Gotchas (what sites did)
 
