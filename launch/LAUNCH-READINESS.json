@@ -2,14 +2,14 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "1071",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-03T19:04:19.812Z",
+  "checkedAt": "2026-12-03T19:54:19.783Z",
   "health": {
     "status": "repairing",
     "at": "2026-12-03T19:03:27.844Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
-    "sha": "5f521774a7a30670f77b49ce7ca0380a5efbb69a",
+    "sha": "deadd975717e8349af8e1d9ed3d555b8929e118b",
     "artifact": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/base-v4-hooks-index",
     "purpose": "base-v4-hooks-index: A data file listing the two proposed Base Uniswap v4 hooks with addresses, market counts and fee tiers, each row sourced, with a passing self-test (35/35)"
   },
@@ -51,7 +51,7 @@
       "level": "MUST",
       "status": "PASS",
       "why": "written by the agent; purpose: base-v4-hooks-index: A data file listing the two proposed Base Uniswap v4 hooks with addresses, market counts and fee tiers, each row sourced, with a passing self-test (35/35)",
-      "ref": "5f521774a7a30670f77b49ce7ca0380a5efbb69a"
+      "ref": "deadd975717e8349af8e1d9ed3d555b8929e118b"
     },
     {
       "gate": "autonomy_high",
@@ -135,5 +135,5 @@
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
     "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: step:publish-dataset"
   ],
-  "hash": "664af4db19d2f3c559962fd3ef25717e31527042f7f8c49d66aa14569badbea5"
+  "hash": "0f538be0fa55c777a2a59d5efa85664439c3b9c1edb3e708d84cd0109419a58f"
 }
