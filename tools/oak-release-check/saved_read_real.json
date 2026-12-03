@@ -5,7 +5,7 @@
   "package": "@oakagentkit/addon",
   "disclosure": "UNKNOWN",
   "_provenance": {
-    "note": "Provenance for every value in this fixture. Extra fields are ignored by oak_release_check.py. Values that could not be read from the pinned commit in this step are UNKNOWN, not invented.",
+    "note": "Provenance for every value in this fixture. Extra fields are ignored by oak_release_check.py. Values that could not be read from the pinned commit are UNKNOWN, not invented.",
     "repo": {
       "value": "OakAgentKit/oak",
       "source": "Pinned URL given in task: https://github.com/OakAgentKit/oak@edd889b3fdd0a0964533086d21d3e66d6801219b",
@@ -28,13 +28,15 @@
     },
     "disclosure": {
       "value": "UNKNOWN",
-      "source": "UNKNOWN - the pinned commit's public package files could not be reached/read from here in this step, so no exact disclosure text was obtained",
-      "status": "UNKNOWN"
+      "source": "UNKNOWN - web lookup attempted in this step from https://github.com/OakAgentKit/oak@edd889b3fdd0a0964533086d21d3e66d6801219b; no exact disclosure text was found or confirmed from here",
+      "status": "UNKNOWN",
+      "missing": "Exact disclosure text from the public package files for @oakagentkit/addon at commit edd889b3fdd0a0964533086d21d3e66d6801219b, and the verified source URL of the file it was read from. Replace UNKNOWN only with that exact text plus its source URL; otherwise keep UNKNOWN."
     },
     "package_files_at_pinned_commit": {
       "value": "UNKNOWN",
-      "source": "UNKNOWN - not read in this step; owner must read the public package files at edd889b3fdd0a0964533086d21d3e66d6801219b and record each value with its source, or keep UNKNOWN",
-      "status": "UNKNOWN"
+      "source": "UNKNOWN - not read/confirmed in this step; owner must read the public package files at edd889b3fdd0a0964533086d21d3e66d6801219b, record each value with its source URL, or keep UNKNOWN",
+      "status": "UNKNOWN",
+      "missing": "Verified list/contents of the public package files for @oakagentkit/addon at the pinned commit, with per-file source URLs."
     }
   }
 }
