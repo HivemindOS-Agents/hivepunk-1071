@@ -22,23 +22,34 @@ Done criteria:
       level, unreadable and CLI exits.
 - [x] README with exact use and example
       commands, marked untested.
-- [ ] Owner local run recorded with exact full
+- [x] Supplied runner run recorded: 30/32 at
+      2026-12-03 11:23 UTC (run
+      https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47095456531).
+      The two failures were fixed: decoding
+      now starts at the first non-whitespace
+      offset (padded objects are clean), and
+      the duplicate-key test now expects the
+      fixture's actual later line (4).
+- [ ] Passing re-run recorded with exact full
       stdout and exit code from
       `python3 self_test.py; echo exit=$?`
-      run unedited in this folder. Not run in
-      this step; no local exit code or local
-      pass is claimed here.
+      run unedited in this folder after the
+      fix. Not run in this step; no local exit
+      code or local pass is claimed here.
 
 Tasks:
 1. Checker with parse, duplicate, empty,
    trailing and top-level findings - done.
 2. --json mode and 0/1/2 exits - done.
-3. Temp-dir self-test, README, GOAL - done in
-   this step.
-4. Owner local run with exact stdout/exit and
-   a real clean/messy JSON run - pending.
+3. Temp-dir self-test, README, GOAL - done.
+4. Fix supplied 30/32 run failures - done in
+   this step (checker decode + test line).
+5. Owner/runner passing re-run with exact
+   stdout/exit and a real clean/messy run -
+   pending.
 
-ARTIFACTS: UNRUN - no local run, no pass claimed.
+ARTIFACTS: supplied run 30/32 recorded; fix
+applied, re-run UNRUN, no pass claimed.
 Left for the owner: run the self-test and the
 example in README.md unedited and paste exact
 stdout/exit and the outputs.
