@@ -63,6 +63,23 @@ Tasks:
    pinned commit, how to run checker and
    --check-provenance, supplied 41/41 result
    (run 47139262625), direct runs still UNRUN.
+9. saved_read_known.json - added in this step:
+   clearly-labelled EXAMPLE saved-read with
+   disclosure sourced from saved_read_example.json
+   in this folder (not the real pinned fixture),
+   complete _provenance, expected to pass
+   --check-provenance (exit 0), in contrast to
+   saved_read_real.json disclosure UNKNOWN
+   (expected exit 1 with disclosure_unknown).
+   self_test.py extended to cover it; README.md
+   updated to contrast known vs UNKNOWN. This
+   step ran no command itself, claims no new
+   pass, and the three direct runs (self_test,
+   saved_read_known.json --check-provenance --json,
+   saved_read_real.json --check-provenance --json)
+   are UNRUN with no exact stdout/exit claimed.
+   ARTIFACTS.md/SUMMARY.md were not supplied whole
+   in this step, so they were not updated here.
 
 Fix only genuine checker bugs revealed by a
 recorded failing run; never edit self_test.py to
@@ -70,4 +87,5 @@ make a failure pass. Left for the owner: read
 the pinned commit's public package files,
 complete saved_read_real.json with exact text +
 source URL or keep UNKNOWN, run the commands in
-ARTIFACTS.md unedited and paste exact stdout/exit.
+ARTIFACTS.md unedited and paste exact stdout/exit,
+update SUMMARY.md with the known-vs-UNKNOWN line.
