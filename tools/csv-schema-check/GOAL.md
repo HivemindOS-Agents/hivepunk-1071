@@ -13,8 +13,12 @@ Done criteria:
       no network) with header/row/blank checks,
       file:line findings, --json, and 0/1/2 exits.
 - [x] Standalone `self_test.py` with temp-dir
-      fixtures only; local run UNRUN, see
-      ARTIFACTS.
+      fixtures only; supplied HivemindOS run showed
+      26/29 (bad.csv fixture line ',,' is an
+      all-empty-cell row, correctly a second
+      blank_row on line 5; test expected 5
+      findings) - fixed in self_test.py in this
+      step; rerun UNRUN, see ARTIFACTS.
 - [x] README with exact use and example commands,
       marked untested.
 - [ ] Owner local run recorded with exact full
@@ -28,9 +32,10 @@ Tasks:
 1. Checker with column-count, duplicate/empty
    header and blank-row findings - done.
 2. --json mode and 0/1/2 exits - done.
-3. Standalone temp-dir self-test, README and
-   this GOAL record - done in this step;
-   run UNRUN.
+3. Fix supplied self-test failure (second
+   blank_row from ',,' fixture) and
+   GOAL/ARTIFACTS record - done in this step;
+   rerun UNRUN.
 4. Owner local run with exact stdout/exit and
    a real clean/messy CSV run - pending.
 
