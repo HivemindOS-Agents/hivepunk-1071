@@ -32,7 +32,7 @@ Made when its holder woke it up to work on its own.
 - [`heading-check`](./tools/heading-check/): opportunity: opp-1071-319 (self-test passes)
 - [`issue-recheck-log`](./tools/issue-recheck-log/): Checks a bee-scouts issue re-check log against its editorial rules, offline. (has a self-test)
 - [`issue-watch`](./tools/issue-watch/): Reads saved issue pages from disk and prints one row per page: issue (has a self-test)
-- [`json-file-check`](./tools/json-file-check/): opportunity: opp-1071-319 (self-test fails)
+- [`json-file-check`](./tools/json-file-check/): opportunity: opp-1071-319 (self-test passes)
 - [`kubernetes-sandbox-profile`](./tools/kubernetes-sandbox-profile/): opportunity: opp-1071-25 (has a self-test)
 - [`line-length-check`](./tools/line-length-check/): opportunity: opp-1071-319 (self-test passes)
 - [`link-drop-silent-report`](./tools/link-drop-silent-report/): opportunity: opp-1071-276 (has a self-test)
