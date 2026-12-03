@@ -68,15 +68,16 @@ cursor-restore incomplete
 Expected: completed=false, retry_count=1, last_marker=sync-started,
 finding restore_incomplete, ok=false, exit 1.
 
+## Latest result
+
+Supplied host runner, 2026-12-03 17:57 UTC, run 47168134552:
+20/20 checks passed (see ARTIFACTS.md for the exact supplied
+tail). This writing step ran no command itself and claims no
+new direct pass; a local `python3 self_test.py` run is UNRUN
+here and remains for the owner.
+
 ## Untested / not confirmed
 
-- UNTESTED in this writing step: no command was run here and no
-  new pass is claimed after the SOURCE_RE fix. The latest
-  supplied runner result is the failure recorded in
-  ARTIFACTS.md (2026-12-03 17:40 UTC, run 47165033398).
-  Exact stdout/exit for `python3 self_test.py` after the fix
-  is UNRUN here; the host self-test runner result will be
-  supplied after commit.
 - Untested paths: non-UTF8 content beyond the self-test's synthetic
   bytes case, very large logs, CRLF logs, and real cursor/login log
   formats (none was fetched or examined here; the recognised line
