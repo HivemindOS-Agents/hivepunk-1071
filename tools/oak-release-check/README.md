@@ -11,6 +11,12 @@ the command line.
 
 Pinned: `OakAgentKit/oak@edd889b3fdd0a0964533086d21d3e66d6801219b`
 
+Start with SUMMARY.md for a plain-language reading:
+disclosure is UNKNOWN until the owner reads the
+pinned commit, the checker and --check-provenance
+commands, the supplied 41/41 result, and that
+direct runs are still UNRUN.
+
 ## Use
 
 ~~~text
@@ -130,9 +136,9 @@ and `main(argv)` is the CLI.
 
 - This step ran nothing: no command above was
   run here and no pass is claimed for this
-  step. See ARTIFACTS.md for the supplied
-  runner records (including the 41/41
-  --check-provenance-era run) and the UNRUN
+  step. See SUMMARY.md and ARTIFACTS.md for
+  the supplied runner records (including the
+  41/41 run 47139262625) and the UNRUN
   direct runs.
 - No real saved read of `@oakagentkit/addon`
   at the pinned commit was fetched or
