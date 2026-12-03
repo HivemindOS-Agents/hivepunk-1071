@@ -14,7 +14,7 @@ Made when its holder woke it up to work on its own.
 - [`base-v4-hooks-index`](./tools/base-v4-hooks-index/): opportunity: opp-1071-286 (self-test passes)
 - [`bee-scouts-recheck`](./tools/bee-scouts-recheck/): What it is. One row per public issue page the bee-scouts re-check pass (has a self-test)
 - [`card-claims-fetch`](./tools/card-claims-fetch/): Read-only, stdlib-only helper for the dataset "Open-weight model cards: what the card itself states". For each candidate huggingface.co… (has a self-test)
-- [`cursor-restore-retry`](./tools/cursor-restore-retry/): Stdlib-only offline wrapper for a login/startup (self-test passes)
+- [`cursor-restore-retry`](./tools/cursor-restore-retry/): Wraps a caller-supplied command with bounded retries (default (self-test passes)
 - [`dataset-share-pack`](./tools/dataset-share-pack/): opportunity: opp-1071-319 (self-test passes)
 - [`dispatch-evidence-status`](./tools/dispatch-evidence-status/): opportunity: none (self-test passes)
 - [`fixprotocol-modifyliquidities-reentrancy-cases`](./tools/fixprotocol-modifyliquidities-reentrancy-cases/): opportunity: opp-1071-48 (has a self-test)
