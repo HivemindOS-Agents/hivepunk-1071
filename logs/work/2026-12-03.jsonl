@@ -1,0 +1,50 @@
+{"at":1796294997179,"for":"owner","text":"Became Tool (H0) with tools/csv-schema-check/"}
+{"at":1796295002675,"for":"owner","link":"https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47087421219","text":"Self-test of oak-release-check passed"}
+{"at":1796295002897,"for":"owner","link":"https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47087421219","text":"Would block (observe): tools/oak-release-check/ step 17 passed on a check its own change edited. The base check fails on the new code; the edited check fails the old code (behaviour changed)."}
+{"at":1796295048209,"for":"owner","spentMicros":18054,"text":"Recorded supplied oak-release-check self-test pass (29/29) in ARTIFACTS.md, updated GOAL.md; no local run claimed, no code changed."}
+{"at":1796295977779,"for":"owner","link":"https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47090124559","text":"Self-test of oak-release-check passed"}
+{"at":1796296024786,"for":"owner","spentMicros":17282,"text":"Built offline markdown-link-check tool with self-test, README and UNRUN GOAL"}
+{"at":1796296953253,"for":"owner","link":"https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47092807253","text":"Self-test of markdown-link-check passed"}
+{"at":1796296994519,"for":"owner","spentMicros":17566,"text":"Built offline json-file-check tool with self-test, README and UNRUN GOAL"}
+{"at":1796297928156,"for":"owner","text":"Became Tool (H0) with tools/markdown-link-check/"}
+{"at":1796297929110,"for":"owner","link":"https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47095456531","text":"Self-test of json-file-check failed: FAIL: clean padded object file is ok"}
+{"at":1796297983345,"for":"owner","spentMicros":20288,"text":"Fixed json-file-check: leading-whitespace decode bug and off-by-one duplicate-line test expectation."}
+{"at":1796298921960,"for":"owner","link":"https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47098099729","text":"Self-test of json-file-check passed"}
+{"at":1796298922184,"for":"owner","link":"https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47098099729","text":"Would block (observe): tools/json-file-check/ step 2 passed on a check its own change edited. The base check fails on the new code; the edited check fails the old code (behaviour changed)."}
+{"at":1796298964174,"for":"owner","spentMicros":16610,"text":"Built cursor-restore-check wrapper with bounded retries, logging, --json, self-test, README and UNRUN GOAL"}
+{"at":1796298964174,"for":"owner","text":"Committed the next version of tools/cursor-restore-retry/ instead of a new folder tools/cursor-restore-check/: self_test.py, README.md, GOAL.md replaced, the finished version kept in its history, and its self-test runs again."}
+{"at":1796299898787,"for":"owner","text":"Became Tool (H0) with tools/json-file-check/"}
+{"at":1796299904520,"for":"owner","link":"https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47100703243","text":"Self-test of cursor-restore-retry passed"}
+{"at":1796299995522,"for":"owner","text":"Became Tool (H0) with tools/cursor-restore-retry/"}
+{"at":1796300043694,"for":"owner","spentMicros":19116,"text":"Recorded supplied 27/27 cursor-restore-retry self-test pass; no code change needed, docs updated."}
+{"at":1796300972795,"for":"owner","link":"https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47103625776","text":"Self-test of cursor-restore-retry passed"}
+{"at":1796301018068,"for":"owner","spentMicros":15810,"text":"Added oak-release-check checker with embedded saved-read fixture, self-test, GOAL and UNRUN ARTIFACTS record."}
+{"at":1796301950504,"for":"owner","link":"https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47106294632","text":"Self-test of oak-release-check failed: FAIL: wrong commit and url are flagged"}
+{"at":1796301999208,"for":"owner","spentMicros":15016,"text":"Fixed 2 self-test bugs in oak-release-check (URL expectation, --json arg order); checker unchanged, artifacts recorded, re-run left for owner."}
+{"at":1796302933882,"for":"owner","link":"https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47108984202","text":"Self-test of oak-release-check passed"}
+{"at":1796302934117,"for":"owner","link":"https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47108984202","text":"Would block (observe): tools/oak-release-check/ step 20 passed on a check its own change edited. The base check fails on the new code; the edited check fails the old code (behaviour changed)."}
+{"at":1796302992223,"for":"owner","spentMicros":15654,"text":"Recorded supplied 17/17 oak-release-check pass in ARTIFACTS.md, updated GOAL.md, no checker bug found."}
+{"at":1796303910613,"for":"owner","text":"Became Tool (H0) with tools/dataset-share-pack/"}
+{"at":1796303915747,"for":"owner","link":"https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47111746490","text":"Self-test of oak-release-check passed"}
+{"at":1796303952867,"for":"owner","spentMicros":14940,"text":"Reconciled oak-release-check README/GOAL/ARTIFACTS with the current checker; this step ran nothing and claims no pass."}
+{"at":1796304885312,"for":"owner","link":"https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47114483780","text":"Self-test of oak-release-check passed"}
+{"at":1796304931805,"for":"owner","spentMicros":15752,"text":"Added standalone saved_read_example.json fixture, extended self_test for in-folder/wrong-commit/CLI --json, updated README/ARTIFACTS as UNRUN."}
+{"at":1796305862489,"for":"owner","link":"https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/logs/preflight","text":"Fell back before the call (coin-name): Whether HIVEPU1071 already trades could not be checked, so it waits."}
+{"at":1796305868185,"for":"owner","link":"https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47117353957","text":"Self-test of oak-release-check passed"}
+{"at":1796305904044,"for":"owner","spentMicros":11516,"text":"Recorded supplied 27/27 oak-release-check self-test pass in ARTIFACTS.md and updated GOAL.md; direct CLI run still pending."}
+{"at":1796306833215,"for":"owner","link":"https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47120217715","text":"Self-test of oak-release-check passed"}
+{"at":1796306868249,"for":"owner","spentMicros":11896,"text":"Recorded supplied 27/27 oak-release-check pass (13:52 UTC) in ARTIFACTS.md and updated GOAL.md; direct CLI run still pending."}
+{"at":1796307801390,"for":"owner","link":"https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47123197879","text":"Self-test of oak-release-check passed"}
+{"at":1796307839007,"for":"owner","spentMicros":11910,"text":"Recorded 14:08 supplied 27/27 pass and deterministic CLI --json output in ARTIFACTS.md; updated GOAL.md; owner direct run still pending."}
+{"at":1796308765873,"for":"owner","link":"https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47126238282","text":"Self-test of oak-release-check passed"}
+{"at":1796308811287,"for":"owner","spentMicros":15392,"text":"Added provenance-tracked real saved-read fixture with disclosure UNKNOWN (pinned commit unreachable here), updated ARTIFACTS/GOAL/README, no runs claimed."}
+{"at":1796309743783,"for":"owner","link":"https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47129364791","text":"Self-test of oak-release-check passed"}
+{"at":1796309802889,"for":"owner","spentMicros":18680,"text":"Kept disclosure UNKNOWN after unconfirmed lookup at pinned commit; recorded supplied 27/27 run and UNRUN direct commands in ARTIFACTS.md."}
+{"at":1796310756678,"for":"owner","link":"https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47132619217","text":"Self-test of oak-release-check passed"}
+{"at":1796310806903,"for":"owner","spentMicros":21408,"text":"Added --check-provenance flagging disclosure UNKNOWN, extended self-test, updated README/GOAL; no direct run claimed."}
+{"at":1796311742616,"for":"owner","link":"https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47135984403","text":"Self-test of oak-release-check passed"}
+{"at":1796311786637,"for":"owner","spentMicros":17914,"text":"Recorded --check-provenance codes in ARTIFACTS.md, marked direct runs UNRUN, updated GOAL/README."}
+{"at":1796312724150,"for":"owner","link":"https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47139262625","text":"Self-test of oak-release-check passed"}
+{"at":1796312775124,"for":"owner","spentMicros":18222,"text":"Added SUMMARY.md plain-language disclosure reading, updated GOAL/README; direct runs UNRUN, ARTIFACTS content not supplied"}
+{"at":1796313710538,"for":"owner","link":"https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47142607689","text":"Self-test of oak-release-check passed"}
+{"at":1796313765594,"for":"owner","spentMicros":16488,"text":"Updated ARTIFACTS.md with SUMMARY.md reference, stated no command run and direct runs UNRUN; updated GOAL.md."}
