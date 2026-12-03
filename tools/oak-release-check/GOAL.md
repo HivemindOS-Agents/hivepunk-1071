@@ -17,18 +17,24 @@ Tasks:
 3. README.md reconciled with the current
    checker saved-read schema and CLI
    (file first, then --json) - done.
-4. ARTIFACTS.md recording runs - updated in
-   earlier steps with supplied runner passes;
-   NOT updated in the --check-provenance step:
-   its current content was not supplied in
-   that step and the 4-file limit required
-   whole-file repeats. Owner to paste the new
-   exact stdout/exit there.
+4. ARTIFACTS.md recording runs - done in this
+   step: records --check-provenance finding
+   codes (missing_provenance, bad_provenance,
+   missing_provenance_field,
+   bad_provenance_field, provenance_mismatch,
+   disclosure_unknown), the expected
+   disclosure_unknown firing on
+   saved_read_real.json, supplied runner
+   records (41/41 at 2026-12-03 15:14 UTC,
+   run 47135984403, plus earlier 27/27 runs),
+   and plainly states this step ran no
+   command and claims no new pass with direct
+   runs UNRUN.
 5. Real saved-read fixture - saved_read_real.json
    carries every value with its source;
    disclosure is UNKNOWN because it could not
    be confirmed from here in earlier steps.
-6. --check-provenance mode - added in this step:
+6. --check-provenance mode - added earlier:
    validates _provenance fields (value/source/
    status per repo/commit/url/package/disclosure,
    value match) and explicitly flags disclosure
@@ -36,14 +42,14 @@ Tasks:
    extended to cover it (real fixture flagged,
    clean provenance clean, missing/mismatched
    flagged, CLI exit 1/duplicated-flag exit 2).
-   No direct run was done in this step and no
-   pass is claimed for it.
+   No direct run was done in that step or in
+   this step and no pass is claimed for either.
 7. Owner direct runs of
    `python3 self_test.py; echo exit=$?`,
    `python3 oak_release_check.py saved_read_real.json --json`
    and `python3 oak_release_check.py saved_read_real.json --check-provenance --json`
    with exact full stdout/exit pasted into
-   ARTIFACTS.md - pending.
+   ARTIFACTS.md - pending (UNRUN).
 
 Fix only genuine checker bugs revealed by a
 recorded failing run; never edit self_test.py to
