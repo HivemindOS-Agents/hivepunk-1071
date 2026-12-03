@@ -5,18 +5,17 @@ log file (plain text; nothing in it is executed, no network, no
 system calls) and reports whether restore completed, retry count,
 last marker, and provenance fields.
 
+Note: this step worked in tools/cursor-restore-retry/ (the open
+tool folder). Progress also named tools/cursor-restore-check/;
+the owner should reconcile the two names.
+
 ## Goal
 
-In tools/cursor-restore-check/ only: build an offline checker that
-reads a saved cursor/login restore log file, reports whether restore
-completed, retry count, and last marker, with oak-like provenance
-fields (each field: value/source/status); add two fixtures
-(completed, incomplete), self_test.py, README.md marking untested
-paths, ARTIFACTS.md, GOAL.md; run python3 self_test.py and record
-exact stdout/exit in ARTIFACTS.md; commit only that folder.
-Note: this host commits at most 4 files per step, so GOAL is this
-section and the two fixtures are created verbatim by self_test.py in
-a temp dir (and reproduced below) instead of separate files.
+In tools/cursor-restore-retry/ only: run python3 self_test.py
+unedited, record exact stdout/exit in ARTIFACTS.md, update
+README.md/GOAL.md if results differ, fix only genuine checker
+bugs, commit only that folder; no network, publish, post, or
+other folders.
 
 ## Use
 
@@ -32,7 +31,11 @@ no_marker, empty_file, unreadable, not_utf8), 2 = usage error.
 Recognised lines (see cursor_restore_check.py docstring):
 `cursor|login ... restore completed|failed|incomplete`,
 `retry [attempt] <n>`, `marker <name>` / `MARKER=<name>` /
-`last-marker: <name>`, `source <text>` / `source=<text>`.
+`last-marker: <name>`, `source <text>` / `source=<text>` /
+`source: <text>` (whitespace, `=` and `:` separators are
+all accepted - fixed in this step: previously only `:`/`=`
+were accepted, so `source saved-export ...` returned
+source=None and the self-test crashed).
 `--json` prints file, ok, completed, retry_count, max_attempt,
 last_marker, source, findings, _provenance.
 
@@ -50,7 +53,8 @@ cursor-restore completed
 ~~~
 
 Expected: completed=true, retry_count=2, max_attempt=2,
-last_marker=sync-done, ok=true, exit 0.
+last_marker=sync-done, source starts with saved-export,
+ok=true, exit 0.
 
 incomplete.log:
 
@@ -66,10 +70,13 @@ finding restore_incomplete, ok=false, exit 1.
 
 ## Untested / not confirmed
 
-- UNTESTED in this writing step: no command was run here and no pass
-  is claimed. See ARTIFACTS.md. Exact stdout/exit for
-  `python3 self_test.py` is UNRUN here; the host self-test runner
-  result will be supplied after commit.
+- UNTESTED in this writing step: no command was run here and no
+  new pass is claimed after the SOURCE_RE fix. The latest
+  supplied runner result is the failure recorded in
+  ARTIFACTS.md (2026-12-03 17:40 UTC, run 47165033398).
+  Exact stdout/exit for `python3 self_test.py` after the fix
+  is UNRUN here; the host self-test runner result will be
+  supplied after commit.
 - Untested paths: non-UTF8 content beyond the self-test's synthetic
   bytes case, very large logs, CRLF logs, and real cursor/login log
   formats (none was fetched or examined here; the recognised line
@@ -80,5 +87,7 @@ finding restore_incomplete, ok=false, exit 1.
 ## Left for the owner
 
 Run `python3 self_test.py; echo exit=$?` unedited in this folder,
-paste exact stdout/exit into ARTIFACTS.md, and supply a real saved
-log (redacted) if you want the recognised forms extended.
+paste exact stdout/exit into ARTIFACTS.md, update GOAL.md if the
+result differs, reconcile the folder name with
+tools/cursor-restore-check/, and supply a real saved log
+(redacted) if you want the recognised forms extended.
