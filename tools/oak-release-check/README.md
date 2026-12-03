@@ -16,6 +16,7 @@ Pinned: `OakAgentKit/oak@edd889b3fdd0a0964533086d21d3e66d6801219b`
 ~~~text
 python3 oak_release_check.py SAVED_READ.json [--expected-disclosure EXPECTED.txt] [--pinned-commit SHA] [--json]
 python3 oak_release_check.py saved_read_example.json --json
+python3 oak_release_check.py saved_read_real.json --json
 python3 self_test.py; echo exit=$?
 ~~~
 
@@ -34,6 +35,21 @@ text, not the real disclosure. The self-test
 checks the checker against that in-folder
 file, a wrong-commit variant, and CLI
 `--json` on that file.
+
+`saved_read_real.json` in this folder is the
+real saved-read fixture for `@oakagentkit/addon`
+at that pinned commit. Every value is recorded
+with its source in its `_provenance` field
+(extra fields are ignored by the checker).
+Repo, commit, url and package come from the
+pinned URL/name in the task; disclosure and
+the package files at the pinned commit are
+`UNKNOWN`, because those files could not be
+read from here in the step that added it, so
+no exact disclosure text is claimed. The
+owner must read the pinned commit's public
+package files and complete it, or keep
+`UNKNOWN`.
 
 The saved read is a JSON object the owner has
 already saved, with these fields, each a
@@ -89,15 +105,16 @@ expected_disclosure=None)` and
   run here and no pass is claimed for this
   step. See ARTIFACTS.md.
 - No real saved read of `@oakagentkit/addon`
-  was fetched or examined here, so the real
-  disclosure wording is NOT confirmed here.
-- GOAL.md was not updated in this step due to
-  the 4-file commit limit; updating it is
-  left for the owner/next step.
+  at the pinned commit was fetched or
+  examined here, so the real disclosure
+  wording is NOT confirmed here; it is
+  `UNKNOWN` in saved_read_real.json.
 
 ## Left for the owner
 
-Run `python3 self_test.py; echo exit=$?` unedited
-and `python3 oak_release_check.py saved_read_example.json --json`
+Read the pinned commit's public package files,
+complete saved_read_real.json, run
+`python3 self_test.py; echo exit=$?` unedited
+and `python3 oak_release_check.py saved_read_real.json --json`
 in this folder, paste exact stdout/exit into
 ARTIFACTS.md, and update GOAL.md.
