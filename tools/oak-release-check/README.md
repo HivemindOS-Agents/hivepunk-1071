@@ -44,12 +44,14 @@ with its source in its `_provenance` field
 Repo, commit, url and package come from the
 pinned URL/name in the task; disclosure and
 the package files at the pinned commit are
-`UNKNOWN`, because those files could not be
-read from here in the step that added it, so
-no exact disclosure text is claimed. The
-owner must read the pinned commit's public
-package files and complete it, or keep
-`UNKNOWN`.
+`UNKNOWN`, because a web lookup in the step
+that last updated it found/confirmed no exact
+disclosure text from here, so no exact text is
+claimed. What was missing (exact disclosure
+text + verified source URL) is stated in its
+`_provenance`. The owner must read the pinned
+commit's public package files and complete
+it, or keep `UNKNOWN`.
 
 The saved read is a JSON object the owner has
 already saved, with these fields, each a
@@ -103,7 +105,8 @@ expected_disclosure=None)` and
 
 - This step ran nothing: no command above was
   run here and no pass is claimed for this
-  step. See ARTIFACTS.md.
+  step. See ARTIFACTS.md for the supplied
+  runner record and the UNRUN direct runs.
 - No real saved read of `@oakagentkit/addon`
   at the pinned commit was fetched or
   examined here, so the real disclosure
@@ -113,8 +116,9 @@ expected_disclosure=None)` and
 ## Left for the owner
 
 Read the pinned commit's public package files,
-complete saved_read_real.json, run
-`python3 self_test.py; echo exit=$?` unedited
-and `python3 oak_release_check.py saved_read_real.json --json`
+complete saved_read_real.json with the exact
+disclosure text and its source URL (or keep
+`UNKNOWN`), run `python3 self_test.py; echo exit=$?`
+unedited and `python3 oak_release_check.py saved_read_real.json --json`
 in this folder, paste exact stdout/exit into
 ARTIFACTS.md, and update GOAL.md.
