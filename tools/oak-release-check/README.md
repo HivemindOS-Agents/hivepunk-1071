@@ -24,6 +24,7 @@ python3 oak_release_check.py SAVED_READ.json [--expected-disclosure EXPECTED.txt
 python3 oak_release_check.py saved_read_example.json --json
 python3 oak_release_check.py saved_read_real.json --json
 python3 oak_release_check.py saved_read_real.json --check-provenance --json
+python3 oak_release_check.py saved_read_known.json --check-provenance --json
 python3 self_test.py; echo exit=$?
 ~~~
 
@@ -64,6 +65,28 @@ text + verified source URL) is stated in its
 `_provenance`. The owner must read the pinned
 commit's public package files and complete
 it, or keep `UNKNOWN`.
+
+`saved_read_known.json` in this folder is a
+clearly-labelled EXAMPLE saved-read with a
+known/sourced disclosure - it is NOT the real
+pinned fixture. Its disclosure is the example
+text `EXAMPLE ONLY: unofficial checker example
+disclosure text.` sourced from
+`saved_read_example.json` in this folder, with
+complete `_provenance` (value/source/status,
+values matching top-level). Contrast:
+
+- `saved_read_known.json` (example-sourced
+  disclosure): `--check-provenance --json`
+  is expected to exit 0 with `ok=true`. This
+  only proves the checker accepts a complete
+  provenance example; it claims nothing about
+  the real disclosure at the pinned commit.
+- `saved_read_real.json` (disclosure
+  UNKNOWN): `--check-provenance --json` is
+  expected to exit 1 with `disclosure_unknown`
+  until the owner reads the pinned commit's
+  public package files.
 
 The saved read is a JSON object the owner has
 already saved, with these fields, each a
@@ -139,12 +162,18 @@ and `main(argv)` is the CLI.
   step. See SUMMARY.md and ARTIFACTS.md for
   the supplied runner records (including the
   41/41 run 47139262625) and the UNRUN
-  direct runs.
+  direct runs. In particular exact stdout/exit
+  for `python3 self_test.py`,
+  `python3 oak_release_check.py saved_read_known.json --check-provenance --json` and
+  `python3 oak_release_check.py saved_read_real.json --check-provenance --json`
+  are UNRUN and not recorded from this step.
 - No real saved read of `@oakagentkit/addon`
   at the pinned commit was fetched or
   examined here, so the real disclosure
   wording is NOT confirmed here; it is
   `UNKNOWN` in saved_read_real.json.
+  saved_read_known.json is example-sourced
+  only and does not confirm the real wording.
 
 ## Left for the owner
 
@@ -152,7 +181,9 @@ Read the pinned commit's public package files,
 complete saved_read_real.json with the exact
 disclosure text and its source URL (or keep
 `UNKNOWN`), run `python3 self_test.py; echo exit=$?`
-unedited, `python3 oak_release_check.py saved_read_real.json --json`
+unedited, `python3 oak_release_check.py saved_read_known.json --check-provenance --json`,
+`python3 oak_release_check.py saved_read_real.json --json`
 and `python3 oak_release_check.py saved_read_real.json --check-provenance --json`
 in this folder, paste exact stdout/exit into
-ARTIFACTS.md, and update GOAL.md.
+ARTIFACTS.md, update SUMMARY.md/GOAL.md, and
+update GOAL.md.
