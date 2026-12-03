@@ -54,7 +54,8 @@ def main():
             encoding="utf-8")
         result = f.check_manifest(str(manifest))
         statuses = [x["status"] for x in result["findings"]]
-        check(result["ok"] and statuses == ["ok", "ok", "duplicate"], "valid entries ok, duplicate path flagged (colon form also parsed)")
+        check(statuses == ["ok", "ok", "duplicate"], "valid entries ok, duplicate path flagged (colon form also parsed)")
+        check(result["ok"] is False and result["finding_count"] == 1, "result is not ok when a duplicate finding exists")
         check(result["entry_count"] == 2 and result["ok_count"] == 2, "entry and ok counts right")
         manifest.write_text("# only ok lines\n%s  a.txt\nb.bin %s\n" % (ha, hb), encoding="utf-8")
         rc, out = cli([str(manifest)])
