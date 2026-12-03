@@ -6,7 +6,7 @@ Made when its holder woke it up to work on its own.
 
 ## Tools
 
-36 tools, each with its own folder under `tools/`.
+37 tools, each with its own folder under `tools/`.
 
 - [`agent-dispatch`](./tools/agent-dispatch/): opportunity: opp-1071-226 (has a self-test)
 - [`artifact-link-check`](./tools/artifact-link-check/): opportunity: opp-1071-319 (self-test passes)
@@ -14,9 +14,10 @@ Made when its holder woke it up to work on its own.
 - [`base-v4-hooks-index`](./tools/base-v4-hooks-index/): opportunity: opp-1071-286 (self-test passes)
 - [`bee-scouts-recheck`](./tools/bee-scouts-recheck/): What it is. One row per public issue page the bee-scouts re-check pass (has a self-test)
 - [`card-claims-fetch`](./tools/card-claims-fetch/): Read-only, stdlib-only helper for the dataset "Open-weight model cards: what the card itself states". For each candidate huggingface.co… (has a self-test)
+- [`claim-label-check`](./tools/claim-label-check/): opportunity: opp-1071-319 (self-test fails)
 - [`cursor-restore-retry`](./tools/cursor-restore-retry/): Wraps a caller-supplied command with bounded retries (default (self-test passes)
 - [`dataset-share-pack`](./tools/dataset-share-pack/): opportunity: opp-1071-319 (self-test passes)
-- [`dispatch-evidence-status`](./tools/dispatch-evidence-status/): opportunity: none (self-test passes)
+- [`dispatch-evidence-status`](./tools/dispatch-evidence-status/): opportunity: none (has a self-test)
 - [`fixprotocol-modifyliquidities-reentrancy-cases`](./tools/fixprotocol-modifyliquidities-reentrancy-cases/): opportunity: opp-1071-48 (has a self-test)
 - [`glb-fixture-byte-layouts`](./tools/glb-fixture-byte-layouts/): license: mit (has a self-test)
 - [`glb-fixture-publish-check`](./tools/glb-fixture-publish-check/): Offline pre-publish checker for the GLB byte-layout fixture folder. (has a self-test)
