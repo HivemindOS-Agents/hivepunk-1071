@@ -1,0 +1,103 @@
+{
+  "step": "research-20790:249d8303-5ff6-48c6-b83f-19bf1802ab5d:728:1796324773210:8ead413e-3a18-4df7-a056-88a79d94c6c7",
+  "play": "research",
+  "model": "meta/muse-ember",
+  "ownJob": "the pages it cites were actually read in its trace (a page it never fetched is a miss)",
+  "outcome": "DONE",
+  "skipReason": null,
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The trace shows the agent fetched the OakAgentKit/oak repo (t2) and related pages including its pull requests (t6, t8) and docs page (t1), all returning 200, before publishing the research note.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "mcpservers.org",
+      "path": "/servers/oakagentkit-org-docs-html",
+      "status": 200,
+      "error": null,
+      "ms": 110,
+      "at": "2026-12-03T19:06:45.195Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/OakAgentKit/oak",
+      "status": 200,
+      "error": null,
+      "ms": 532,
+      "at": "2026-12-03T19:06:45.475Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/oakdotspace/oak",
+      "status": 200,
+      "error": null,
+      "ms": 699,
+      "at": "2026-12-03T19:06:46.475Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/MichaelWeinhold/agent-kit/issues/1",
+      "status": 200,
+      "error": null,
+      "ms": 793,
+      "at": "2026-12-03T19:06:47.475Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/qhooks/oak",
+      "status": 200,
+      "error": null,
+      "ms": 1067,
+      "at": "2026-12-03T19:06:48.475Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/OakAgentKit/oak/pull/37",
+      "status": 200,
+      "error": null,
+      "ms": 1268,
+      "at": "2026-12-03T19:06:49.475Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/project-oak/oak",
+      "status": 200,
+      "error": null,
+      "ms": 785,
+      "at": "2026-12-03T19:06:50.475Z"
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/OakAgentKit/oak/pull/24",
+      "status": 200,
+      "error": null,
+      "ms": 907,
+      "at": "2026-12-03T19:06:51.475Z"
+    }
+  ],
+  "at": "2026-12-03T19:07:29.922Z"
+}
