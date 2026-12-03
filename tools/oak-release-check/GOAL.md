@@ -17,8 +17,8 @@ Tasks:
 3. README.md reconciled with the current
    checker saved-read schema and CLI
    (file first, then --json) - done.
-4. ARTIFACTS.md recording runs - done in this
-   step: records --check-provenance finding
+4. ARTIFACTS.md recording runs - done in earlier
+   steps: records --check-provenance finding
    codes (missing_provenance, bad_provenance,
    missing_provenance_field,
    bad_provenance_field, provenance_mismatch,
@@ -26,10 +26,13 @@ Tasks:
    disclosure_unknown firing on
    saved_read_real.json, supplied runner
    records (41/41 at 2026-12-03 15:14 UTC,
-   run 47135984403, plus earlier 27/27 runs),
-   and plainly states this step ran no
-   command and claims no new pass with direct
-   runs UNRUN.
+   run 47135984403, and 41/41 at 2026-12-03
+   15:30 UTC, run 47139262625, plus earlier
+   27/27 runs), and plainly states direct
+   runs UNRUN. Note: its current content was
+   not supplied in the SUMMARY step, so one
+   SUMMARY.md reference line there is left
+   for the owner.
 5. Real saved-read fixture - saved_read_real.json
    carries every value with its source;
    disclosure is UNKNOWN because it could not
@@ -39,17 +42,20 @@ Tasks:
    status per repo/commit/url/package/disclosure,
    value match) and explicitly flags disclosure
    UNKNOWN as disclosure_unknown; self_test.py
-   extended to cover it (real fixture flagged,
-   clean provenance clean, missing/mismatched
-   flagged, CLI exit 1/duplicated-flag exit 2).
-   No direct run was done in that step or in
-   this step and no pass is claimed for either.
+   extended to cover it. No direct run was done
+   in that step or in later doc steps and no
+   pass is claimed for them.
 7. Owner direct runs of
    `python3 self_test.py; echo exit=$?`,
    `python3 oak_release_check.py saved_read_real.json --json`
    and `python3 oak_release_check.py saved_read_real.json --check-provenance --json`
    with exact full stdout/exit pasted into
    ARTIFACTS.md - pending (UNRUN).
+8. SUMMARY.md plain-language reading - added:
+   disclosure UNKNOWN until owner reads the
+   pinned commit, how to run checker and
+   --check-provenance, supplied 41/41 result
+   (run 47139262625), direct runs still UNRUN.
 
 Fix only genuine checker bugs revealed by a
 recorded failing run; never edit self_test.py to
