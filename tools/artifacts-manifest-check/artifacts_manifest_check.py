@@ -128,7 +128,7 @@ def check_file(path):
 
 def format_result(result):
     if result.get("error"):
-        return "%s: error: %s" % (result["file"], result["error"])
+        return "%s: error: unreadable: %s" % (result["file"], result["error"])
     if result["ok"]:
         return "%s: ok: no findings" % result["file"]
     lines = []
