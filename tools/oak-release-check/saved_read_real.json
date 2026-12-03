@@ -1,0 +1,40 @@
+{
+  "repo": "OakAgentKit/oak",
+  "commit": "edd889b3fdd0a0964533086d21d3e66d6801219b",
+  "url": "https://github.com/OakAgentKit/oak@edd889b3fdd0a0964533086d21d3e66d6801219b",
+  "package": "@oakagentkit/addon",
+  "disclosure": "UNKNOWN",
+  "_provenance": {
+    "note": "Provenance for every value in this fixture. Extra fields are ignored by oak_release_check.py. Values that could not be read from the pinned commit in this step are UNKNOWN, not invented.",
+    "repo": {
+      "value": "OakAgentKit/oak",
+      "source": "Pinned URL given in task: https://github.com/OakAgentKit/oak@edd889b3fdd0a0964533086d21d3e66d6801219b",
+      "status": "confirmed from task statement, not independently fetched in this step"
+    },
+    "commit": {
+      "value": "edd889b3fdd0a0964533086d21d3e66d6801219b",
+      "source": "Pinned commit given in task for OakAgentKit/oak",
+      "status": "confirmed from task statement, not independently fetched in this step"
+    },
+    "url": {
+      "value": "https://github.com/OakAgentKit/oak@edd889b3fdd0a0964533086d21d3e66d6801219b",
+      "source": "Pinned URL given in task, constructed as https://github.com/<repo>@<commit>",
+      "status": "confirmed from task statement, not independently fetched in this step"
+    },
+    "package": {
+      "value": "@oakagentkit/addon",
+      "source": "Package name given in task: a saved read of @oakagentkit/addon at the pinned commit",
+      "status": "confirmed from task statement, not independently fetched in this step"
+    },
+    "disclosure": {
+      "value": "UNKNOWN",
+      "source": "UNKNOWN - the pinned commit's public package files could not be reached/read from here in this step, so no exact disclosure text was obtained",
+      "status": "UNKNOWN"
+    },
+    "package_files_at_pinned_commit": {
+      "value": "UNKNOWN",
+      "source": "UNKNOWN - not read in this step; owner must read the public package files at edd889b3fdd0a0964533086d21d3e66d6801219b and record each value with its source, or keep UNKNOWN",
+      "status": "UNKNOWN"
+    }
+  }
+}
