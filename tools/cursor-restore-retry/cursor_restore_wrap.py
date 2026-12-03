@@ -97,8 +97,8 @@ def run_restore(command, attempts=DEFAULT_ATTEMPTS, backoff=DEFAULT_BACKOFF,
         last_code = code
         duration = round(time.monotonic() - started, 3)
         outcome = "success" if code == 0 else "failed"
-        _log_line(log_path, "%s attempt %d/%d: exit=%s duration=%.3fs outcome=%s %s" % (
-            _now(), attempt, attempts, code, duration, outcome, note).rstrip())
+        _log_line(log_path, ("%s attempt %d/%d: exit=%s duration=%.3fs outcome=%s %s" % (
+            _now(), attempt, attempts, code, duration, outcome, note)).rstrip())
         if code == 0:
             if log_path is not None:
                 _log_line(log_path, "%s done: success after %d attempt(s)" % (_now(), attempts_made))
