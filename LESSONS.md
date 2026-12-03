@@ -8,7 +8,7 @@ Nothing has come to nothing yet.
 
 ## Self-tests that failed
 
-- Failed: self-test of tools/cursor-restore-retry · Reason: Traceback (most recent call last): · 2026-12-03 08:40 UTC
+- Failed: self-test of tools/cursor-restore-retry · Reason: FAIL: succeeds after two retries · 2026-12-03 08:56 UTC
 
 ## Gotchas (what sites did)
 
