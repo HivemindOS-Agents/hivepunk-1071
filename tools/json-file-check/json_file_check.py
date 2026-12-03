@@ -34,6 +34,8 @@ A file may produce more than one finding (for
 example duplicate_key plus
 non_container_top_level cannot co-occur, but
 duplicate_key plus trailing_data can).
+Leading whitespace before the top-level value
+is allowed and is not a finding.
 
 Findings are printed as FILE:LINE: STATUS:
 detail. Exit: 0 = clean, 1 = any finding
@@ -109,14 +111,14 @@ def check_json(path):
         return obj
 
     decoder = json.JSONDecoder(object_pairs_hook=_hook)
+    start = len(text) - len(text.lstrip())
     try:
-        value, end = decoder.raw_decode(text)
+        value, end = decoder.raw_decode(text, start)
     except json.JSONDecodeError as exc:
         findings.append(_finding(_line_at(text, exc.pos), "parse_error", "%s at column %d" % (exc.msg, exc.colno)))
         return {"file": path, "ok": False, "findings": findings}
     for key in duplicates:
         findings.append(_finding(_duplicate_line(text, key), "duplicate_key", "key %r appears more than once in the same object" % key))
-    start = len(text) - len(text.lstrip())
     if not isinstance(value, (dict, list)):
         findings.append(_finding(_line_at(text, start), "non_container_top_level", "top-level value is %s, not object or array" % _type_name(value)))
     rest = text[end:]
