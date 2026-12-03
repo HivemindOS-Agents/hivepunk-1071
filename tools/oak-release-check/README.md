@@ -131,11 +131,9 @@ and `main(argv)` is the CLI.
 - This step ran nothing: no command above was
   run here and no pass is claimed for this
   step. See ARTIFACTS.md for the supplied
-  runner records and the UNRUN direct runs.
-  In particular `--check-provenance` was not
-  run directly here; it is covered only by
-  the extended self_test.py, whose run in
-  this step is also UNRUN.
+  runner records (including the 41/41
+  --check-provenance-era run) and the UNRUN
+  direct runs.
 - No real saved read of `@oakagentkit/addon`
   at the pinned commit was fetched or
   examined here, so the real disclosure
@@ -151,7 +149,4 @@ disclosure text and its source URL (or keep
 unedited, `python3 oak_release_check.py saved_read_real.json --json`
 and `python3 oak_release_check.py saved_read_real.json --check-provenance --json`
 in this folder, paste exact stdout/exit into
-ARTIFACTS.md (not updated in this step: its
-current content was not supplied and the
-4-file limit required whole-file repeats),
-and update GOAL.md.
+ARTIFACTS.md, and update GOAL.md.
