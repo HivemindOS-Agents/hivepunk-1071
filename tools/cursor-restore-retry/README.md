@@ -1,93 +1,84 @@
 # cursor-restore-check
 
-opportunity: opp-1071-319
+Offline, stdlib-only checker that reads a saved cursor/login restore
+log file (plain text; nothing in it is executed, no network, no
+system calls) and reports whether restore completed, retry count,
+last marker, and provenance fields.
 
-Stdlib-only wrapper that runs a user-supplied
-login/startup cursor-restore command with a
-bounded number of attempts, a per-attempt
-timeout, and an optional delay between
-attempts. It logs each attempt, records
-whether the restore ever completed, and prints
-findings. No network is used by the wrapper
-itself; the supplied command is run as given,
-without a shell, so use only commands you trust.
+## Goal
+
+In tools/cursor-restore-check/ only: build an offline checker that
+reads a saved cursor/login restore log file, reports whether restore
+completed, retry count, and last marker, with oak-like provenance
+fields (each field: value/source/status); add two fixtures
+(completed, incomplete), self_test.py, README.md marking untested
+paths, ARTIFACTS.md, GOAL.md; run python3 self_test.py and record
+exact stdout/exit in ARTIFACTS.md; commit only that folder.
+Note: this host commits at most 4 files per step, so GOAL is this
+section and the two fixtures are created verbatim by self_test.py in
+a temp dir (and reproduced below) instead of separate files.
 
 ## Use
 
 ~~~text
-python3 cursor_restore_check.py [--attempts N] [--timeout SECONDS] [--delay SECONDS] [--log FILE] [--json] -- COMMAND [ARG...]
+python3 cursor_restore_check.py LOG_FILE [--json]
 python3 self_test.py; echo exit=$?
 ~~~
 
-Defaults: `--attempts 3` (allowed 1-10),
-`--timeout 10` seconds (allowed >0 and <=60),
-`--delay 0` seconds (allowed 0-10). A restore
-counts as completed when an attempt exits with
-code 0 before its timeout; run_check stops at
-the first completed attempt.
+Exit codes: 0 = clean (restore completed, marker present), 1 =
+any finding (restore_incomplete, missing_completion_marker,
+no_marker, empty_file, unreadable, not_utf8), 2 = usage error.
 
-Each attempt records: attempt number, command,
-status (`ok`, `failed`, `timeout`, `error`),
-returncode (null on timeout/error), duration in
-milliseconds, and stdout/stderr truncated to
-2000 characters. With `--log FILE`, one JSON
-object per attempt is appended to that file.
+Recognised lines (see cursor_restore_check.py docstring):
+`cursor|login ... restore completed|failed|incomplete`,
+`retry [attempt] <n>`, `marker <name>` / `MARKER=<name>` /
+`last-marker: <name>`, `source <text>` / `source=<text>`.
+`--json` prints file, ok, completed, retry_count, max_attempt,
+last_marker, source, findings, _provenance.
 
-Text output is one line per attempt, optional
-stdout/stderr lines, and a final restored flag:
+## Fixtures (verbatim, created by self_test.py in a temp dir)
+
+completed.log:
 
 ~~~text
-attempt 1/3: failed exit=7 duration_ms=...
-restored: yes
+source saved-export 2026-12-03 cursor login restore log
+cursor-restore retry attempt 1
+marker sync-started
+cursor-restore retry attempt 2
+marker sync-done
+cursor-restore completed
 ~~~
 
-With `--json` the same data is printed as one
-JSON object: `command`, `restored`,
-`attempts_used`, `attempts_allowed`, `timeout`,
-`delay`, and `attempts`.
+Expected: completed=true, retry_count=2, max_attempt=2,
+last_marker=sync-done, ok=true, exit 0.
 
-Exit codes: 0 = restore completed, 1 = not
-restored (all attempts failed, timed out, or
-errored, including a missing command),
-2 = usage error (missing command, bad values,
-unknown flag, duplicated `--json`/`--log`).
-
-Library use: `run_check(command, attempts=3,
-timeout=10.0, delay=0.0, log_path=None)` returns
-the result dict and raises `ValueError` only for
-bad arguments; failing commands are recorded,
-not raised. `format_result(result)` formats text.
-
-Example (from this folder, unedited; replace the
-command after -- with your own restore command):
+incomplete.log:
 
 ~~~text
-python3 cursor_restore_check.py --attempts 3 --timeout 10 --log restore.log -- python3 -c "print('restore')"; echo exit=$?
-python3 self_test.py; echo exit=$?
+source saved-export 2026-12-03 cursor login restore log
+cursor-restore retry attempt 1
+marker sync-started
+cursor-restore incomplete
 ~~~
+
+Expected: completed=false, retry_count=1, last_marker=sync-started,
+finding restore_incomplete, ok=false, exit 1.
 
 ## Untested / not confirmed
 
-- Supplied runner result: passed, 27/27 checks,
-  at 2026-12-03 11:56 UTC, run
-  https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47100703243
-  (last supplied lines: `Results: 27/27 checks passed`).
-- No local run is claimed in this step: no command
-  above has been run here, so a local pass is
-  UNCONFIRMED until the owner runs it and pastes
-  exact stdout/exit.
-- It only proves the supplied command exited 0
-  in time; it does not verify any real cursor or
-  application state. Confirm a restored verdict
-  matches your own reading before relying on it.
-- Signals, very long output (truncated), and
-  commands that spawn background children are
-  not specially handled.
+- UNTESTED in this writing step: no command was run here and no pass
+  is claimed. See ARTIFACTS.md. Exact stdout/exit for
+  `python3 self_test.py` is UNRUN here; the host self-test runner
+  result will be supplied after commit.
+- Untested paths: non-UTF8 content beyond the self-test's synthetic
+  bytes case, very large logs, CRLF logs, and real cursor/login log
+  formats (none was fetched or examined here; the recognised line
+  forms above are the only ones claimed).
+- Provenance `source` is UNKNOWN when the log has no source line;
+  this checker does not verify where the log came from.
 
 ## Left for the owner
 
-Run `python3 self_test.py; echo exit=$?` unedited
-in this folder and paste exact stdout/exit. Then
-run it against your own harmless restore command
-and confirm the verdict and exit code match your
-own reading before relying on it.
+Run `python3 self_test.py; echo exit=$?` unedited in this folder,
+paste exact stdout/exit into ARTIFACTS.md, and supply a real saved
+log (redacted) if you want the recognised forms extended.
