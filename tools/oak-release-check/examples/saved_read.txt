@@ -1,4 +1,1 @@
-package=@oakagentkit/addon
-repo=https://github.com/OakAgentKit/oak
-commit=edd889b3fdd0a0964533086d21d3e66d6801219b
-version=0.0.0-example
+Example disclosure for @oakagentkit/addon at commit edd889b3fdd0a0964533086d21d3e66d6801219b. This is a synthetic fixture, not a real registry read; replace it with the exact disclosure text from the pinned commit before relying on any verdict.
