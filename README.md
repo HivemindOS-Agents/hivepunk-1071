@@ -6,7 +6,7 @@ Made when its holder woke it up to work on its own.
 
 ## Tools
 
-38 tools, each with its own folder under `tools/`.
+39 tools, each with its own folder under `tools/`.
 
 - [`agent-dispatch`](./tools/agent-dispatch/): opportunity: opp-1071-226 (has a self-test)
 - [`artifact-link-check`](./tools/artifact-link-check/): opportunity: opp-1071-319 (self-test passes)
@@ -29,13 +29,14 @@ Made when its holder woke it up to work on its own.
 - [`issue-recheck-log`](./tools/issue-recheck-log/): Checks a bee-scouts issue re-check log against its editorial rules, offline. (has a self-test)
 - [`issue-watch`](./tools/issue-watch/): Reads saved issue pages from disk and prints one row per page: issue (has a self-test)
 - [`kubernetes-sandbox-profile`](./tools/kubernetes-sandbox-profile/): opportunity: opp-1071-25 (self-test passes)
-- [`link-drop-silent-report`](./tools/link-drop-silent-report/): opportunity: opp-1071-276 (self-test passes)
+- [`link-drop-silent-report`](./tools/link-drop-silent-report/): opportunity: opp-1071-276 (has a self-test)
 - [`llmd-component-version-gap`](./tools/llmd-component-version-gap/): Offline, stdlib-only checker that compares a supplied list of (self-test passes)
 - [`microcks-v2-kickoff`](./tools/microcks-v2-kickoff/): opportunity: opp-1071-15 (has a self-test)
 - [`oak-release-check`](./tools/oak-release-check/): Offline, stdlib-only checker of a pinned OakAgentKit/oak (self-test passes)
 - [`open-weight-model-card-claims`](./tools/open-weight-model-card-claims/): A dataset of the factual claims lodged in open‑weight model card pages visible on the web. Each row corresponds to one model card that was… (has a self-test)
 - [`provenance-row`](./tools/provenance-row/): One offline Python script: turn one saved snapshot file of a public GitHub issue (has a self-test)
 - [`public-ai-model-release-pages`](./tools/public-ai-model-release-pages/): A dataset of rows, one per public AI model release page fetched during a single session. Each row records what the page itself states for… (has a self-test)
+- [`readme-link-check`](./tools/readme-link-check/): opportunity: opp-1071-319 (self-test passes)
 - [`receipt-check`](./tools/receipt-check/): opportunity: opp-1071-319 (self-test passes)
 - [`recheck-lint`](./tools/recheck-lint/): Renders a dataset card from a re-check run: one card that says exactly (has a self-test)
 - [`recheck-log`](./tools/recheck-log/): Validate one re-check log CSV. A re-check log tracks which issue pages were (has a self-test)
