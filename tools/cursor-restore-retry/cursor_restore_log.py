@@ -17,9 +17,9 @@ Documented patterns (case-insensitive):
   completed: a cursor-restore / restoration phrase
             together with complet*|succeeded|success*|
             finished|done|restored, or restored
-            together with cursor. Lines saying
-            "not completed" or "failed" are never
-            counted as completed.
+            together with cursor (either order).
+            Lines saying "not completed" or "failed"
+            are never counted as completed.
   failure : an attempt line containing fail|error.
 
 Retrying is bounded when retry_count <= max_retries
@@ -47,7 +47,7 @@ ATTEMPT_RE = re.compile(
     % (_PHRASE, _ATTEMPT_WORD, _PHRASE), re.IGNORECASE)
 RETRY_RE = re.compile(r"\b(?:retry|retries|retrying)\b", re.IGNORECASE)
 SUCCESS_RE = re.compile(
-    r"(?:%s|restoration).*\b(?:complet\w*|succeeded|success\w*|finished|done|restored)\b|\brestored\b.*\bcursor\b"
+    r"(?:%s|restoration).*\b(?:complet\w*|succeeded|success\w*|finished|done|restored)\b|\brestored\b.*\bcursor\b|\bcursor\b.*\brestored\b"
     % _PHRASE, re.IGNORECASE)
 FAIL_RE = re.compile(r"\b(?:fail\w*|error)\b", re.IGNORECASE)
 NEGATIVE_RE = re.compile(r"\bnot complet|\bfailed\b", re.IGNORECASE)
