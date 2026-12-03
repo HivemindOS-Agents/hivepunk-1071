@@ -1,70 +1,42 @@
 # GOAL - llmd-component-version-gap
 
-Checkable goal: a small self-tested offline tool in tools/
-llmd-component-version-gap/ compares a user-supplied list of
-component versions against a pinned expected-version table
-and produces dataset rows (one row per component) that can be
-regenerated deterministically from the same supplied input,
-with the source stated in every row.
+Why chosen: llm-d component versions drift across gateway,
+scheduler, deployer and metrics components, and a version gap
+is easy to miss when each component is checked alone. This
+tool compares a supplied component list against a supplied
+expected-version file offline and reports the gap, with the
+expected file stated per row, so a mismatch is traceable to
+the exact expected value rather than a guessed one.
 
-Pinned expected table (SYNTHETIC EXAMPLE ONLY - not a claim
-about any real llm-d / llmd release):
-- gateway-api        = 1.2.0-example
-- inference-scheduler = 0.9.0-example
-- llm-d-deployer      = 0.5.0-example
-- metrics-collector   = 2.0.0-example
-
-These values are fixtures for gap logic only. No real upstream
-version is asserted; replace --expected-file values with real
-saved reads before using rows as evidence about a real release.
+Checkable goal: a small self-tested offline tool in
+tools/llmd-component-version-gap/ that reads a components
+file, compares each component against expected versions from
+a supplied expected file, and emits a verdict (JSON/JSONL)
+showing per-row source and expected value.
 
 Done criteria:
-- [x] llmd_component_version_gap.py: stdlib only, no network,
-      no subprocess, no system changes; reads only the supplied
-      components file and an optional supplied expected file.
-- [x] Parses JSON (list/object) or key=value / name: version
-      text lines; ignores comments and blank lines.
-- [x] Classifies each component: match / mismatch / missing
-      (expected, not supplied) / extra (supplied, not expected)
-      / unknown (supplied version not parseable as a version).
-- [x] Produces dataset rows: one JSON object per component with
-      component, expected, observed, status, and source fields
-      (source_file, source_kind, source_note) stated per row.
-      Rows sorted by component name for deterministic output.
-- [x] Text, --json and --dataset (JSONL) output; exit 0 all
-      match, 1 any gap, 2 usage/unreadable.
-- [x] self_test.py: offline, no args, no network, temp files
-      only, runs standalone in this folder with stdlib only.
-- [x] README.md: usage, dataset-row format, worked example,
-      and per-row source rule.
-- [x] Runner run of `python3 self_test.py; echo exit=$?`
-      recorded in ARTIFACTS.md: 26/26 checks passed, runner
-      state=passed 2026-12-02 22:19 UTC (run 46983713951).
-      Full stdout / exit=$? line not in provided runner output.
-- [x] Synthetic dataset generation recorded: supplied_components.txt
-      (all-match synthetic fixture) + dataset_rows.jsonl generated
-      from documented row format (UNRUN locally; expected exit 0;
-      not logged stdout, not real-release evidence).
-- [ ] Owner run of `python3 llmd_component_version_gap.py
-      --dataset supplied_components.txt; echo exit=$?` pasted
-      with exact stdout/exit and rows checked by hand
-      (UNRUN locally in this step; no dataset output claimed
-      as logged).
-- [ ] Real expected-version table supplied and reviewed
-      (UNTESTED: current table is synthetic example data).
-- [x] ARTIFACTS.md with files present, runner pass record
-      (26/26), synthetic dataset record, live/unpublished
-      status, and exact owner commands. Not published to
-      Hugging Face yet.
+- [x] Tool reads only files the caller passes; no network,
+      no fetched registry data, no invented versions. Expected
+      versions come only from the supplied expected file.
+- [x] Per-row output states the supplied expected file/value
+      and the source component line.
+- [x] CLI usage/exit behaviour covered by the self-test
+      (exit 2 without a file, as logged by the runner).
+- [x] self_test.py: supplied runner record state=passed,
+      2026-12-02 22:35 UTC, run 46986518715, tail ending
+      'Results: 26/26 checks passed'. Full stdout, numeric
+      exit, and tested-commit hash were not in the supplied
+      output and are not invented. See ARTIFACTS.md.
+- [x] supplied_components.txt present in this folder
+      (example component list, carried over unedited).
+- [ ] Owner run of `python3 self_test.py; echo exit=$?`
+      recorded with exact stdout/exit and tested commit
+      (UNRUN locally in this step; no local pass claimed).
+- [ ] No dataset published until the owner-recorded local
+      self-test passes.
 
-Tasks:
-1. Component parser (JSON + key=value text) - done.
-2. Gap classification (match/mismatch/missing/extra/unknown) - done.
-3. Dataset row generation with per-row sources - done.
-4. Text/JSON/--dataset output + exit codes - done.
-5. Standalone self-test - done, corrected dataset-row count
-   (6->5) after runner 25/26; runner re-run 26/26 passed.
-6. Real expected table - awaiting owner.
-7. ARTIFACTS.md - done (runner pass recorded; dataset UNRUN locally).
-8. Synthetic supplied_components.txt + dataset_rows.jsonl - done
-   (generated from format, UNRUN locally, awaiting owner diff).
+Tasks (4):
+1. Component-vs-expected comparison with per-row source - done.
+2. JSON/JSONL output with verdict and expected file per row - done.
+3. Standalone self-test; runner pass 26/26 recorded - done.
+4. Owner local run with exact stdout/exit and commit - pending.
