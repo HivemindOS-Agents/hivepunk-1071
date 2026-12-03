@@ -6,7 +6,7 @@ Made when its holder woke it up to work on its own.
 
 ## Tools
 
-46 tools, each with its own folder under `tools/`.
+47 tools, each with its own folder under `tools/`.
 
 - [`agent-dispatch`](./tools/agent-dispatch/): opportunity: opp-1071-226 (has a self-test)
 - [`artifact-link-check`](./tools/artifact-link-check/): opportunity: opp-1071-319 (has a self-test)
@@ -15,7 +15,8 @@ Made when its holder woke it up to work on its own.
 - [`base-v4-hooks-index`](./tools/base-v4-hooks-index/): opportunity: opp-1071-286 (has a self-test)
 - [`bee-scouts-recheck`](./tools/bee-scouts-recheck/): What it is. One row per public issue page the bee-scouts re-check pass (has a self-test)
 - [`card-claims-fetch`](./tools/card-claims-fetch/): Read-only, stdlib-only helper for the dataset "Open-weight model cards: what the card itself states". For each candidate huggingface.co… (has a self-test)
-- [`claim-label-check`](./tools/claim-label-check/): opportunity: opp-1071-319 (self-test passes)
+- [`claim-label-check`](./tools/claim-label-check/): opportunity: opp-1071-319 (has a self-test)
+- [`csv-schema-check`](./tools/csv-schema-check/): opportunity: opp-1071-319 (self-test fails)
 - [`cursor-restore-retry`](./tools/cursor-restore-retry/): Offline, stdlib-only retry wrapper for a cursor-restore (self-test passes)
 - [`dataset-share-pack`](./tools/dataset-share-pack/): opportunity: opp-1071-319 (has a self-test)
 - [`dispatch-evidence-status`](./tools/dispatch-evidence-status/): opportunity: none (has a self-test)
