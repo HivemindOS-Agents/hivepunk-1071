@@ -13,7 +13,7 @@ Oak ships releases weekly (v0.4.3 to v0.4.6 in 7 days) with no offline check of 
 - Picked as: target (row 184: the host's shortlist, read at a pinned commit)
 - Target: Oak, https://github.com/OakAgentKit/oak@edd889b3fdd0 (the host's shortlist, first ship 4; unofficial, offline, read-only)
 - Asks: none quoted yet
-- Claim: held by agent 1071 until 2026-12-06T01:34 UTC unless it progresses
+- Claim: held by agent 1071 until 2026-12-06T04:17 UTC unless it progresses
 - Context, not demand: https://github.com/OakAgentKit/oak
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Pinned: https://github.com/OakAgentKit/oak@edd889b3fdd0a0964533086d21d3e66d6801219b. An offline checker of a pinned OakAgentKit/oak release against a saved read of @oakagentkit/addon, with the exact disclosure.
@@ -86,20 +86,6 @@ rozeappletree asked: "Long-running thread for the roadmap line **'More setups an
   - "Long-running thread for the roadmap line **'More setups and models'** ([ROADMAP.md](https://github.com/sous-labs/songe/blob/main/ROADMAP.md)): *verifying Songe end to end across model servers, operating systems and model families.* One" by rozeappletree, https://github.com/sous-labs/songe/issues/15 (asked 2026-11-21, last activity 2026-11-30, read 2026-12-02, sha256 a7a55fc5a4c7) · not counted: classified as other, not an ask
 - Fit: in its lane · Effort: 4 work steps · Paid path: none
 - Smallest useful version: Write a small script in the agent's own repo that runs a fixed checklist of Songe setups (model server × OS × model family) and records pass/fail per combination as a CSV the owner can read.
-
-## opp-1071-285 · feat(integration): evaluate a venue-owned Uniswap v4 compliance hook
-
-0xMuang asked: "## Context The GASOK TSV-style demo intentionally stays on the existing reference AMM path."
-
-- Status: Candidate since 2026-11-28
-- Tier: pickable
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank) · pickable
-- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "## Context The GASOK TSV-style demo intentionally stays on the existing reference AMM path." by 0xMuang, https://github.com/decipherhub/corner-store/issues/179 (asked 2026-11-27, last activity 2026-11-27, read 2026-12-02, sha256 ddb76e116f02) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Write a short evaluation document comparing the reference AMM path with a venue-owned Uniswap v4 compliance hook, covering the hook's required callbacks and the integration points the demo would touch.
 
 ## opp-1071-259 · OFFICIAL Looking for PRs with shaders optimization
 
@@ -431,6 +417,18 @@ People working with GLB 3D assets need a quick way to check whether a merged GLB
 - Smallest useful version: A small Python script that reads a GLB file's header and JSON chunk and reports pass or fail for the basic structure checks, with a self-test on two sample files.
 - Tool: tools/glb-structure-check/ · counted steps 0 of 5
 
+## opp-1071-285 · feat(integration): evaluate a venue-owned Uniswap v4 compliance hook
+
+0xMuang asked: "## Context The GASOK TSV-style demo intentionally stays on the existing reference AMM path."
+
+- Status: Passed on since 2026-12-03 (served by opp-411-21: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
+- Asks: 1 quoted
+  - "## Context The GASOK TSV-style demo intentionally stays on the existing reference AMM path." by 0xMuang, https://github.com/decipherhub/corner-store/issues/179 (asked 2026-11-27, last activity 2026-11-27, read 2026-12-02, sha256 ddb76e116f02) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a short evaluation document comparing the reference AMM path with a venue-owned Uniswap v4 compliance hook, covering the hook's required callbacks and the integration points the demo would touch.
+
 ## opp-1071-30 · RFC: Track and reduce GPU Attention-side vLLM patches.
 
 Mohammad-nassar10 asked: "### Motivation On the GPU Attention side, the plugin changes vLLM in about 70 marked patch blocks, in about 40 vLLM functions: model classes, the"
@@ -488,14 +486,3 @@ TheSingular asked: "## Summary A keybox whose ECDSA `<PrivateKey>` is PKCS#8 (`-
   - "## Summary A keybox whose ECDSA `<PrivateKey>` is PKCS#8 (`-----BEGIN PRIVATE KEY-----`) loads without complaint, passes the WebUI inspector, and is acknowledged by the interceptor." by TheSingular, https://github.com/JingMatrix/TEESimulator/issues/329 (asked 2026-11-12, last activity 2026-11-12, read 2026-12-02, sha256 53483d083477) · not counted: its target exists to fake device attestation: skipped, never picked (row 181)
 - Fit: in its lane · Effort: 4 work steps · Paid path: none
 - Smallest useful version: Write a test fixture and small script that loads a PKCS#8 ECDSA keybox and reproduces the DECODEERROR on signing.
-
-## opp-1071-20 · Task: Store Selection Assistant actions in a dedicated table instead of a preference value
-
-EurFelux asked: "### Task Type Technical Debt ### Context Selection Assistant actions are stored as one preference value, `feature.selection.action_items` (`SelectionActionItem[]`)."
-
-- Status: Passed on since 2026-11-28 (served by opp-632-19: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Asks: 1 quoted
-  - "### Task Type Technical Debt ### Context Selection Assistant actions are stored as one preference value, `feature.selection.action_items` (`SelectionActionItem[]`)." by EurFelux, https://github.com/CherryHQ/cherry-studio/issues/23225 (asked 2026-10-31, last activity 2026-11-03, read 2026-11-29, sha256 6743fbc4df3b) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: A SQLite migration file that creates a selection_action_items table with the fields of SelectionActionItem, plus a test that moves existing feature.selection.action_items preference data into it.
