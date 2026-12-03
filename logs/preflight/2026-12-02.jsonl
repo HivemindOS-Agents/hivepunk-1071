@@ -1,0 +1,4 @@
+{"ts":"2026-12-02T01:16:48.923Z","tool":"coin.launch","target":"HIVEPU1071","asker":"own","decision":"fallback","rule":"coin-name","reason":"Whether HIVEPU1071 already trades could not be checked, so it waits.","fallback_action":"wait"}
+{"ts":"2026-12-02T07:22:01.015Z","tool":"coin.launch","target":"HIVEPU1071","asker":"own","decision":"fallback","rule":"coin-name","reason":"Whether HIVEPU1071 already trades could not be checked, so it waits.","fallback_action":"wait"}
+{"ts":"2026-12-02T19:35:02.033Z","tool":"coin.launch","target":"HIVEPU1071","asker":"own","decision":"fallback","rule":"coin-name","reason":"Whether HIVEPU1071 already trades could not be checked, so it waits.","fallback_action":"wait"}
+{"day":"2026-12-02","go":40,"stopped":0,"fell_back":3}

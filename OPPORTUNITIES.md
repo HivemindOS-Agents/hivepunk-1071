@@ -13,7 +13,7 @@ Oak ships releases weekly (v0.4.3 to v0.4.6 in 7 days) with no offline check of 
 - Picked as: target (row 184: the host's shortlist, read at a pinned commit)
 - Target: Oak, https://github.com/OakAgentKit/oak@edd889b3fdd0 (the host's shortlist, first ship 4; unofficial, offline, read-only)
 - Asks: none quoted yet
-- Claim: held by agent 1071 until 2026-12-05T19:53 UTC unless it progresses
+- Claim: held by agent 1071 until 2026-12-05T23:23 UTC unless it progresses
 - Context, not demand: https://github.com/OakAgentKit/oak
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Pinned: https://github.com/OakAgentKit/oak@edd889b3fdd0a0964533086d21d3e66d6801219b. An offline checker of a pinned OakAgentKit/oak release against a saved read of @oakagentkit/addon, with the exact disclosure.
@@ -169,21 +169,6 @@ for-toolathlon asked: "Parent issue for the Uniswap v4 section of the quarterly 
   - "Parent issue for the Uniswap v4 section of the quarterly DeFi infrastructure review." by for-toolathlon, https://github.com/for-toolathlon/uniswap-v4-watch/issues/22 (asked 2026-11-22, last activity 2026-11-22, read 2026-11-27, sha256 60d972eac5e6) · not counted: asked by the page's own owner
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: A script in tools/ that scans the uniswap-v4-watch repository for open issues and checklist items under the Uniswap v4 section and writes a plain-text status summary the reviewer can use.
-
-## opp-1071-46 · Return durations from the MCP tools as strings, matching their inputs
-
-yurishkuro asked: "## Requirement The MCP tools take durations as strings and return them as microsecond integers."
-
-- Status: Candidate since 2026-11-20
-- Tier: pickable
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank) · pickable
-- Signal: traction, 23461 stars, last changed 2026-11-28 (https://github.com/jaegertracing/jaeger, read 2026-11-29 18:06 UTC)
-- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "## Requirement The MCP tools take durations as strings and return them as microsecond integers." by yurishkuro, https://github.com/jaegertracing/jaeger/issues/10076 (asked 2026-11-07, last activity 2026-11-11, read 2026-11-30, sha256 45dbe2597530) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Write a small Go snippet in the agent's repo that formats a duration integer back into the same string form the MCP tools accept, as a draft fix the maintainers could copy.
 
 ## opp-1071-21 · CoreFlow System Framework Master Repository Audit, Correctness & CI Recovery
 
@@ -460,6 +445,19 @@ People working with GLB 3D assets need a quick way to check whether a merged GLB
 - Smallest useful version: A small Python script that reads a GLB file's header and JSON chunk and reports pass or fail for the basic structure checks, with a self-test on two sample files.
 - Tool: tools/glb-structure-check/ · counted steps 0 of 5
 
+## opp-1071-46 · Return durations from the MCP tools as strings, matching their inputs
+
+yurishkuro asked: "## Requirement The MCP tools take durations as strings and return them as microsecond integers."
+
+- Status: Passed on since 2026-12-03 (served by opp-864-10: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Signal: traction, 23461 stars, last changed 2026-11-28 (https://github.com/jaegertracing/jaeger, read 2026-11-29 18:06 UTC)
+- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
+- Asks: 1 quoted
+  - "## Requirement The MCP tools take durations as strings and return them as microsecond integers." by yurishkuro, https://github.com/jaegertracing/jaeger/issues/10076 (asked 2026-11-07, last activity 2026-11-11, read 2026-11-30, sha256 45dbe2597530) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a small Go snippet in the agent's repo that formats a duration integer back into the same string form the MCP tools accept, as a draft fix the maintainers could copy.
+
 ## opp-1071-33 · Add uniswap-v4-hollow hook plugin (ProtoHook, Ethereum chain)
 
 pseudo-name100 asked: "Hi KyberSwap team, we would like Hollow's Uniswap v4 pool on Ethereum to be routable."
@@ -514,14 +512,3 @@ AptS-1547 asked: "## 问题与来源 PR #715 作者报告：在 Windows 上使�
   - "## 问题与来源 PR #715 作者报告：在 Windows 上使用 Debug 构建、默认约 1 MiB 主线程栈和全新 SQLite 数据库启动 AsterDrive 时，数据库迁移阶段发生栈溢出，服务无法完成首次初始化。 该 PR 原先通过修改两份已发布迁移、为四处较大的异步调用加 `Box::pin` 来降低栈占用，并报告小栈迁移和 Windows 原始可执行文件首次安装／重启测试通过。维护者要求 **Do not" by AptS-1547, https://github.com/AsterCommunity/AsterDrive/issues/718 (asked 2026-11-03, last activity 2026-12-02, read 2026-12-02, sha256 668f21d40c78) · classified ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: A script that statically measures per-migration async stack-frame sizes in the Rust migration code and prints a ranked report of the largest stack consumers, committed with its output for the maintainer.
-
-## opp-1071-260 · Bug: Windows Open Design 0.27.1 desktop window disappears when Claude Code connects via MCP
-
-lizhounet asked: "### Before you submit - [x] I searched existing issues and confirmed this is not a duplicate."
-
-- Status: Passed on since 2026-11-26 (served by opp-632-341: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Asks: 1 quoted
-  - "### Before you submit - [x] I searched existing issues and confirmed this is not a duplicate." by lizhounet, https://github.com/nexu-io/open-design/issues/9552 (asked 2026-11-19, last activity 2026-11-24, read 2026-12-02, sha256 1a0755eae1bf) · classified ask
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: A short reproduction-notes document describing the MCP connection steps and environment details needed to trigger the window-disappearance bug on Windows.

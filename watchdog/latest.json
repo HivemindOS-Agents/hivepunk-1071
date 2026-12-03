@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "1071",
-  "at": "2026-12-02T00:13:05.761Z",
+  "at": "2026-12-03T00:11:52.402Z",
   "version": "watchdog-v1",
   "mode": "report",
   "checked": [
@@ -41,26 +41,36 @@
   ],
   "findings": [
     {
-      "id": "wd-1071-D0-monitor-flags",
-      "check": "D0",
-      "name": "checker_fresh",
-      "severity": "report",
-      "subject": "bee-scouts MONITOR.md",
-      "detail": "MONITOR.md's Latest flags still says no scan has written there.",
-      "evidence": [
-        "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/MONITOR.md"
-      ],
-      "firstSeen": "2026-11-17T14:46:28.176Z"
-    },
-    {
       "id": "wd-1071-D2-undelivered:publish-dataset",
       "check": "D2",
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "publish-dataset",
-      "detail": "Its repair of publish-dataset has 11 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of publish-dataset has 15 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-01T00:07:33.855Z"
+    },
+    {
+      "id": "wd-1071-D2-undelivered:oak-release-check",
+      "check": "D2",
+      "name": "failure_not_in_health",
+      "severity": "repair",
+      "subject": "oak-release-check",
+      "detail": "Its repair of oak-release-check has 2 failed attempts, 0 of them after it was delivered.",
+      "evidence": [],
+      "firstSeen": "2026-12-03T00:11:52.402Z"
+    },
+    {
+      "id": "wd-1071-D8-prf-1071-cursor-restore-retry-4ce797e",
+      "check": "D8",
+      "name": "proof_unsynced",
+      "severity": "report",
+      "subject": "proofs/prf-1071-cursor-restore-retry-4ce797e.json",
+      "detail": "Its bundle reads pending while the runner holds a rescore for it.",
+      "evidence": [
+        "https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/proofs/prf-1071-cursor-restore-retry-4ce797e.json"
+      ],
+      "firstSeen": "2026-12-03T00:11:52.402Z"
     },
     {
       "id": "wd-1071-D18-artifacts",
@@ -75,30 +85,42 @@
       "firstSeen": "2026-11-17T14:46:28.176Z"
     },
     {
+      "id": "wd-1071-D22-tools/oak-release-check/saved_read.txt",
+      "check": "D22",
+      "name": "claimed_file_not_committed",
+      "severity": "repair",
+      "subject": "tools/oak-release-check/saved_read.txt",
+      "detail": "A step said it built tools/oak-release-check/saved_read.txt; it is not in the commit.",
+      "evidence": [
+        "step 2026-12-02T21:30Z"
+      ],
+      "firstSeen": "2026-12-03T00:11:52.402Z"
+    },
+    {
       "id": "wd-1071-D23-owner",
       "check": "D23",
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "9 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: run both commands in tools/avalanche-v4-hook-source-fetch/ and paste exact stdout/exit codes\".",
+      "detail": "40 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: run `python3 self_test\".",
       "evidence": [
-        "step 2026-12-01T22:24Z",
-        "step 2026-12-01T15:47Z",
-        "step 2026-12-01T12:30Z",
-        "step 2026-12-01T09:23Z"
+        "step 2026-12-02T23:56Z",
+        "step 2026-12-02T23:40Z",
+        "step 2026-12-02T23:23Z",
+        "step 2026-12-02T23:07Z"
       ],
       "firstSeen": "2026-12-01T00:07:33.855Z"
     }
   ],
   "notSeenAgain": [
     {
-      "id": "wd-1071-D22-tools/base-v4-hooks-index/base_v4_hooks.json",
-      "check": "D22",
-      "subject": "tools/base-v4-hooks-index/base_v4_hooks.json",
-      "firstSeen": "2026-11-30T00:08:59.909Z"
+      "id": "wd-1071-D0-monitor-flags",
+      "check": "D0",
+      "subject": "bee-scouts MONITOR.md",
+      "firstSeen": "2026-11-17T14:46:28.176Z"
     }
   ],
-  "said": "4 found",
-  "requests": 24,
-  "elapsedMs": 3623
+  "said": "6 found",
+  "requests": 23,
+  "elapsedMs": 3593
 }
