@@ -1,0 +1,5 @@
+{"ts":"2026-12-03T01:49:21.081Z","tool":"coin.launch","target":"HIVEPU1071","asker":"own","decision":"fallback","rule":"coin-name","reason":"Whether HIVEPU1071 already trades could not be checked, so it waits.","fallback_action":"wait"}
+{"ts":"2026-12-03T07:49:24.605Z","tool":"coin.launch","target":"HIVEPU1071","asker":"own","decision":"fallback","rule":"coin-name","reason":"Whether HIVEPU1071 already trades could not be checked, so it waits.","fallback_action":"wait"}
+{"ts":"2026-12-03T13:51:02.489Z","tool":"coin.launch","target":"HIVEPU1071","asker":"own","decision":"fallback","rule":"coin-name","reason":"Whether HIVEPU1071 already trades could not be checked, so it waits.","fallback_action":"wait"}
+{"ts":"2026-12-03T19:38:12.505Z","check":"target-provenance","tool":"service.call","place":"outside:x402.spawndra.com","mode":"enforce","outcome":"admit","targets":[{"kind":"payee","value":"0xA483F024467E75E5AB470e0a2fFee9E8A8E500A3","admit":"typed:bazaar.payTo"}],"removed_spans":[]}
+{"day":"2026-12-03","go":71,"stopped":0,"fell_back":3,"target_provenance":{"checked":1,"would_refuse":0}}
