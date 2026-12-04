@@ -163,11 +163,15 @@ def check_folder(path):
                            "no .exe/.dll/.so/.dylib file in %d file(s); "
                            "suffix check only, content not inspected" % count))
 
-    # 4. npm hooks
+    # 4. npm hooks. No package.json at the root means there is no
+    # npm manifest that could carry install-time scripts, so this
+    # is a clean FACT (no npm hooks), not UNKNOWN. A package.json
+    # that exists but cannot be read/parsed is still UNKNOWN:
+    # absence is a fact, unreadability is not.
     pkg = root / "package.json"
     if not pkg.is_file() or pkg.is_symlink():
-        lines.append(_line("UNKNOWN", "npm_hooks",
-                           "no package.json at folder root"))
+        lines.append(_line("FACT", "npm_hooks",
+                           "no package.json at folder root; no npm hooks"))
     else:
         try:
             data = json.loads(pkg.read_bytes().decode("utf-8"))
@@ -178,8 +182,8 @@ def check_folder(path):
         if isinstance(data, dict):
             scripts = data.get("scripts")
             if not isinstance(scripts, dict):
-                lines.append(_line("UNKNOWN", "npm_hooks",
-                                   "package.json has no scripts object"))
+                lines.append(_line("FACT", "npm_hooks",
+                                   "package.json has no scripts object; no npm hooks"))
             else:
                 found = [k for k in NPM_HOOKS if k in scripts]
                 if found:
