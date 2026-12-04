@@ -13,10 +13,13 @@ Four checks:
   4. Any npm install/preinstall/postinstall scripts in package.json.
 
 Digest recipe: for each regular file, in sorted relative POSIX path
-order (skipping .git and __pycache__), feed
+order (skipping .git and __pycache__, and skipping the root
+SKILL.md file that records the digest, since including it would
+make a match self-referentially impossible), feed
   path + "\n" + decimal byte length + "\n" + raw bytes + "\n"
 into sha256. A symlink is counted as a file using its own path and
-its target string as bytes; the target is never read.
+its target string as bytes; the target is never read. SKILL.md is
+still counted in the returned file count.
 
 Exit: 0 all checks clean, 1 any finding or UNKNOWN, 2 usage error.
 Usage: python3 skill_pin_check.py FOLDER [--json]
@@ -30,6 +33,7 @@ from pathlib import Path
 BINARY_SUFFIXES = (".exe", ".dll", ".so", ".dylib")
 NPM_HOOKS = ("preinstall", "install", "postinstall")
 SKIP_DIRS = {".git", "__pycache__"}
+SKILL_NAMES = ("SKILL.md", "skill.md", "Skill.md")
 COMMIT_RE = re.compile(
     r"(?:(?:commit|sha|revision|pinned)\s*[:=]?\s*)?\b([0-9a-fA-F]{7,40})\b")
 SHA256_RE = re.compile(
@@ -48,10 +52,17 @@ def _iter_files(root):
 
 
 def folder_digest(root):
-    """sha256 over the folder's files; returns (hexdigest, file_count)."""
+    """sha256 over the folder's files; returns (hexdigest, file_count).
+
+    file_count counts every file found (including root SKILL.md);
+    the hashed bytes exclude root SKILL.md so a recorded digest
+    inside it can ever match.
+    """
     h = hashlib.sha256()
     files = _iter_files(root)
     for rel in files:
+        if "/" not in rel and rel in SKILL_NAMES:
+            continue
         p = root / rel
         if p.is_symlink():
             data = ("SYMLINK->" + str(p.readlink())).encode("utf-8")
@@ -84,7 +95,7 @@ def check_folder(path):
 
     # 1. SKILL.md: pinned commit + recorded sha256
     skill = None
-    for cand in ("SKILL.md", "skill.md", "Skill.md"):
+    for cand in SKILL_NAMES:
         if (root / cand).is_file() and not (root / cand).is_symlink():
             skill = root / cand
             break
@@ -103,28 +114,29 @@ def check_folder(path):
             lines.append(_line("UNKNOWN", "recorded_sha256",
                                "SKILL.md unreadable as UTF-8: %s" % exc))
             text = ""
-        if text:
-            m = COMMIT_RE.search(text)
-            if m and len(m.group(1)) == 40:
-                pinned = m.group(1).lower()
-                lines.append(_line("FACT", "pinned_commit",
-                                   "SKILL.md records 40-hex commit %s" % pinned))
-            elif m:
-                lines.append(_line(
-                    "UNKNOWN", "pinned_commit",
-                    "SKILL.md has %d-hex %r, not a full 40-hex pin; "
-                    "short hashes are not a pin" % (len(m.group(1)), m.group(1))))
-            else:
-                lines.append(_line("UNKNOWN", "pinned_commit",
-                                   "SKILL.md records no 40-hex commit"))
-            m = SHA256_RE.search(text)
-            if m:
-                recorded = m.group(1).lower()
-                lines.append(_line("FACT", "recorded_sha256",
-                                   "SKILL.md records SHA-256 %s" % recorded))
-            else:
-                lines.append(_line("UNKNOWN", "recorded_sha256",
-                                   "SKILL.md records no 64-hex SHA-256"))
+        # Always run the searches, even for empty text, so missing
+        # fields are reported as UNKNOWN rather than omitted.
+        m = COMMIT_RE.search(text)
+        if m and len(m.group(1)) == 40:
+            pinned = m.group(1).lower()
+            lines.append(_line("FACT", "pinned_commit",
+                               "SKILL.md records 40-hex commit %s" % pinned))
+        elif m:
+            lines.append(_line(
+                "UNKNOWN", "pinned_commit",
+                "SKILL.md has %d-hex %r, not a full 40-hex pin; "
+                "short hashes are not a pin" % (len(m.group(1)), m.group(1))))
+        else:
+            lines.append(_line("UNKNOWN", "pinned_commit",
+                               "SKILL.md records no 40-hex commit"))
+        m = SHA256_RE.search(text)
+        if m:
+            recorded = m.group(1).lower()
+            lines.append(_line("FACT", "recorded_sha256",
+                               "SKILL.md records SHA-256 %s" % recorded))
+        else:
+            lines.append(_line("UNKNOWN", "recorded_sha256",
+                               "SKILL.md records no 64-hex SHA-256"))
 
     # 2. do the files hash to it
     digest, count = folder_digest(root)
@@ -182,11 +194,7 @@ def check_folder(path):
             lines.append(_line("UNKNOWN", "npm_hooks",
                                "package.json is not a JSON object"))
 
-    ok = all(ln["kind"] == "FACT" and not ln["detail"].startswith("MISMATCH")
-             and "present:" not in ln["detail"] and "no .exe" not in ln["detail"]
-             or ln["name"] in ("folder_digest", "binaries") and ln["kind"] == "FACT"
-             and "present:" not in ln["detail"] for ln in lines)
-    # explicit: ok only when every line is a clean FACT
+    # ok only when every line is a clean FACT
     ok = True
     for ln in lines:
         if ln["kind"] != "FACT":
