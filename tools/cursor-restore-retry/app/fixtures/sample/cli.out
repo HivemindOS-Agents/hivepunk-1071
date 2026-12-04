@@ -1,0 +1,5 @@
+input.txt: ok
+completed: True
+retry_count: 2 (max_attempt=2)
+last_marker: sync-done
+source: saved-export 2026-12-03 cursor login restore log
