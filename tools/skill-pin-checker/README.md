@@ -44,8 +44,12 @@ UNKNOWN, not as a pin.
 - **file hash**: the digest is computed over each regular file's
 relative POSIX path, its byte length as decimal ASCII, and its
 bytes, in sorted path order, skipping `.git` and `__pycache__`.
-A symlink is counted as a file (its own path and its target string
-as bytes); its target is never read.
+The root SKILL.md (any case variant) is **excluded from the hashed
+bytes** - it holds the recorded digest, so including it would make
+a match self-referentially impossible (writing the digest into
+SKILL.md would change the digest). It is still counted in
+`file_count`. A symlink is counted as a file (its own path and its
+target string as bytes); its target is never read.
 - **binaries**: matched on suffix only (`.exe .dll .so .dylib`).
 A file with no extension but binary content is not flagged.
 - **npm hooks**: keys `preinstall`, `install`, `postinstall` under
@@ -62,11 +66,13 @@ script, so the npm check must be a FACT finding.
 
 ## Untested / not confirmed
 
-- No command was run by the agent that wrote this. The self-test
-result comes from HivemindOS's runner. A local run of
+- The fix in this step (empty-SKILL UNKNOWN lines; SKILL.md excluded
+from the digest bytes; corrected self-test ok expectation) was
+written without running any command here. The self-test result
+comes from HivemindOS's runner. A local run of
 `python3 self_test.py` and of the CLI on `fixtures/sample-skill` is
-**UNRUN**, so the exact stdout, exit code and commit SHA for
-ARTIFACTS.md are not yet recorded.
+**UNRUN** in this step, so the exact stdout, exit code and commit
+SHA for ARTIFACTS.md are not yet recorded.
 - The digest recipe above was chosen in this tool; it has not been
 compared with any other tool's convention, and a folder hashed by
 a different recipe will report MISMATCH.
