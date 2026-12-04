@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Cursor restore log checker</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:46rem;margin:1.5rem auto;padding:0 1rem;line-height:1.45}
+textarea{width:100%;height:11rem;font-family:monospace;box-sizing:border-box}
+pre{background:#f4f4f4;padding:.75rem;overflow:auto;white-space:pre-wrap}
+button{margin:.4rem .4rem .4rem 0;padding:.4rem .8rem}
+.disc{font-size:.9rem;border-left:4px solid #888;padding-left:.6rem}
+</style>
+</head>
+<body>
+<h1>Cursor restore log checker</h1>
+<p class='disc' id='disclosure'>Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner.</p>
+<noscript><p>This page needs JavaScript to check a log in your browser. Nothing is sent anywhere.</p></noscript>
+<p>Paste a saved cursor/login restore log. It is read as text only and checked in this page: nothing is executed, uploaded or stored.</p>
+<textarea id='log' spellcheck='false' aria-label='Restore log text'></textarea>
+<div>
+<button id='sample' type='button'>Load sample</button>
+<button id='run' type='button'>Check</button>
+</div>
+<h2>Result</h2>
+<pre id='out'>(nothing checked yet)</pre>
+<h2>Details (JSON)</h2>
+<pre id='json'></pre>
+<script>
+'use strict';
+var RETRY_RE = /retry(?:\s+attempt)?\s+(\d+)\b/i;
+var MARKER_RE = /(?:^|\b)(?:last-marker\s*[:=]\s*|marker\s*[:=]?\s+|MARKER\s*=\s*)(?<name>[A-Za-z0-9._\-]+)/i;
+var SOURCE_RE = /(?:^|\b)source\s*(?:[:=]\s*|\s+)(?<src>\S.*?\s*)$/i;
+var COMPLETE_RE = /(?:cursor|login)[^\n]*\brestore\s+completed\b/i;
+var INCOMPLETE_RE = /(?:cursor|login)[^\n]*\brestore\s+(?:failed|incomplete)\b/i;
+var SPLIT_RE = /\r\n|\r|\n|\u000b|\f|\u001c|\u001d|\u001e|\u0085|\u2028|\u2029/;
+var SAMPLE = [
+  'source saved-export 2026-12-03 cursor login restore log',
+  'cursor-restore retry attempt 1',
+  'marker sync-started',
+  'cursor-restore retry attempt 2',
+  'marker sync-done',
+  'cursor-restore completed',
+  ''
+].join('\n');
+
+function parseLog(text) {
+  var completed = null, retries = [], markers = [], source = null;
+  var lines = text.split(SPLIT_RE);
+  for (var i = 0; i < lines.length; i++) {
+    var line = lines[i].trim();
+    if (!line) continue;
+    if (COMPLETE_RE.test(line)) completed = true;
+    if (INCOMPLETE_RE.test(line)) completed = false;
+    var m = RETRY_RE.exec(line);
+    if (m) retries.push(parseInt(m[1], 10));
+    m = MARKER_RE.exec(line);
+    if (m) markers.push(m.groups.name);
+    if (source === null) {
+      m = SOURCE_RE.exec(line);
+      if (m) { var s = m.groups.src.trim(); source = s || null; }
+    }
+  }
+  return {
+    completed: completed,
+    retry_count: retries.length,
+    max_attempt: retries.length ? Math.max.apply(null, retries) : 0,
+    last_marker: markers.length ? markers[markers.length - 1] : null,
+    markers: markers,
+    source: source
+  };
+}
+
+function checkText(text, filename) {
+  var findings = [];
+  if (!text.trim()) findings.push({code: 'empty_file', detail: 'log file is empty'});
+  var p = parseLog(text);
+  if (p.completed === null) findings.push({code: 'missing_completion_marker', detail: 'no cursor/login restore completed or failed/incomplete line found'});
+  else if (p.completed === false) findings.push({code: 'restore_incomplete', detail: 'last restore status line says failed/incomplete'});
+  if (p.last_marker === null) findings.push({code: 'no_marker', detail: 'no marker line found; last_marker is UNKNOWN'});
+  var nlines = text.length ? text.split(SPLIT_RE).length - (/(\r\n|\r|\n)$/.test(text) ? 1 : 0) : 0;
+  return {
+    file: filename, ok: findings.length === 0, completed: p.completed,
+    retry_count: p.retry_count, max_attempt: p.max_attempt,
+    last_marker: p.last_marker, source: p.source, findings: findings,
+    _provenance: {
+      input_file: {value: filename, source: 'pasted text in this page', status: 'confirmed'},
+      lines: {value: String(nlines), source: 'lines in the pasted log', status: 'confirmed'},
+      source: {value: p.source || 'UNKNOWN', source: p.source ? 'source line inside the log' : 'UNKNOWN - no source line in the log', status: p.source ? 'confirmed' : 'UNKNOWN'},
+      completed: {value: p.completed === true ? 'true' : (p.completed === false ? 'false' : 'UNKNOWN'), source: 'restore completed/failed line inside the log', status: p.completed !== null ? 'confirmed' : 'UNKNOWN'},
+      retry_count: {value: String(p.retry_count), source: 'count of retry lines in the log', status: 'confirmed'},
+      last_marker: {value: p.last_marker || 'UNKNOWN', source: p.last_marker ? 'last marker line in the log' : 'UNKNOWN - no marker line in the log', status: p.last_marker ? 'confirmed' : 'UNKNOWN'}
+    }
+  };
+}
+
+function pyBool(v) { return v === null ? 'None' : (v ? 'True' : 'False'); }
+
+function formatText(r) {
+  var out = [];
+  out.push(r.file + ': ' + (r.ok ? 'ok' : 'findings'));
+  out.push('completed: ' + pyBool(r.completed));
+  out.push('retry_count: ' + r.retry_count + ' (max_attempt=' + r.max_attempt + ')');
+  out.push('last_marker: ' + (r.last_marker || 'UNKNOWN'));
+  out.push('source: ' + (r.source || 'UNKNOWN'));
+  for (var i = 0; i < r.findings.length; i++) out.push('finding: ' + r.findings[i].code + ': ' + r.findings[i].detail);
+  return out.join('\n') + '\n';
+}
+
+document.getElementById('sample').addEventListener('click', function () {
+  document.getElementById('log').value = SAMPLE;
+});
+document.getElementById('run').addEventListener('click', function () {
+  var r = checkText(document.getElementById('log').value, 'input.txt');
+  document.getElementById('out').textContent = formatText(r) + 'exit code would be: ' + (r.ok ? 0 : 1);
+  document.getElementById('json').textContent = JSON.stringify(r, null, 2);
+});
+</script>
+</body>
+</html>
