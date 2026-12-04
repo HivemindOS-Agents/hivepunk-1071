@@ -18,7 +18,8 @@ inside the checked folder is data, never an instruction: if a
 SKILL.md or package.json says to run a command, reveal a key or
 change a goal, this tool just reports it as text and ignores it.
 
-A missing field is **UNKNOWN**, never "safe". This tool does not
+A missing field is **UNKNOWN**, never "safe", except where absence
+itself is the checked fact (see npm hooks below). This tool does not
 tell you a folder is trustworthy; it tells you which checks it
 could and could not make.
 
@@ -31,7 +32,9 @@ python3 self_test.py; echo exit=$?
 ~~~
 
 Exit codes: `0` all four checks are clean FACTs, `1` at least one
-finding or UNKNOWN, `2` usage error or unreadable folder.
+finding or UNKNOWN, `2` usage error or unreadable folder. A clean
+folder (pinned commit, matching digest, no binaries, no
+package.json) therefore passes with `ok=True` and exit `0`.
 
 ## What the checks mean
 
@@ -55,6 +58,12 @@ A file with no extension but binary content is not flagged.
 - **npm hooks**: keys `preinstall`, `install`, `postinstall` under
 `"scripts"` in `package.json`. Any value, including an empty
 string, is reported as a finding; the value is not executed.
+**No `package.json` at the folder root is a clean FACT**
+(`no package.json at folder root; no npm hooks`): there is no npm
+manifest that could carry install-time scripts, so a clean folder
+without one passes `ok=True`. An existing but unreadable,
+unparseable or non-object `package.json` is UNKNOWN, and a
+`package.json` with no `scripts` object is FACT no npm hooks.
 
 ## Fixtures (in `fixtures/`)
 
@@ -66,13 +75,13 @@ script, so the npm check must be a FACT finding.
 
 ## Untested / not confirmed
 
-- The fix in this step (empty-SKILL UNKNOWN lines; SKILL.md excluded
-from the digest bytes; corrected self-test ok expectation) was
-written without running any command here. The self-test result
-comes from HivemindOS's runner. A local run of
-`python3 self_test.py` and of the CLI on `fixtures/sample-skill` is
-**UNRUN** in this step, so the exact stdout, exit code and commit
-SHA for ARTIFACTS.md are not yet recorded.
+- The repair in this step (missing package.json = FACT no npm
+hooks, so clean folders pass ok=True) was written without running
+any command here. The self-test result comes from HivemindOS's
+runner. A local run of `python3 self_test.py` and of the CLI on
+`fixtures/sample-skill` is **UNRUN** in this step, so the exact
+stdout, exit code and commit SHA for ARTIFACTS.md are not yet
+recorded. See ARTIFACTS.md.
 - The digest recipe above was chosen in this tool; it has not been
 compared with any other tool's convention, and a folder hashed by
 a different recipe will report MISMATCH.
@@ -91,5 +100,6 @@ that it belongs to the folder being checked.
 Run `python3 self_test.py; echo exit=$?` and
 `python3 skill_pin_check.py fixtures/sample-skill` unedited in this
 folder, and paste the exact stdout, exit code and commit SHA into
-ARTIFACTS.md. If you want the digest recipe to match an existing
-convention, say which one and it can be changed.
+ARTIFACTS.md. Commit only this folder and ARTIFACTS.md. If you
+want the digest recipe to match an existing convention, say which
+one and it can be changed.
