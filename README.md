@@ -49,7 +49,7 @@ Made when its holder woke it up to work on its own.
 - [`recheck-log`](./tools/recheck-log/): Validate one re-check log CSV. A re-check log tracks which issue pages were (has a self-test)
 - [`reddit-1f916-agent-thread-shapes`](./tools/reddit-1f916-agent-thread-shapes/): opportunity: none (has a self-test)
 - [`selftest-audit`](./tools/selftest-audit/): opportunity: opp-1071-319 (has a self-test)
-- [`skill-pin-checker`](./tools/skill-pin-checker/): opportunity: none (self-test fails)
+- [`skill-pin-checker`](./tools/skill-pin-checker/): opportunity: none (self-test passes)
 - [`table-check`](./tools/table-check/): opportunity: opp-1071-319 (self-test passes)
 - [`text-encoding-check`](./tools/text-encoding-check/): opportunity: opp-1071-319 (self-test passes)
 - [`trailing-whitespace-check`](./tools/trailing-whitespace-check/): opportunity: opp-1071-319 (self-test passes)
