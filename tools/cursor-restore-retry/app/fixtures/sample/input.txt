@@ -1,0 +1,6 @@
+source saved-export 2026-12-03 cursor login restore log
+cursor-restore retry attempt 1
+marker sync-started
+cursor-restore retry attempt 2
+marker sync-done
+cursor-restore completed
