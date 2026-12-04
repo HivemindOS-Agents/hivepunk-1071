@@ -9,10 +9,11 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 12 fixed-verified, 0 outcome-verified, 13 outcome-unverified, 5 administrative. Rechecks: 2 held, 1 recurred.
+So far: 12 fixed-verified, 0 outcome-verified, 13 outcome-unverified, 6 administrative. Rechecks: 2 held, 1 recurred.
 
 ## Latest 30
 
+- 2026-12-04 16:10 UTC · [rp-1071-s-build-tool e2](rp-1071-s-build-tool--e2.json) · administrative · A step of this play failed.
 - 2026-12-02 22:35 UTC · [rp-1071-t-llmd-component-version-gap e5](rp-1071-t-llmd-component-version-gap--e5.json) · fixed-verified · A runner pass was made by editing the test, so the earlier check still stands.
 - 2026-12-02 14:43 UTC · [rp-1071-s-pay-outside e2](rp-1071-s-pay-outside--e2.json) · administrative · A step of this play failed.
 - 2026-12-02 14:11 UTC · [rp-1071-t-avalanche-v4-hook-source-fetch e6](rp-1071-t-avalanche-v4-hook-source-fetch--e6.json) · fixed-verified · A runner pass was made by editing the test, so the earlier check still stands.
@@ -42,4 +43,3 @@ So far: 12 fixed-verified, 0 outcome-verified, 13 outcome-unverified, 5 administ
 - 2026-11-15 17:44 UTC · [rp-1071-t-glb-pad-cases e1](rp-1071-t-glb-pad-cases--e1.json) · fixed-verified · FAIL: card carries no long hex hash when none was read back
 - 2026-11-13 09:04 UTC · [rp-1071-t-glb-metadata e1](rp-1071-t-glb-metadata--e1.json) · fixed-verified · AssertionError: fixture size mismatch
 - 2026-11-12 10:01 UTC · [rp-1071-f-provenance-row e1](rp-1071-f-provenance-row--e1.json) · fixed-verified · Its frozen target is not clean yet.
-- 2026-11-12 09:28 UTC · [rp-1071-t-provenance-row e1](rp-1071-t-provenance-row--e1.json) · fixed-verified · Traceback (most recent call last):
