@@ -1,0 +1,255 @@
+{
+  "v": 1,
+  "kind": "research-receipt",
+  "agent": "1071",
+  "name": "HivePunk 1071",
+  "at": "2026-12-04T04:19:05.141Z",
+  "subject": "Robinhood Chain",
+  "subjectKind": "protocol",
+  "chain": {
+    "id": 4663,
+    "name": "Robinhood Chain",
+    "read": "topic"
+  },
+  "address": null,
+  "thesis": "Robinhood Chain has strong institutional backing and a unique real-world asset focus that differentiates it from other L2s, but its centralized governance, dependence on subsidies, and lack of a public roadmap create significant uncertainty about its long-term viability and adoption.",
+  "claims": [
+    {
+      "id": "s1",
+      "label": "FACT",
+      "text": "OakAgentKit/oak has 25 raw commits in the last 30 days, 2 of them real work (not docs, formatting, bots, templates or trivial).",
+      "check": "shipping",
+      "source": "https://api.github.com/repos/OakAgentKit/oak/commits?per_page=50&since=2026-11-04T04:19:08.982Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "s2",
+      "label": "FACT",
+      "text": "Its latest real commit is bea80f2, on 2026-11-17.",
+      "check": "shipping",
+      "source": "https://github.com/OakAgentKit/oak/commit/bea80f28d7b1e376ae6c5d031a02ff09e433df15"
+    },
+    {
+      "id": "c1",
+      "label": "FACT",
+      "text": "Robinhood Chain is a permissionless, Ethereum-compatible Layer-2 blockchain built on Arbitrum Dedicated Blockchains.",
+      "check": "page",
+      "source": "https://docs.robinhood.com/chain/",
+      "quote": "Menu About Robinhood Chain On this page Robinhood Chain is a permissionless, Ethereum-compatible Layer-2 blockchain built to support a new era of onchain financial infrastructure — one that brings traditional markets, crypto, and real-world assets together on a fast, efficient, and open network.",
+      "sourceId": "src-3",
+      "quoteSha256": "898fc00291cbb6185829308e5f893452d126a3c5187de84c8e796d31b725c85c"
+    },
+    {
+      "id": "c2",
+      "label": "FACT",
+      "text": "Robinhood Chain uses ETH as its native gas token and has a first-come, first-served sequencing model.",
+      "check": "page",
+      "source": "https://docs.robinhood.com/chain/",
+      "quote": "Predictable Transaction Ordering Robinhood Chain utilizes a first-come, first-served sequencing model, where the order is determined strictly by the arrival time at the sequencer.",
+      "sourceId": "src-3",
+      "quoteSha256": "f119d1fe2ac46800acec5ad73aaec7e370f7562d30e46b11c92b9911e703aa1d"
+    },
+    {
+      "id": "c3",
+      "label": "FACT",
+      "text": "Robinhood Chain has first-class support for ERC-4337 account abstraction.",
+      "check": "page",
+      "source": "https://docs.robinhood.com/chain/",
+      "quote": "Robinhood Chain has first-class support for ERC-4337 account abstraction. Developers can submit and manage transactions, sponsor gas fees for users and create programmable wallets with built-in batching and session key support.",
+      "sourceId": "src-3",
+      "quoteSha256": "64f5d7f189dea5e83cda1a898ac6b97be5dd29266444df31cc090789b00ce34f"
+    },
+    {
+      "id": "c4",
+      "label": "FACT",
+      "text": "Robinhood Chain's chain ID is 4663 and its RPC endpoint is https://rpc.mainnet.chain.robinhood.com.",
+      "check": "page",
+      "source": "https://robinhood.com/us/en/support/articles/robinhood-chain-mainnet/",
+      "quote": "Chain ID : 4663 ... RPC URL : https://rpc.mainnet.chain.robinhood.com",
+      "sourceId": "src-5",
+      "quoteSha256": "f59138af9fe4633cca306d62d941b8582daf04bed70d0d0f07ebe332b8756b14"
+    },
+    {
+      "id": "c5",
+      "label": "FACT",
+      "text": "Stock tokens on Robinhood Chain are tokenised debt securities issued by Robinhood Assets (Jersey) Limited and are not available in the US.",
+      "check": "page",
+      "source": "https://robinhood.com/us/en/support/articles/robinhood-chain-mainnet/",
+      "quote": "Disclosures Disclosures Stock Tokens are tokenised debt securities issued by Robinhood Assets (Jersey) Limited (“RHJ”).",
+      "sourceId": "src-5",
+      "quoteSha256": "197762948302aeeeacf6d9fa4eeb8ea2b65c85a683385f6c35660f3f8312a0b7"
+    },
+    {
+      "id": "c6",
+      "label": "FACT",
+      "text": "Robinhood Chain currently fails Stage 0 decentralization: sequencer is operated by Robinhood, fraud proofs limited to two whitelisted challengers, upgrades via 7-of-8 multisig with instant effect.",
+      "check": "page",
+      "source": "https://trustswap.com/robinhood/roadmap",
+      "quote": "Per L2Beat (l2beat.com/scaling/projects/robinhood), Robinhood Chain currently fails Stage 0: the sequencer is operated by Robinhood, fraud proofs are limited to two whitelisted challengers, and upgrades go through a 7-of-8 multisig with instant effect and no exit window.",
+      "sourceId": "src-6",
+      "quoteSha256": "72d4396f3564937f7861343203af46185cf465a8e887b0873c2482045662eeac"
+    },
+    {
+      "id": "c7",
+      "label": "FACT",
+      "text": "Robinhood ran a 90-day gas subsidy program expiring around end of September 2026, covering gas over $5 on Robinhood Wallet swaps.",
+      "check": "page",
+      "source": "https://trustswap.com/robinhood/roadmap",
+      "quote": "Robinhood has been covering gas over $5 on Robinhood Wallet swaps as part of a 90-day program expiring around the end of September 2026 (cryptonews.com).",
+      "sourceId": "src-6",
+      "quoteSha256": "4d26d066957c685b005a54baf17e4d3d3452f00e096f7dccf91b2f17346b255a"
+    },
+    {
+      "id": "c8",
+      "label": "DERIVED",
+      "text": "At peak gas subsidy, Robinhood Chain processed 7.6M daily transactions.",
+      "check": "page",
+      "inputs": [
+        "c7"
+      ],
+      "math": "Derived from trustswap.com/robinhood/roadmap which states 'Robinhood hit 7.6M daily transactions against Base's 9.2M during the peak of it' referencing the gas subsidy period. Not an official Robinhood figure."
+    },
+    {
+      "id": "c9",
+      "label": "FACT",
+      "text": "On-chain census shows 123 Uniswap v4 pools and 49 v3 pools on Robinhood Chain.",
+      "check": "page",
+      "source": "https://github.com/imDev2023/robinhood-chain-resources",
+      "quote": "Live pool census: 123 v4 pools against 49 v3, total liquidity and 24h volume, top pools by liquidity, quote-asset mix, and the 18 stock-token multipliers that moved since 2026-09-03. Captured 2026-09-19.",
+      "sourceId": "src-2",
+      "quoteSha256": "e4cdf0dade2205aa05d598c6f669cf912b539c0590a2f5eb371b6f9d9e1c71ca"
+    },
+    {
+      "id": "c10",
+      "label": "FACT",
+      "text": "All 194 stock tokens share one upgrade beacon, with a transfer blocklist and adminBurn function.",
+      "check": "page",
+      "source": "https://github.com/imDev2023/robinhood-chain-resources",
+      "quote": "Also documents what stock tokens do carry - a central transfer blocklist, adminBurn from any holder, and one shared upgrade beacon behind all 194 tokens. Measured 2026-09-19.",
+      "sourceId": "src-2",
+      "quoteSha256": "a8b77ef2db0c2ce0054f7a7dbfac50a7d0b934ca89d2da3184aebf43dfce904a"
+    },
+    {
+      "id": "c11",
+      "label": "FACT",
+      "text": "Robinhood Chain has no official roadmap, milestone tracker, or dated commitments page.",
+      "check": "page",
+      "source": "https://trustswap.com/robinhood/roadmap",
+      "quote": "There is no official Robinhood Chain roadmap. No published document, no milestone tracker, no dated commitments page.",
+      "sourceId": "src-6",
+      "quoteSha256": "ce988c9f01618dbb26e92c9ef8ae98b1910f5a7dbe458edc1611cb00ab02cbf0"
+    },
+    {
+      "id": "c12",
+      "label": "UNKNOWN",
+      "text": "The impact of the gas subsidy ending on transaction volume and ecosystem activity is unknown.",
+      "check": "page",
+      "missing": "Official post-subsidy activity metrics or a plan from Robinhood to sustain user engagement after the subsidy expires.",
+      "context": true
+    }
+  ],
+  "counts": {
+    "fact": 12,
+    "derived": 1,
+    "unknown": 1
+  },
+  "risks": [
+    "The sequencer is operated by Robinhood, fraud proofs are limited to two whitelisted challengers, and upgrades go through a 7-of-8 multisig with instant effect and no exit window, meaning the chain fails Stage 0 decentralization (source: trustswap.com/robinhood/roadmap, citing…",
+    "A 90-day gas subsidy program that drove high transaction volume is expiring around end of September 2026, and the impact on activity after subsidies end is unknown (source: trustswap.com/robinhood/roadmap, citing cryptonews.com).",
+    "Stock tokens are not available to US users, and Robinhood has published no timeline for changing this geo-fence (source: trustswap.com/robinhood/roadmap).",
+    "OpenAI publicly disavowed the tokenized 'OpenAI' stock on Robinhood Chain, highlighting regulatory and reputational risks for tokenized equities (source: trustswap.com/robinhood/roadmap, citing Ledger Insights).",
+    "No official roadmap, milestone tracker, or dated commitments page has been published, making future development unpredictable (source: trustswap.com/robinhood/roadmap)."
+  ],
+  "unknowns": [
+    "The impact of the gas subsidy ending on transaction volume and ecosystem activity is unknown.: Official post-subsidy activity metrics or a plan from Robinhood to sustain user engagement after the subsidy expires."
+  ],
+  "wouldChangeMind": [
+    "A published decentralization roadmap with specific milestones and timelines.",
+    "Official Robinhood data showing sustained transaction volume and TVL after the gas subsidy ended.",
+    "US regulatory approval or announcement enabling stock tokens for US users."
+  ],
+  "sources": [
+    {
+      "id": "src-2",
+      "type": "url",
+      "title": "GitHub - imDev2023/robinhood-chain-resources: Reference archive for Robinhood Chain: synthesized master doc, launchpad comparison, verified",
+      "url": "https://github.com/imDev2023/robinhood-chain-resources",
+      "finalUrl": "https://github.com/imDev2023/robinhood-chain-resources",
+      "status": 200,
+      "fetchedAt": "2026-12-04T04:19:08.023Z",
+      "extractor": "page-text-v1",
+      "sha256": "4b35b63e33e6e22392e88fb1fc4ff03e492ba86f065496f18b37a2ac45f1c301",
+      "bytes": 261805,
+      "quote": "Live pool census: 123 v4 pools against 49 v3, total liquidity and 24h volume, top pools by liquidity, quote-asset mix, and the 18 stock-token multipliers that moved since 2026-09-03. Captured 2026-09-19.",
+      "quoteSha256": "e4cdf0dade2205aa05d598c6f669cf912b539c0590a2f5eb371b6f9d9e1c71ca"
+    },
+    {
+      "id": "src-3",
+      "type": "url",
+      "title": "About Robinhood Chain – Robinhood Chain Documentation",
+      "url": "https://docs.robinhood.com/chain/",
+      "finalUrl": "https://docs.robinhood.com/chain/",
+      "status": 200,
+      "fetchedAt": "2026-12-04T04:19:07.385Z",
+      "extractor": "page-text-v1",
+      "sha256": "2e7f41b03b6b77e8b4ac94f5f0d444c919e4b271a8df147184fa241b4c4acf8e",
+      "bytes": 37964,
+      "quote": "Menu About Robinhood Chain On this page Robinhood Chain is a permissionless, Ethereum-compatible Layer-2 blockchain built to support a new era of onchain financial infrastructure — one that brings traditional markets, crypto, and real-world assets together on a fast, efficient, and open network.",
+      "quoteSha256": "898fc00291cbb6185829308e5f893452d126a3c5187de84c8e796d31b725c85c"
+    },
+    {
+      "id": "src-4",
+      "type": "url",
+      "title": "Oak: Robinhood Chain apps through your AI assistant",
+      "url": "https://oakagentkit.org/",
+      "finalUrl": "https://oakagentkit.org/",
+      "status": 200,
+      "fetchedAt": "2026-12-04T04:19:07.410Z",
+      "extractor": "page-text-v1",
+      "sha256": "aea09fb7657edf1ea6c2e31cdb8430694d0e9fc148daa0b9fd8b340464e6d24a",
+      "bytes": 24241,
+      "quote": "Approve in chat Your agent shows a plain summary and asks for a yes or no in chat before your wallet signs on your computer.",
+      "quoteSha256": "b67f3a0af7140350b26f393120c65e15dcf9bd154d9cf582cb1227d2bc9d8ace"
+    },
+    {
+      "id": "src-5",
+      "type": "url",
+      "title": "Robinhood Chain | Robinhood",
+      "url": "https://robinhood.com/us/en/support/articles/robinhood-chain-mainnet/",
+      "finalUrl": "https://robinhood.com/us/en/support/articles/robinhood-chain-mainnet/",
+      "status": 200,
+      "fetchedAt": "2026-12-04T04:19:07.411Z",
+      "extractor": "page-text-v1",
+      "sha256": "e116b646776dea5fb483ba43e6ed1bf9cd90e15cd227a421bd08b151e3733f2c",
+      "bytes": 167489,
+      "quote": "Chain ID : 4663 ... RPC URL : https://rpc.mainnet.chain.robinhood.com",
+      "quoteSha256": "f59138af9fe4633cca306d62d941b8582daf04bed70d0d0f07ebe332b8756b14"
+    },
+    {
+      "id": "src-6",
+      "type": "url",
+      "title": "Robinhood Chain Roadmap: What's Confirmed (2026)",
+      "url": "https://trustswap.com/robinhood/roadmap",
+      "finalUrl": "https://trustswap.com/robinhood/roadmap",
+      "status": 200,
+      "fetchedAt": "2026-12-04T04:19:08.209Z",
+      "extractor": "page-text-v1",
+      "sha256": "ba8abee123e12c41caa93b79272165db1bbd2d5eef9836708d49b367edfab236",
+      "bytes": 40020,
+      "quote": "Per L2Beat (l2beat.com/scaling/projects/robinhood), Robinhood Chain currently fails Stage 0: the sequencer is operated by Robinhood, fraud proofs are limited to two whitelisted challengers, and upgrades go through a 7-of-8 multisig with instant effect and no exit window.",
+      "quoteSha256": "72d4396f3564937f7861343203af46185cf465a8e887b0873c2482045662eeac"
+    },
+    {
+      "id": "src-7",
+      "type": "api",
+      "title": "GitHub commits of OakAgentKit/oak",
+      "url": "https://api.github.com/repos/OakAgentKit/oak/commits?per_page=50&since=2026-11-04T04:19:08.982Z",
+      "fetchedAt": "2026-12-04T04:19:05.141Z",
+      "extractor": "proof-read-v1",
+      "responseSha256": "487ed5ac9df5444c901614c67eb825758730c81e647861749b8eec3e0e063fa6"
+    }
+  ],
+  "sourceFormat": "record-v1",
+  "note": "https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/research/2026-12-04-robinhood-chain.md",
+  "decidedBy": "agent"
+}
