@@ -1,0 +1,45 @@
+{
+  "step": "own-proposal-20261204T112221Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: it already opened its bee-scouts issue today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The trace only shows two successful GitHub GET requests and no issue was opened. The final output states the step was skipped because an issue was already opened earlier today.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 159,
+      "at": "2026-12-04T11:22:22.560Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/OakAgentKit/oak",
+      "status": 200,
+      "error": null,
+      "ms": 302,
+      "at": "2026-12-04T11:22:31.577Z"
+    }
+  ],
+  "at": "2026-12-04T11:22:36.421Z"
+}
