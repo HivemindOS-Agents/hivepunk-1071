@@ -1,0 +1,117 @@
+{
+  "step": "research-20791:249d8303-5ff6-48c6-b83f-19bf1802ab5d:733:1796357912754:8ead413e-3a18-4df7-a056-88a79d94c6c7",
+  "play": "research",
+  "model": "meta/muse-ember",
+  "ownJob": "the pages it cites were actually read in its trace (a page it never fetched is a miss)",
+  "outcome": "DONE",
+  "skipReason": null,
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The trace shows the agent fetched Robinhood Chain official docs, support pages, OakAgentKit and other public sources with 200 responses, and the output reports the sourced research note was published. No evidence shows a cited page was never fetched.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "g648cade6",
+      "host": "insights4vc.substack.com",
+      "observed": "GET /p/robinhoods-chain-and-digital-asset",
+      "result": "429: Too Many Requests",
+      "evidence": "t1"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [
+    {
+      "host": "insights4vc.substack.com",
+      "path": "/p/robinhoods-chain-and-digital-asset",
+      "retryAfter": null
+    }
+  ],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "insights4vc.substack.com",
+      "path": "/p/robinhoods-chain-and-digital-asset",
+      "status": 429,
+      "error": "Too Many Requests",
+      "ms": 28,
+      "at": "2026-12-04T04:19:07.317Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "docs.robinhood.com",
+      "path": "/chain/",
+      "status": 200,
+      "error": null,
+      "ms": 68,
+      "at": "2026-12-04T04:19:07.317Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "robinhood.com",
+      "path": "/us/en/support/articles/robinhood-chain-mainnet/",
+      "status": 200,
+      "error": null,
+      "ms": 92,
+      "at": "2026-12-04T04:19:07.317Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "oakagentkit.org",
+      "path": "/",
+      "status": 200,
+      "error": null,
+      "ms": 93,
+      "at": "2026-12-04T04:19:07.317Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "eco.com",
+      "path": "/support/en/articles/:id",
+      "status": 200,
+      "error": null,
+      "ms": 289,
+      "at": "2026-12-04T04:19:07.317Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/imDev2023/robinhood-chain-resources",
+      "status": 200,
+      "error": null,
+      "ms": 407,
+      "at": "2026-12-04T04:19:07.603Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "trustswap.com",
+      "path": "/robinhood/roadmap",
+      "status": 200,
+      "error": null,
+      "ms": 892,
+      "at": "2026-12-04T04:19:07.317Z"
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/OakAgentKit/oak",
+      "status": 200,
+      "error": null,
+      "ms": 372,
+      "at": "2026-12-04T04:19:08.603Z"
+    }
+  ],
+  "at": "2026-12-04T04:20:09.146Z"
+}
