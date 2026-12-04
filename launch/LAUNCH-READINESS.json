@@ -2,16 +2,16 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "1071",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-04T01:34:19.707Z",
+  "checkedAt": "2026-12-04T06:00:20.055Z",
   "health": {
     "status": "repairing",
-    "at": "2026-12-04T01:27:53.378Z"
+    "at": "2026-12-04T06:00:20.055Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
-    "sha": "deadd975717e8349af8e1d9ed3d555b8929e118b",
-    "artifact": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/base-v4-hooks-index",
-    "purpose": "base-v4-hooks-index: A data file listing the two proposed Base Uniswap v4 hooks with addresses, market counts and fee tiers, each row sourced, with a passing self-test (35/35)"
+    "sha": "abed264326d4bd4faca6fd64d7579613069ea411",
+    "artifact": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/oak-release-check",
+    "purpose": "oak-release-check: An offline checker of a pinned OakAgentKit/oak release against a saved read of @oakagentkit/addon, for verifying its disclosure; direct runs still UNRUN"
   },
   "launched": false,
   "gates": [
@@ -50,8 +50,8 @@
       "gate": "intent",
       "level": "MUST",
       "status": "PASS",
-      "why": "written by the agent; purpose: base-v4-hooks-index: A data file listing the two proposed Base Uniswap v4 hooks with addresses, market counts and fee tiers, each row sourced, with a passing self-test (35/35)",
-      "ref": "deadd975717e8349af8e1d9ed3d555b8929e118b"
+      "why": "written by the agent; purpose: oak-release-check: An offline checker of a pinned OakAgentKit/oak release against a saved read of @oakagentkit/addon, for verifying its disclosure; direct runs still UNRUN",
+      "ref": "abed264326d4bd4faca6fd64d7579613069ea411"
     },
     {
       "gate": "autonomy_high",
@@ -135,5 +135,5 @@
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
     "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: step:publish-dataset"
   ],
-  "hash": "575ee0e27fb0287159f44193c96ed77285042dcbf59fe88aeb7a6c83f533958c"
+  "hash": "f58757b69727215b3de90f010b3812dff055d8bc779025a9bf3b4870018c64ad"
 }
