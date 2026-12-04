@@ -1,0 +1,55 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "1071",
+  "repair": "rp-1071-s-build-tool",
+  "episode": 2,
+  "repairKind": "step:build-tool",
+  "artifact": "build-tool",
+  "source": {
+    "type": "host-step",
+    "ref": "step:build:249d8303-5ff6-48c6-b83f-19bf1802ab5d:726",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/1071.json"
+  },
+  "cause": {
+    "text": "the host left out ARTIFACTS.md, which it writes itself, so no file of it was committed",
+    "hash": "the host left out artifacts.md, which it writes itself, so no file of it was committed",
+    "laterCauses": [],
+    "hashes": [
+      "the host left out artifacts.md, which it writes itself, so no file of it was committed"
+    ]
+  },
+  "openedAt": "2026-12-03T18:31:38.719Z",
+  "states": [
+    "RECURRENCE_DETECTED",
+    "REPAIR_ATTEMPTED",
+    "PARKED",
+    "REMOVED"
+  ],
+  "counters": {
+    "failedAttempts": 2,
+    "sameCause": 2,
+    "recurrences": 4
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [],
+    "by": "none"
+  },
+  "verification": {
+    "kind": "none",
+    "link": null
+  },
+  "close": {
+    "kind": "administrative",
+    "closedBy": null,
+    "at": "2026-12-04T16:10:44.303Z",
+    "removedWithoutClosure": true,
+    "why": "reclassified: the host dropped a file it writes itself and nothing else was staged; the host's drop, never a failed attempt (row 218, 4 Dec 2026)"
+  },
+  "recheckDue": "2026-12-11T16:10:44.303Z",
+  "cause_code": "step-failed",
+  "cause_class": "defect",
+  "cause_line": "A step of this play failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/1071.json"
+}
