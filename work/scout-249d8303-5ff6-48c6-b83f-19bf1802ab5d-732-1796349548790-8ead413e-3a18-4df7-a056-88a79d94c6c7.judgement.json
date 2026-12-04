@@ -1,0 +1,43 @@
+{
+  "step": "scout:249d8303-5ff6-48c6-b83f-19bf1802ab5d:732:1796349548790:8ead413e-3a18-4df7-a056-88a79d94c6c7",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "No issue or PR was created; the trace shows only GET requests and no public issue URL was returned.",
+  "description": "The agent verified the repository but made no POST to open an issue or PR, and the final output gave only a proposed title without a URL.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 330,
+      "at": "2026-12-04T01:59:50.037Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/OakAgentKit/oak",
+      "status": 200,
+      "error": null,
+      "ms": 475,
+      "at": "2026-12-04T01:59:58.771Z"
+    }
+  ],
+  "at": "2026-12-04T02:00:23.347Z"
+}
