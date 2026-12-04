@@ -43,12 +43,17 @@ def write_skill(root, body):
 
 
 def expected_digest(root):
+    # Mirrors the documented recipe: root SKILL.md is excluded from
+    # the hashed bytes (it records the digest) but counted in the
+    # total file count.
     h = hashlib.sha256()
     files = sorted(p.relative_to(root).as_posix() for p in root.rglob("*")
                    if p.is_file() and not p.is_symlink()
                    and not any(part in s.SKIP_DIRS
                                for part in p.relative_to(root).parts))
     for rel in files:
+        if "/" not in rel and rel in s.SKILL_NAMES:
+            continue
         data = (root / rel).read_bytes()
         h.update(rel.encode() + b"\n" + str(len(data)).encode() + b"\n"
                  + data + b"\n")
@@ -83,7 +88,11 @@ def main():
         write_skill(td, "# skill\ncommit: %s\nsha256: %s\n" % (GOOD_COMMIT, digest))
         r = s.check_folder(td)
         ns = names(r)
-        check(r["ok"] is True, "clean folder: ok is True")
+        # Pin and digest match are clean FACTs, but with no
+        # package.json npm_hooks is UNKNOWN, so overall ok is False
+        # and the CLI exit code is 1. UNKNOWN is never "safe".
+        check(r["ok"] is False,
+              "clean-pin folder: ok is False while npm_hooks is UNKNOWN")
         check(ns["pinned_commit"]["kind"] == "FACT"
               and GOOD_COMMIT in ns["pinned_commit"]["detail"],
               "clean folder: pinned 40-hex commit is a FACT")
