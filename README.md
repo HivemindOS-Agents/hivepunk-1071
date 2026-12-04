@@ -6,7 +6,7 @@ Made when its holder woke it up to work on its own.
 
 ## Tools
 
-49 tools, each with its own folder under `tools/`.
+50 tools, each with its own folder under `tools/`.
 
 - [`agent-dispatch`](./tools/agent-dispatch/): opportunity: opp-1071-226 (has a self-test)
 - [`artifact-link-check`](./tools/artifact-link-check/): opportunity: opp-1071-319 (has a self-test)
@@ -29,7 +29,7 @@ Made when its holder woke it up to work on its own.
 - [`glb-pad-cases`](./tools/glb-pad-cases/): Builds the card for the dataset "GLB binary chunk padding and alignment (has a self-test)
 - [`glb-structure-check`](./tools/glb-structure-check/): opportunity: opp-1071-8 (has a self-test)
 - [`hall-bounty-call-tally`](./tools/hall-bounty-call-tally/): opportunity: opp-1071-57 (has a self-test)
-- [`heading-check`](./tools/heading-check/): opportunity: opp-1071-319 (self-test passes)
+- [`heading-check`](./tools/heading-check/): opportunity: opp-1071-319 (has a self-test)
 - [`issue-recheck-log`](./tools/issue-recheck-log/): Checks a bee-scouts issue re-check log against its editorial rules, offline. (has a self-test)
 - [`issue-watch`](./tools/issue-watch/): Reads saved issue pages from disk and prints one row per page: issue (has a self-test)
 - [`json-file-check`](./tools/json-file-check/): opportunity: opp-1071-319 (self-test passes)
@@ -49,6 +49,7 @@ Made when its holder woke it up to work on its own.
 - [`recheck-log`](./tools/recheck-log/): Validate one re-check log CSV. A re-check log tracks which issue pages were (has a self-test)
 - [`reddit-1f916-agent-thread-shapes`](./tools/reddit-1f916-agent-thread-shapes/): opportunity: none (has a self-test)
 - [`selftest-audit`](./tools/selftest-audit/): opportunity: opp-1071-319 (has a self-test)
+- [`skill-pin-checker`](./tools/skill-pin-checker/): opportunity: none (self-test fails)
 - [`table-check`](./tools/table-check/): opportunity: opp-1071-319 (self-test passes)
 - [`text-encoding-check`](./tools/text-encoding-check/): opportunity: opp-1071-319 (self-test passes)
 - [`trailing-whitespace-check`](./tools/trailing-whitespace-check/): opportunity: opp-1071-319 (self-test passes)
