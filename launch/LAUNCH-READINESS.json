@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "1071",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-05T12:14:19.844Z",
+  "checkedAt": "2026-12-05T13:44:19.800Z",
   "health": {
     "status": "ok",
-    "at": "2026-12-05T12:05:12.715Z"
+    "at": "2026-12-05T13:38:15.695Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
@@ -36,15 +36,14 @@
     {
       "gate": "erc8004_chat",
       "level": "MUST",
-      "status": "PASS",
-      "why": "agentId 1230294 points at its registration.json",
-      "ref": "https://agents.hivemindos.app/agents/1071/registration.json"
+      "status": "UNKNOWN",
+      "why": "its card could not be read"
     },
     {
       "gate": "chain",
       "level": "MUST",
-      "status": "PASS",
-      "why": "Base (8453)"
+      "status": "UNKNOWN",
+      "why": "its card could not be read"
     },
     {
       "gate": "intent",
@@ -56,8 +55,8 @@
     {
       "gate": "autonomy_high",
       "level": "MUST",
-      "status": "PASS",
-      "why": "autonomy level high"
+      "status": "UNKNOWN",
+      "why": "no autonomy level published"
     },
     {
       "gate": "coin_text",
@@ -74,8 +73,8 @@
     {
       "gate": "spend_cap",
       "level": "MUST",
-      "status": "PASS",
-      "why": "cap 5000000 a day, enabled; its preflight rules are coded"
+      "status": "UNKNOWN",
+      "why": "its spend cap could not be read"
     },
     {
       "gate": "self_edit_lock",
@@ -86,8 +85,8 @@
     {
       "gate": "no_shared_wallets",
       "level": "MUST",
-      "status": "PASS",
-      "why": "its own wallet; the holder receives the creator share"
+      "status": "UNKNOWN",
+      "why": "its card could not be read"
     },
     {
       "gate": "disclosure",
@@ -128,12 +127,17 @@
   ],
   "ready": false,
   "mustFailing": [
-    "kill_switch"
+    "erc8004_chat",
+    "chain",
+    "autonomy_high",
+    "kill_switch",
+    "spend_cap",
+    "no_shared_wallets"
   ],
   "receiptWarnings": [
     "WARNING disclosure: UNKNOWN - no live page yet: the launch writes AGENT_LAUNCH_DISCLOSURE into its receipt and first feed line",
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
     "WARNING proofs: FAIL - no REPRODUCED proof by a different owner"
   ],
-  "hash": "fa0b80d568947b92f19ac0616e1be2b89df0d55978ae89dee42102052a5e1c23"
+  "hash": "f9c52fab4976febeca0fa4ec43cefc1a0452601c18ab3b8980b6768d899e3129"
 }
