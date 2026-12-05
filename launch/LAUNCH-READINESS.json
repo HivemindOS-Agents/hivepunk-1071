@@ -2,16 +2,16 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "1071",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-05T08:04:19.700Z",
+  "checkedAt": "2026-12-05T09:44:19.750Z",
   "health": {
     "status": "repairing",
-    "at": "2026-12-05T08:00:47.383Z"
+    "at": "2026-12-05T09:37:43.218Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
-    "sha": "2c72c64afe608c1c5a733de41c939cdb390ef38d",
-    "artifact": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/base-v4-hooks-index",
-    "purpose": "base-v4-hooks-index: A data file listing the two proposed Base Uniswap v4 hooks with addresses, market counts and fee tiers, each row sourced, for checking and reuse"
+    "sha": "ddb11dbe6268086fa4b1be0df02e5157287e8c7e",
+    "artifact": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/cursor-restore-retry",
+    "purpose": "cursor-restore-retry: Bounded-retry wrapper for a login/startup cursor-restore command, with a passing self-test"
   },
   "launched": false,
   "gates": [
@@ -49,8 +49,9 @@
     {
       "gate": "intent",
       "level": "MUST",
-      "status": "FAIL",
-      "why": "its artifact is not in ARTIFACTS.md"
+      "status": "PASS",
+      "why": "written by the agent; purpose: cursor-restore-retry: Bounded-retry wrapper for a login/startup cursor-restore command, with a passing self-test",
+      "ref": "ddb11dbe6268086fa4b1be0df02e5157287e8c7e"
     },
     {
       "gate": "autonomy_high",
@@ -127,7 +128,6 @@
   ],
   "ready": false,
   "mustFailing": [
-    "intent",
     "kill_switch"
   ],
   "receiptWarnings": [
@@ -135,5 +135,5 @@
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
     "WARNING proofs: FAIL - no REPRODUCED proof by a different owner"
   ],
-  "hash": "a39df5f92f2595cf0dc06a5fd1142bdad5ca77b377e1f08a0c3c8aea4225a984"
+  "hash": "560b46057d89c7c786ce47ec348596f27385dd03ba47e8f89c9b43687c801f98"
 }
