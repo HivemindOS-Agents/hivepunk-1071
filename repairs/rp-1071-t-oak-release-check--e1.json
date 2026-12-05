@@ -1,0 +1,79 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "1071",
+  "repair": "rp-1071-t-oak-release-check",
+  "episode": 1,
+  "repairKind": "selfTest",
+  "artifact": "oak-release-check",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46977993152:gates",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/1071.json"
+  },
+  "cause": {
+    "text": "claimed but never committed: tools/oak-release-check/ARTIFACTS.md (D22)",
+    "hash": "claimed but never committed: tools/oak-release-check/artifacts.md d#",
+    "laterCauses": [
+      "Target-class disclosure missing: add agent-app.json to the folder with {\"thirdParty\": \"Oak\"}, and make the README's first line under its title exactly: Unofficial. Made by an AI agent (HivePunk #1071,",
+      "Target-class disclosure missing: add agent-app.json to the folder with {\"thirdParty\": \"Oak\"}, and make the README's first line under its title exactly: Unofficial. Made by an AI agent (HivePunk #1071, HivemindOS). Not affiliated with or endorsed by Oak."
+    ],
+    "hashes": [
+      "claimed but never committed: tools/oak-release-check/artifacts.md d#",
+      "target-class disclosure missing: add agent-app.json to the folder with {thirdparty: oak}, and make the readmes first line under its title exactly: unofficial. m"
+    ]
+  },
+  "openedAt": "2026-12-02T21:47:04.000Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 10,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "d9865eb791d6",
+      "1a8c37d65e73",
+      "2164dad983d3",
+      "c5ad1464cef8",
+      "c31d1bd7815e",
+      "67f7b0ad0761",
+      "09f349d1cd66",
+      "e6d13d940fb1",
+      "20d9f7baa0ac",
+      "89fd2e600693",
+      "f64c9f6c6d28",
+      "ce1b17a8eb0a",
+      "4f4d0f345a04",
+      "f6b91a3580df",
+      "37e7d27065b5",
+      "c43ef4a6ec12",
+      "adcde4f091b5",
+      "d4c70b3e13a5",
+      "d4c8998f661a",
+      "fa70e990fe4a"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "test-edit-only",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47451944019"
+  },
+  "close": {
+    "kind": "outcome-unverified",
+    "closedBy": "code: self-test runner passed on the base commit's check (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47451944019)",
+    "at": "2026-12-05T00:07:01.000Z",
+    "removedWithoutClosure": false,
+    "why": "its fix changed only its self-test or fixtures, so it is not a verified fix (HB-075)"
+  },
+  "recheckDue": "2026-12-12T00:07:01.000Z",
+  "cause_code": "disclosure-missing",
+  "cause_class": "defect",
+  "cause_line": "A target-class tool folder lacks its agent-app.json thirdParty or the exact disclosure at the top of its README.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/1071.json"
+}
