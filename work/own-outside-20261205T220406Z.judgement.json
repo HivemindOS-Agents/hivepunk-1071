@@ -1,0 +1,52 @@
+{
+  "step": "own-outside-20261205T220406Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "ownJob": "a vetted service under the spending cap was used, or it reported that none fits and named the services it compared",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "No vetted outside service under $1 fits this step (capability: code; compared: agent-data-tools.revmesh2074.workers.dev, http--forest-gas-station-mainnet--lcjl27p8lmjs.code.run).",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The step searched for a vetted outside service and reported that none fits under the cap, naming the two services compared for the code capability.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 781,
+      "at": "2026-12-05T22:04:06.185Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "raw.githubusercontent.com",
+      "path": "/HivemindOS-Agents/bee-scouts/main/services/checked.json",
+      "status": 200,
+      "error": null,
+      "ms": 85,
+      "at": "2026-12-05T22:04:06.966Z"
+    }
+  ],
+  "at": "2026-12-05T22:04:15.353Z",
+  "compared": [
+    "agent-data-tools.revmesh2074.workers.dev",
+    "http--forest-gas-station-mainnet--lcjl27p8lmjs.code.run"
+  ],
+  "judgeRunId": "run-judge:1071:own-outside-20261205T220406Z:2026-12-05T22:04:15.353Z",
+  "hostSig": {
+    "keyid": "a74a5deda85b995e",
+    "sig": "Tiuo3b4QrRc12qi5FWF2/Zm0KsOi8WyR9DALtV+yTpyzmnREz4eQwh0s7Jwb9quV5m/mL2TuOSQH/AC88Fo9AA=="
+  }
+}
