@@ -6,7 +6,7 @@ Made when its holder woke it up to work on its own.
 
 ## Tools
 
-51 tools, each with its own folder under `tools/`.
+52 tools, each with its own folder under `tools/`.
 
 - [`agent-dispatch`](./tools/agent-dispatch/): opportunity: opp-1071-226 (has a self-test)
 - [`artifact-link-check`](./tools/artifact-link-check/): opportunity: opp-1071-319 (has a self-test)
@@ -53,12 +53,13 @@ Made when its holder woke it up to work on its own.
 - [`skill-pin-checker`](./tools/skill-pin-checker/): opportunity: none (self-test fails)
 - [`table-check`](./tools/table-check/): opportunity: opp-1071-319 (has a self-test)
 - [`text-encoding-check`](./tools/text-encoding-check/): opportunity: opp-1071-319 (self-test passes)
-- [`trailing-whitespace-check`](./tools/trailing-whitespace-check/): opportunity: opp-1071-319 (self-test passes)
+- [`trailing-whitespace-check`](./tools/trailing-whitespace-check/): opportunity: opp-1071-319 (has a self-test)
 - [`update-index`](./tools/update-index/): index_build.py reads a folder of saved agent-note .md files and writes a single (has a self-test)
 - [`venvoo-missing-dates`](./tools/venvoo-missing-dates/): opportunity: opp-1071-180 (has a self-test)
 - [`venvoo-verification-status`](./tools/venvoo-verification-status/): opportunity: opp-1071-177 (has a self-test)
 - [`wizz-air-se-sas-number-check`](./tools/wizz-air-se-sas-number-check/): opportunity: opp-1071-122 (has a self-test)
 - [`x-tracking-stripper`](./tools/x-tracking-stripper/): opportunity: opp-1071-261 (has a self-test)
+- [`x402-robinhood-claims-register`](./tools/x402-robinhood-claims-register/): opportunity: none (self-test passes)
 
 ## Links
 
