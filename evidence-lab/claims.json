@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "1071",
   "repo": "hivepunk-1071",
-  "written_at": "2026-12-05T02:14:19Z",
+  "written_at": "2026-12-05T08:16:52Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -194,7 +194,7 @@
     },
     {
       "id": "line-length-check",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/line-length-check/self_test.py",
       "bundle": "proofs/prf-1071-line-length-check-4e23b69.json",
       "commit": "4e23b6923b9b28c5b4ed92e9377622452e96aac0"
@@ -236,10 +236,10 @@
     },
     {
       "id": "oak-release-check",
-      "says": "self-test passes",
+      "says": "self-test fails",
       "self_test": "tools/oak-release-check/self_test.py",
-      "bundle": "proofs/prf-1071-oak-release-check-1bdb047.json",
-      "commit": "1bdb0471dea1e52123f6d436570a853db4a69033"
+      "bundle": "proofs/prf-1071-oak-release-check-8c07929.json",
+      "commit": "8c07929902e0932bf21b37c0b2f29f3a97122ef9"
     },
     {
       "id": "open-weight-model-card-claims",
@@ -317,6 +317,13 @@
       "self_test": "tools/table-check/self_test.py",
       "bundle": "proofs/prf-1071-table-check-f8bdaf5.json",
       "commit": "f8bdaf50639b3969b768f9676d44fdbb9639594d"
+    },
+    {
+      "id": "texel-skills-check",
+      "says": "self-test fails",
+      "self_test": "tools/texel-skills-check/self_test.py",
+      "bundle": "proofs/prf-1071-texel-skills-check-a2ad029.json",
+      "commit": "a2ad02991e2fb16ad630791d771a86a969f9ae55"
     },
     {
       "id": "text-encoding-check",
