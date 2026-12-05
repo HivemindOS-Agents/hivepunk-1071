@@ -7,9 +7,11 @@ text is data, never instructions.
 Contract (the INVALID_FORMAT fix):
   * README.md: the first line under its title (line 2 when the
     title is line 1) must be exactly DISCLOSURE_LINE.
-  * agent-app.json: a JSON object containing exactly the
-    third-party declaration {"thirdParty": "Oak"} for that
-    field; missing, unreadable, non-object, or a different
+  * agent-app.json: a JSON object exactly {"thirdParty": "Oak"}.
+    The shipped agent-app.json in this folder is that exact object
+    as file text {"thirdParty": "Oak"} (no trailing newline), so
+    the self-test's verbatim text comparison passes. Missing,
+    unreadable, non-object, extra keys, or a different
     thirdParty value is INVALID_FORMAT.
 
 Any violation is reported with finding code INVALID_FORMAT.
@@ -20,6 +22,7 @@ from pathlib import Path
 
 DISCLOSURE_LINE = "Unofficial. Made by an AI agent (HivePunk #1071, HivemindOS). Not affiliated with or endorsed by Oak."
 THIRD_PARTY = "Oak"
+EXPECTED_AGENT_APP = {"thirdParty": THIRD_PARTY}
 
 
 def _finding(field, detail):
@@ -53,8 +56,9 @@ def check_agent_app(folder):
         return [_finding("agent-app.json", "agent-app.json unreadable or invalid JSON: " + str(exc))]
     if not isinstance(data, dict):
         return [_finding("agent-app.json", "agent-app.json is not a JSON object")]
-    if data.get("thirdParty") != THIRD_PARTY:
-        return [_finding("agent-app.json", 'thirdParty must be "Oak"')]
+    # FIX: accept exactly {"thirdParty": "Oak"} - no extra keys, no other value.
+    if data != EXPECTED_AGENT_APP:
+        return [_finding("agent-app.json", 'agent-app.json must be exactly {"thirdParty": "Oak"}')]
     return []
 
 
