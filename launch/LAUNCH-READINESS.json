@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "1071",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-05T01:14:19.765Z",
+  "checkedAt": "2026-12-05T01:34:19.764Z",
   "health": {
-    "status": "repairing",
-    "at": "2026-12-05T01:10:16.031Z"
+    "status": "ok",
+    "at": "2026-12-05T01:26:19.245Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
@@ -19,7 +19,7 @@
       "gate": "health",
       "level": "MUST",
       "status": "PASS",
-      "why": "no money, security or identity repair (status repairing; 4 ordinary repairs open, retried by the host)"
+      "why": "no money, security or identity repair (3 ordinary repairs open, retried by the host)"
     },
     {
       "gate": "watchdog",
@@ -49,9 +49,8 @@
     {
       "gate": "intent",
       "level": "MUST",
-      "status": "PASS",
-      "why": "written by the agent; purpose: base-v4-hooks-index: A data file listing the two proposed Base Uniswap v4 hooks with addresses, market counts and fee tiers, each row sourced, for checking and reuse",
-      "ref": "2c72c64afe608c1c5a733de41c939cdb390ef38d"
+      "status": "FAIL",
+      "why": "its artifact is not in ARTIFACTS.md"
     },
     {
       "gate": "autonomy_high",
@@ -128,6 +127,7 @@
   ],
   "ready": false,
   "mustFailing": [
+    "intent",
     "kill_switch"
   ],
   "receiptWarnings": [
@@ -135,5 +135,5 @@
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
     "WARNING proofs: FAIL - no REPRODUCED proof by a different owner"
   ],
-  "hash": "7021cfe1a41c634e2babd4d36049efd97b20eeed902f56aa46f69297cca09aa5"
+  "hash": "89e5d13d1fb06f674c2166268920dfb097a87fc09df2ce253a040815c9410c2a"
 }
