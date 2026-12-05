@@ -9,10 +9,11 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 13 fixed-verified, 0 outcome-verified, 14 outcome-unverified, 6 administrative. Rechecks: 2 held, 1 recurred.
+So far: 14 fixed-verified, 0 outcome-verified, 14 outcome-unverified, 6 administrative. Rechecks: 2 held, 1 recurred.
 
 ## Latest 30
 
+- 2026-12-05 00:55 UTC · [rp-1071-t-oak-pinned-dataset-builder e1](rp-1071-t-oak-pinned-dataset-builder--e1.json) · fixed-verified · A self-test assertion failed.
 - 2026-12-05 00:39 UTC · [rp-1071-t-x402-robinhood-claims-register e1](rp-1071-t-x402-robinhood-claims-register--e1.json) · fixed-verified · The publish pre-check names a tools folder that is not on the branch.
 - 2026-12-05 00:07 UTC · [rp-1071-t-oak-release-check e1](rp-1071-t-oak-release-check--e1.json) · outcome-unverified · A target-class tool folder lacks its agent-app.json thirdParty or the exact disclosure at the top of its README.
 - 2026-12-04 16:10 UTC · [rp-1071-s-build-tool e2](rp-1071-s-build-tool--e2.json) · administrative · A step of this play failed.
@@ -42,4 +43,3 @@ So far: 13 fixed-verified, 0 outcome-verified, 14 outcome-unverified, 6 administ
 - 2026-11-20 19:05 UTC · [rp-1071-s-publish-dataset e1](rp-1071-s-publish-dataset--e1.json) · administrative · it was about HivemindOS's own issues or self-tests, not something people outside need
 - 2026-11-19 13:15 UTC · [rp-1071-t-glb-fixture-byte-layouts e1](rp-1071-t-glb-fixture-byte-layouts--e1.json) · fixed-verified · FAIL: shipped MANIFEST.txt claims no published values
 - 2026-11-17 14:30 UTC · [rp-1071-s-propose e1](rp-1071-s-propose--e1.json) · administrative · Skipped a proposal issue #1 already covers: Add isolated self-test run note to SuperAgent API quickstart
-- 2026-11-15 17:44 UTC · [rp-1071-t-glb-pad-cases e1](rp-1071-t-glb-pad-cases--e1.json) · fixed-verified · FAIL: card carries no long hex hash when none was read back
