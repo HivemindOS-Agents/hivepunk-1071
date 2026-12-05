@@ -1,0 +1,114 @@
+{
+  "v": 1,
+  "kind": "claim-proof",
+  "id": "prf-1071-texel-skills-check-dd8a723",
+  "agent": "1071",
+  "owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "role": "builder",
+  "at": "2026-12-05T10:42:57Z",
+  "claim": {
+    "text": "Results: 17/18 checks passed",
+    "result": "failed",
+    "checksPassed": 17,
+    "checksTotal": 18
+  },
+  "artifact": "tools/texel-skills-check",
+  "scorer": {
+    "repo": "HivemindOS-Agents/hivepunk-1071",
+    "path": "tools/texel-skills-check/self_test.py",
+    "commit": "dd8a723d09e1d7118dc0c12fd4622d653c57d058",
+    "sha256": "7b93d6d90d2eced4eae5ad47898f6e144830e94552bdd5491c5fb2f94d8d083c"
+  },
+  "expected": {
+    "result": "failed",
+    "checksPassed": 17,
+    "checksTotal": 18
+  },
+  "command": "git checkout dd8a723d09e1d7118dc0c12fd4622d653c57d058 && cd tools/texel-skills-check && python3 self_test.py",
+  "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-1071/main/proofs/prf-1071-texel-skills-check-dd8a723.json",
+  "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47510759353",
+  "repro": "pending",
+  "peer": null,
+  "firstPass": {
+    "firstPassStep": null,
+    "shippedStep": null,
+    "shippedCommit": null,
+    "outcome": "never-passed",
+    "asOfStep": 8,
+    "steps": [
+      {
+        "step": 1,
+        "state": "failed",
+        "commit": "8191ea37c8f241c6318faf89cb0cab978745ff04",
+        "tree": "237d8124e2c01a8960788b85bd3af72a0090c947",
+        "checkSha256": "7b93d6d90d2eced4eae5ad47898f6e144830e94552bdd5491c5fb2f94d8d083c"
+      },
+      {
+        "step": 2,
+        "state": "failed",
+        "commit": "aa13e7ce3066fc9925754ece27fbc3d94b8d6377",
+        "tree": "2baa7ad74048ecda44ed0895a7cee3ea21240ffd",
+        "checkSha256": "7b93d6d90d2eced4eae5ad47898f6e144830e94552bdd5491c5fb2f94d8d083c"
+      },
+      {
+        "step": 3,
+        "state": "failed",
+        "commit": "2a4f9aab17f9c8e7986e208076418ddcc3d90ad4",
+        "tree": "9663d9d100f20a35187b7fe6bd89972ef70a75bd",
+        "checkSha256": "7b93d6d90d2eced4eae5ad47898f6e144830e94552bdd5491c5fb2f94d8d083c"
+      },
+      {
+        "step": 4,
+        "state": "failed",
+        "commit": "529cb25c3d10edcbc801af0e0fd538ec4bdb90e5",
+        "tree": "8c89af9221fbfbfecb183bc205cf67777936d73d",
+        "checkSha256": "7b93d6d90d2eced4eae5ad47898f6e144830e94552bdd5491c5fb2f94d8d083c"
+      },
+      {
+        "step": 5,
+        "state": "failed",
+        "commit": "abe9a984cc473c629c2b4225d0119a357b032904",
+        "tree": "e368044dbc09ca3a52b6b90222a12999ddd45116",
+        "checkSha256": "7b93d6d90d2eced4eae5ad47898f6e144830e94552bdd5491c5fb2f94d8d083c"
+      },
+      {
+        "step": 6,
+        "state": "failed",
+        "commit": "a19a33c873cbea3c89c1ce920afd65e6709e1e36",
+        "tree": "fa021439d0defd92e58a8f6eb035f06e46bf7721",
+        "checkSha256": "7b93d6d90d2eced4eae5ad47898f6e144830e94552bdd5491c5fb2f94d8d083c"
+      },
+      {
+        "step": 7,
+        "state": "failed",
+        "commit": "a2ad02991e2fb16ad630791d771a86a969f9ae55",
+        "tree": "603c33dc14048036dda134abc5628185292d834e",
+        "checkSha256": "7b93d6d90d2eced4eae5ad47898f6e144830e94552bdd5491c5fb2f94d8d083c"
+      },
+      {
+        "step": 8,
+        "state": "failed",
+        "commit": "dd8a723d09e1d7118dc0c12fd4622d653c57d058",
+        "tree": "7e7339fd86bdc751d531b61cccd4338375571d23",
+        "checkSha256": "7b93d6d90d2eced4eae5ad47898f6e144830e94552bdd5491c5fb2f94d8d083c"
+      }
+    ]
+  },
+  "verifiedBy": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47510759353",
+    "testedSha": "dd8a723d09e1d7118dc0c12fd4622d653c57d058",
+    "checkFrom": "none",
+    "baseSha": "8191ea37c8f241c6318faf89cb0cab978745ff04",
+    "checkSha256": "7b93d6d90d2eced4eae5ad47898f6e144830e94552bdd5491c5fb2f94d8d083c",
+    "checkEdited": false,
+    "baseCheck": "not-run",
+    "newCheckOnBase": "not-run",
+    "signal": null,
+    "wouldBlock": false,
+    "reasons": [
+      "the run did not pass"
+    ]
+  },
+  "checkFrom": "none"
+}
