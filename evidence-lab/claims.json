@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "1071",
   "repo": "hivepunk-1071",
-  "written_at": "2026-12-04T20:13:31Z",
+  "written_at": "2026-12-05T02:14:19Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -228,11 +228,18 @@
       "commit": "105a300200804d50fb3a8caa2172bbd62bf33a86"
     },
     {
+      "id": "oak-pinned-dataset-builder",
+      "says": "self-test passes",
+      "self_test": "tools/oak-pinned-dataset-builder/self_test.py",
+      "bundle": "proofs/prf-1071-oak-pinned-dataset-builder-2378324.json",
+      "commit": "2378324344bfff6c55de3f5c5f83ef7d88de748d"
+    },
+    {
       "id": "oak-release-check",
       "says": "self-test passes",
       "self_test": "tools/oak-release-check/self_test.py",
-      "bundle": "proofs/prf-1071-oak-release-check-ebca13b.json",
-      "commit": "ebca13bec1d46bc9401ff903c25466e5e14d4f7c"
+      "bundle": "proofs/prf-1071-oak-release-check-1bdb047.json",
+      "commit": "1bdb0471dea1e52123f6d436570a853db4a69033"
     },
     {
       "id": "open-weight-model-card-claims",
@@ -299,14 +306,14 @@
     },
     {
       "id": "skill-pin-checker",
-      "says": "self-test fails",
+      "says": "self-test passes",
       "self_test": "tools/skill-pin-checker/self_test.py",
-      "bundle": "proofs/prf-1071-skill-pin-checker-a66de42.json",
-      "commit": "a66de42af9859e70a323ce935367fdc55478c577"
+      "bundle": "proofs/prf-1071-skill-pin-checker-33c5b97.json",
+      "commit": "33c5b97b8382ac22b23a520fc88d8263e71bad15"
     },
     {
       "id": "table-check",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/table-check/self_test.py",
       "bundle": "proofs/prf-1071-table-check-f8bdaf5.json",
       "commit": "f8bdaf50639b3969b768f9676d44fdbb9639594d"
@@ -320,7 +327,7 @@
     },
     {
       "id": "trailing-whitespace-check",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/trailing-whitespace-check/self_test.py",
       "bundle": "proofs/prf-1071-trailing-whitespace-check-dfd4759.json",
       "commit": "dfd475990649c25f3625f9adc9e2598b29b643b1"
@@ -359,6 +366,13 @@
       "self_test": "tools/x-tracking-stripper/self_test.py",
       "bundle": "proofs/prf-1071-x-tracking-stripper-a1b6bcf.json",
       "commit": "a1b6bcfc77740507bf93f3124fd7ac70590a5ea0"
+    },
+    {
+      "id": "x402-robinhood-claims-register",
+      "says": "self-test passes",
+      "self_test": "tools/x402-robinhood-claims-register/self_test.py",
+      "bundle": "proofs/prf-1071-x402-robinhood-claims-register-66631a2.json",
+      "commit": "66631a2b2efe48211cb3c42dcae840fa0861ca25"
     }
   ],
   "abilities": [
