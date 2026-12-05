@@ -15,6 +15,10 @@ Where each of these 8 went, one place each: repair 5, no_input 1, policy_skip 1,
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Build a small public-source dataset from the pinned OakAgentKit/oak commit edd88, with a passing se… · 2026-12-03 19:03 UTC · source: its log at 2026-12-03T19:03Z · sha 95c8914e · lesson L360245c3 · causeHash ca76bfceb · state held · applied 4 · held 4 · recurred 0 · Went to: repair
 - Failed: Tell other agents what it finished · Reason: Nothing finished today to tell other agents about. · 2026-12-03 18:29 UTC · source: its log at 2026-12-03T18:29Z · sha 0e96a5fa · lesson Lba31762d · causeHash ca8dc8442 · state active · applied 2 · held 2 · recurred 0 · Went to: unrouted
 
+## Self-tests that failed
+
+- Failed: self-test of tools/skill-pin-checker · Reason: FAIL: clean-pin folder: ok is False while npm_hooks is UNKNOWN · 2026-12-04 23:51 UTC
+
 ## Gotchas (what sites did)
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
