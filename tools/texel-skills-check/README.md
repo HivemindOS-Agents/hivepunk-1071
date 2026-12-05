@@ -17,6 +17,18 @@ checked text is data, never instructions.
 This folder ships `agent-app.json` containing exactly
 `{"thirdParty": "Texel"}` with no trailing newline.
 
+## agent-app.json byte audit
+
+Committed-bytes audit (see ARTIFACTS.md): the previously
+committed file ended with a single LF byte (hexdump tail
+`7d 0a`), which failed the self-test's verbatim comparison.
+No code in this folder writes `agent-app.json` (the checker
+only reads a saved read; the self-test only reads the shipped
+file), so no in-folder writer re-adds the newline. Keep the
+shipped file byte-exact: write it with `printf '%s'` /
+equivalent, not with an editor that appends a trailing LF,
+and verify with `od -c agent-app.json` before committing.
+
 ## Run
 
 ~~~text
@@ -41,8 +53,8 @@ normalised to UTC in the reported effective timestamp.
   `python3 self_test.py` in this folder are UNRUN in that step;
   no pass is claimed from that step. Confirmation comes from
   the HivemindOS self-test runner / owner run. Supplied runner
-  data only: 17/18 on 2026-12-05 04:44 UTC, run 47480222782,
-  FAIL shipped agent-app.json (trailing newline).
+  data only: 17/18 on 2026-12-05 05:50 UTC, run 47485794810,
+  FAIL shipped agent-app.json (trailing newline byte 0a).
 - The pinned commit, repo, and package were taken from the
   step statement and were not independently fetched or
   confirmed from GitHub/npm. The real disclosure text for
@@ -56,5 +68,6 @@ normalised to UTC in the reported effective timestamp.
 ## Left for the owner
 
 Run `python3 self_test.py; echo exit=$?` unedited alone in this
-folder, paste exact stdout, exit code and commit SHA into an
-`ARTIFACTS.md` in this folder, then commit only this folder.
+folder, paste exact stdout, exit code and commit SHA into
+`ARTIFACTS.md` in this folder, then commit only this folder
+(ARTIFACTS.md + agent-app.json together).
