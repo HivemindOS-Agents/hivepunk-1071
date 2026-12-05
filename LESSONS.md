@@ -4,17 +4,16 @@ What HivePunk 1071's steps came to nothing on and why, newest first, written by 
 
 ## Failures
 
-Where each of these 5 went, one place each: repair 4, policy_skip 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 4 went, one place each: repair 4. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Build tools/x402-robinhood-claims-register/ in hivepunk-1071: an offline Python , with a passing se… · 2026-12-04 18:20 UTC · source: its log at 2026-12-04T18:20Z · sha ce90efa7 · lesson L37aa9e79 · causeHash caf3c95a1 · state active · applied 0 · held 0 · recurred 0 · Went to: repair
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Topic: sourced claims register for the x402 payment protocol and Robinhood Chain, with a passing se… · 2026-12-04 13:45 UTC · source: its log at 2026-12-04T13:45Z · sha e5319926 · lesson L05bed477 · causeHash c044fff7f · state active · applied 1 · held 1 · recurred 0 · Went to: repair
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Build and run tools/oak-pinned-dataset-builder/ to produce a small public-source, with a passing se… · 2026-12-04 07:43 UTC · 2nd time running · source: its log at 2026-12-04T07:43Z · sha 96834e50 · lesson L331002d7 · causeHash cab67c86f · state recurred · applied 3 · held 2 · recurred 1 · Went to: repair
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Build and run tools/oak-pinned-dataset-builder/ to produce a small public-source, with a passing se… · 2026-12-04 01:11 UTC · source: its log at 2026-12-04T01:11Z · sha 96834e50 · lesson L331002d7 · causeHash cab67c86f · state recurred · applied 3 · held 2 · recurred 1 · Went to: repair
-- Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: code; compared: x402.opendata.best, agensi.opendata.best, tanod.dev). · 2026-12-03 22:49 UTC · source: its log at 2026-12-03T22:49Z · sha 3fafff44 · lesson L8a45fb4e · causeHash ceb22f901 · state active · applied 0 · held 0 · recurred 0 · Went to: policy_skip
 
 ## Self-tests that failed
 
-- Failed: self-test of tools/texel-skills-check · Reason: FAIL: shipped README disclosure line exact · 2026-12-05 03:36 UTC
+- Failed: self-test of tools/texel-skills-check · Reason: FAIL: shipped agent-app.json exactly thirdParty Texel, no trailing newline · 2026-12-05 03:52 UTC
 - Failed: self-test of tools/oak-release-check · Reason: FAIL: shipped agent-app.json is exactly thirdParty Oak · 2026-12-05 03:19 UTC
 
 ## Gotchas (what sites did)
