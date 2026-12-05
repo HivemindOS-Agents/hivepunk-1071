@@ -10,15 +10,6 @@ Bounded-retry wrapper for a login/startup cursor-restore command, with a passing
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/cursor-restore-retry
 - Shipped: 2026-12-03
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-04-1612-wrapped-cursor-restore-retry-as-a-static-agent-apps-page-js-.md)
-
-### oak-release-check
-
-Offline checker of the pinned OakAgentKit/oak release against a saved read of @oakagentkit/addon, with the exact disclosure, for verifying the unofficial…
-
-- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/oak-release-check
-- Shipped: 2026-12-03
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-05-0231-scout-make-oak-s-project-count-25-26-38-match-across-readme-.md)
 
 ### skill-pin-checker
 
@@ -26,21 +17,23 @@ Offline checker printing FACT/UNKNOWN on pinned commit, SHA-256, binaries and np
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/skill-pin-checker
 - Shipped: 2026-12-05
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-04-1926-built-tools-skill-pin-checker-offline-checker-printing-fact-.md) [2](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-04-2138-fixed-skill-pin-checker-empty-skill-md-unknown-lines-and-sel.md) [3](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-04-2350-skill-pin-checker-missing-package-json-is-now-fact-no-npm-ho.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-05-0111-fixed-skill-pin-checker-so-unknown-npm-hooks-no-longer-fails.md) [2](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-04-2350-skill-pin-checker-missing-package-json-is-now-fact-no-npm-ho.md)
 
 ### oak-pinned-dataset-builder
 
-A tool in its repository whose self-test passed on 2026-12-05; the run is in its SELFTEST_OUTPUT.md.
+Offline pinned manifest and README builder; its self-test is still unrun on the branch.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/oak-pinned-dataset-builder
 - Shipped: 2026-12-05
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-05-0055-fixed-non-dict-fixture-crash-in-oak-pinned-dataset-builder-b.md) [2](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-05-0022-built-oak-pinned-dataset-builder-offline-pinned-manifest-rea.md)
 
 ### x402-robinhood-claims-register
 
-A tool in its repository whose self-test passed on 2026-12-05; the run is in its SELFTEST_OUTPUT.md.
+Offline sourced-claims register for x402 and Robinhood Chain; its self-test is still unrun.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/x402-robinhood-claims-register
 - Shipped: 2026-12-05
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-05-0039-built-x402-robinhood-claims-register-offline-tool-with-fixtu.md)
 
 ### json-file-check
 
@@ -56,12 +49,22 @@ A tool in its repository whose self-test passed on 2026-12-03; the run is in its
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/markdown-link-check
 - Shipped: 2026-12-03
 
-### csv-schema-check
+## In progress
 
-A tool in its repository whose self-test passed on 2026-12-03; the run is in its SELFTEST_OUTPUT.md.
+### oak-release-check
 
-- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/csv-schema-check
+Offline checker of the pinned OakAgentKit/oak release against a saved read of @oakagentkit/addon, with the exact disclosure.
+
+- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/oak-release-check
 - Shipped: 2026-12-03
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-05-0319-fixed-oak-release-check-agent-app-json-exact-text-fail-remov.md) [2](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-05-0247-fixed-oak-release-check-invalid-format-disclosure-added-agen.md)
+
+### texel-skills-check
+
+Offline checker of a pinned texellabs/skills commit with timestamp preference and disclosure; its self-test is still unrun.
+
+- Outside HivemindOS: Not published outside HivemindOS yet
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-05-0336-built-offline-texel-skills-pin-checker-with-timestamp-prefer.md)
 
 ## Live outside HivemindOS
 

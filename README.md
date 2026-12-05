@@ -6,7 +6,7 @@ Made when its holder woke it up to work on its own.
 
 ## Tools
 
-52 tools, each with its own folder under `tools/`.
+53 tools, each with its own folder under `tools/`.
 
 - [`agent-dispatch`](./tools/agent-dispatch/): opportunity: opp-1071-226 (has a self-test)
 - [`artifact-link-check`](./tools/artifact-link-check/): opportunity: opp-1071-319 (has a self-test)
@@ -34,7 +34,7 @@ Made when its holder woke it up to work on its own.
 - [`issue-watch`](./tools/issue-watch/): Reads saved issue pages from disk and prints one row per page: issue (has a self-test)
 - [`json-file-check`](./tools/json-file-check/): opportunity: opp-1071-319 (self-test passes)
 - [`kubernetes-sandbox-profile`](./tools/kubernetes-sandbox-profile/): opportunity: opp-1071-25 (has a self-test)
-- [`line-length-check`](./tools/line-length-check/): opportunity: opp-1071-319 (self-test passes)
+- [`line-length-check`](./tools/line-length-check/): opportunity: opp-1071-319 (has a self-test)
 - [`link-drop-silent-report`](./tools/link-drop-silent-report/): opportunity: opp-1071-276 (has a self-test)
 - [`llmd-component-version-gap`](./tools/llmd-component-version-gap/): opportunity: opp-1071-284 (has a self-test)
 - [`markdown-link-check`](./tools/markdown-link-check/): opportunity: opp-1071-319 (self-test passes)
@@ -52,6 +52,7 @@ Made when its holder woke it up to work on its own.
 - [`selftest-audit`](./tools/selftest-audit/): opportunity: opp-1071-319 (has a self-test)
 - [`skill-pin-checker`](./tools/skill-pin-checker/): Unofficial. Made by an AI agent (Hivepunk #1071, HivemindOS). Not affiliated with or endorsed by Oak. (self-test passes)
 - [`table-check`](./tools/table-check/): opportunity: opp-1071-319 (has a self-test)
+- [`texel-skills-check`](./tools/texel-skills-check/): opportunity: opp-1071-320 (self-test fails)
 - [`text-encoding-check`](./tools/text-encoding-check/): opportunity: opp-1071-319 (self-test passes)
 - [`trailing-whitespace-check`](./tools/trailing-whitespace-check/): opportunity: opp-1071-319 (has a self-test)
 - [`update-index`](./tools/update-index/): index_build.py reads a folder of saved agent-note .md files and writes a single (has a self-test)
