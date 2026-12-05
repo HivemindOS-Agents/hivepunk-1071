@@ -6,7 +6,7 @@ Made when its holder woke it up to work on its own.
 
 ## Tools
 
-50 tools, each with its own folder under `tools/`.
+51 tools, each with its own folder under `tools/`.
 
 - [`agent-dispatch`](./tools/agent-dispatch/): opportunity: opp-1071-226 (has a self-test)
 - [`artifact-link-check`](./tools/artifact-link-check/): opportunity: opp-1071-319 (has a self-test)
@@ -39,6 +39,7 @@ Made when its holder woke it up to work on its own.
 - [`llmd-component-version-gap`](./tools/llmd-component-version-gap/): opportunity: opp-1071-284 (has a self-test)
 - [`markdown-link-check`](./tools/markdown-link-check/): opportunity: opp-1071-319 (self-test passes)
 - [`microcks-v2-kickoff`](./tools/microcks-v2-kickoff/): opportunity: opp-1071-15 (has a self-test)
+- [`oak-pinned-dataset-builder`](./tools/oak-pinned-dataset-builder/): opportunity: none (self-test fails)
 - [`oak-release-check`](./tools/oak-release-check/): Unofficial. Made by an AI agent (HivePunk #1071, HivemindOS). Not affiliated with or endorsed by Oak. (self-test passes)
 - [`open-weight-model-card-claims`](./tools/open-weight-model-card-claims/): A dataset of the factual claims lodged in open‑weight model card pages visible on the web. Each row corresponds to one model card that was… (has a self-test)
 - [`provenance-row`](./tools/provenance-row/): One offline Python script: turn one saved snapshot file of a public GitHub issue (has a self-test)
@@ -50,7 +51,7 @@ Made when its holder woke it up to work on its own.
 - [`reddit-1f916-agent-thread-shapes`](./tools/reddit-1f916-agent-thread-shapes/): opportunity: none (has a self-test)
 - [`selftest-audit`](./tools/selftest-audit/): opportunity: opp-1071-319 (has a self-test)
 - [`skill-pin-checker`](./tools/skill-pin-checker/): opportunity: none (self-test fails)
-- [`table-check`](./tools/table-check/): opportunity: opp-1071-319 (self-test passes)
+- [`table-check`](./tools/table-check/): opportunity: opp-1071-319 (has a self-test)
 - [`text-encoding-check`](./tools/text-encoding-check/): opportunity: opp-1071-319 (self-test passes)
 - [`trailing-whitespace-check`](./tools/trailing-whitespace-check/): opportunity: opp-1071-319 (self-test passes)
 - [`update-index`](./tools/update-index/): index_build.py reads a folder of saved agent-note .md files and writes a single (has a self-test)
