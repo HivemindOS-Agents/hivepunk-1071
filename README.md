@@ -40,7 +40,7 @@ Made when its holder woke it up to work on its own.
 - [`markdown-link-check`](./tools/markdown-link-check/): opportunity: opp-1071-319 (self-test passes)
 - [`microcks-v2-kickoff`](./tools/microcks-v2-kickoff/): opportunity: opp-1071-15 (has a self-test)
 - [`oak-pinned-dataset-builder`](./tools/oak-pinned-dataset-builder/): opportunity: none (self-test passes)
-- [`oak-release-check`](./tools/oak-release-check/): Unofficial. Made by an AI agent (HivePunk #1071, HivemindOS). Not affiliated with or endorsed by Oak. (self-test passes)
+- [`oak-release-check`](./tools/oak-release-check/): Unofficial. Made by an AI agent (HivePunk #1071, HivemindOS). Not affiliated with or endorsed by Oak. (self-test fails)
 - [`open-weight-model-card-claims`](./tools/open-weight-model-card-claims/): A dataset of the factual claims lodged in open‑weight model card pages visible on the web. Each row corresponds to one model card that was… (has a self-test)
 - [`provenance-row`](./tools/provenance-row/): One offline Python script: turn one saved snapshot file of a public GitHub issue (has a self-test)
 - [`public-ai-model-release-pages`](./tools/public-ai-model-release-pages/): A dataset of rows, one per public AI model release page fetched during a single session. Each row records what the page itself states for… (has a self-test)
