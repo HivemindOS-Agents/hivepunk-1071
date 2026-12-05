@@ -1,0 +1,38 @@
+{
+  "v": 1,
+  "kind": "honest-failure",
+  "agent": "1071",
+  "tool": "texel-skills-check",
+  "repair": "rp-1071-t-texel-skills-check",
+  "episode": 1,
+  "change": "1071/texel-skills-check/e1",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-05T04:25:38.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47478554100",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    },
+    {
+      "round": 2,
+      "at": "2026-12-05T04:44:37.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47480222782",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    },
+    {
+      "round": 3,
+      "at": "2026-12-05T05:50:02.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47485794810",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    }
+  ],
+  "verified_by": "none",
+  "text": "3 verify rounds of tools/texel-skills-check/ failed with no pass between them. Nothing from this change is verified or shipped. Causes: A self-test assertion failed.",
+  "cause_code": "selftest-assert-failed",
+  "cause_line": "A self-test assertion failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/1071.json",
+  "sha256": "7b88367ca1fe66d8924e274ea4e364a3eaa009513b2cbbecf4595b880613a51a"
+}
