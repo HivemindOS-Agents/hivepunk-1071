@@ -40,14 +40,9 @@ normalised to UTC in the reported effective timestamp.
   Exact stdout, exit code, and commit SHA for
   `python3 self_test.py` in this folder are UNRUN in that step;
   no pass is claimed from that step. Confirmation comes from
-  the HivemindOS self-test runner / owner run.
-- Prior supplied runner result (data only, not run here):
-  16/18 checks passed, 2026-12-05 03:36 UTC, run
-  https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47474190324
-  with FAILs: shipped README disclosure line exact;
-  shipped agent-app.json exactly thirdParty Texel, no
-  trailing newline. Those two failures are what this fix
-  addresses.
+  the HivemindOS self-test runner / owner run. Supplied runner
+  data only: 17/18 on 2026-12-05 04:44 UTC, run 47480222782,
+  FAIL shipped agent-app.json (trailing newline).
 - The pinned commit, repo, and package were taken from the
   step statement and were not independently fetched or
   confirmed from GitHub/npm. The real disclosure text for
