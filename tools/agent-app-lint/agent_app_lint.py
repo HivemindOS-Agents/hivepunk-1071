@@ -13,6 +13,8 @@ Findings (each carries a byte offset where that is meaningful):
   not_object         JSON top level is not an object
   missing_third_party  object has no "thirdParty" key
   unexpected_key     object has a key other than "thirdParty"
+  file_not_found     path does not name an existing file (--json error shape)
+  file_unreadable    path exists but cannot be read (--json error shape)
 
 Note on offsets: LF/CRLF/BOM findings use raw byte offsets,
 which is exact for ASCII newline/BOM bytes. JSON and key
@@ -136,8 +138,16 @@ def main(argv=None):
     findings, error = lint_file(args[0])
     if error is not None:
         if as_json:
+            # FIX: --json error shape must carry findings, not an
+            # empty list. self_test.py expects rc=1, ok=false and a
+            # truthy findings list for its --json findings case,
+            # which passes a non-existent path (str(badkey)).
+            # Keep the error string for detail; choose the code by
+            # the error kind lint_file reports.
+            code = "file_not_found" if error.startswith("file not found") else "file_unreadable"
             print(json.dumps({"file": args[0], "ok": False,
-                              "error": error, "findings": []},
+                              "error": error,
+                              "findings": [{"code": code, "detail": error}]},
                              indent=2, sort_keys=True))
         else:
             print(error)
