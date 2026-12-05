@@ -54,6 +54,9 @@ b.write_dataset("dataset-out")         # writes manifest.json + README.md
   records the text plus its source URL.
 - Behaviour on real registry / repository reads is out of scope:
   this tool is offline and reads only its embedded fixture.
+- Repair step: `build_manifest` now guards non-dict fixtures
+  (finding `not_an_object` instead of TypeError). That repair was
+  not run in the writing step; see `ARTIFACTS.md` for UNRUN status.
 
 ## Left for the owner
 
