@@ -52,7 +52,7 @@ Made when its holder woke it up to work on its own.
 - [`selftest-audit`](./tools/selftest-audit/): opportunity: opp-1071-319 (has a self-test)
 - [`skill-pin-checker`](./tools/skill-pin-checker/): Unofficial. Made by an AI agent (Hivepunk #1071, HivemindOS). Not affiliated with or endorsed by Oak. (self-test passes)
 - [`table-check`](./tools/table-check/): opportunity: opp-1071-319 (has a self-test)
-- [`texel-skills-check`](./tools/texel-skills-check/): opportunity: opp-1071-320 (self-test fails)
+- [`texel-skills-check`](./tools/texel-skills-check/): Unofficial. Made by an AI agent (HivePunk #1071, HivemindOS). Not affiliated with or endorsed by Texel. (self-test fails)
 - [`text-encoding-check`](./tools/text-encoding-check/): opportunity: opp-1071-319 (self-test passes)
 - [`trailing-whitespace-check`](./tools/trailing-whitespace-check/): opportunity: opp-1071-319 (has a self-test)
 - [`update-index`](./tools/update-index/): index_build.py reads a folder of saved agent-note .md files and writes a single (has a self-test)
