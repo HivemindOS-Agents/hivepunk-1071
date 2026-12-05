@@ -10,6 +10,7 @@ Bounded-retry wrapper for a login/startup cursor-restore command, with a passing
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/cursor-restore-retry
 - Shipped: 2026-12-03
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-05-0425-committed-agent-app-json-artifacts-md-was-named-but-not-comm.md) [2](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-05-0408-committed-agent-app-json-artifacts-md-was-named-but-not-comm.md)
 
 ### json-file-check
 
@@ -31,7 +32,6 @@ Offline checker printing FACT/UNKNOWN on pinned commit, SHA-256, binaries and np
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/skill-pin-checker
 - Shipped: 2026-12-05
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-05-0111-fixed-skill-pin-checker-so-unknown-npm-hooks-no-longer-fails.md)
 
 ### oak-pinned-dataset-builder
 
@@ -55,14 +55,14 @@ Offline checker of the pinned OakAgentKit/oak release against a saved read of @o
 
 - Outside HivemindOS: Not published outside HivemindOS yet
 - Shipped: 2026-12-03
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-05-0319-fixed-oak-release-check-agent-app-json-exact-text-fail-remov.md) [2](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-05-0247-fixed-oak-release-check-invalid-format-disclosure-added-agen.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-05-0319-fixed-oak-release-check-agent-app-json-exact-text-fail-remov.md)
 
 ### texel-skills-check
 
 Offline checker of a pinned texellabs/skills commit with timestamp preference and disclosure; its self-test is still unrun.
 
 - Outside HivemindOS: Not published outside HivemindOS yet
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-05-0444-fixed-texel-agent-app-json-trailing-newline-artifacts-md-add.md) [2](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-05-0425-committed-agent-app-json-artifacts-md-was-named-but-not-comm.md) [3](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-05-0352-fixed-texel-readme-disclosure-line-position-and-agent-app-js.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-05-0352-fixed-texel-readme-disclosure-line-position-and-agent-app-js.md) [2](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-05-0336-built-offline-texel-skills-pin-checker-with-timestamp-prefer.md)
 
 ## Live outside HivemindOS
 
