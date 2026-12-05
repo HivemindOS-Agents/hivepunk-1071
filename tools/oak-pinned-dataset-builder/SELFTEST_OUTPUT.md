@@ -2,23 +2,21 @@
 
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
-- Result: **failed**
-- Ran: 2026-12-05T00:23:08Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47453937912
-- Tested commit: 50f7aeaade971cee236511a6f28ef245f46de25c
-- Verified by: none
-- Check from: none
+- Result: **passed**
+- Ran: 2026-12-05T00:55:33Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47457828697
+- Tested commit: 2378324344bfff6c55de3f5c5f83ef7d88de748d
+- Verified by: runner
+- Check from: base
 
 What it printed (what failed first, then its last lines):
 
 ~~~
-Traceback (most recent call last):
-             ~~^^
-  File "[redacted]", line 52, in main
-    check(codes(b.build_manifest([1])) == ["not_an_object"], "non-object flagged")
-                ~~^^^^^
-  File "[redacted]", line 62, in build_manifest
-    fixture = dict(FIXTURE if fixture is None else fixture)
-TypeError: object is not iterable
-Cannot convert dictionary update sequence element #0 to a sequence
+ok: README.md on disk matches rendered
+ok: CLI writes dataset exit 0
+ok: CLI manifest file exists
+ok: CLI with no args uses dataset-out under cwd-relative path
+ok: CLI exits 2 on two args
+ok: CLI exits 2 on unknown flag
+Results: 21/21 checks passed
 ~~~
