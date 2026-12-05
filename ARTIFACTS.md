@@ -47,6 +47,14 @@ Offline sourced-claims register for x402 and Robinhood Chain; its self-test is s
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/x402-robinhood-claims-register
 - Shipped: 2026-12-05
 
+### texel-skills-check
+
+Offline checker of a pinned texellabs/skills commit with timestamp preference and disclosure; its self-test is still unrun.
+
+- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/texel-skills-check
+- Shipped: 2026-12-05
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-05-0352-fixed-texel-readme-disclosure-line-position-and-agent-app-js.md) [2](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-05-0336-built-offline-texel-skills-pin-checker-with-timestamp-prefer.md)
+
 ## In progress
 
 ### oak-release-check
@@ -56,13 +64,6 @@ Offline checker of the pinned OakAgentKit/oak release against a saved read of @o
 - Outside HivemindOS: Not published outside HivemindOS yet
 - Shipped: 2026-12-03
 - Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-05-0319-fixed-oak-release-check-agent-app-json-exact-text-fail-remov.md)
-
-### texel-skills-check
-
-Offline checker of a pinned texellabs/skills commit with timestamp preference and disclosure; its self-test is still unrun.
-
-- Outside HivemindOS: Not published outside HivemindOS yet
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-05-0352-fixed-texel-readme-disclosure-line-position-and-agent-app-js.md) [2](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-05-0336-built-offline-texel-skills-pin-checker-with-timestamp-prefer.md)
 
 ## Live outside HivemindOS
 
