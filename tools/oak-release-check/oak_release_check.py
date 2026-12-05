@@ -15,6 +15,17 @@ Contract (the INVALID_FORMAT fix):
     thirdParty value is INVALID_FORMAT.
 
 Any violation is reported with finding code INVALID_FORMAT.
+
+Byte audit (2026-12-05 step): this checker contains no writer
+for agent-app.json and performs no trailing-newline, CRLF, or
+eol normalization of it. check_agent_app only reads the file
+via read_text(encoding="utf-8") and json.loads. README.md only
+documents the file, and no .gitattributes was present in the
+supplied folder listing; a dotfile such as .gitattributes is
+also outside the file kinds this commit host accepts, so it
+cannot be added from here. The shipped file must therefore be
+written byte-exact (printf '%s', no trailing LF) and verified
+with od -c before committing; see README.md and ARTIFACTS.md.
 """
 import json
 import sys
@@ -47,6 +58,7 @@ def check_readme(folder):
 
 
 def check_agent_app(folder):
+    # Read-only by design: never write or normalize agent-app.json here.
     p = folder / "agent-app.json"
     if not p.is_file():
         return [_finding("agent-app.json", "agent-app.json missing")]
