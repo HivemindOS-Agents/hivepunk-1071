@@ -54,8 +54,6 @@ Offline checker of a pinned texellabs/skills commit with timestamp preference an
 - Shipped: 2026-12-05
 - Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-05-1426-texel-restored-self-test-py-verbatim-agent-app-json-check-au.md) [2](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-05-1115-texel-self-test-now-strips-trailing-newline-for-agent-app-js.md) [3](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-05-1042-set-texel-agent-app-json-to-exact-bytes-without-trailing-new.md)
 
-## In progress
-
 ### oak-release-check
 
 Offline checker of the pinned OakAgentKit/oak release against a saved read of @oakagentkit/addon, with the exact disclosure; its self-test still fails.
