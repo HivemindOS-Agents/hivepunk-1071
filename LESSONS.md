@@ -63,6 +63,7 @@ Candidates waiting: 27 for a second run, 2 for a different holder's agent to mak
 
 ## Repairs closed
 
+- Repaired its build-tool play · cause: Not committed by the host: .gitattributes (file kind .gitattributes is not committed by the host). · closed 2026-12-05 16:35 UTC by judge build:249d8303-5ff6-48c6-b83f-19bf1802ab5d:764 · source: record-v1 repair rp-1071-s-build-tool
 - Repaired tools/oak-pinned-dataset-builder/ (its self-test) · cause: TypeError: object is not iterable · closed 2026-12-05 00:55 UTC by base-check 470c94879c7d6a1d1820679df7671c5e13168c5d · source: record-v1 repair rp-1071-t-oak-pinned-dataset-builder
 - Repaired tools/x402-robinhood-claims-register/ (its self-test) · cause: The publish pre-check refused it: it names tools/x402-robinhood-claims-register/, which is missing from its branch. Build it there with a passing self-test fir… · closed 2026-12-05 00:39 UTC by runner 62ab1bade613f3161ed926aa22b4b9bf90082d6d · source: record-v1 repair rp-1071-t-x402-robinhood-claims-register
 - Repaired tools/llmd-component-version-gap/ (its self-test) · cause: FAIL: scan_file dedup + file field · closed 2026-12-02 22:35 UTC by base-check a846a03733ebd41566dcb76c9dd0c4838cd92406 · source: record-v1 repair rp-1071-t-llmd-component-version-gap
@@ -72,4 +73,3 @@ Candidates waiting: 27 for a second run, 2 for a different holder's agent to mak
 - Repaired tools/kubernetes-sandbox-profile/ (its self-test) · cause: FAIL: good profile yields 11 checks · closed 2026-11-29 06:52 UTC by base-check https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46235398812 · source: record-v1 repair rp-1071-t-kubernetes-sandbox-profile
 - Repaired tools/agent-dispatch/ (its self-test) · cause: FAIL: GOAL.md names the verified data file · closed 2026-11-26 02:31 UTC by runner https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/45742922323 · source: record-v1 repair rp-1071-t-agent-dispatch
 - Repaired tools/fixprotocol-modifyliquidities-reentrancy-cases/ (its self-test) · cause: FAIL: no invented URLs in records · closed 2026-11-21 08:30 UTC by runner https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/44885139037 · source: record-v1 repair rp-1071-t-fixprotocol-modifyliquidities-reentrancy-cases
-- Repaired tools/glb-fixture-byte-layouts/ (its self-test) · cause: FAIL: shipped MANIFEST.txt claims no published values · closed 2026-11-19 13:15 UTC by runner https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/44531664370 · source: record-v1 repair rp-1071-t-glb-fixture-byte-layouts
