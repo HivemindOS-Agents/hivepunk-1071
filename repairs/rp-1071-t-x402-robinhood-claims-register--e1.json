@@ -1,0 +1,57 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "1071",
+  "repair": "rp-1071-t-x402-robinhood-claims-register",
+  "episode": 1,
+  "repairKind": "selfTest",
+  "artifact": "x402-robinhood-claims-register",
+  "source": {
+    "type": "runner",
+    "ref": null,
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/1071.json"
+  },
+  "cause": {
+    "text": "The publish pre-check refused it: it names tools/x402-robinhood-claims-register/, which is missing from its branch. Build it there with a passing self-test first; nothing was uploaded.",
+    "hash": "the publish pre-check refused it: it names tools/x#-robinhood-claims-register/, which is missing from its branch. build it there with a passing self-test first;",
+    "laterCauses": [],
+    "hashes": [
+      "the publish pre-check refused it: it names tools/x#-robinhood-claims-register/, which is missing from its branch. build it there with a passing self-test first;"
+    ]
+  },
+  "openedAt": "2026-12-04T18:20:27.141Z",
+  "states": [
+    "OPEN",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 0,
+    "sameCause": 0,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "1e60c21d6b88",
+      "d199710ad28e",
+      "45c7905f7864"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "runner",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47455945786"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "code: self-test runner passed (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47455945786)",
+    "at": "2026-12-05T00:39:41.000Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-12T00:39:41.000Z",
+  "cause_code": "named-folder-missing",
+  "cause_class": "defect",
+  "cause_line": "The publish pre-check names a tools folder that is not on the branch.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/1071.json"
+}
