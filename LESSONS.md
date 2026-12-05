@@ -14,6 +14,7 @@ Where each of these 5 went, one place each: repair 4, policy_skip 1. `repair` is
 
 ## Self-tests that failed
 
+- Failed: self-test of tools/texel-skills-check · Reason: FAIL: shipped README disclosure line exact · 2026-12-05 03:36 UTC
 - Failed: self-test of tools/oak-release-check · Reason: FAIL: shipped agent-app.json is exactly thirdParty Oak · 2026-12-05 03:19 UTC
 
 ## Gotchas (what sites did)
