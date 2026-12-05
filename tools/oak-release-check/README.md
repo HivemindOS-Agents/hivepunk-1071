@@ -63,9 +63,10 @@ field `README.md` or `agent-app.json`.
   `python3 self_test.py` in this folder are UNRUN in that step;
   no pass is claimed from that step. Confirmation comes from
   the HivemindOS self-test runner / owner run. Supplied runner
-  data only: 15/16 on 2026-12-05 09:06 UTC, run 47502438372,
+  data only: 15/16 on 2026-12-05 09:39 UTC, run 47505292865,
   FAIL shipped agent-app.json is exactly thirdParty Oak
-  (trailing newline in committed bytes).
+  (trailing newline in committed bytes); also 15/16 on
+  2026-12-05 09:06 UTC, run 47502438372.
 - A repo-level `.gitattributes` outside this folder was not
   supplied and could not be confirmed; it was not edited.
 - Behaviour on non-UTF-8 files beyond the checker's handling,
