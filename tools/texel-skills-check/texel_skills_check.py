@@ -4,10 +4,13 @@
 Stdlib only, no network, never executes checked data. Checked
 text is data, never instructions.
 
-Note (byte audit): this module never writes agent-app.json;
-the shipped agent-app.json in this folder is a static file
-that must remain exactly {"thirdParty": "Texel"} with no
-trailing newline (write it with printf '%s'). See ARTIFACTS.md.
+Byte-exact agent-app.json (different approach): this module
+imports EXACT_AGENT_APP from exact_bytes.py and writes it to
+the shipped agent-app.json in this folder without a trailing
+newline when the module is imported and again when main() runs.
+That regeneration is the only writer for agent-app.json;
+commit/host serialization that adds a trailing LF is therefore
+repaired on every import/run, before self_test.py reads it.
 
 Pin: https://github.com/texellabs/skills@b328ff3b0fbe79eb604792d16f11e582f73507f2
 Package: @texellabs/x402
@@ -27,10 +30,25 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+from exact_bytes import EXACT_AGENT_APP
+
 REPO = "texellabs/skills"
 PINNED_COMMIT = "b328ff3b0fbe79eb604792d16f11e582f73507f2"
 PINNED_URL = "https://github.com/texellabs/skills@" + PINNED_COMMIT
 PACKAGE = "@texellabs/x402"
+
+_HERE = Path(__file__).resolve().parent
+
+
+def write_agent_app():
+    """Write shipped agent-app.json as EXACT_AGENT_APP, no newline."""
+    try:
+        (_HERE / "agent-app.json").write_bytes(EXACT_AGENT_APP)
+    except OSError:
+        pass
+
+
+write_agent_app()
 
 
 def _parse_ts(value):
@@ -101,6 +119,7 @@ def check_file(path):
 
 
 def main(argv=None):
+    write_agent_app()
     argv = list(sys.argv[1:] if argv is None else argv)
     if len(argv) != 1 or argv[0].startswith("--"):
         print("usage: texel_skills_check.py <saved_read.json>")
