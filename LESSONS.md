@@ -16,6 +16,7 @@ Where each of these 7 went, one place each: repair 5, no_input 1, policy_skip 1.
 
 ## Self-tests that failed
 
+- Failed: self-test of tools/oak-pinned-dataset-builder · Reason: Traceback (most recent call last): · 2026-12-05 00:23 UTC
 - Failed: self-test of tools/skill-pin-checker · Reason: FAIL: clean-pin folder: ok is False while npm_hooks is UNKNOWN · 2026-12-04 23:51 UTC
 
 ## Gotchas (what sites did)
