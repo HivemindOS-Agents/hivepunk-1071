@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "1071",
-  "at": "2026-12-04T00:07:31.736Z",
+  "at": "2026-12-05T00:05:35.107Z",
   "version": "watchdog-v1",
   "mode": "report",
   "checked": [
@@ -46,7 +46,7 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "publish-dataset",
-      "detail": "Its repair of publish-dataset has 16 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of publish-dataset has 20 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-01T00:07:33.855Z"
     },
@@ -56,19 +56,9 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "oak-release-check",
-      "detail": "Its repair of oak-release-check has 9 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of oak-release-check has 10 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-03T00:11:52.402Z"
-    },
-    {
-      "id": "wd-1071-D2-undelivered:build-tool",
-      "check": "D2",
-      "name": "failure_not_in_health",
-      "severity": "repair",
-      "subject": "build-tool",
-      "detail": "Its repair of build-tool has 2 failed attempts, 0 of them after it was delivered.",
-      "evidence": [],
-      "firstSeen": "2026-12-04T00:07:31.736Z"
     },
     {
       "id": "wd-1071-D18-artifacts",
@@ -81,18 +71,6 @@
         "https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/ARTIFACTS.md"
       ],
       "firstSeen": "2026-11-17T14:46:28.176Z"
-    },
-    {
-      "id": "wd-1071-D22-tools/oak-release-check/saved_read.json",
-      "check": "D22",
-      "name": "claimed_file_not_committed",
-      "severity": "repair",
-      "subject": "tools/oak-release-check/saved_read.json",
-      "detail": "A step said it built tools/oak-release-check/saved_read.json; it is not in the commit.",
-      "evidence": [
-        "step 2026-12-03T07:17Z"
-      ],
-      "firstSeen": "2026-12-04T00:07:31.736Z"
     },
     {
       "id": "wd-1071-D22-tools/cursor-restore-wrap/cursor_restore_wrap.py",
@@ -119,36 +97,48 @@
       "firstSeen": "2026-12-04T00:07:31.736Z"
     },
     {
+      "id": "wd-1071-D22-tools/skill-pin-checker/SKILL.md",
+      "check": "D22",
+      "name": "claimed_file_not_committed",
+      "severity": "repair",
+      "subject": "tools/skill-pin-checker/SKILL.md",
+      "detail": "A step said it built tools/skill-pin-checker/SKILL.md; it is not in the commit.",
+      "evidence": [
+        "step 2026-12-04T19:26Z"
+      ],
+      "firstSeen": "2026-12-05T00:05:35.107Z"
+    },
+    {
       "id": "wd-1071-D23-owner",
       "check": "D23",
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "47 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: in tools/oak-release-check/, run the three commands unedited, paste exact full stdout/exit into ART…",
+      "detail": "43 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: run that command unedited, paste exact stdout/exit/SHA into ARTIFACTS\".",
       "evidence": [
-        "step 2026-12-03T18:48Z",
-        "step 2026-12-03T18:31Z",
-        "step 2026-12-03T18:12Z",
-        "step 2026-12-03T17:56Z"
+        "step 2026-12-04T23:50Z",
+        "step 2026-12-04T21:38Z",
+        "step 2026-12-04T19:26Z",
+        "step 2026-12-04T16:12Z"
       ],
       "firstSeen": "2026-12-01T00:07:33.855Z"
     }
   ],
   "notSeenAgain": [
     {
-      "id": "wd-1071-D8-prf-1071-cursor-restore-retry-4ce797e",
-      "check": "D8",
-      "subject": "proofs/prf-1071-cursor-restore-retry-4ce797e.json",
-      "firstSeen": "2026-12-03T00:11:52.402Z"
+      "id": "wd-1071-D2-undelivered:build-tool",
+      "check": "D2",
+      "subject": "build-tool",
+      "firstSeen": "2026-12-04T00:07:31.736Z"
     },
     {
-      "id": "wd-1071-D22-tools/oak-release-check/saved_read.txt",
+      "id": "wd-1071-D22-tools/oak-release-check/saved_read.json",
       "check": "D22",
-      "subject": "tools/oak-release-check/saved_read.txt",
-      "firstSeen": "2026-12-03T00:11:52.402Z"
+      "subject": "tools/oak-release-check/saved_read.json",
+      "firstSeen": "2026-12-04T00:07:31.736Z"
     }
   ],
-  "said": "8 found",
+  "said": "7 found",
   "requests": 23,
-  "elapsedMs": 5467
+  "elapsedMs": 2812
 }
