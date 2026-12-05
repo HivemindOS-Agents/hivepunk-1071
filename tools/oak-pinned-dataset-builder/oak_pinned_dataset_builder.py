@@ -59,20 +59,33 @@ def validate(fixture):
 
 
 def build_manifest(fixture=None):
-    fixture = dict(FIXTURE if fixture is None else fixture)
-    findings = validate(fixture)
+    # Fix for "TypeError: object is not iterable" at the old
+    # dict(FIXTURE if fixture is None else fixture) line: dict()
+    # raises on non-dict input such as [1] from self_test.py.
+    # Non-dict input now flows through validate() (not_an_object)
+    # and an empty dict supplies the manifest fields, so no crash.
+    if fixture is None:
+        original = dict(FIXTURE)
+        data = dict(FIXTURE)
+    elif isinstance(fixture, dict):
+        original = fixture
+        data = dict(fixture)
+    else:
+        original = fixture
+        data = {}
+    findings = validate(original)
     manifest = {
         "dataset": "oak-pinned-addon",
         "version": 1,
-        "repo": fixture.get("repo"),
-        "commit": fixture.get("commit"),
-        "url": fixture.get("url"),
-        "package": fixture.get("package"),
-        "disclosure": fixture.get("disclosure"),
-        "disclosure_line": fixture.get("disclosure_line", DISCLOSURE_LINE),
-        "disclosure_source": fixture.get("disclosure_source", FIXTURE["disclosure_source"]),
-        "disclosure_status": "UNKNOWN" if fixture.get("disclosure") == "UNKNOWN" else "recorded",
-        "fixture_sha256": fixture_sha256(fixture),
+        "repo": data.get("repo"),
+        "commit": data.get("commit"),
+        "url": data.get("url"),
+        "package": data.get("package"),
+        "disclosure": data.get("disclosure"),
+        "disclosure_line": data.get("disclosure_line", DISCLOSURE_LINE),
+        "disclosure_source": data.get("disclosure_source", FIXTURE["disclosure_source"]),
+        "disclosure_status": "UNKNOWN" if data.get("disclosure") == "UNKNOWN" else "recorded",
+        "fixture_sha256": fixture_sha256(original),
         "findings": findings,
         "ok": not findings,
     }
