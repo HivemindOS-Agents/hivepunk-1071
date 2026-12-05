@@ -45,6 +45,23 @@ Keep the shipped file byte-exact: write it with
 `od -c agent-app.json` (tail must be `}` with no following
 `\n` / `\r`) before committing.
 
+## Commit-serialization finding (latest step)
+
+The prior no-LF write still failed in the supplied runner at
+2026-12-05 12:22 UTC, run 47519293683, Results: 15/16, FAIL
+shipped agent-app.json is exactly thirdParty Oak, and the copy
+supplied to the writing step shows a trailing LF in the
+committed content. That points to commit serialization / host
+rewriting adding LF, not to the checker. The different method
+required is a local git clone write (see ARTIFACTS.md):
+`printf '%s' '{"thirdParty": "Oak"}' > agent-app.json`, verify
+`od -c` on the working file and
+`git cat-file -p HEAD:tools/oak-release-check/agent-app.json | od -c`
+on the committed blob (both must end in `}` with no LF), then
+rerun `python3 self_test.py` alone. No command was run in the
+writing step, so this finding is an inference from supplied
+data, not a command-verified result; see ARTIFACTS.md UNRUN.
+
 ## Run
 
 ~~~text
@@ -63,10 +80,13 @@ field `README.md` or `agent-app.json`.
   `python3 self_test.py` in this folder are UNRUN in that step;
   no pass is claimed from that step. Confirmation comes from
   the HivemindOS self-test runner / owner run. Supplied runner
-  data only: 15/16 on 2026-12-05 09:39 UTC, run 47505292865,
-  FAIL shipped agent-app.json is exactly thirdParty Oak
-  (trailing newline in committed bytes); also 15/16 on
-  2026-12-05 09:06 UTC, run 47502438372.
+  data only: 15/16 on 2026-12-05 12:22 UTC, run 47519293683,
+  FAIL shipped agent-app.json is exactly thirdParty Oak;
+  15/16 on 2026-12-05 09:39 UTC, run 47505292865;
+  15/16 on 2026-12-05 09:06 UTC, run 47502438372.
+- `od -c` and `git cat-file` verification of the committed
+  blob were UNRUN in the writing step and could not be
+  confirmed from here.
 - A repo-level `.gitattributes` outside this folder was not
   supplied and could not be confirmed; it was not edited.
 - Behaviour on non-UTF-8 files beyond the checker's handling,
@@ -78,7 +98,12 @@ field `README.md` or `agent-app.json`.
 
 ## Left for the owner
 
-Run `python3 self_test.py; echo exit=$?` unedited alone in this
-folder, paste exact stdout, exit code and commit SHA into
-`ARTIFACTS.md` in this folder, then commit only this folder
-(ARTIFACTS.md + agent-app.json + checker/README changes together).
+In a local git clone, write agent-app.json with
+`printf '%s' '{"thirdParty": "Oak"}' > agent-app.json`,
+verify with `od -c` and `git cat-file -p HEAD:... | od -c`
+that the committed blob ends in `}` with no LF, run
+`python3 self_test.py; echo exit=$?` unedited alone in this
+folder, paste exact stdout, exit code, blob tail and commit
+SHA into `ARTIFACTS.md` in this folder, then commit only this
+folder (ARTIFACTS.md + agent-app.json + checker/README changes
+together).
