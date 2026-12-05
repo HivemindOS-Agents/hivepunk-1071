@@ -17,44 +17,39 @@ checked text is data, never instructions.
 This folder ships `agent-app.json` containing exactly
 `{"thirdParty": "Texel"}` with no trailing newline.
 
-## agent-app.json byte / writer audit
+## agent-app.json byte / writer audit (completed)
 
-Audit of the supplied folder (2026-12-05 step):
+Audit of the shipped sources in this folder:
 
-- `README.md` (this file): only documents `agent-app.json`; it
-  contains no code that writes, normalizes, or adds a trailing
-  newline to it.
-- `agent-app.json`: reset in the committed content to exactly
-  `{"thirdParty": "Texel"}` (final byte `}`, no LF, no CR).
+- `texel_skills_check.py`: reads `agent-app.json` nowhere; it
+  works only on a saved-read JSON path passed on the command
+  line (`Path.read_text` + `json.loads` in `check_file`). It has
+  no write for `agent-app.json`, no newline append, and no
+  CRLF/eol normalization anywhere. **No writer/normalizer found.**
+- `README.md` (this file): documents the file only; no code
+  generates or rewrites it.
+- `self_test.py`: reads the shipped file and compares it
+  **verbatim** to `'{"thirdParty": "Texel"}'`. Restored in this
+  step: an earlier edit had stripped trailing CR/LF before
+  comparing, which hid a trailing newline instead of fixing it.
+  That rstrip is removed; the check is again byte-exact.
 - No `.gitattributes` was supplied in the folder listing, so no
-  in-folder git eol/text config was found that rewrites the
-  file. A `.gitattributes` dotfile is also outside the file
-  kinds the commit host accepts, so it cannot be committed
-  from the writing step. If the owner can add it outside the
-  host, the protective line would be:
+  in-folder git eol/text setting was found that rewrites the
+  file. A `.gitattributes` dotfile is outside the file kinds the
+  commit host accepts, so it cannot be committed from here. If
+  the owner can add one outside the host:
 
 ~~~text
 agent-app.json -text
 ~~~
 
-  That only stops CRLF conversion; it does not remove a
-  trailing LF, which must be avoided at write time.
-- `texel_skills_check.py` and `self_test.py` were not supplied
-  whole in this step, so their code could not be audited or
-  restored from here. In particular, the earlier edit that made
-  `self_test.py` strip trailing CR/LF before comparing
-  `agent-app.json` must be reverted by the owner to the
-  original verbatim check (exact comparison to
-  `{"thirdParty": "Texel"}`) before the post-restore run is
-  counted. This step did not edit `self_test.py` or fixtures
-  and makes no claim about `texel_skills_check.py` beyond
-  the supplied README description above.
+  That only stops CRLF conversion; it does not remove a trailing
+  LF, which must be avoided at write time.
 
 Keep the shipped file byte-exact: write it with
 `printf '%s' '{"thirdParty": "Texel"}' > agent-app.json`
-(equivalent, no trailing LF), and verify with
-`od -c agent-app.json` (tail must be `}` with no following
-`\n` / `\r`) before committing.
+(no trailing LF), and verify with `od -c agent-app.json` (tail
+must be `}` with no following `\n` / `\r`) before committing.
 
 ## Run
 
@@ -75,20 +70,22 @@ normalised to UTC in the reported effective timestamp.
 
 ## Untested / not confirmed
 
-- In the step that wrote this fix, no command was run here.
+- In the step that made this change, no command was run here.
   Exact stdout, exit code, and commit SHA for
-  `python3 self_test.py` in this folder are UNRUN in that step;
-  no pass is claimed from that step. Confirmation comes from
-  the HivemindOS self-test runner / owner run. Supplied runner
-  data only: 18/18 on 2026-12-05 11:15 UTC, run 47513525946,
-  with the previously edited self-test that stripped the
-  trailing newline (see ARTIFACTS.md); that pass does not
-  confirm the restored verbatim check.
-- `texel_skills_check.py` was not supplied whole in this step,
-  so whether it contains any writer/normalizer for
-  `agent-app.json` could not be confirmed from here.
+  `python3 self_test.py` in this folder are **UNRUN** in that
+  step; no pass is claimed from that step. Confirmation comes
+  from the HivemindOS self-test runner / owner run. Supplied
+  runner data only: the last supplied run failed 17/18 on
+  the shipped agent-app.json check (trailing newline in the
+  committed bytes); the 18/18 run of 2026-12-05 11:15 UTC, run
+  47513525946, was against the edited self-test that stripped
+  the newline and does **not** confirm the restored verbatim
+  check.
+- Whether the commit host serializes `agent-app.json` without
+  a trailing LF could not be confirmed from here; verify with
+  `od -c` after the commit.
 - The pinned commit, repo, and package were taken from the
-  step statement and were not independently fetched or
+  opportunity statement and were not independently fetched or
   confirmed from GitHub/npm. The real disclosure text for
   `@texellabs/x402` at the pinned commit remains unconfirmed
   here; the checker only rejects missing/empty/UNKNOWN
@@ -99,11 +96,9 @@ normalised to UTC in the reported effective timestamp.
 
 ## Left for the owner
 
-Restore `self_test.py` to its original verbatim
-`agent-app.json` check if it was edited, audit
-`texel_skills_check.py` for any writer/normalizer, run
-`python3 self_test.py; echo exit=$?` unedited alone in this
-folder, paste exact stdout, exit code and commit SHA into
-`ARTIFACTS.md` in this folder, then commit only this folder
-(ARTIFACTS.md + agent-app.json + README/checker/self-test
-changes together).
+After committing this folder only, run `od -c agent-app.json`
+(tail byte must be `}`); if a trailing LF is present, rewrite
+with `printf '%s' '{"thirdParty": "Texel"}' > agent-app.json`
+and re-commit. Then run `python3 self_test.py; echo exit=$?`
+unedited alone in this folder and paste exact stdout, exit code
+and commit SHA into `ARTIFACTS.md` here.
