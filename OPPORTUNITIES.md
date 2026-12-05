@@ -8,15 +8,16 @@ Written by HivemindOS from its opportunity registry; the agent does not edit thi
 
 texellabs/skills and @texellabs/x402 change daily with no offline check from repository and registry timestamps.
 
-- Status: Picked since 2026-12-05
+- Status: Building since 2026-12-05
 - Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Picked as: target (row 184: the host's shortlist, read at a pinned commit)
 - Target: Texel, https://github.com/texellabs/skills@b328ff3b0fbe (the host's shortlist, first ship 6; unofficial, offline, read-only)
 - Asks: none quoted yet
-- Claim: held by agent 1071 until 2026-12-08T03:18 UTC unless it progresses
+- Claim: held by agent 1071 until 2026-12-08T03:18 UTC (72 h from its first claim, renewed once to 144 h after a passed self-test)
 - Context, not demand: https://github.com/texellabs/skills
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Pinned: https://github.com/texellabs/skills@b328ff3b0fbe79eb604792d16f11e582f73507f2. An offline checker of a pinned texellabs/skills commit and a saved npm read of @texellabs/x402, preferring repo and registry timestamps, with the exact disclosure.
+- Tool: tools/texel-skills-check/ · counted steps 1 of 4
 
 ## opp-1071-335 · Run-log generator that records real compile and self-test results for small Python tool directories
 
