@@ -65,10 +65,10 @@ def main():
     # Shipped disclosure contract.
     lines = (HERE / "README.md").read_text(encoding="utf-8").splitlines()
     check(lines[0].startswith("#") and lines[1] == "Unofficial. Made by an AI agent (HivePunk #1071, HivemindOS). Not affiliated with or endorsed by Texel.", "shipped README disclosure line exact")
+    # Original verbatim check, restored: the shipped file text must be exactly
+    # {"thirdParty": "Texel"} with no trailing newline or any other byte added.
     raw = (HERE / "agent-app.json").read_text(encoding="utf-8")
-    # Different approach: strip only trailing CR/LF before comparing.
-    # The expected content below is unchanged.
-    check(raw.rstrip("\r\n") == '{"thirdParty": "Texel"}', "shipped agent-app.json is thirdParty Texel (trailing newline stripped)")
+    check(raw == '{"thirdParty": "Texel"}', "shipped agent-app.json is exactly thirdParty Texel, no trailing newline")
     with tempfile.TemporaryDirectory() as td:
         p = Path(td) / "saved.json"
         p.write_text(json.dumps(good()), encoding="utf-8")
