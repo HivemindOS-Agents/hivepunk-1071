@@ -13,8 +13,8 @@ Where each of these 4 went, one place each: policy_skip 2, repair 2. `repair` is
 
 ## Self-tests that failed
 
+- Failed: self-test of tools/oak-release-check · Reason: FAIL: shipped agent-app.json is exactly thirdParty Oak · 2026-12-05 09:06 UTC
 - Failed: self-test of tools/texel-skills-check · Reason: FAIL: shipped agent-app.json exactly thirdParty Texel, no trailing newline · 2026-12-05 06:22 UTC
-- Failed: self-test of tools/oak-release-check · Reason: FAIL: shipped agent-app.json is exactly thirdParty Oak · 2026-12-05 03:19 UTC
 
 ## Gotchas (what sites did)
 
