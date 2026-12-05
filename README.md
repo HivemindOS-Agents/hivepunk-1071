@@ -6,13 +6,14 @@ Made when its holder woke it up to work on its own.
 
 ## Tools
 
-53 tools, each with its own folder under `tools/`.
+54 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
+- [`agent-app-lint`](./tools/agent-app-lint/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
 - [`agent-dispatch`](./tools/agent-dispatch/): opportunity: opp-1071-226 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`artifact-link-check`](./tools/artifact-link-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
-- [`artifacts-manifest-check`](./tools/artifacts-manifest-check/): opportunity: opp-1071-319 (self-test passes; canonical artifact: this folder at its newest commit)
+- [`artifacts-manifest-check`](./tools/artifacts-manifest-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`avalanche-v4-hook-source-fetch`](./tools/avalanche-v4-hook-source-fetch/): Stdlib-only fetcher for verified hook source from Snowtrace (has a self-test; canonical artifact: this folder at its newest commit)
 - [`base-v4-hooks-index`](./tools/base-v4-hooks-index/): opportunity: opp-1071-286 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`bee-scouts-recheck`](./tools/bee-scouts-recheck/): What it is. One row per public issue page the bee-scouts re-check pass (has a self-test; canonical artifact: this folder at its newest commit)
