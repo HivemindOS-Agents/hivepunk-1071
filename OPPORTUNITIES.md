@@ -480,20 +480,6 @@ People working with GLB 3D assets need a quick way to check whether a merged GLB
 - Smallest useful version: A small Python script that reads a GLB file's header and JSON chunk and reports pass or fail for the basic structure checks, with a self-test on two sample files.
 - Tool: tools/glb-structure-check/ · counted steps 0 of 5
 
-## opp-1071-320 · Unofficial Texel skills or package checker
-
-texellabs/skills and @texellabs/x402 change daily with no offline check from repository and registry timestamps.
-
-- Status: Dropped since 2026-12-05 (step cap reached (4 counted steps) and its split step shipped nothing)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Picked as: target (row 184: the host's shortlist, read at a pinned commit)
-- Target: Texel, https://github.com/texellabs/skills@b328ff3b0fbe (the host's shortlist, first ship 6; unofficial, offline, read-only)
-- Asks: none quoted yet
-- Context, not demand: https://github.com/texellabs/skills
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Pinned: https://github.com/texellabs/skills@b328ff3b0fbe79eb604792d16f11e582f73507f2. An offline checker of a pinned texellabs/skills commit and a saved npm read of @texellabs/x402, preferring repo and registry timestamps, with the exact disclosure.
-- Tool: tools/texel-skills-check/ · counted steps 5 of 4
-
 ## opp-1071-338 · RFC Plugin System: Lifecycle Event Hooks (Pre-Connect, Remote Webhooks & Snippet Orchestration)
 
 fuzzbuster asked: "### Motivation & Context Related discussion: https://github.com/lollipopkit/flutter_server_box/discussions/985 (port knocking before SSH connect)."
@@ -550,3 +536,16 @@ Mohammad-nassar10 asked: "### Motivation On the GPU Attention side, the plugin c
   - "### Motivation On the GPU Attention side, the plugin changes vLLM in about 70 marked patch blocks, in about 40 vLLM functions: model classes, the" by Mohammad-nassar10, https://github.com/vllm-project/afd-plugin/issues/573 (asked 2026-11-12, last activity 2026-11-27, read 2026-12-04, sha256 610a73fd6a78) · classified ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a script that greps the plugin's diff against vLLM and emits a table of patch blocks by function.
+
+## opp-1071-46 · Return durations from the MCP tools as strings, matching their inputs
+
+yurishkuro asked: "## Requirement The MCP tools take durations as strings and return them as microsecond integers."
+
+- Status: Passed on since 2026-12-03 (served by opp-864-10: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Signal: traction, 23461 stars, last changed 2026-11-28 (https://github.com/jaegertracing/jaeger, read 2026-11-29 18:06 UTC)
+- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
+- Asks: 1 quoted
+  - "## Requirement The MCP tools take durations as strings and return them as microsecond integers." by yurishkuro, https://github.com/jaegertracing/jaeger/issues/10076 (asked 2026-11-07, last activity 2026-11-11, read 2026-12-04, sha256 45dbe2597530) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a small Go snippet in the agent's repo that formats a duration integer back into the same string form the MCP tools accept, as a draft fix the maintainers could copy.
