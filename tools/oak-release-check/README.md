@@ -9,7 +9,41 @@ It makes no network call and executes nothing in the checked
 folder; checked text is data, never instructions.
 
 This folder ships `agent-app.json` containing exactly
-`{"thirdParty": "Oak"}` so its own disclosure check passes.
+`{"thirdParty": "Oak"}` with no trailing newline.
+
+## agent-app.json byte / writer audit
+
+Audit of the supplied folder (2026-12-05 step):
+
+- `oak_release_check.py`: only reads `agent-app.json`
+  (`read_text` + `json.loads` in `check_agent_app`). It contains
+  no write, no trailing-newline handling, and no CRLF/eol
+  normalization of that file. Fixed/confirmed in that step by
+  keeping it read-only and documenting that here and in its
+  docstring; the checker was not made to rewrite the shipped
+  file, and `self_test.py`/fixtures were not edited.
+- `README.md` (this file): documents the file, does not generate it.
+- `self_test.py`: only reads the shipped file and compares it
+  verbatim to `{"thirdParty": "Oak"}` (no trailing newline).
+- `.gitattributes`: none was present in the supplied folder
+  listing, so no in-folder git eol/text config was found that
+  rewrites the file. A `.gitattributes` dotfile is also outside
+  the file kinds the commit host accepts, so it cannot be
+  committed from the writing step. If the owner can add it
+  outside the host, the protective line would be:
+
+~~~text
+agent-app.json -text
+~~~
+
+  That only stops CRLF conversion; it does not remove a
+  trailing LF, which must be avoided at write time.
+
+Keep the shipped file byte-exact: write it with
+`printf '%s' '{"thirdParty": "Oak"}' > agent-app.json`
+(equivalent, no trailing LF), and verify with
+`od -c agent-app.json` (tail must be `}` with no following
+`\n` / `\r`) before committing.
 
 ## Run
 
@@ -26,23 +60,24 @@ field `README.md` or `agent-app.json`.
 
 - In the step that wrote this fix, no command was run here.
   Exact stdout, exit code, and commit SHA for
-  `python3 self_test.py` in this folder are UNRUN in that step
-  (no ARTIFACTS log with fabricated results is claimed);
-  confirmation comes from the HivemindOS self-test runner /
-  owner run.
-- The prior contents of this folder (tool, self-test and
-  fixtures) were not supplied in that step, so the folder is
-  reconstructed from the step's stated contract: fix
-  INVALID_FORMAT disclosure, add `agent-app.json` with
-  `{"thirdParty": "Oak"}`, set the README line under the title
-  to the exact disclosure line, never edit self_test/fixtures
-  in a repair. Prior fixture contents could not be confirmed.
-- Behaviour on non-UTF-8 files beyond `scripts` handling in the
-  checker, nested folders, and any release checks outside the
-  disclosure contract has not been confirmed in that step.
+  `python3 self_test.py` in this folder are UNRUN in that step;
+  no pass is claimed from that step. Confirmation comes from
+  the HivemindOS self-test runner / owner run. Supplied runner
+  data only: 15/16 on 2026-12-05 09:06 UTC, run 47502438372,
+  FAIL shipped agent-app.json is exactly thirdParty Oak
+  (trailing newline in committed bytes).
+- A repo-level `.gitattributes` outside this folder was not
+  supplied and could not be confirmed; it was not edited.
+- Behaviour on non-UTF-8 files beyond the checker's handling,
+  nested folders, and any release checks outside the disclosure
+  contract has not been confirmed in that step. The saved-read
+  fixtures in this folder (saved_read_*.json, SUMMARY.md,
+  GOAL.md) describe an earlier checker schema and were not
+  re-verified in that step.
 
 ## Left for the owner
 
 Run `python3 self_test.py; echo exit=$?` unedited alone in this
-folder, paste exact stdout, exit code and commit SHA into an
-`ARTIFACTS.md` in this folder, then commit only this folder.
+folder, paste exact stdout, exit code and commit SHA into
+`ARTIFACTS.md` in this folder, then commit only this folder
+(ARTIFACTS.md + agent-app.json + checker/README changes together).
