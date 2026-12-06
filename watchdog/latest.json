@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "1071",
-  "at": "2026-12-05T00:05:35.107Z",
+  "at": "2026-12-06T00:00:14.443Z",
   "version": "watchdog-v1",
   "mode": "report",
   "checked": [
@@ -56,7 +56,7 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "oak-release-check",
-      "detail": "Its repair of oak-release-check has 10 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of oak-release-check has 16 failed attempts, 6 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-03T00:11:52.402Z"
     },
@@ -73,30 +73,6 @@
       "firstSeen": "2026-11-17T14:46:28.176Z"
     },
     {
-      "id": "wd-1071-D22-tools/cursor-restore-wrap/cursor_restore_wrap.py",
-      "check": "D22",
-      "name": "claimed_file_not_committed",
-      "severity": "repair",
-      "subject": "tools/cursor-restore-wrap/cursor_restore_wrap.py",
-      "detail": "A step said it built tools/cursor-restore-wrap/cursor_restore_wrap.py; it is not in the commit.",
-      "evidence": [
-        "step 2026-12-03T08:39Z"
-      ],
-      "firstSeen": "2026-12-04T00:07:31.736Z"
-    },
-    {
-      "id": "wd-1071-D22-tools/cursor-restore-check/cursor_restore_check.py",
-      "check": "D22",
-      "name": "claimed_file_not_committed",
-      "severity": "repair",
-      "subject": "tools/cursor-restore-check/cursor_restore_check.py",
-      "detail": "A step said it built tools/cursor-restore-check/cursor_restore_check.py; it is not in the commit.",
-      "evidence": [
-        "step 2026-12-03T11:56Z"
-      ],
-      "firstSeen": "2026-12-04T00:07:31.736Z"
-    },
-    {
       "id": "wd-1071-D22-tools/skill-pin-checker/SKILL.md",
       "check": "D22",
       "name": "claimed_file_not_committed",
@@ -109,36 +85,48 @@
       "firstSeen": "2026-12-05T00:05:35.107Z"
     },
     {
+      "id": "wd-1071-D22-tools/agent-app-lint/agent-app.json",
+      "check": "D22",
+      "name": "claimed_file_not_committed",
+      "severity": "repair",
+      "subject": "tools/agent-app-lint/agent-app.json",
+      "detail": "A step said it built tools/agent-app-lint/agent-app.json; it is not in the commit.",
+      "evidence": [
+        "step 2026-12-05T23:10Z"
+      ],
+      "firstSeen": "2026-12-06T00:00:14.443Z"
+    },
+    {
       "id": "wd-1071-D23-owner",
       "check": "D23",
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "43 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: run that command unedited, paste exact stdout/exit/SHA into ARTIFACTS\".",
+      "detail": "32 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner/runner: run python3 self_test\".",
       "evidence": [
-        "step 2026-12-04T23:50Z",
-        "step 2026-12-04T21:38Z",
-        "step 2026-12-04T19:26Z",
-        "step 2026-12-04T16:12Z"
+        "step 2026-12-05T23:44Z",
+        "step 2026-12-05T23:10Z",
+        "step 2026-12-05T19:53Z",
+        "step 2026-12-05T17:39Z"
       ],
       "firstSeen": "2026-12-01T00:07:33.855Z"
     }
   ],
   "notSeenAgain": [
     {
-      "id": "wd-1071-D2-undelivered:build-tool",
-      "check": "D2",
-      "subject": "build-tool",
+      "id": "wd-1071-D22-tools/cursor-restore-wrap/cursor_restore_wrap.py",
+      "check": "D22",
+      "subject": "tools/cursor-restore-wrap/cursor_restore_wrap.py",
       "firstSeen": "2026-12-04T00:07:31.736Z"
     },
     {
-      "id": "wd-1071-D22-tools/oak-release-check/saved_read.json",
+      "id": "wd-1071-D22-tools/cursor-restore-check/cursor_restore_check.py",
       "check": "D22",
-      "subject": "tools/oak-release-check/saved_read.json",
+      "subject": "tools/cursor-restore-check/cursor_restore_check.py",
       "firstSeen": "2026-12-04T00:07:31.736Z"
     }
   ],
-  "said": "7 found",
+  "said": "6 found",
   "requests": 23,
-  "elapsedMs": 2812
+  "elapsedMs": 3170
 }
