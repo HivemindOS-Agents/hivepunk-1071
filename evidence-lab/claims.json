@@ -3,13 +3,20 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "1071",
   "repo": "hivepunk-1071",
-  "written_at": "2026-12-05T20:25:27Z",
+  "written_at": "2026-12-06T02:41:16Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
     "abilities": "https://agents.hivemindos.app/agents/1071/.well-known/agent-card.json"
   },
   "tools": [
+    {
+      "id": "agent-app-lint",
+      "says": "self-test passes",
+      "self_test": "tools/agent-app-lint/self_test.py",
+      "bundle": "proofs/prf-1071-agent-app-lint-f5dd876.json",
+      "commit": "f5dd876222a67e7167896e3635594f9d60a657c5"
+    },
     {
       "id": "agent-dispatch",
       "says": "has a self-test",
@@ -26,7 +33,7 @@
     },
     {
       "id": "artifacts-manifest-check",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/artifacts-manifest-check/self_test.py",
       "bundle": "proofs/prf-1071-artifacts-manifest-check-cf0fb4c.json",
       "commit": "cf0fb4c705f16ea1d3357bf4a0472a1f6752eb15"
