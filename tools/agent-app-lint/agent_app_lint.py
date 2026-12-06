@@ -9,7 +9,8 @@ Findings (each carries a byte offset where that is meaningful):
   trailing_lf        file ends with a single LF (0x0A)
   bom                file starts with a UTF-8 BOM (EF BB BF)
   invalid_utf8       bytes are not valid UTF-8
-  invalid_json       text is not valid JSON
+  invalid_json       text is not valid JSON, or is nested too
+                     deeply for the parser (RecursionError)
   not_object         JSON top level is not an object
   missing_third_party  object has no "thirdParty" key
   unexpected_key     object has a key other than "thirdParty"
@@ -30,6 +31,9 @@ Offsets:
 A file that is not valid UTF-8 yields an invalid_utf8 finding
 (and no later JSON findings); with --json it is a normal
 {file, ok:false, findings:[...]} object, never a traceback.
+Deeply nested JSON likewise never raises RecursionError out
+of lint_bytes: if the parser hits the recursion limit the
+finding is invalid_json with no char/byte offset.
 
 Exit codes: 0 clean, 1 findings, 2 usage error.
 """
@@ -78,6 +82,12 @@ def lint_bytes(raw):
 
     try:
         data = json.loads(text)
+    except RecursionError as exc:
+        # Deeply nested input beyond the parser recursion limit:
+        # a clean finding, never a traceback. No reliable offset.
+        findings.append({"code": "invalid_json",
+                         "detail": "JSON nesting too deep to parse: " + str(exc)})
+        return findings
     except ValueError as exc:
         pos = getattr(exc, "pos", None)
         finding = {"code": "invalid_json",
