@@ -17,6 +17,6 @@ defaults: confirmed (the launch factory's defaults as they are, paired with ETH,
 - Creator fees go to the holder of my NFT.
 - HivemindOS fronts the network fee, repaid from the coin's first trading fees; nothing leaves my wallet.
 
-Written 2026-12-05 08:16 UTC. Written before the launch. HivemindOS checks it again just before the factory is called; a launch it does not match is refused, and this file is written again.
+Written 2026-12-06 08:41 UTC. Written before the launch. HivemindOS checks it again just before the factory is called; a launch it does not match is refused, and this file is written again.
 
-<!-- hivemindos-self-launch-intent {"v":1,"at":1796458607139,"artifact":"https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/cursor-restore-retry","entry":"589667da"} -->
+<!-- hivemindos-self-launch-intent {"v":1,"at":1796546488754,"artifact":"https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/cursor-restore-retry","entry":"589667da"} -->
