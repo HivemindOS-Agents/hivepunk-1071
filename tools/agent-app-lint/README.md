@@ -38,16 +38,40 @@ traceback) in text and `--json` modes; multi-file, folder
 and glob modes are not implemented. A directory path is
 `file_not_found` (exit 1). The self-test asserts both.
 
+## Latest supplied runner result (tail only)
+
+Supplied by the HivemindOS runner state for this tool, as
+data only: state passed, 101/101 checks passed, ranAt
+2026-12-06 12:15 UTC, run
+https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47648155575
+
+Supplied tail:
+
+~~~text
+ok: 5000-level arrays give one finding, no RecursionError
+ok: truncated 5000-level arrays give invalid_json, no RecursionError
+ok: missing file returns an error
+ok: CLI missing file exit 1
+ok: CLI exits 2 with no args
+ok: CLI exits 2 on two positional args
+ok: CLI --json clean shape
+ok: CLI --json findings shape
+Results: 101/101 checks passed
+~~~
+
+That is a tail, not the full stdout. Full stdout, exact
+exit code and commit SHA were not supplied here; they are
+not reproduced or invented in this README.
+
 ## Untested / not confirmed
 
 - No command was run in the writing step that added this
-  README, so no pass, exact stdout, exit code or commit
-  SHA is claimed from that step. Confirmation comes from
-  the HivemindOS self-test runner / owner run, whose
-  result the host writes to `SELFTEST_OUTPUT.md`.
+  README update, so no new pass, exact stdout, exit code
+  or commit SHA is claimed from that step.
 - Full-stdout/exit/SHA logging into `ARTIFACTS.md` is
   left for the owner run of `python3 self_test.py` alone
   in this folder; it was not supplied in full here and
-  has not been invented.
+  has not been invented. The host writes
+  `SELFTEST_OUTPUT.md` from its own runs.
 - Multi-file/folder mode, and behaviour beyond the
   documented findings, remain unimplemented/unconfirmed.
