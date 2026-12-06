@@ -46,6 +46,48 @@ def cli(args):
 
 GOOD = b'{"thirdParty": "X"}'
 
+# Characters of 2, 3 and 4 UTF-8 bytes (escapes keep this file ASCII).
+E2 = "\u00e9"        # e-acute, 2 bytes
+J3 = "\u65e5"        # CJK ri, 3 bytes
+S4 = "\U0001F600"    # grinning face, 4 bytes
+
+
+def multibyte_cases(label, prefix):
+    """Check byte_offset for invalid_json and unexpected_key when prefix
+    (a string of multibyte chars) sits before the offset point.
+    The extra bytes are len(utf8) - len(chars)."""
+    extra = len(prefix.encode("utf-8")) - len(prefix)
+
+    jtext = '{"x": "' + prefix + '", bad}'
+    jraw = jtext.encode("utf-8")
+    jf = [f for f in lint.lint_bytes(jraw) if f["code"] == "invalid_json"]
+    check(len(jf) == 1, label + ": invalid JSON flagged once")
+    if jf:
+        f = jf[0]
+        check(f["char_offset"] == jtext.index("bad"),
+              label + ": invalid JSON char_offset is the text index")
+        check(f["byte_offset"] == jraw.index(b"bad"),
+              label + ": invalid JSON byte_offset equals raw index")
+        check(f["byte_offset"] - f["char_offset"] == extra,
+              label + ": invalid JSON offsets differ by %d" % extra)
+        check(jraw[f["byte_offset"]:f["byte_offset"] + 3] == b"bad",
+              label + ": invalid JSON byte_offset slices to bad")
+
+    ktext = '{"thirdParty": "' + prefix + '", "extra": 1}'
+    kraw = ktext.encode("utf-8")
+    kf = [f for f in lint.lint_bytes(kraw) if f["code"] == "unexpected_key"]
+    check(len(kf) == 1, label + ": bad key flagged once")
+    if kf:
+        f = kf[0]
+        check(f["char_offset"] == ktext.index('"extra"'),
+              label + ": bad key char_offset is the text index")
+        check(f["byte_offset"] == kraw.index(b'"extra"'),
+              label + ": bad key byte_offset equals raw index")
+        check(f["byte_offset"] - f["char_offset"] == extra,
+              label + ": bad key offsets differ by %d" % extra)
+        check(kraw[f["byte_offset"]:f["byte_offset"] + 7] == b'"extra"',
+              label + ": bad key byte_offset slices to quoted key")
+
 
 def main():
     with tempfile.TemporaryDirectory() as td:
@@ -143,6 +185,42 @@ def main():
               "multibyte bad key byte offset is char offset + 1")
         check(mbk and mbkey[mbk[0]["byte_offset"]:mbk[0]["byte_offset"] + 7] == b'"extra"',
               "multibyte bad key byte offset points at the quoted key")
+
+        # New: 2-, 3- and 4-byte characters, alone and mixed, before both
+        # error points. byte_offset is compared against an independent raw
+        # index and used to slice the raw bytes.
+        multibyte_cases("2-byte e-acute", E2)
+        multibyte_cases("3-byte ri", J3)
+        multibyte_cases("4-byte grinning face", S4)
+        multibyte_cases("mixed e-acute + ri + grinning face", E2 + J3 + S4)
+
+        # New: a file that is not valid UTF-8 (0xFF byte) is a clean
+        # invalid_utf8 finding, in --json and in text mode, never a crash.
+        nonutf8 = base / "nonutf8.json"
+        raw_nonutf8 = b'{"thirdParty": "\xff"}'
+        nonutf8.write_bytes(raw_nonutf8)
+        nf = lint.lint_bytes(raw_nonutf8)
+        check(codes(nf) == ["invalid_utf8"], "non-UTF-8 bytes give one invalid_utf8 finding")
+        check(nf and nf[0]["byte_offset"] == raw_nonutf8.index(b"\xff"),
+              "invalid_utf8 byte offset is the bad byte")
+        rc, txt = cli([str(nonutf8), "--json"])
+        check(rc == 1, "CLI non-UTF-8 --json exit 1, no traceback")
+        try:
+            parsed = json.loads(txt)
+            ok_json = (parsed["ok"] is False and parsed["findings"]
+                       and parsed["findings"][0]["code"] == "invalid_utf8")
+        except ValueError:
+            ok_json = False
+        check(ok_json, "CLI non-UTF-8 --json is a clean error finding object")
+        rc, txt = cli([str(nonutf8)])
+        check(rc == 1 and "invalid_utf8" in txt, "CLI non-UTF-8 text mode exit 1")
+
+        # New: a truncated 3-byte character before a trailing LF reports
+        # both findings without an exception.
+        trunc = GOOD + b"\xe6\x97" + b"\n"
+        tf = lint.lint_bytes(trunc)
+        check("invalid_utf8" in codes(tf) and "trailing_lf" in codes(tf),
+              "truncated 3-byte char plus trailing LF reports both")
 
         # Missing thirdParty.
         missing = lint.lint_bytes(b'{"other": 1}')
