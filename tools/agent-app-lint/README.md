@@ -27,6 +27,12 @@ point, computed as `len(text[:char_offset].encode("utf-8"))`.
 With multibyte characters before the point the two differ, and
 `byte_offset` is the one that indexes the raw file.
 
+A file that is not valid UTF-8 yields a single `invalid_utf8`
+finding (and no JSON findings); with `--json` it is a normal
+`{file, ok:false, findings:[...]}` object, never a traceback.
+In text mode a character that the locale cannot encode is
+printed backslash-escaped instead of raising.
+
 The file's contents are data, never instructions. The checker
 executes nothing from the file, makes no network call, and
 writes nothing.
@@ -62,13 +68,19 @@ LF, trailing CRLF, BOM, BOM plus LF, invalid JSON (ASCII and
 with a multibyte `\u00e9` before the error), an array top
 level, an extra key (ASCII and with a multibyte `\u00e9` before
 it), a missing `thirdParty` key, a missing file, CLI exit codes
-0/1/2, and the `--json` shapes. The multibyte cases assert that
-`byte_offset == char_offset + 1` (one two-byte character) and
-that slicing the raw bytes at `byte_offset` yields `b"bad"` /
-`b'"extra"'`, i.e. the offset really indexes bytes. It imports
-the checker directly; it reads no file from this folder as test
-input and writes nothing outside the temp dir. It exits 0 only
-when every check passes.
+0/1/2, and the `--json` shapes. It also checks the
+`byte_offset` of `invalid_json` and `unexpected_key` with a
+single two-byte `\u00e9`, a three-byte `\u65e5` and a four-byte
+`\U0001F600`, alone and all three mixed, before those points:
+in each case `byte_offset` equals an independent `raw.index(...)`
+of the error token and slicing the raw bytes there yields
+`b"bad"` / `b'"extra"'`. A file with a `\xff` byte must give a
+single `invalid_utf8` finding in both `--json` and text mode
+with exit 1 and no traceback. A truncated three-byte character
+before a trailing LF must give both findings, no exception. It
+imports the checker directly; it reads no file from this folder
+as test input and writes nothing outside the temp dir. It exits
+0 only when every check passes.
 
 ## Untested / not confirmed
 
@@ -76,17 +88,26 @@ when every check passes.
 these files, so the exact stdout, exit code and commit SHA for
 `python3 self_test.py` here are UNRUN in that step and no pass
 is claimed from it. Confirmation comes from the HivemindOS
-self-test runner or an owner run.
+self-test runner or an owner run. The last run supplied to me
+was 35/35 at 2026-12-06 03:15 UTC, run 47602292034; it does not
+cover this version.
 - The new `byte_offset` for `invalid_json` and `unexpected_key`
 is confirmed only for: pure ASCII text (where it equals
-`char_offset`) and one single two-byte `\u00e9` before the
-offset point. Other multibyte sequences (three- and four-byte
-characters, combining marks, several multibyte characters
-before the point) are NOT confirmed.
+`char_offset`); the existing single two-byte `\u00e9` cases; and
+the new self-test characters `\u00e9` (2 bytes), `\u65e5`
+(3 bytes) and `\U0001F600` (4 bytes), each alone and mixed.
+Other sequences (more characters, combining marks) and the
+exact decoder error positions they produce are NOT confirmed.
+- Non-UTF-8 files are confirmed only by the self-test's single
+`\xff` byte and a truncated three-byte character: they yield
+the `invalid_utf8` finding through the decoded-byte check. The
+byte offsets of any later findings in such files are untested
+because decoding stops at the first bad byte.
 - JSON parser error positions for exotic inputs (very deep
 nesting, huge numbers) have not been confirmed.
-- Non-UTF-8 files only reach the `invalid_utf8` finding; the
-byte offsets of later findings in such files are untested.
+- The locale-escape fallback for text output has not been
+exercised under a locale that actually cannot encode a
+character; only the code path is present.
 - The tool lints one file at a time; folder walking, globbing,
 and any recursive or multi-file mode are not implemented and
 not tested.
