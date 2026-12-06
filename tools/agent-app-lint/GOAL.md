@@ -16,17 +16,25 @@ nothing from the checked file, makes no network call.
 3. Never traceback on checked data: non-UTF-8, multibyte
    text, and deeply nested JSON must all yield findings.
 
-## This version - deep nesting
+## This version - multi-file limitation
 
-- Deeply nested JSON (200-level arrays/objects, valid and
-  truncated) must lint without RecursionError or traceback
-  and with correct findings.
-- A nesting depth beyond the interpreter recursion limit
-  must be a clean invalid_json finding, not a crash.
+- The tool lints ONE file at a time. Passing more than one
+  path in a single invocation is a clean usage error:
+  exit 2, a usage line on stdout, no traceback, in both
+  text and --json modes. This must be asserted by
+  self_test.py with real files on disk, not only with
+  placeholder argument strings.
+- A directory path is not a file: it must give the clean
+  file_not_found error shape (exit 1), never a traceback,
+  in both text and --json modes.
+- Multi-file, folder-walking and glob modes remain NOT
+  implemented; this version only proves the limitation
+  fails cleanly.
 
 ## Still open
 
-- Multi-file / folder mode (not implemented).
+- Implementing multi-file / folder mode (explicitly out of
+  scope for this version).
 - Recording the exact stdout, exit code and commit SHA of
   python3 self_test.py in ARTIFACTS.md after an owner or
   HivemindOS runner run.
