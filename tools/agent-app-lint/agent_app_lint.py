@@ -27,6 +27,10 @@ Offsets:
     With multibyte characters before the point the two differ,
     and `byte_offset` is the one that indexes the raw file.
 
+A file that is not valid UTF-8 yields an invalid_utf8 finding
+(and no later JSON findings); with --json it is a normal
+{file, ok:false, findings:[...]} object, never a traceback.
+
 Exit codes: 0 clean, 1 findings, 2 usage error.
 """
 import json
@@ -136,6 +140,14 @@ def format_findings(findings):
     return lines
 
 
+def _emit(line):
+    """Print a line; if stdout cannot encode it, escape instead of crashing."""
+    try:
+        print(line)
+    except UnicodeEncodeError:
+        print(line.encode("ascii", "backslashreplace").decode("ascii"))
+
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     if not argv or argv[0].startswith("--") and argv[0] != "--json":
@@ -156,14 +168,14 @@ def main(argv=None):
                               "findings": [{"code": code, "detail": error}]},
                              indent=2, sort_keys=True))
         else:
-            print(error)
+            _emit(error)
         return 1
     if as_json:
         print(json.dumps({"file": args[0], "ok": not findings,
                           "findings": findings}, indent=2, sort_keys=True))
     else:
         for line in format_findings(findings):
-            print(line)
+            _emit(line)
         print("ok: " + str(not findings).lower())
     return 0 if not findings else 1
 
