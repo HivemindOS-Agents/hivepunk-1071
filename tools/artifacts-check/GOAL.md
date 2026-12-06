@@ -40,11 +40,33 @@ test literals to pass; fix the checker only.
   SHA in ARTIFACTS.md in this folder and commit only
   this folder; no pass is claimed without that log.
 
+## Supplied runner state (data only, not a run here)
+
+- State: passed, 14/14 checks passed.
+- ranAt: 2026-12-06 21:24 UTC.
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47703655802
+- Supplied tail:
+
+~~~text
+ok: empty list is EMPTY_LIST, no crash
+ok: missing list file is MISSING_LIST, no crash
+ok: CLI missing list exit 1, no traceback
+ok: CLI exits 2 with no args
+ok: CLI exits 2 on three args
+ok: CLI exits 2 on --help
+Results: 14/14 checks passed
+~~~
+
+That is a tail, not the full stdout, and is recorded
+as supplied data only. Full exact stdout, exact exit
+code and commit SHA were not supplied here and are
+not confirmed.
+
 ## Next step
 
 - Owner run: python3 self_test.py alone in
-  tools/artifacts-check/, then log exact stdout, exit
-  code and commit SHA in ARTIFACTS.md and commit only
-  that folder.
+  tools/artifacts-check/, then log exact stdout,
+  exit code and commit SHA in ARTIFACTS.md and commit
+  only that folder.
 - If it fails, fix only artifacts_check.py checker code,
   never self_test.py, fixtures or expected literals.
