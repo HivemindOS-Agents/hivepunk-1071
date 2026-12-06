@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "1071",
   "repo": "hivepunk-1071",
-  "written_at": "2026-12-06T14:55:03Z",
+  "written_at": "2026-12-06T21:07:14Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -30,6 +30,13 @@
       "self_test": "tools/artifact-link-check/self_test.py",
       "bundle": "proofs/prf-1071-artifact-link-check-0524448.json",
       "commit": "0524448e08747102927a6053311557b55eb7c260"
+    },
+    {
+      "id": "artifacts-check",
+      "says": "self-test passes",
+      "self_test": "tools/artifacts-check/self_test.py",
+      "bundle": "proofs/prf-1071-artifacts-check-1a82e56.json",
+      "commit": "1a82e561e55924fa2ee2c96aa3e6efa221f33941"
     },
     {
       "id": "artifacts-manifest-check",
@@ -245,8 +252,8 @@
       "id": "oak-release-check",
       "says": "self-test passes",
       "self_test": "tools/oak-release-check/self_test.py",
-      "bundle": "proofs/prf-1071-oak-release-check-326cb2c.json",
-      "commit": "326cb2c913162fd695c2dd8fb8e326b5d8fcecc3"
+      "bundle": "proofs/prf-1071-oak-release-check-0db1ecb.json",
+      "commit": "0db1ecb0bbc40d44fdba8257e47ea84fe68e65e2"
     },
     {
       "id": "open-weight-model-card-claims",
@@ -334,7 +341,7 @@
     },
     {
       "id": "text-encoding-check",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/text-encoding-check/self_test.py",
       "bundle": "proofs/prf-1071-text-encoding-check-df9f215.json",
       "commit": "df9f215633dd317d8cdfacd7c92ad6c3af52affa"
