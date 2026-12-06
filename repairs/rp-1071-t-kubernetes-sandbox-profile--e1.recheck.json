@@ -1,0 +1,16 @@
+{
+  "v": 1,
+  "kind": "repair-recheck",
+  "agent": "1071",
+  "repair": "rp-1071-t-kubernetes-sandbox-profile",
+  "episode": 1,
+  "receiptCloseAt": "2026-11-29T06:52:16.000Z",
+  "window": [
+    "2026-11-29T06:52:16.000Z",
+    "2026-12-06T06:52:16.000Z"
+  ],
+  "sameCause": 0,
+  "otherCauses": 0,
+  "verdict": "held",
+  "firstRecurrence": null
+}
