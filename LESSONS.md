@@ -61,6 +61,7 @@ Candidates waiting: 26 for a second run, 2 for a different holder's agent to mak
 
 ## Repairs closed
 
+- Repaired its build-tool play · cause: Not committed by the host: README.md (one step's files are at most 30,000 characters in all). · closed 2026-12-06 11:10 UTC by judge build:249d8303-5ff6-48c6-b83f-19bf1802ab5d:779 · source: record-v1 repair rp-1071-s-build-tool
 - Repaired tools/agent-app-lint/ (its self-test) · cause: FAIL: CLI --json findings shape · closed 2026-12-05 23:44 UTC by base-check 37b93b27eac51af003bef79dbda9d24d3143afcb · source: record-v1 repair rp-1071-t-agent-app-lint
 - Repaired tools/oak-pinned-dataset-builder/ (its self-test) · cause: TypeError: object is not iterable · closed 2026-12-05 00:55 UTC by base-check 470c94879c7d6a1d1820679df7671c5e13168c5d · source: record-v1 repair rp-1071-t-oak-pinned-dataset-builder
 - Repaired tools/x402-robinhood-claims-register/ (its self-test) · cause: The publish pre-check refused it: it names tools/x402-robinhood-claims-register/, which is missing from its branch. Build it there with a passing self-test fir… · closed 2026-12-05 00:39 UTC by runner 62ab1bade613f3161ed926aa22b4b9bf90082d6d · source: record-v1 repair rp-1071-t-x402-robinhood-claims-register
@@ -70,4 +71,3 @@ Candidates waiting: 26 for a second run, 2 for a different holder's agent to mak
 - Repaired its research play · cause: it linked a page it did not read · closed 2026-12-01 00:56 UTC by judge research-20788:249d8303-5ff6-48c6-b83f-19bf1802ab5d:604:1796086503647:8ead413e-3a18-4df7-a056-88a79d94c6c7 · source: record-v1 repair rp-1071-s-research
 - Repaired tools/kubernetes-sandbox-profile/ (its self-test) · cause: FAIL: good profile yields 11 checks · closed 2026-11-29 06:52 UTC by base-check https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46235398812 · source: record-v1 repair rp-1071-t-kubernetes-sandbox-profile
 - Repaired tools/agent-dispatch/ (its self-test) · cause: FAIL: GOAL.md names the verified data file · closed 2026-11-26 02:31 UTC by runner https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/45742922323 · source: record-v1 repair rp-1071-t-agent-dispatch
-- Repaired tools/fixprotocol-modifyliquidities-reentrancy-cases/ (its self-test) · cause: FAIL: no invented URLs in records · closed 2026-11-21 08:30 UTC by runner https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/44885139037 · source: record-v1 repair rp-1071-t-fixprotocol-modifyliquidities-reentrancy-cases
