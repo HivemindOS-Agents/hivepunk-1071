@@ -16,12 +16,16 @@ Findings (each carries a byte offset where that is meaningful):
   file_not_found     path does not name an existing file (--json error shape)
   file_unreadable    path exists but cannot be read (--json error shape)
 
-Note on offsets: LF/CRLF/BOM findings use raw byte offsets,
-which is exact for ASCII newline/BOM bytes. JSON and key
-findings use character offsets from the decoded text, reported
-as `char_offset`, because Python's JSON decoder reports a
-character position and, with multibyte characters present, a
-character position is not a raw byte position.
+Offsets:
+  * LF/CRLF/BOM/invalid_utf8 findings report a raw `byte_offset`
+    (exact, taken straight from the raw bytes).
+  * invalid_json and unexpected_key findings report BOTH:
+    `char_offset`, the character index from the decoded text
+    (what Python's JSON decoder and a text search give), and
+    `byte_offset`, the true UTF-8 byte offset of that same
+    point, computed as len(text[:char_offset].encode("utf-8")).
+    With multibyte characters before the point the two differ,
+    and `byte_offset` is the one that indexes the raw file.
 
 Exit codes: 0 clean, 1 findings, 2 usage error.
 """
@@ -39,6 +43,11 @@ def _decode(raw):
     except UnicodeDecodeError as exc:
         return None, {"code": "invalid_utf8", "byte_offset": exc.start,
                       "detail": "byte is not valid UTF-8: " + repr(exc.reason)}
+
+
+def _byte_offset_of(text, char_offset):
+    """True UTF-8 byte offset of a character index in decoded text."""
+    return len(text[:char_offset].encode("utf-8"))
 
 
 def lint_bytes(raw):
@@ -69,8 +78,9 @@ def lint_bytes(raw):
         pos = getattr(exc, "pos", None)
         finding = {"code": "invalid_json",
                    "detail": "not valid JSON: " + str(exc)}
-        if isinstance(pos, int):
+        if isinstance(pos, int) and 0 <= pos <= len(text):
             finding["char_offset"] = pos
+            finding["byte_offset"] = _byte_offset_of(text, pos)
         findings.append(finding)
         return findings
 
@@ -87,6 +97,7 @@ def lint_bytes(raw):
             idx = _find_key_char_offset(text, key)
             if idx is not None:
                 finding["char_offset"] = idx
+                finding["byte_offset"] = _byte_offset_of(text, idx)
             findings.append(finding)
 
     for key in ALLOWED_KEYS:
@@ -138,12 +149,7 @@ def main(argv=None):
     findings, error = lint_file(args[0])
     if error is not None:
         if as_json:
-            # FIX: --json error shape must carry findings, not an
-            # empty list. self_test.py expects rc=1, ok=false and a
-            # truthy findings list for its --json findings case,
-            # which passes a non-existent path (str(badkey)).
-            # Keep the error string for detail; choose the code by
-            # the error kind lint_file reports.
+            # --json error shape must carry findings, not an empty list.
             code = "file_not_found" if error.startswith("file not found") else "file_unreadable"
             print(json.dumps({"file": args[0], "ok": False,
                               "error": error,
