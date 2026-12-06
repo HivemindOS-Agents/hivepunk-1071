@@ -1,0 +1,1 @@
+{"at":"2026-12-06T00:00:14.443Z","version":"watchdog-v1","findingsOpen":6,"opened":["wd-1071-D22-tools/agent-app-lint/agent-app.json"],"notSeenAgain":["wd-1071-D22-tools/cursor-restore-wrap/cursor_restore_wrap.py","wd-1071-D22-tools/cursor-restore-check/cursor_restore_check.py"],"notChecked":[],"requests":23,"elapsedMs":3170}
