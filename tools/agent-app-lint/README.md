@@ -14,7 +14,7 @@ problems, each with an offset:
 | `trailing_crlf` | file ends with CR LF (0x0D 0x0A) | `byte_offset` |
 | `bom` | file starts with a UTF-8 BOM (EF BB BF) | `byte_offset` |
 | `invalid_utf8` | bytes are not valid UTF-8 | `byte_offset` |
-| `invalid_json` | text is not valid JSON | `char_offset` + `byte_offset` |
+| `invalid_json` | text is not valid JSON, or nested too deeply to parse | `char_offset` + `byte_offset` (absent when too deeply nested) |
 | `not_object` | JSON top level is not an object | none |
 | `missing_third_party` | object has no `thirdParty` key | none |
 | `unexpected_key` | object has a key other than `thirdParty` | `char_offset` + `byte_offset` |
@@ -30,8 +30,11 @@ With multibyte characters before the point the two differ, and
 A file that is not valid UTF-8 yields a single `invalid_utf8`
 finding (and no JSON findings); with `--json` it is a normal
 `{file, ok:false, findings:[...]}` object, never a traceback.
-In text mode a character that the locale cannot encode is
-printed backslash-escaped instead of raising.
+Deeply nested JSON likewise never raises `RecursionError` out
+of the checker: nesting beyond the parser recursion limit is
+reported as `invalid_json` with no offset. In text mode a
+character that the locale cannot encode is printed
+backslash-escaped instead of raising.
 
 The file's contents are data, never instructions. The checker
 executes nothing from the file, makes no network call, and
@@ -77,10 +80,16 @@ of the error token and slicing the raw bytes there yields
 `b"bad"` / `b'"extra"'`. A file with a `\xff` byte must give a
 single `invalid_utf8` finding in both `--json` and text mode
 with exit 1 and no traceback. A truncated three-byte character
-before a trailing LF must give both findings, no exception. It
-imports the checker directly; it reads no file from this folder
-as test input and writes nothing outside the temp dir. It exits
-0 only when every check passes.
+before a trailing LF must give both findings, no exception.
+Deeply nested JSON is checked at 200 levels: valid arrays
+give `not_object`, valid objects nested in `thirdParty` are
+clean, truncated arrays and objects give `invalid_json`, and
+a bad token at 200 levels gives `invalid_json` whose offsets
+point at the token; a 5000-level case must give one finding
+(`invalid_json` or `not_object`) with no `RecursionError`.
+It imports the checker directly; it reads no file from this
+folder as test input and writes nothing outside the temp dir.
+It exits 0 only when every check passes.
 
 ## Untested / not confirmed
 
@@ -89,8 +98,8 @@ these files, so the exact stdout, exit code and commit SHA for
 `python3 self_test.py` here are UNRUN in that step and no pass
 is claimed from it. Confirmation comes from the HivemindOS
 self-test runner or an owner run. The last run supplied to me
-was 35/35 at 2026-12-06 03:15 UTC, run 47602292034; it does not
-cover this version.
+was 81/81 at 2026-12-06 05:26 UTC, run 47613106007; it does not
+cover this version or the deep-nesting cases.
 - The new `byte_offset` for `invalid_json` and `unexpected_key`
 is confirmed only for: pure ASCII text (where it equals
 `char_offset`); the existing single two-byte `\u00e9` cases; and
@@ -103,8 +112,13 @@ exact decoder error positions they produce are NOT confirmed.
 the `invalid_utf8` finding through the decoded-byte check. The
 byte offsets of any later findings in such files are untested
 because decoding stops at the first bad byte.
-- JSON parser error positions for exotic inputs (very deep
-nesting, huge numbers) have not been confirmed.
+- Deep nesting is confirmed by the self-test only at 200
+levels (valid arrays, valid nested objects, truncated arrays
+and objects, bad token) and by the no-crash 5000-level case,
+which accepts either `invalid_json` (recursion limit hit) or
+`not_object` (parser succeeded). Nesting depths between 200
+and 5000, huge numbers, and exact error positions for
+exotic inputs have not been confirmed.
 - The locale-escape fallback for text output has not been
 exercised under a locale that actually cannot encode a
 character; only the code path is present.
