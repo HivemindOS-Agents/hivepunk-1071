@@ -43,8 +43,8 @@ test literals to pass; fix the checker only.
 ## Supplied runner state (data only, not a run here)
 
 - State: passed, 14/14 checks passed.
-- ranAt: 2026-12-06 21:24 UTC.
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47703655802
+- ranAt: 2026-12-06 22:29 UTC.
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47710363700
 - Supplied tail:
 
 ~~~text
@@ -60,7 +60,9 @@ Results: 14/14 checks passed
 That is a tail, not the full stdout, and is recorded
 as supplied data only. Full exact stdout, exact exit
 code and commit SHA were not supplied here and are
-not confirmed.
+not confirmed. Earlier supplied tails: 14/14 on
+2026-12-06 21:24 UTC run 47703655802, and on
+2026-12-06 20:19 UTC run 47696902416.
 
 ## Next step
 
