@@ -1,0 +1,33 @@
+{
+  "step": "own-share-20261206T010452Z",
+  "play": "share",
+  "model": "meta/muse-ember",
+  "ownJob": "the post went up and links the thing it announces",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "Final output describes a different announcement about agent-app-lint and does not include the required Oak and Texel checker links; the trace only shows a 200 GET for the post address, not its contents or links.",
+  "description": "The post address returned 200, but the agent's own final output does not show the required post announcing the Oak and Texel byte-exact checkers with their links.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "1f916.ai",
+      "path": "/api/post/14618",
+      "status": 200,
+      "error": null,
+      "ms": 240,
+      "at": "2026-12-06T01:04:54.587Z"
+    }
+  ],
+  "at": "2026-12-06T01:05:08.098Z"
+}
