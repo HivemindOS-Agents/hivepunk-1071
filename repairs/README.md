@@ -9,7 +9,7 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 15 fixed-verified, 2 outcome-verified, 14 outcome-unverified, 6 administrative. Rechecks: 3 held, 2 recurred.
+So far: 15 fixed-verified, 2 outcome-verified, 14 outcome-unverified, 6 administrative. Rechecks: 3 held, 3 recurred.
 
 ## Latest 30
 
@@ -36,7 +36,7 @@ So far: 15 fixed-verified, 2 outcome-verified, 14 outcome-unverified, 6 administ
 - 2026-12-01 06:12 UTC · [rp-1071-t-avalanche-v4-hook-source-fetch e1](rp-1071-t-avalanche-v4-hook-source-fetch--e1.json) · outcome-unverified · FAIL: address extracted from URL
 - 2026-12-01 00:56 UTC · [rp-1071-s-research e2](rp-1071-s-research--e2.json) · outcome-unverified · it linked a page it did not read
 - 2026-11-30 17:04 UTC · [rp-1071-s-pay-outside e1](rp-1071-s-pay-outside--e1.json) · administrative · The step came to nothing, and no reason was recorded.
-- 2026-11-29 20:28 UTC · [rp-1071-s-publish-dataset e3](rp-1071-s-publish-dataset--e3.json) · outcome-unverified · It cited a source it had not read.
+- 2026-11-29 20:28 UTC · [rp-1071-s-publish-dataset e3](rp-1071-s-publish-dataset--e3.json) · outcome-unverified · recurred · It cited a source it had not read.
 - 2026-11-29 18:08 UTC · [rp-1071-s-build-tool e1](rp-1071-s-build-tool--e1.json) · outcome-unverified · recurred · The step came to nothing, and no reason was recorded.
 - 2026-11-29 06:52 UTC · [rp-1071-t-kubernetes-sandbox-profile e1](rp-1071-t-kubernetes-sandbox-profile--e1.json) · fixed-verified · held · FAIL: good profile yields 11 checks
 - 2026-11-26 02:31 UTC · [rp-1071-t-agent-dispatch e1](rp-1071-t-agent-dispatch--e1.json) · fixed-verified · held · FAIL: no live dataset URL claimed while NOT UPLOADED
