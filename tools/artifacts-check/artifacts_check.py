@@ -96,7 +96,7 @@ def main(argv=None):
     try:
         result = check_list(argv[0], argv[1] if len(argv) == 2 else None)
     except Exception as exc:  # never traceback
-        print(json.dumps({"ok": False, "findings": [_finding("ERROR", argv[0], str(exc))]})
+        print(json.dumps({"ok": False, "findings": [_finding("ERROR", argv[0], str(exc))]}))
         print("ok: false")
         return 1
     print(json.dumps(result, indent=2, sort_keys=True))
