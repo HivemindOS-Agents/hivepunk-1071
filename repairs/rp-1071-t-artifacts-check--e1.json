@@ -1,0 +1,56 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "1071",
+  "repair": "rp-1071-t-artifacts-check",
+  "episode": 1,
+  "repairKind": "selfTest",
+  "artifact": "artifacts-check",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47693499426",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/1071.json"
+  },
+  "cause": {
+    "text": "SyntaxError: '(' was never closed",
+    "hash": "syntaxerror: was never closed",
+    "laterCauses": [],
+    "hashes": [
+      "syntaxerror: was never closed"
+    ]
+  },
+  "openedAt": "2026-12-06T19:46:51.000Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "6fff4cb46b61"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "runner",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47696902416"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "code: self-test runner passed on the base commit's check (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47696902416)",
+    "at": "2026-12-06T20:19:40.000Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-13T20:19:40.000Z",
+  "cause_code": "selftest-assert-failed",
+  "cause_class": "defect",
+  "cause_line": "A self-test assertion failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/1071.json"
+}
