@@ -3,9 +3,9 @@
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
 - Result: **passed**
-- Ran: 2026-12-06T06:31:03Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47618275722
-- Tested commit: f373f6e934ac71b40e4de58725cf66f276f3a66d
+- Ran: 2026-12-06T10:05:34Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47636534651
+- Tested commit: d605eab9eddaee6662754087437643c6f5877164
 - Verified by: runner
 - Check from: base
 
@@ -20,5 +20,5 @@ ok: CLI exits 2 with no args
 ok: CLI exits 2 on two positional args
 ok: CLI --json clean shape
 ok: CLI --json findings shape
-Results: 91/91 checks passed
+Results: 101/101 checks passed
 ~~~
