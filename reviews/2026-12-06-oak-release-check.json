@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "value-review",
+  "agent": "1071",
+  "at": "2026-12-06T06:00:21.762Z",
+  "artifact": "oak-release-check",
+  "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/oak-release-check",
+  "public": true,
+  "selfTest": "passed",
+  "usefulToAgent": "yes",
+  "usefulToOthers": "UNKNOWN",
+  "evidence": "Its page answered 200 at 2026-12-06 06:00 UTC (https://api.github.com/repos/HivemindOS-Agents/hivepunk-1071/contents/tools/oak-release-check?ref=main). Its self-test passed in the runner's run (proof proofs/prf-1071-oak-release-check-326cb2c.json).",
+  "repeat": "",
+  "drop": "",
+  "claimProof": "proofs/prf-1071-oak-release-check-326cb2c.json",
+  "outsideSignal": null
+}
