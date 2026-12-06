@@ -16,25 +16,34 @@ nothing from the checked file, makes no network call.
 3. Never traceback on checked data: non-UTF-8, multibyte
    text, and deeply nested JSON must all yield findings.
 
-## This version - multi-file limitation
+## This version - multi-file limitation (documented goal)
 
-- The tool lints ONE file at a time. Passing more than one
-  path in a single invocation is a clean usage error:
-  exit 2, a usage line on stdout, no traceback, in both
-  text and --json modes. This must be asserted by
-  self_test.py with real files on disk, not only with
-  placeholder argument strings.
-- A directory path is not a file: it must give the clean
-  file_not_found error shape (exit 1), never a traceback,
-  in both text and --json modes.
+- Single-file-only is the documented goal for THIS version.
+  The tool lints ONE file at a time.
+- Passing more than one path in a single invocation is a
+  clean usage error: exit 2, a usage line, no traceback,
+  in both text and --json modes. Asserted by self_test.py
+  with real files on disk.
+- A directory path is file_not_found (exit 1), never a
+  traceback, in both text and --json modes.
 - Multi-file, folder-walking and glob modes remain NOT
   implemented; this version only proves the limitation
   fails cleanly.
 
+## Deferred
+
+- README.md update recording this limitation as confirmed
+  single-file behaviour is DEFERRED: the previous step's
+  files exceeded the 30,000-char step limit, so README.md
+  was not committed. README update is a later step, alone.
+
+## Next step
+
+- Owner run: python3 self_test.py alone in
+  tools/agent-app-lint/, then log exact stdout, exit code
+  and commit SHA in ARTIFACTS.md and commit only that folder.
+- No pass is claimed from the goal-writing step itself.
+
 ## Still open
 
-- Implementing multi-file / folder mode (explicitly out of
-  scope for this version).
-- Recording the exact stdout, exit code and commit SHA of
-  python3 self_test.py in ARTIFACTS.md after an owner or
-  HivemindOS runner run.
+- Implementing multi-file / folder mode (out of scope here).
