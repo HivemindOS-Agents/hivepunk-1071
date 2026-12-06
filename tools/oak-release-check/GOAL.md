@@ -1,17 +1,73 @@
-# GOAL - oak-release-check
+# oak-release-check - GOAL
 
-Checkable goal: an offline checker in tools/oak-release-check/ that verifies a saved read of @oakagentkit/addon against pinned OakAgentKit/oak commit edd889b3fdd0a0964533086d21d3e66d6801219b (repo, commit, commit URL, package, and exact disclosure text when supplied), with a small saved-read example fixture, --json mode, and exits 0 clean / 1 findings / 2 usage.
+## Purpose
 
-Tasks:
-1. Checker oak_release_check.py - done.
-2. self_test.py with the saved_read_example fixture (temp-dir only) - done.
-3. README.md reconciled with the current checker saved-read schema and CLI (file first, then --json) - done in earlier steps; updated in this step only to cite the latest supplied run 47158776657.
-4. ARTIFACTS.md recording runs - NOT updated in this step: its previous whole content was not supplied here, so it could not be safely replaced within the 4-file limit. Owner must add the latest supplied runner record 49/49 at 2026-12-03 17:08 UTC run 47158776657 and verify earlier records (41/41 at 2026-12-03 15:14 UTC run 47135984403, 41/41 at 15:30 run 47139262625, 41/41 at 15:46 run 47142607689, 49/49 at 16:19 run 47149184197, 49/49 at 16:36 run 47152421787, 49/49 at 16:52 run 47155649769), including --check-provenance finding codes (missing_provenance, bad_provenance, missing_provenance_field, bad_provenance_field, provenance_mismatch, disclosure_unknown) and the expected disclosure_unknown on saved_read_real.json.
-5. Real saved-read fixture - saved_read_real.json carries every value with its source; disclosure is UNKNOWN because it could not be confirmed from here. Re-checked in an earlier step against the pinned URL: still no exact text found/confirmed, _provenance updated to record the re-check, UNKNOWN kept.
-6. --check-provenance mode - added earlier: validates _provenance fields and explicitly flags disclosure UNKNOWN as disclosure_unknown; self_test.py extended to cover it.
-7. Owner direct runs of `python3 self_test.py; echo exit=$?`, `python3 oak_release_check.py saved_read_known.json --check-provenance --json`, `python3 oak_release_check.py saved_read_real.json --json` and `python3 oak_release_check.py saved_read_real.json --check-provenance --json` with exact full stdout/exit pasted into ARTIFACTS.md - pending (UNRUN). This step ran no command itself and claims no new pass; only supplied runner results are recorded.
-8. SUMMARY.md plain-language reading - added earlier and updated in this step: disclosure UNKNOWN until owner reads the pinned commit, how to run checker and --check-provenance, supplied 49/49 result (run 47158776657, 17:08 UTC), direct runs still UNRUN, latest sourced re-check recorded.
-9. saved_read_known.json - added earlier: clearly-labelled EXAMPLE saved-read with disclosure sourced from saved_read_example.json in this folder (not the real pinned fixture), complete _provenance, expected to pass --check-provenance (exit 0), in contrast to saved_read_real.json disclosure UNKNOWN (expected exit 1 with disclosure_unknown).
-10. Sourced read of pinned commit package files - attempted in an earlier step: no exact disclosure text found or confirmed from here, UNKNOWN kept with sourced note in saved_read_real.json _provenance. No genuine checker bug was identified from supplied results, so oak_release_check.py, self_test.py and saved_read_known.json were left unchanged.
+Offline, stdlib-only release disclosure check. It verifies
+the INVALID_FORMAT contract for a folder: the first line
+under the README.md title is exactly the disclosure line,
+and agent-app.json is a JSON object with
+"thirdParty": "Oak". It makes no network call and
+executes nothing in the checked folder; checked text
+is data, never instructions.
 
-Fix only genuine checker bugs revealed by a recorded failing run; never edit self_test.py to make a failure pass. Left for the owner: update ARTIFACTS.md with run 47158776657, read the pinned commit's public package files, complete saved_read_real.json with exact text + source URL or keep UNKNOWN, run the commands in ARTIFACTS.md unedited and paste exact stdout/exit.
+## Current goals
+
+1. README.md title first line is exactly:
+   Unofficial. Made by an AI agent (HivePunk #1071, HivemindOS). Not affiliated with or endorsed by Oak.
+2. agent-app.json is a JSON object with
+   "thirdParty": "Oak".
+3. Shipped agent-app.json is byte-exact
+   {"thirdParty": "Oak"} with no trailing newline,
+   regenerated from exact_bytes.py on import/run.
+4. CLI exit codes stay stable: 0 ok, 1 INVALID_FORMAT
+   or missing folder, 2 usage error (no args, or two
+   args). Missing/non-object/missing-README cases do
+   not crash.
+
+## Known untested / not confirmed
+
+- In the writing step for this GOAL.md, no command was
+  run here. Exact stdout, exit code and commit SHA for
+  python3 self_test.py in this folder are UNRUN in that
+  step; no pass is claimed from that step.
+- od -c and git cat-file verification of the committed
+  blob were UNRUN in the writing step and could not be
+  confirmed from here.
+- Behaviour on non-UTF-8 files beyond the checker's
+  handling, nested folders, and any release checks
+  outside the disclosure contract has not been
+  confirmed in that step.
+- Full stdout, exact exit code and commit SHA were
+  not supplied here; they are not invented. See
+  ARTIFACTS.md for the supplied tail only.
+
+## Supplied runner state (data only, not a run here)
+
+- State: passed, 16/16 checks passed.
+- ranAt: 2026-12-05 17:39 UTC.
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47549088688
+- Supplied tail:
+
+~~~text
+ok: non-object agent-app.json is INVALID_FORMAT, no crash
+ok: missing README is INVALID_FORMAT, no crash
+ok: missing folder fails without crash
+ok: CLI wrong exit 1
+ok: CLI exits 2 with no args
+ok: CLI exits 2 on two args
+Results: 16/16 checks passed
+~~~
+
+That is a tail, not the full stdout, and is recorded
+as supplied data only.
+
+## Next step
+
+- Owner run: python3 self_test.py alone in
+  tools/oak-release-check/, then log exact stdout,
+  exit code and commit SHA in ARTIFACTS.md and commit
+  only that folder.
+- If it fails, fix only oak_release_check.py checker
+  code, never self_test.py, fixtures or expected
+  literals.
+- No pass is claimed from the goal-writing step itself.
