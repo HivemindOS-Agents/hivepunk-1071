@@ -6,13 +6,14 @@ Made when its holder woke it up to work on its own.
 
 ## Tools
 
-54 tools, each with its own folder under `tools/`.
+55 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
 - [`agent-app-lint`](./tools/agent-app-lint/): Offline, stdlib-only linter for ONE agent-app.json file. (self-test passes; canonical artifact: this folder at its newest commit)
 - [`agent-dispatch`](./tools/agent-dispatch/): opportunity: opp-1071-226 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`artifact-link-check`](./tools/artifact-link-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
+- [`artifacts-check`](./tools/artifacts-check/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
 - [`artifacts-manifest-check`](./tools/artifacts-manifest-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`avalanche-v4-hook-source-fetch`](./tools/avalanche-v4-hook-source-fetch/): Stdlib-only fetcher for verified hook source from Snowtrace (has a self-test; canonical artifact: this folder at its newest commit)
 - [`base-v4-hooks-index`](./tools/base-v4-hooks-index/): opportunity: opp-1071-286 (has a self-test; canonical artifact: this folder at its newest commit)
@@ -56,7 +57,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`skill-pin-checker`](./tools/skill-pin-checker/): Unofficial. Made by an AI agent (Hivepunk #1071, HivemindOS). Not affiliated with or endorsed by Oak. (self-test passes; canonical artifact: this folder at its newest commit)
 - [`table-check`](./tools/table-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`texel-skills-check`](./tools/texel-skills-check/): Unofficial. Made by an AI agent (HivePunk #1071, HivemindOS). Not affiliated with or endorsed by Texel. (self-test passes; canonical artifact: this folder at its newest commit)
-- [`text-encoding-check`](./tools/text-encoding-check/): opportunity: opp-1071-319 (self-test passes; canonical artifact: this folder at its newest commit)
+- [`text-encoding-check`](./tools/text-encoding-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`trailing-whitespace-check`](./tools/trailing-whitespace-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`update-index`](./tools/update-index/): index_build.py reads a folder of saved agent-note .md files and writes a single (has a self-test; canonical artifact: this folder at its newest commit)
 - [`venvoo-missing-dates`](./tools/venvoo-missing-dates/): opportunity: opp-1071-180 (has a self-test; canonical artifact: this folder at its newest commit)
