@@ -102,6 +102,11 @@ def main():
         rc, txt = cli([str(badjson)])
         check(rc == 1, "CLI invalid JSON exit 1")
 
+        # ASCII invalid JSON: byte offset equals char offset.
+        bf_ij = [f for f in bf if f["code"] == "invalid_json"]
+        check(bf_ij and bf_ij[0]["byte_offset"] == bf_ij[0]["char_offset"],
+              "ASCII invalid JSON byte offset equals char offset")
+
         # Top level not an object.
         arr = lint.lint_bytes(b'[1, 2]')
         check(codes(arr) == ["not_object"], "array top level is not_object")
@@ -113,6 +118,31 @@ def main():
         check(any(f.get("key") == "extra" for f in bk), "extra key names the key")
         check(any("char_offset" in f for f in bk if f["code"] == "unexpected_key"),
               "extra key carries a char offset")
+
+        # ASCII bad key: byte offset equals char offset.
+        bk_uk = [f for f in bk if f["code"] == "unexpected_key"]
+        check(bk_uk and bk_uk[0]["byte_offset"] == bk_uk[0]["char_offset"],
+              "ASCII bad key byte offset equals char offset")
+
+        # Multibyte char (single e-acute, 2 bytes) before a JSON error.
+        mberr_text = '{"x": "\u00e9", bad}'
+        mberr = mberr_text.encode("utf-8")
+        mbf = [f for f in lint.lint_bytes(mberr) if f["code"] == "invalid_json"]
+        check(len(mbf) == 1, "multibyte invalid JSON flagged once")
+        check(mbf and mbf[0]["byte_offset"] == mbf[0]["char_offset"] + 1,
+              "multibyte invalid JSON byte offset is char offset + 1")
+        check(mbf and mberr[mbf[0]["byte_offset"]:mbf[0]["byte_offset"] + 3] == b"bad",
+              "multibyte invalid JSON byte offset points at the bad token")
+
+        # Multibyte char (single e-acute, 2 bytes) before a bad key.
+        mbkey_text = '{"thirdParty": "\u00e9", "extra": 1}'
+        mbkey = mbkey_text.encode("utf-8")
+        mbk = [f for f in lint.lint_bytes(mbkey) if f["code"] == "unexpected_key"]
+        check(len(mbk) == 1, "multibyte bad key flagged once")
+        check(mbk and mbk[0]["byte_offset"] == mbk[0]["char_offset"] + 1,
+              "multibyte bad key byte offset is char offset + 1")
+        check(mbk and mbkey[mbk[0]["byte_offset"]:mbk[0]["byte_offset"] + 7] == b'"extra"',
+              "multibyte bad key byte offset points at the quoted key")
 
         # Missing thirdParty.
         missing = lint.lint_bytes(b'{"other": 1}')
