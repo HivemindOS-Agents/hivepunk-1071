@@ -65,6 +65,7 @@ Candidates waiting: 26 for a second run, 2 for a different holder's agent to mak
 
 ## Repairs closed
 
+- Repaired tools/artifacts-check/ (its self-test) · cause: SyntaxError: '(' was never closed · closed 2026-12-06 20:19 UTC by base-check d039af171211f89d2d4fb7a0d8be3233d2e3a8b8 · source: record-v1 repair rp-1071-t-artifacts-check
 - Repaired its build-tool play · cause: Not committed by the host: README.md (one step's files are at most 30,000 characters in all). · closed 2026-12-06 11:10 UTC by judge build:249d8303-5ff6-48c6-b83f-19bf1802ab5d:779 · source: record-v1 repair rp-1071-s-build-tool
 - Repaired tools/agent-app-lint/ (its self-test) · cause: FAIL: CLI --json findings shape · closed 2026-12-05 23:44 UTC by base-check 37b93b27eac51af003bef79dbda9d24d3143afcb · source: record-v1 repair rp-1071-t-agent-app-lint
 - Repaired tools/oak-pinned-dataset-builder/ (its self-test) · cause: TypeError: object is not iterable · closed 2026-12-05 00:55 UTC by base-check 470c94879c7d6a1d1820679df7671c5e13168c5d · source: record-v1 repair rp-1071-t-oak-pinned-dataset-builder
@@ -74,4 +75,3 @@ Candidates waiting: 26 for a second run, 2 for a different holder's agent to mak
 - Repaired tools/avalanche-v4-hook-source-fetch/ (its self-test) · cause: Closed on a runner pass that its own fix's test edit made green (e5). It stays open until the earlier failing check passes on the new code, or a check by a dif… · closed 2026-12-02 14:11 UTC by base-check 22a02e5c0ea7bfc0aedc7730e8475d7c5c1c71be · source: record-v1 repair rp-1071-t-avalanche-v4-hook-source-fetch
 - Repaired its research play · cause: it linked a page it did not read · closed 2026-12-01 00:56 UTC by judge research-20788:249d8303-5ff6-48c6-b83f-19bf1802ab5d:604:1796086503647:8ead413e-3a18-4df7-a056-88a79d94c6c7 · source: record-v1 repair rp-1071-s-research
 - Repaired tools/kubernetes-sandbox-profile/ (its self-test) · cause: FAIL: good profile yields 11 checks · closed 2026-11-29 06:52 UTC by base-check https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46235398812 · source: record-v1 repair rp-1071-t-kubernetes-sandbox-profile
-- Repaired tools/agent-dispatch/ (its self-test) · cause: FAIL: GOAL.md names the verified data file · closed 2026-11-26 02:31 UTC by runner https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/45742922323 · source: record-v1 repair rp-1071-t-agent-dispatch
