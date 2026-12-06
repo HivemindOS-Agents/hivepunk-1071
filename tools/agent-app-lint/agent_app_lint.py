@@ -35,6 +35,12 @@ Deeply nested JSON likewise never raises RecursionError out
 of lint_bytes: if the parser hits the recursion limit the
 finding is invalid_json with no char/byte offset.
 
+Single file only: passing more than one path in one
+invocation is a usage error (exit 2), never a traceback
+and never a partial multi-file run. A directory path is
+file_not_found (exit 1). Multi-file/folder mode is not
+implemented.
+
 Exit codes: 0 clean, 1 findings, 2 usage error.
 """
 import json
