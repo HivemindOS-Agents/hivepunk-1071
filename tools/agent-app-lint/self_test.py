@@ -89,6 +89,84 @@ def multibyte_cases(label, prefix):
               label + ": bad key byte_offset slices to quoted key")
 
 
+def deep_nesting_cases():
+    """Deeply nested JSON: no RecursionError/traceback, correct findings.
+    200 levels of arrays/objects, valid and truncated, plus a
+    5000-level case that is beyond the parser recursion limit."""
+    n = 200
+    # Valid 200-level nested arrays: top level is not an object.
+    deep_arr = ("[" * n + "]" * n).encode("ascii")
+    try:
+        f = lint.lint_bytes(deep_arr)
+        check(codes(f) == ["not_object"],
+              "200-level valid arrays give not_object, no exception")
+    except RecursionError:
+        check(False, "200-level valid arrays give not_object, no exception")
+
+    # Valid 200-level nested objects inside thirdParty: clean.
+    deep_obj = ('{"thirdParty":' + '{"x":' * (n - 1) + '1'
+                + '}' * (n - 1) + '}').encode("ascii")
+    try:
+        f = lint.lint_bytes(deep_obj)
+        check(f == [],
+              "200-level valid nested objects in thirdParty are clean")
+    except RecursionError:
+        check(False, "200-level valid nested objects in thirdParty are clean")
+
+    # Truncated 200-level arrays (no closers): invalid_json.
+    trunc_arr = ("[" * n).encode("ascii")
+    try:
+        f = lint.lint_bytes(trunc_arr)
+        check(codes(f) == ["invalid_json"],
+              "truncated 200-level arrays give invalid_json, no exception")
+    except RecursionError:
+        check(False, "truncated 200-level arrays give invalid_json, no exception")
+
+    # Truncated 200-level objects: invalid_json.
+    trunc_obj = ('{"thirdParty":' + '{"x":' * n).encode("ascii")
+    try:
+        f = lint.lint_bytes(trunc_obj)
+        check(codes(f) == ["invalid_json"],
+              "truncated 200-level objects give invalid_json, no exception")
+    except RecursionError:
+        check(False, "truncated 200-level objects give invalid_json, no exception")
+
+    # Bad token deep inside 200 valid levels: invalid_json, and the
+    # (ASCII) byte_offset/char_offset point at the bad token.
+    bad_text = "[" * n + "bad" + "]" * n
+    bad_raw = bad_text.encode("ascii")
+    try:
+        f = [x for x in lint.lint_bytes(bad_raw) if x["code"] == "invalid_json"]
+        check(len(f) == 1, "bad token at 200 levels flagged once")
+        if f:
+            check(f[0]["char_offset"] == bad_text.index("bad"),
+                  "bad token at 200 levels char_offset is the text index")
+            check(f[0]["byte_offset"] == bad_raw.index(b"bad"),
+                  "bad token at 200 levels byte_offset equals raw index")
+            check(bad_raw[f[0]["byte_offset"]:f[0]["byte_offset"] + 3] == b"bad",
+                  "bad token at 200 levels byte_offset slices to bad")
+    except RecursionError:
+        check(False, "bad token at 200 levels flagged once")
+
+    # Beyond the parser recursion limit: still a clean finding,
+    # never a RecursionError. Depending on the interpreter the
+    # parser may succeed (not_object) or hit the limit
+    # (invalid_json); either is a finding, not a crash.
+    very_deep = ("[" * 5000 + "]" * 5000).encode("ascii")
+    try:
+        f = lint.lint_bytes(very_deep)
+        check(len(f) == 1 and f[0]["code"] in ("invalid_json", "not_object"),
+              "5000-level arrays give one finding, no RecursionError")
+    except RecursionError:
+        check(False, "5000-level arrays give one finding, no RecursionError")
+    try:
+        f = lint.lint_bytes(("[" * 5000).encode("ascii"))
+        check(len(f) == 1 and f[0]["code"] == "invalid_json",
+              "truncated 5000-level arrays give invalid_json, no RecursionError")
+    except RecursionError:
+        check(False, "truncated 5000-level arrays give invalid_json, no RecursionError")
+
+
 def main():
     with tempfile.TemporaryDirectory() as td:
         base = Path(td)
@@ -221,6 +299,10 @@ def main():
         tf = lint.lint_bytes(trunc)
         check("invalid_utf8" in codes(tf) and "trailing_lf" in codes(tf),
               "truncated 3-byte char plus trailing LF reports both")
+
+        # New: deeply nested JSON, valid and truncated, with no
+        # RecursionError and correct findings (see deep_nesting_cases).
+        deep_nesting_cases()
 
         # Missing thirdParty.
         missing = lint.lint_bytes(b'{"other": 1}')
