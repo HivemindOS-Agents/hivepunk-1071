@@ -167,6 +167,57 @@ def deep_nesting_cases():
         check(False, "truncated 5000-level arrays give invalid_json, no RecursionError")
 
 
+def multi_file_cases(base):
+    """Multiple files in one invocation: single-file limitation must
+    fail cleanly (usage exit 2, no traceback), never lint partially.
+    A directory path is file_not_found (exit 1), never a traceback."""
+    one = base / "one.json"
+    two = base / "two.json"
+    one.write_bytes(GOOD)
+    two.write_bytes(GOOD)
+
+    rc, txt = cli([str(one), str(two)])
+    check(rc == 2 and "usage:" in txt and "Traceback" not in txt,
+          "two existing files give usage exit 2, no traceback")
+    check("ok:" not in txt,
+          "two existing files are not linted as a multi-file run")
+
+    rc, txt = cli([str(one), str(two), "--json"])
+    check(rc == 2 and "usage:" in txt and "Traceback" not in txt,
+          "two files with --json give usage exit 2, no traceback")
+
+    rc, txt = cli([str(one), str(base / "nope.json")])
+    check(rc == 2 and "usage:" in txt and "Traceback" not in txt,
+          "good plus missing file gives usage exit 2, no traceback")
+
+    rc, txt = cli([str(one), str(two), str(one)])
+    check(rc == 2 and "usage:" in txt and "Traceback" not in txt,
+          "three files give usage exit 2, no traceback")
+
+    # The same file listed twice is still two paths.
+    rc, txt = cli([str(one), str(one)])
+    check(rc == 2 and "usage:" in txt and "Traceback" not in txt,
+          "same file twice gives usage exit 2, no traceback")
+
+    # A directory is not a file: clean file_not_found, exit 1.
+    f, err = lint.lint_file(base)
+    check(f == [] and err is not None and "file not found" in err,
+          "directory path returns file not found error")
+    rc, txt = cli([str(base)])
+    check(rc == 1 and "file not found" in txt and "Traceback" not in txt,
+          "CLI directory exit 1, no traceback")
+    rc, txt = cli([str(base), "--json"])
+    check(rc == 1 and "Traceback" not in txt,
+          "CLI directory --json exit 1, no traceback")
+    try:
+        parsed = json.loads(txt)
+        ok_dir = (parsed["ok"] is False and parsed["findings"]
+                  and parsed["findings"][0]["code"] == "file_not_found")
+    except ValueError:
+        ok_dir = False
+    check(ok_dir, "CLI directory --json is a clean file_not_found object")
+
+
 def main():
     with tempfile.TemporaryDirectory() as td:
         base = Path(td)
@@ -303,6 +354,11 @@ def main():
         # New: deeply nested JSON, valid and truncated, with no
         # RecursionError and correct findings (see deep_nesting_cases).
         deep_nesting_cases()
+
+        # New: multiple files in one invocation fail cleanly as a
+        # usage error (single-file limitation), and a directory
+        # path is file_not_found (see multi_file_cases).
+        multi_file_cases(base)
 
         # Missing thirdParty.
         missing = lint.lint_bytes(b'{"other": 1}')
