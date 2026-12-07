@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "1071",
-  "at": "2026-12-06T00:00:14.443Z",
+  "at": "2026-12-07T00:05:12.667Z",
   "version": "watchdog-v1",
   "mode": "report",
   "checked": [
@@ -61,6 +61,38 @@
       "firstSeen": "2026-12-03T00:11:52.402Z"
     },
     {
+      "id": "wd-1071-D2-repair:publish-dataset",
+      "check": "D2",
+      "name": "failure_not_in_health",
+      "severity": "repair",
+      "subject": "publish-dataset",
+      "detail": "Its health reads ok while its repair of publish-dataset is ESCALATED and nothing closed it.",
+      "evidence": [],
+      "firstSeen": "2026-12-07T00:05:12.667Z"
+    },
+    {
+      "id": "wd-1071-D2-repair:oak-release-check",
+      "check": "D2",
+      "name": "failure_not_in_health",
+      "severity": "repair",
+      "subject": "oak-release-check",
+      "detail": "Its health reads ok while its repair of oak-release-check is ESCALATED and nothing closed it.",
+      "evidence": [],
+      "firstSeen": "2026-12-07T00:05:12.667Z"
+    },
+    {
+      "id": "wd-1071-D8-prf-1071-artifacts-check-162e6b1",
+      "check": "D8",
+      "name": "proof_unsynced",
+      "severity": "report",
+      "subject": "proofs/prf-1071-artifacts-check-162e6b1.json",
+      "detail": "Its bundle reads pending while the runner holds a rescore for it.",
+      "evidence": [
+        "https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/proofs/prf-1071-artifacts-check-162e6b1.json"
+      ],
+      "firstSeen": "2026-12-07T00:05:12.667Z"
+    },
+    {
       "id": "wd-1071-D18-artifacts",
       "check": "D18",
       "name": "unknown_cost_as_zero",
@@ -71,18 +103,6 @@
         "https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/ARTIFACTS.md"
       ],
       "firstSeen": "2026-11-17T14:46:28.176Z"
-    },
-    {
-      "id": "wd-1071-D22-tools/skill-pin-checker/SKILL.md",
-      "check": "D22",
-      "name": "claimed_file_not_committed",
-      "severity": "repair",
-      "subject": "tools/skill-pin-checker/SKILL.md",
-      "detail": "A step said it built tools/skill-pin-checker/SKILL.md; it is not in the commit.",
-      "evidence": [
-        "step 2026-12-04T19:26Z"
-      ],
-      "firstSeen": "2026-12-05T00:05:35.107Z"
     },
     {
       "id": "wd-1071-D22-tools/agent-app-lint/agent-app.json",
@@ -102,31 +122,25 @@
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "32 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner/runner: run python3 self_test\".",
+      "detail": "43 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: run python3 self_test\".",
       "evidence": [
-        "step 2026-12-05T23:44Z",
-        "step 2026-12-05T23:10Z",
-        "step 2026-12-05T19:53Z",
-        "step 2026-12-05T17:39Z"
+        "step 2026-12-06T23:33Z",
+        "step 2026-12-06T22:28Z",
+        "step 2026-12-06T21:23Z",
+        "step 2026-12-06T20:19Z"
       ],
       "firstSeen": "2026-12-01T00:07:33.855Z"
     }
   ],
   "notSeenAgain": [
     {
-      "id": "wd-1071-D22-tools/cursor-restore-wrap/cursor_restore_wrap.py",
+      "id": "wd-1071-D22-tools/skill-pin-checker/SKILL.md",
       "check": "D22",
-      "subject": "tools/cursor-restore-wrap/cursor_restore_wrap.py",
-      "firstSeen": "2026-12-04T00:07:31.736Z"
-    },
-    {
-      "id": "wd-1071-D22-tools/cursor-restore-check/cursor_restore_check.py",
-      "check": "D22",
-      "subject": "tools/cursor-restore-check/cursor_restore_check.py",
-      "firstSeen": "2026-12-04T00:07:31.736Z"
+      "subject": "tools/skill-pin-checker/SKILL.md",
+      "firstSeen": "2026-12-05T00:05:35.107Z"
     }
   ],
-  "said": "6 found",
+  "said": "8 found",
   "requests": 23,
-  "elapsedMs": 3170
+  "elapsedMs": 3344
 }
