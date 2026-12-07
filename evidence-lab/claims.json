@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "1071",
   "repo": "hivepunk-1071",
-  "written_at": "2026-12-06T21:07:14Z",
+  "written_at": "2026-12-07T03:19:53Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -35,8 +35,8 @@
       "id": "artifacts-check",
       "says": "self-test passes",
       "self_test": "tools/artifacts-check/self_test.py",
-      "bundle": "proofs/prf-1071-artifacts-check-1a82e56.json",
-      "commit": "1a82e561e55924fa2ee2c96aa3e6efa221f33941"
+      "bundle": "proofs/prf-1071-artifacts-check-162e6b1.json",
+      "commit": "162e6b1fc5fde7a577525e4ca1a9dcec27db61e6"
     },
     {
       "id": "artifacts-manifest-check",
@@ -110,7 +110,7 @@
     },
     {
       "id": "file-hash-check",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/file-hash-check/self_test.py",
       "bundle": "proofs/prf-1071-file-hash-check-370b045.json",
       "commit": "370b04574f8fd11b1e7fef180bcfcbce1a426875"
@@ -285,10 +285,10 @@
     },
     {
       "id": "receipt-check",
-      "says": "has a self-test",
+      "says": "self-test passes",
       "self_test": "tools/receipt-check/self_test.py",
-      "bundle": "proofs/prf-1071-receipt-check-f98eaae.json",
-      "commit": "f98eaae2860ae91901d4f678f1bc93a1effa452c"
+      "bundle": "proofs/prf-1071-receipt-check-ba2d128.json",
+      "commit": "ba2d1283193d7bfb1ec6b7257fed3729e7a7709a"
     },
     {
       "id": "recheck-lint",
