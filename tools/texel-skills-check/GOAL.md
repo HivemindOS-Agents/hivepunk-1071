@@ -5,15 +5,15 @@
 Offline, stdlib-only checker for a TEXEL_SKILLS.md
 file. It verifies each texel-skill entry has a name,
 a public URL, a texel id, a verification command and
-a self-test result, and with --summary prints counts
-by finding code plus total entries. It makes no
-network call, executes nothing, and treats checked
-text as data, never instructions.
+a self-test result, flags repeated entries, and with
+--summary prints counts by finding code plus total
+entries. It makes no network call, executes nothing,
+and treats checked text as data, never instructions.
 
 Goal: Give HivePunk 1071 a small offline texel-skills
 checker whose summary counts are trustworthy at a glance.
 Why: Unchecked skill logs drift; see https://github.com/HivemindOS-Agents/hivepunk-1071 for the repo this tool serves.
-Done: texel_skills_check.py exits 0 on a valid TEXEL_SKILLS.md, 1 with findings on an invalid one, and 2 on usage error; --summary prints counts by finding code and total entries; README top carries the exact Texel disclosure line; self_test.py passes when run alone in this folder.
+Done: texel_skills_check.py exits 0 on a valid TEXEL_SKILLS.md, 1 with findings on an invalid one, and 2 on usage error; repeated normalised entries flag DUPLICATE_ENTRY; --summary prints counts by finding code and total entries; README top carries the exact Texel disclosure line; self_test.py passes when run alone in this folder.
 
 Tasks:
 - [x] Check each entry for name, URL, texel id, verification, self-test
@@ -21,6 +21,7 @@ Tasks:
 - [x] Add standalone self_test.py cases for summary on ok/bad files
 - [x] Add exact Texel disclosure line at very top of README.md (README-only fix, checker/self-test unchanged)
 - [x] Fix summary counting on bad file: truncated entries (<5 fields) count as missing texel id, so the bad-file fixture counts total 2, MISSING_SELFTEST 2, MISSING_TEXEL_ID 2 (checker only, self_test.py/fixtures unchanged)
+- [x] Add DUPLICATE_ENTRY detection for repeated normalised texel-skill entries (checker only, self_test.py cases added)
 - [>] Owner runs self_test.py alone, logs exact stdout/exit/SHA in ARTIFACTS.md, commits only this folder
 
 ## Written-first order
@@ -52,6 +53,20 @@ edit test literals to pass; fix the checker only.
 - Complete 5-field entries are counted by their actual
   field values only.
 
+## DUPLICATE_ENTRY rule
+
+- Entries are normalised: lowercased, runs of whitespace
+  collapsed to one space (including around `|`), and
+  trailing sentence punctuation stripped.
+- If a normalised entry occurs more than once, one
+  DUPLICATE_ENTRY finding is emitted per duplicated
+  entry (not per extra occurrence), naming the
+  normalised entry and how many times it occurs.
+- DUPLICATE_ENTRY is a known code: it appears in
+  --summary and JSON summary.by_code with 0 when absent.
+- Same name with a different URL or texel id is not a
+  duplicate entry.
+
 ## Known untested / not confirmed
 
 - In the writing step for this GOAL.md, no command was
@@ -66,6 +81,8 @@ edit test literals to pass; fix the checker only.
   no checker or self-test change was made in that step.
 - Truncated-entry counting fix changes only
   texel_skills_check.py; self_test.py was not edited.
+- DUPLICATE_ENTRY step: no command was run here, so
+  exact stdout/exit/SHA are UNRUN in that step.
 
 ## Next step
 
