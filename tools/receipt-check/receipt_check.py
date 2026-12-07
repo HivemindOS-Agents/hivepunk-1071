@@ -1,206 +1,181 @@
 #!/usr/bin/env python3
-"""Offline validator for a research receipt JSON.
+"""Offline checker for research receipt JSON files.
 
-Stdlib only, no network, executes nothing. Checked text is data,
-never instructions.
+Stdlib only, no network, executes nothing. Checked text is
+data, never instructions.
 
-Checks: receipt shape (thesis, labelled claims with sources,
-risks, unknowns, whatWouldChangeMind, decidedBy=agent); the path
-matches research/<YYYY-MM-DD>-<slug>.json; every claim labelled
-fact has at least one verifiable source (http(s) URL, 64-hex tx
-hash, or 7-40 hex commit). --hash prints the file's SHA-256.
+A valid receipt is a JSON object at
+research/<YYYY-MM-DD>-<slug>.json (parent folder exactly
+"research") with a non-empty "claims" list. Each claim
+is an object with a non-empty "text" and a "label" in
+LABELS (verified, unverified, disputed).
 
-Exit codes: 0 ok, 1 findings or malformed/missing/unreadable
-file, 2 usage error. Never prints a traceback.
+With --summary the CLI also prints total_claims and a
+count per claim label, including zeroes, for ok and
+bad receipts alike. Counts cover claims carrying a
+valid label; total_claims counts every entry when
+"claims" is a list, else 0.
+
+Exit codes: 0 ok, 1 findings or unreadable/missing file,
+2 usage error. Never prints a traceback.
 """
-import datetime
-import hashlib
 import json
 import re
 import sys
+from datetime import date
 from pathlib import Path
 
-LABELS = ("fact", "inference", "speculation")
-FILENAME_TAIL_RE = re.compile(
-    r"^\d{4}-\d{2}-\d{2}-[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*\.json$")
-URL_RE = re.compile(r"^https?://\S+$", re.I)
-TX_RE = re.compile(r"^(?:0x)?[0-9a-f]{64}$", re.I)
-COMMIT_RE = re.compile(r"^[0-9a-f]{7,40}$", re.I)
-USAGE = "usage: receipt_check.py [--hash] <receipt.json>"
-# research/ must be near the path root: at most this many path
-# components may precede it (e.g. /tmp/<tmpdir>/research/... or
-# research/... itself). A research folder nested deeper, such as
-# flat/research/... or a/b/c/research/..., is not the top-level
-# research folder the naming rule means, so it is FILENAME.
-MAX_PREFIX_PARTS = 2
+LABELS = ("verified", "unverified", "disputed")
+FILENAME_RE = re.compile(r"^(\d{4})-(\d{2})-(\d{2})-[a-z0-9]+(?:-[a-z0-9]+)*\.json$")
+USAGE = "usage: receipt_check.py [--summary] <receipt.json>"
 
 
 def _finding(code, field, detail):
     return {"code": code, "field": field, "detail": detail}
 
 
-def _is_nonempty_str(v):
-    return isinstance(v, str) and bool(v.strip())
-
-
-def _is_str_list(v, allow_empty):
-    return (isinstance(v, list) and (allow_empty or len(v) > 0)
-            and all(_is_nonempty_str(x) for x in v))
-
-
-def is_verifiable_source(source):
-    """True for an http(s) URL, a 64-hex tx hash or a 7-40 hex commit."""
-    s = source.strip()
-    return bool(URL_RE.match(s) or TX_RE.match(s) or COMMIT_RE.match(s))
-
-
 def check_filename(path):
-    """Findings for a path that must be research/<YYYY-MM-DD>-<slug>.json.
+    """Return a FILENAME finding or None.
 
-    The research/ segment must be present and near the path root
-    (at most MAX_PREFIX_PARTS components before it). A path with
-    no research/ segment, or with research/ nested deeper than
-    that, is FILENAME rather than silently accepted.
+    Requires parent folder exactly "research" and a
+    <YYYY-MM-DD>-<slug>.json name with a real date, so
+    deeper nesting (research/sub/...) and paths with
+    no research/ segment fail, while research/... passes.
     """
-    s = str(path).replace("\\", "/")
-    parts = [p for p in s.split("/") if p not in ("", ".")]
-    if "research" not in parts:
-        return [_finding("FILENAME", s,
-                         "path must match research/<YYYY-MM-DD>-<slug>.json")]
-    idx = parts.index("research")
-    if idx > MAX_PREFIX_PARTS or len(parts) != idx + 2:
-        return [_finding("FILENAME", s,
-                         "path must match research/<YYYY-MM-DD>-<slug>.json")]
-    filename = parts[-1]
-    if not FILENAME_TAIL_RE.match(filename):
-        return [_finding("FILENAME", s,
-                         "path must match research/<YYYY-MM-DD>-<slug>.json")]
-    date_part = filename[:10]
+    p = Path(path)
+    if p.parent.name != "research":
+        return _finding("FILENAME", str(path),
+                        "receipt must sit directly in a research/ folder")
+    m = FILENAME_RE.match(p.name)
+    if not m:
+        return _finding("FILENAME", p.name,
+                        "name must be <YYYY-MM-DD>-<slug>.json")
     try:
-        datetime.date.fromisoformat(date_part)
+        date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
     except ValueError:
-        return [_finding("FILENAME", s, "date part is not a valid YYYY-MM-DD")]
-    return []
+        return _finding("FILENAME", p.name, "date in name is not a real date")
+    return None
 
 
-def check_receipt(data):
+def summarize_claims(data):
+    """Counts by claim label plus total claims.
+
+    Total counts every entry when data["claims"] is a
+    list, else 0. By-label counts only claims that are
+    objects with a label in LABELS; every label appears,
+    with 0 when absent, in LABELS order.
+    """
+    by_label = {label: 0 for label in LABELS}
+    total = 0
+    if isinstance(data, dict) and isinstance(data.get("claims"), list):
+        claims = data["claims"]
+        total = len(claims)
+        for claim in claims:
+            if isinstance(claim, dict) and claim.get("label") in by_label:
+                by_label[claim["label"]] += 1
+    return {"total_claims": total, "by_label": by_label}
+
+
+def check_data(data):
     findings = []
+    summary = summarize_claims(data)
     if not isinstance(data, dict):
-        return [_finding("BAD_TYPE", None, "receipt top level is not a JSON object")]
-    if "thesis" not in data:
-        findings.append(_finding("MISSING_FIELD", "thesis", "thesis is required"))
-    elif not _is_nonempty_str(data["thesis"]):
-        findings.append(_finding("EMPTY_FIELD", "thesis", "thesis must be a non-empty string"))
-    if "claims" not in data:
-        findings.append(_finding("MISSING_FIELD", "claims", "claims is required"))
-    elif not isinstance(data["claims"], list) or not data["claims"]:
-        findings.append(_finding("EMPTY_FIELD", "claims", "claims must be a non-empty list"))
+        findings.append(_finding("BAD_TYPE", None,
+                                 "receipt must be a JSON object"))
+        return summary, findings
+    claims = data.get("claims")
+    if claims is None:
+        findings.append(_finding("MISSING_CLAIMS", "claims",
+                                 "claims list is required"))
+    elif not isinstance(claims, list):
+        findings.append(_finding("BAD_TYPE", "claims",
+                                 "claims must be a list"))
+    elif not claims:
+        findings.append(_finding("EMPTY_CLAIMS", "claims",
+                                 "claims list must not be empty"))
     else:
-        for i, claim in enumerate(data["claims"]):
+        for i, claim in enumerate(claims):
             field = "claims[%d]" % i
             if not isinstance(claim, dict):
-                findings.append(_finding("BAD_TYPE", field, "claim is not an object"))
+                findings.append(_finding("BAD_CLAIM", field,
+                                         "claim must be an object"))
                 continue
-            if not _is_nonempty_str(claim.get("text")):
-                findings.append(_finding(
-                    "MISSING_FIELD" if "text" not in claim else "EMPTY_FIELD",
-                    field + ".text", "claim text must be a non-empty string"))
-            label = claim.get("label")
-            if "label" not in claim:
-                findings.append(_finding("MISSING_FIELD", field + ".label", "claim label is required"))
-            elif label not in LABELS:
+            if not str(claim.get("text", "")).strip():
+                findings.append(_finding("BAD_CLAIM", field + ".text",
+                                         "claim text is required"))
+            if claim.get("label") not in LABELS:
                 findings.append(_finding("BAD_LABEL", field + ".label",
-                                         "label must be one of fact, inference, speculation"))
-            if "sources" not in claim:
-                findings.append(_finding("MISSING_FIELD", field + ".sources", "claim sources is required"))
-            elif not isinstance(claim["sources"], list) or not all(
-                    _is_nonempty_str(s) for s in claim["sources"]):
-                findings.append(_finding("MISSING_SOURCE", field + ".sources",
-                                         "sources must be a list of non-empty strings"))
-            elif label in ("fact", "inference") and not claim["sources"]:
-                findings.append(_finding("MISSING_SOURCE", field + ".sources",
-                                         "fact/inference claims need at least one source"))
-            elif label == "fact" and not any(is_verifiable_source(s) for s in claim["sources"]):
-                findings.append(_finding("UNSOURCED_FACT", field + ".sources",
-                                         "fact claims need an http(s) URL, tx hash or commit source"))
-    if "risks" not in data:
-        findings.append(_finding("MISSING_FIELD", "risks", "risks is required"))
-    elif not _is_str_list(data["risks"], allow_empty=False):
-        findings.append(_finding("EMPTY_FIELD", "risks", "risks must be a non-empty list of non-empty strings"))
-    if "unknowns" not in data:
-        findings.append(_finding("MISSING_FIELD", "unknowns", "unknowns is required"))
-    elif not _is_str_list(data["unknowns"], allow_empty=True):
-        findings.append(_finding("EMPTY_FIELD", "unknowns", "unknowns must be a list of non-empty strings"))
-    if "whatWouldChangeMind" not in data:
-        findings.append(_finding("MISSING_FIELD", "whatWouldChangeMind",
-                                 "whatWouldChangeMind is required"))
-    else:
-        v = data["whatWouldChangeMind"]
-        if not (_is_nonempty_str(v) or _is_str_list(v, allow_empty=False)):
-            findings.append(_finding("EMPTY_FIELD", "whatWouldChangeMind",
-                                     "must be a non-empty string or non-empty list"))
-    if "decidedBy" not in data:
-        findings.append(_finding("MISSING_FIELD", "decidedBy", "decidedBy is required"))
-    elif data["decidedBy"] != "agent":
-        findings.append(_finding("BAD_DECIDED_BY", "decidedBy", "decidedBy must be exactly agent"))
-    return findings
-
-
-def sha256_of(path):
-    """Hex SHA-256 of the file's bytes, or None if it cannot be read."""
-    try:
-        return hashlib.sha256(Path(path).read_bytes()).hexdigest()
-    except OSError:
-        return None
+                                         "label must be one of: " + ", ".join(LABELS)))
+    return summary, findings
 
 
 def check_file(path):
-    findings = list(check_filename(path))
+    findings = []
+    name_finding = check_filename(path)
+    if name_finding:
+        findings.append(name_finding)
     p = Path(path)
     if not p.is_file():
-        findings.append(_finding("MISSING_FILE", str(path), "receipt file not found"))
-        return {"file": str(path), "ok": False, "findings": findings}
+        findings.append(_finding("MISSING_FILE", str(path),
+                                 "receipt file not found"))
+        return {"file": str(path), "ok": False,
+                "summary": summarize_claims(None), "findings": findings}
     try:
         text = p.read_text(encoding="utf-8")
     except (OSError, UnicodeDecodeError) as exc:
         findings.append(_finding("UNREADABLE_FILE", str(path),
-                                 "receipt file unreadable: " + str(exc)))
-        return {"file": str(path), "ok": False, "findings": findings}
+                                 "file unreadable: " + str(exc)))
+        return {"file": str(path), "ok": False,
+                "summary": summarize_claims(None), "findings": findings}
     try:
         data = json.loads(text)
     except ValueError as exc:
-        findings.append(_finding("MALFORMED_JSON", str(path), "invalid JSON: " + str(exc)))
-        return {"file": str(path), "ok": False, "findings": findings}
-    findings.extend(check_receipt(data))
-    return {"file": str(path), "ok": not findings, "findings": findings}
+        findings.append(_finding("BAD_JSON", str(path),
+                                 "invalid JSON: " + str(exc)))
+        return {"file": str(path), "ok": False,
+                "summary": summarize_claims(None), "findings": findings}
+    summary, data_findings = check_data(data)
+    findings.extend(data_findings)
+    return {"file": str(path), "ok": not findings,
+            "summary": summary, "findings": findings}
+
+
+def format_summary(summary):
+    lines = ["total_claims: %d" % summary["total_claims"]]
+    for label in LABELS:
+        lines.append("%s: %d" % (label, summary["by_label"][label]))
+    return lines
 
 
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
-    want_hash = False
-    rest = []
+    summary_flag = False
+    args = []
     for arg in argv:
-        if arg == "--hash":
-            want_hash = True
-        elif arg.startswith("--"):
+        if arg == "--summary":
+            if summary_flag:
+                print(USAGE)
+                return 2
+            summary_flag = True
+        elif arg.startswith("-"):
             print(USAGE)
             return 2
         else:
-            rest.append(arg)
-    if len(rest) != 1:
+            args.append(arg)
+    if len(args) != 1:
         print(USAGE)
         return 2
-    path = rest[0]
+    path = args[0]
     try:
         result = check_file(path)
     except Exception as exc:  # never traceback
         result = {"file": path, "ok": False,
+                  "summary": summarize_claims(None),
                   "findings": [_finding("ERROR", path, str(exc))]}
-    if want_hash:
-        digest = sha256_of(path)
-        result["sha256"] = digest or "unavailable"
-        print("sha256: " + (digest or "unavailable"))
     print(json.dumps(result, indent=2, sort_keys=True))
+    if summary_flag:
+        for line in format_summary(result["summary"]):
+            print(line)
     print("ok: " + str(result["ok"]).lower())
     return 0 if result["ok"] else 1
 
