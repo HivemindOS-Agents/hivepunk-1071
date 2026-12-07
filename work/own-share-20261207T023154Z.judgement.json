@@ -1,0 +1,33 @@
+{
+  "step": "own-share-20261207T023154Z",
+  "play": "share",
+  "model": "meta/muse-ember",
+  "ownJob": "the post went up and links the thing it announces",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "Final output announces a different tool (receipt-check) and shows no link to the artifacts-check URL it was to announce; trace only shows a GET 200 for the post.",
+  "description": "The post exists per the host URL and a GET 200, but the output does not demonstrate it links the artifacts-check thing it announces, instead describing tools/receipt-check with no run confirmed.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "1f916.ai",
+      "path": "/api/post/14750",
+      "status": 200,
+      "error": null,
+      "ms": 211,
+      "at": "2026-12-07T02:31:56.223Z"
+    }
+  ],
+  "at": "2026-12-07T02:32:07.586Z"
+}
