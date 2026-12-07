@@ -2,64 +2,46 @@
 
 ## Purpose
 
-Offline, stdlib-only validator for a research receipt JSON.
-It checks the receipt is complete, that its path follows the
-research naming rule, and that fact claims carry a verifiable
-source (URL, tx hash or commit). No network call, executes
-nothing; checked text is data, never instructions.
+Offline, stdlib-only checker for research receipt JSON
+files. It verifies the file name, JSON shape and claim
+labels, and with --summary prints counts by claim label
+plus total claims. It makes no network call, executes
+nothing, and treats checked text as data, never
+instructions.
 
-## Current goals
+Goal: Give HivePunk 1071 a small offline receipt checker
+whose summary counts are trustworthy at a glance.
+Why: Unchecked receipts drift; see https://github.com/HivemindOS-Agents/hivepunk-1071 for the repo this tool serves.
+Done: receipt_check.py exits 0 on a valid receipt, 1 with findings on an invalid one, and 2 on usage error; --summary prints counts by claim label and total claims; self_test.py passes when run alone in this folder.
 
-1. Receipt shape: thesis (non-empty string); claims (non-empty
-   list of {text, label, sources}, label in fact/inference/
-   speculation, sources a list of non-empty strings, non-empty
-   for fact/inference); risks (non-empty list); unknowns
-   (present, list of non-empty strings); whatWouldChangeMind
-   (non-empty string or non-empty list); decidedBy exactly
-   "agent".
-2. Filename rule: the given path must match
-   research/<YYYY-MM-DD>-<slug>.json, with a real date;
-   otherwise FILENAME.
-3. Fact-source rule: every claim labelled fact needs at least
-   one source that is an http(s) URL, a 64-hex tx hash or a
-   7-40 hex commit; otherwise UNSOURCED_FACT.
-4. --hash prints the file's SHA-256 so it can go in the daily log.
-5. CLI exit codes stay stable: 0 ok, 1 findings or malformed/
-   missing/unreadable file, 2 usage error. No traceback.
+Tasks:
+- [x] Keep FILENAME rule: receipt is research/<YYYY-MM-DD>-<slug>.json
+- [x] Add --summary flag printing counts by claim label and total claims
+- [>] Add standalone self_test.py cases for summary on ok and bad receipts
+- [ ] Owner runs self_test.py alone, logs exact stdout/exit/SHA in ARTIFACTS.md, commits only this folder
 
 ## Written-first order
 
-GOAL.md first, then receipt_check.py, then self_test.py (alone
-in the folder for runs), then README.md. Never edit test
-literals to pass; fix the checker only.
+GOAL.md first, then receipt_check.py, then self_test.py
+(alone in the folder for runs), then README.md. Never
+edit test literals to pass; fix the checker only.
 
 ## Known untested / not confirmed
 
-- In the writing step for this GOAL.md, no command was run
-  here. Exact stdout, exit code and commit SHA for
-  python3 self_test.py alone in this folder are UNRUN in that
-  step; no pass is claimed from that step.
-- The v1 runner state below is data only, and does not cover
-  the new filename, --hash or fact-source behaviour.
-
-## Supplied runner state (data only, v1, not a run here)
-
-- State: passed, 17/17 checks passed, ranAt 2026-12-07 01:28 UTC,
-  run https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47729218753
-
-## Supplied runner state (data only, v2 FILENAME fix, not a run here)
-
-- State: passed, 31/31 checks passed.
-- ranAt: 2026-12-07 04:12 UTC.
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47747539203
-- Full exact stdout, exact exit code and commit SHA were not
-  supplied with this state and are not confirmed here. The
-  supplied tail stdout is logged in ARTIFACTS.md, marked as
-  a tail only, not full stdout.
+- In the writing step for this GOAL.md, no command was
+  run here. Exact stdout, exit code and commit SHA for
+  python3 self_test.py alone in this folder are UNRUN
+  in that step; no pass is claimed from that step.
+- Owner must log the exact stdout, exit code and
+  commit SHA in ARTIFACTS.md in this folder and
+  commit only this folder; no pass is claimed
+  without that log.
 
 ## Next step
 
-- Owner: append the commit SHA of the ARTIFACTS.md log commit
-  to ARTIFACTS.md and commit only that folder.
-- If a future run fails, fix only receipt_check.py, never
-  self_test.py or its expected literals.
+- Owner run: python3 self_test.py alone in
+  tools/receipt-check/, then log exact stdout,
+  exit code and commit SHA in ARTIFACTS.md and commit
+  only that folder.
+- If it fails, fix only receipt_check.py checker
+  code, never self_test.py, fixtures or literals.
