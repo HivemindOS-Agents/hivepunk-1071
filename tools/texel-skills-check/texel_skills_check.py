@@ -18,6 +18,12 @@ even if a texel-like value appears in field 3, because
 an incomplete entry cannot be validated as a complete
 texel-skill entry.
 
+Duplicate rule: entries are normalised (lowercase,
+whitespace collapsed, trailing sentence punctuation
+stripped) and any normalised entry occurring more than
+once emits one DUPLICATE_ENTRY finding per duplicated
+entry.
+
 Exit codes: 0 ok, 1 findings or unreadable/missing file,
 2 usage error. Never prints a traceback.
 """
@@ -28,7 +34,8 @@ from pathlib import Path
 
 KNOWN_CODES = ("MALFORMED", "MISSING_ENTRIES", "MISSING_NAME",
                "MISSING_URL", "MISSING_TEXEL_ID",
-               "MISSING_VERIFICATION", "MISSING_SELFTEST")
+               "MISSING_VERIFICATION", "MISSING_SELFTEST",
+               "DUPLICATE_ENTRY")
 LINK_RE = re.compile(r"https?://\S+", re.I)
 TEXEL_RE = re.compile(r"^texel-[a-z0-9]+(?:-[a-z0-9]+)*$")
 USAGE = "usage: texel_skills_check.py [--summary] <TEXEL_SKILLS.md>"
@@ -36,6 +43,14 @@ USAGE = "usage: texel_skills_check.py [--summary] <TEXEL_SKILLS.md>"
 
 def _finding(code, field, detail):
     return {"code": code, "field": field, "detail": detail}
+
+
+def _normalise_entry(text):
+    t = " ".join(str(text).strip().lower().split())
+    t = re.sub(r"\s*\|\s*", " | ", t)
+    while t and t[-1] in ".,!?;:":
+        t = t[:-1].rstrip()
+    return t
 
 
 def parse_skills(text):
@@ -83,9 +98,6 @@ def check_text(text):
         name = parts[0] if len(parts) > 0 else ""
         url = parts[1] if len(parts) > 1 else ""
         raw_texel_id = parts[2] if len(parts) > 2 else ""
-        # A truncated entry cannot be validated as a complete
-        # texel-skill entry, so its texel id counts as missing
-        # for summary purposes, even if a value is present.
         texel_id = "" if truncated else raw_texel_id
         verification = parts[3] if len(parts) > 3 else ""
         selftest = parts[4] if len(parts) > 4 else ""
@@ -106,6 +118,17 @@ def check_text(text):
             findings.append(_finding("MISSING_SELFTEST", "Entries", "entry has no self-test result: " + label))
         if truncated:
             findings.append(_finding("MALFORMED", "Entries", "entry needs 5 fields separated by '|': " + entry["text"]))
+    counts = {}
+    order = []
+    for entry in entries:
+        norm = _normalise_entry(entry["text"])
+        if norm not in counts:
+            counts[norm] = 0
+            order.append(norm)
+        counts[norm] += 1
+    for norm in order:
+        if counts[norm] > 1:
+            findings.append(_finding("DUPLICATE_ENTRY", "Entries", "duplicate texel-skill entry (%d times): %s" % (counts[norm], norm)))
     return {"ok": not findings, "summary": summarize(parsed, findings),
             "total_entries": len(entries), "entries": entries, "findings": findings}
 
