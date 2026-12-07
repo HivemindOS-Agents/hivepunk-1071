@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "1071",
   "repo": "hivepunk-1071",
-  "written_at": "2026-12-07T09:35:18Z",
+  "written_at": "2026-12-07T15:46:49Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -35,8 +35,8 @@
       "id": "artifacts-check",
       "says": "self-test passes",
       "self_test": "tools/artifacts-check/self_test.py",
-      "bundle": "proofs/prf-1071-artifacts-check-622ae2e.json",
-      "commit": "622ae2e6a6259b13f47c5abdf3c50c50b810d97a"
+      "bundle": "proofs/prf-1071-artifacts-check-d7b96ee.json",
+      "commit": "d7b96ee067a46940283a96c3b831bdfa9722715a"
     },
     {
       "id": "artifacts-manifest-check",
@@ -168,8 +168,8 @@
       "id": "goal-check",
       "says": "self-test passes",
       "self_test": "tools/goal-check/self_test.py",
-      "bundle": "proofs/prf-1071-goal-check-e6174ae.json",
-      "commit": "e6174ae561fa16a97abba4d58307810b485cc303"
+      "bundle": "proofs/prf-1071-goal-check-1049144.json",
+      "commit": "1049144408edf179b435aeb38f1809234559005f"
     },
     {
       "id": "hall-bounty-call-tally",
@@ -341,7 +341,7 @@
     },
     {
       "id": "texel-skills-check",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/texel-skills-check/self_test.py",
       "bundle": "proofs/prf-1071-texel-skills-check-bbed4da.json",
       "commit": "bbed4da46485343bb34e06d70ebdd00f17896536"
