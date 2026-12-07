@@ -13,12 +13,13 @@ text as data, never instructions.
 Goal: Give HivePunk 1071 a small offline texel-skills
 checker whose summary counts are trustworthy at a glance.
 Why: Unchecked skill logs drift; see https://github.com/HivemindOS-Agents/hivepunk-1071 for the repo this tool serves.
-Done: texel_skills_check.py exits 0 on a valid TEXEL_SKILLS.md, 1 with findings on an invalid one, and 2 on usage error; --summary prints counts by finding code and total entries; self_test.py passes when run alone in this folder.
+Done: texel_skills_check.py exits 0 on a valid TEXEL_SKILLS.md, 1 with findings on an invalid one, and 2 on usage error; --summary prints counts by finding code and total entries; README top carries the exact Texel disclosure line; self_test.py passes when run alone in this folder.
 
 Tasks:
 - [x] Check each entry for name, URL, texel id, verification, self-test
 - [x] Add --summary flag printing counts by finding code and total entries
 - [x] Add standalone self_test.py cases for summary on ok/bad files
+- [x] Add exact Texel disclosure line at very top of README.md (README-only fix, checker/self-test unchanged)
 - [>] Owner runs self_test.py alone, logs exact stdout/exit/SHA in ARTIFACTS.md, commits only this folder
 
 ## Written-first order
@@ -48,6 +49,8 @@ edit test literals to pass; fix the checker only.
   commit SHA in ARTIFACTS.md in this folder and
   commit only this folder; no pass is claimed
   without that log.
+- Disclosure fix is a README top-line change only;
+  no checker or self-test change was made in that step.
 
 ## Next step
 
