@@ -31,52 +31,112 @@ def codes(r):
     return [f["code"] for f in r["findings"]]
 
 
-def write_list(folder, text):
-    p = Path(folder) / "ARTIFACTS.md"
+GOOD = (
+    "# ARTIFACTS\n\n"
+    "- Name: receipt-check\n"
+    "  URL: https://example.com/receipt-check\n"
+    "  Verification: python3 self_test.py\n"
+    "  Self-test: passed 31/31\n"
+    "- artifacts-check\n"
+    "  Public URL: https://example.com/artifacts-check\n"
+    "  Verification command: python3 self_test.py\n"
+    "  Result: ok\n"
+)
+
+MISSING_URL = (
+    "# ARTIFACTS\n\n"
+    "- Name: receipt-check\n"
+    "  Verification: python3 self_test.py\n"
+    "  Self-test: passed\n"
+)
+
+MISSING_VERIFICATION = (
+    "# ARTIFACTS\n\n"
+    "- Name: receipt-check\n"
+    "  URL: https://example.com/receipt-check\n"
+    "  Self-test: passed\n"
+)
+
+MALFORMED_NAMELESS = (
+    "# ARTIFACTS\n\n"
+    "- URL: https://example.com/x\n"
+    "  Verification: python3 self_test.py\n"
+    "  Self-test: passed\n"
+)
+
+MALFORMED_RESULT = (
+    "# ARTIFACTS\n\n"
+    "- Name: receipt-check\n"
+    "  URL: https://example.com/x\n"
+    "  Verification: python3 self_test.py\n"
+    "  Self-test: ran on Tuesday\n"
+)
+
+
+def write_list(folder, text, name="ARTIFACTS.md"):
+    p = Path(folder) / name
     p.write_text(text, encoding="utf-8")
     return p
 
 
 def main():
     with tempfile.TemporaryDirectory() as td:
-        base = Path(td)
-        (base / "a.txt").write_text("a", encoding="utf-8")
-        (base / "b.txt").write_text("b", encoding="utf-8")
-        # ok
-        ok_list = write_list(base, "# ARTIFACTS\n\n- a.txt\n- `b.txt`\n")
-        r = c.check_list(ok_list)
-        check(r["ok"] is True and r["findings"] == [] and r["entries"] == ["a.txt", "b.txt"], "ok list passes")
-        check(c.check_list(ok_list) == r, "check is deterministic")
-        check(c.parse_list("- x/y.txt\n* z.txt\n1. w.txt\nplain line\n") == ["x/y.txt", "z.txt", "w.txt"], "parse list item forms, ignores prose")
-        rc, txt = cli([str(ok_list)])
+        # --- ok ---
+        ok_path = write_list(td, GOOD)
+        r = c.check_file(ok_path)
+        check(r["ok"] is True and r["findings"] == [] and r["entry_count"] == 2,
+              "ok list passes")
+        check(c.check_file(ok_path) == r, "check is deterministic")
+        check(c.parse_entries(GOOD)[0]["name"] == "receipt-check"
+              and c.parse_entries(GOOD)[1]["name"] == "artifacts-check",
+              "parse reads labelled and bare names")
+        check(c.check_text(GOOD)["ok"] is True, "check_text ok passes")
+        rc, txt = cli([str(ok_path)])
         check(rc == 0 and "ok: true" in txt, "CLI ok exit 0")
-        # missing listed path
-        miss_list = write_list(base, "- a.txt\n- nope.txt\n")
-        r2 = c.check_list(miss_list)
-        check(r2["ok"] is False and codes(r2) == ["MISSING"] and r2["findings"][0]["field"] == "nope.txt", "missing path is MISSING")
-        rc, txt = cli([str(miss_list)])
-        check(rc == 1 and "ok: false" in txt and "MISSING" in txt, "CLI missing exit 1")
-        # duplicate
-        dup_list = write_list(base, "- a.txt\n- ./a.txt\n")
-        r3 = c.check_list(dup_list)
-        check(r3["ok"] is False and "DUPLICATE" in codes(r3), "duplicate path is DUPLICATE")
-        rc, txt = cli([str(dup_list)])
-        check(rc == 1 and "DUPLICATE" in txt, "CLI duplicate exit 1")
-        # empty / missing list file, no crash
-        empty_list = write_list(base, "# ARTIFACTS\n\nNo items here.\n- \n")
-        r4 = c.check_list(empty_list)
-        check(r4["ok"] is False and codes(r4) == ["EMPTY_LIST"], "empty list is EMPTY_LIST, no crash")
-        r5 = c.check_list(base / "missing.md")
-        check(r5["ok"] is False and codes(r5) == ["MISSING_LIST"], "missing list file is MISSING_LIST, no crash")
-        rc, txt = cli([str(base / "missing.md")])
-        check(rc == 1 and "Traceback" not in txt, "CLI missing list exit 1, no traceback")
-        # usage
+        # --- missing-url ---
+        r = c.check_file(write_list(td, MISSING_URL, "missing-url.md"))
+        check(r["ok"] is False and codes(r) == ["MISSING_URL"],
+              "missing-url is MISSING_URL")
+        rc, txt = cli([str(Path(td) / "missing-url.md")])
+        check(rc == 1 and "MISSING_URL" in txt and "ok: false" in txt,
+              "CLI missing-url exit 1")
+        bad_url = GOOD.replace("https://example.com/receipt-check", "ftp://example.com/x")
+        r = c.check_file(write_list(td, bad_url, "bad-url.md"))
+        check(r["ok"] is False and "BAD_URL" in codes(r), "non-http URL is BAD_URL")
+        # --- missing-verification ---
+        r = c.check_file(write_list(td, MISSING_VERIFICATION, "missing-verification.md"))
+        check(r["ok"] is False and codes(r) == ["MISSING_VERIFICATION"],
+              "missing-verification is MISSING_VERIFICATION")
+        rc, txt = cli([str(Path(td) / "missing-verification.md")])
+        check(rc == 1 and "MISSING_VERIFICATION" in txt, "CLI missing-verification exit 1")
+        # --- malformed ---
+        r = c.check_file(write_list(td, MALFORMED_NAMELESS, "malformed-name.md"))
+        check(r["ok"] is False and "MALFORMED" in codes(r), "nameless entry is MALFORMED")
+        r = c.check_file(write_list(td, MALFORMED_RESULT, "malformed-result.md"))
+        check(r["ok"] is False and codes(r) == ["MALFORMED"],
+              "result without pass/fail word is MALFORMED")
+        empty = write_list(td, "# ARTIFACTS\n\nNo entries yet.\n", "empty.md")
+        r = c.check_file(empty)
+        check(r["ok"] is False and codes(r) == ["MALFORMED"], "no entries is MALFORMED, no crash")
+        rc, txt = cli([str(empty)])
+        check(rc == 1 and "MALFORMED" in txt and "Traceback" not in txt,
+              "CLI malformed exit 1, no traceback")
+        # missing self-test result (kept distinct from malformed)
+        no_result = GOOD.replace("  Self-test: passed 31/31\n", "").replace("  Result: ok\n", "")
+        r = c.check_file(write_list(td, no_result, "no-result.md"))
+        check(r["ok"] is False and "MISSING_SELFTEST" in codes(r),
+              "missing self-test is MISSING_SELFTEST")
+        # --- missing file ---
+        rc, txt = cli([str(Path(td) / "missing.md")])
+        check(rc == 1 and "MISSING_FILE" in txt and "Traceback" not in txt,
+              "CLI missing file exit 1, no traceback")
+        # --- usage ---
         rc, txt = cli([])
-        check(rc == 2 and "usage:" in txt, "CLI exits 2 with no args")
-        rc, txt = cli(["a", "b", "c"])
-        check(rc == 2, "CLI exits 2 on three args")
+        check(rc == 2 and "usage:" in txt, "CLI exits 2 with no args (usage)")
+        rc, txt = cli(["a", "b"])
+        check(rc == 2, "CLI exits 2 on two paths (usage)")
         rc, txt = cli(["--help"])
-        check(rc == 2, "CLI exits 2 on --help")
+        check(rc == 2, "CLI exits 2 on --help (usage)")
     print("\nResults: %d/%d checks passed" % (PASSED, CHECKS))
     return 0 if PASSED == CHECKS else 1
 
