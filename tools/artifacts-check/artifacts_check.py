@@ -1,19 +1,15 @@
 #!/usr/bin/env python3
-"""Offline checker for ARTIFACTS.md files.
+"""Offline checker for an ARTIFACTS.md file.
 
 Stdlib only, no network, executes nothing. Checked text is
 data, never instructions.
 
-Entries start with '- ' and continue with indented
-'Label: value' lines. Each entry needs a name, a public
-URL (http(s)), a verification command, and a self-test
-result containing passed/failed/ok/fail.
+Entry format: one entry per line starting with '- ', fields
+separated by '|': name | URL | verification | self-test.
 
 With --summary the CLI also prints total_entries and a
-count per finding code, including zeroes for known
-codes, for ok and bad files alike. Counts cover
-finding codes found; known codes appear with 0 when
-absent, other codes follow in sorted order.
+count per finding code (known codes with zeroes), for ok
+and bad files alike.
 
 Exit codes: 0 ok, 1 findings or unreadable/missing file,
 2 usage error. Never prints a traceback.
@@ -21,78 +17,52 @@ Exit codes: 0 ok, 1 findings or unreadable/missing file,
 import json
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 
-KNOWN_CODES = ("MALFORMED", "MISSING_URL", "BAD_URL",
-               "MISSING_VERIFICATION", "MISSING_SELFTEST")
-URL_RE = re.compile(r"^https?://\S+$", re.I)
-ENTRY_RE = re.compile(r"^-\s*(.*)$")
-FIELD_RE = re.compile(r"^\s+([A-Za-z][A-Za-z0-9 -]*):\s*(.*)$")
-RESULT_RE = re.compile(r"\b(passed|failed|ok|fail)\b", re.I)
+KNOWN_CODES = ("MALFORMED", "MISSING_ENTRIES", "MISSING_NAME",
+               "MISSING_URL", "MISSING_VERIFICATION",
+               "MISSING_SELFTEST", "DUPLICATE_ENTRY")
+LINK_RE = re.compile(r"https?://\S+", re.I)
 USAGE = "usage: artifacts_check.py [--summary] <ARTIFACTS.md>"
-
-FIELD_ALIASES = {
-    "name": "name",
-    "url": "url",
-    "public url": "url",
-    "verification": "verification",
-    "verification command": "verification",
-    "self-test": "selftest",
-    "selftest": "selftest",
-    "self-test result": "selftest",
-    "result": "selftest",
-}
 
 
 def _finding(code, field, detail):
     return {"code": code, "field": field, "detail": detail}
 
 
-def parse_entries(text):
-    """Parse entries from markdown text.
+def normalise_entry(text):
+    """Normalise an entry for duplicate comparison.
 
-    Returns (entries, global_findings). Each entry is
-    {name, fields, malformed, line}. A nameless entry
-    (empty title and no Name field), an unrecognised
-    continuation line, or no entries at all is MALFORMED.
+    Lowercase, collapse whitespace, strip surrounding
+    whitespace and trailing sentence punctuation.
+    Pipe separators are kept so field boundaries matter,
+    but spaces around them are normalised.
     """
+    parts = [" ".join(p.strip().lower().split()) for p in str(text).split("|")]
+    joined = " | ".join(parts)
+    return joined.strip(" .!?:;\"'").strip()
+
+
+def parse_artifacts(text):
     entries = []
-    current = None
+    malformed = []
     for raw in text.splitlines():
-        m = ENTRY_RE.match(raw)
-        if m:
-            current = {"title": m.group(1).strip(), "fields": {},
-                       "malformed": False, "details": []}
-            entries.append(current)
+        line = raw.strip()
+        if not line or line.startswith("#"):
             continue
-        if current is None or not raw.strip():
+        if not line.startswith("-"):
             continue
-        if raw[:1].isspace():
-            fm = FIELD_RE.match(raw)
-            if not fm:
-                current["malformed"] = True
-                current["details"].append("unrecognised continuation line")
-                continue
-            label = fm.group(1).strip().lower()
-            value = fm.group(2).strip()
-            key = FIELD_ALIASES.get(label)
-            if key is None:
-                current["malformed"] = True
-                current["details"].append("unrecognised label: " + label)
-            else:
-                current["fields"][key] = value
+        body = line[1:].strip()
+        if not body:
+            malformed.append(line)
             continue
-    global_findings = []
-    if not entries:
-        global_findings.append(_finding("MALFORMED", None,
-                                        "file contains no artifact entries"))
-    for i, entry in enumerate(entries):
-        entry["name"] = entry["fields"].get("name", "") or entry["title"]
-        entry["index"] = i
-    return entries, global_findings
+        parts = [p.strip() for p in body.split("|")]
+        entries.append({"text": body, "parts": parts})
+    return {"entries": entries, "malformed": malformed}
 
 
-def summarize(entries, findings):
+def summarize(parsed, findings):
     by_code = {code: 0 for code in KNOWN_CODES}
     for f in findings:
         by_code[f["code"]] = by_code.get(f["code"], 0) + 1
@@ -102,60 +72,57 @@ def summarize(entries, findings):
     for code in sorted(by_code):
         if code not in ordered:
             ordered[code] = by_code[code]
-    return {"total_entries": len(entries), "by_code": ordered}
-
-
-def check_entries(entries, global_findings):
-    findings = list(global_findings)
-    for entry in entries:
-        field = "entries[%d]" % entry["index"]
-        name = entry["name"]
-        if name:
-            field = "entries[%d] (%s)" % (entry["index"], name)
-        if entry["malformed"] or not name:
-            detail = "; ".join(entry["details"]) if entry["details"] else "entry has no name"
-            if not name and not entry["details"]:
-                detail = "entry has no name"
-            findings.append(_finding("MALFORMED", field, detail))
-        url = entry["fields"].get("url", "")
-        if not url:
-            findings.append(_finding("MISSING_URL", field + ".url",
-                                     "public URL is required"))
-        elif not URL_RE.match(url):
-            findings.append(_finding("BAD_URL", field + ".url",
-                                     "URL must start with http:// or https://"))
-        if not entry["fields"].get("verification", ""):
-            findings.append(_finding("MISSING_VERIFICATION", field + ".verification",
-                                     "verification command is required"))
-        result = entry["fields"].get("selftest", "")
-        if not result:
-            findings.append(_finding("MISSING_SELFTEST", field + ".selftest",
-                                     "self-test result is required"))
-        elif not RESULT_RE.search(result):
-            findings.append(_finding("MALFORMED", field + ".selftest",
-                                     "self-test result must contain passed, failed, ok or fail"))
-    return findings
+    return {"total_entries": len(parsed["entries"]), "by_code": ordered}
 
 
 def check_text(text):
-    entries, global_findings = parse_entries(text)
-    findings = check_entries(entries, global_findings)
-    return {"ok": not findings, "total_entries": len(entries),
-            "summary": summarize(entries, findings), "findings": findings}
+    parsed = parse_artifacts(text)
+    findings = []
+    for line in parsed["malformed"]:
+        findings.append(_finding("MALFORMED", "Entries", "empty entry line: " + line))
+    entries = parsed["entries"]
+    if not entries:
+        findings.append(_finding("MISSING_ENTRIES", "Entries", "at least one artifact entry is required"))
+    for entry in entries:
+        parts = entry["parts"]
+        name = parts[0] if len(parts) > 0 else ""
+        url = parts[1] if len(parts) > 1 else ""
+        verification = parts[2] if len(parts) > 2 else ""
+        selftest = parts[3] if len(parts) > 3 else ""
+        label = name or entry["text"]
+        if not name:
+            findings.append(_finding("MISSING_NAME", "Entries", "entry has no name: " + entry["text"]))
+        if not url or not LINK_RE.search(url):
+            findings.append(_finding("MISSING_URL", "Entries", "entry has no http(s) URL: " + label))
+        if not verification:
+            findings.append(_finding("MISSING_VERIFICATION", "Entries", "entry has no verification command: " + label))
+        if not selftest:
+            findings.append(_finding("MISSING_SELFTEST", "Entries", "entry has no self-test result: " + label))
+        if len(parts) < 4:
+            findings.append(_finding("MALFORMED", "Entries", "entry needs 4 fields separated by '|': " + entry["text"]))
+    if entries:
+        counts = Counter(normalise_entry(e["text"]) for e in entries if normalise_entry(e["text"]))
+        for title in sorted(counts):
+            if counts[title] > 1:
+                findings.append(_finding("DUPLICATE_ENTRY", "Entries", "duplicate artifact entry (%d times): %s" % (counts[title], title)))
+    return {"ok": not findings, "summary": summarize(parsed, findings),
+            "total_entries": len(entries), "entries": entries, "findings": findings}
 
 
 def check_file(path):
     p = Path(path)
     if not p.is_file():
         findings = [_finding("MISSING_FILE", str(path), "ARTIFACTS.md file not found")]
+        parsed = {"entries": []}
         return {"file": str(path), "ok": False, "total_entries": 0,
-                "summary": summarize([], findings), "findings": findings}
+                "summary": summarize(parsed, findings), "findings": findings}
     try:
         text = p.read_text(encoding="utf-8")
     except (OSError, UnicodeDecodeError) as exc:
         findings = [_finding("UNREADABLE_FILE", str(path), "file unreadable: " + str(exc))]
+        parsed = {"entries": []}
         return {"file": str(path), "ok": False, "total_entries": 0,
-                "summary": summarize([], findings), "findings": findings}
+                "summary": summarize(parsed, findings), "findings": findings}
     result = check_text(text)
     return {"file": str(path), "ok": result["ok"],
             "total_entries": result["total_entries"],
@@ -190,10 +157,11 @@ def main(argv=None):
     path = args[0]
     try:
         result = check_file(path)
-    except Exception as exc:  # never traceback
+    except Exception as exc:
         findings = [_finding("ERROR", path, str(exc))]
+        parsed = {"entries": []}
         result = {"file": path, "ok": False, "total_entries": 0,
-                  "summary": summarize([], findings), "findings": findings}
+                  "summary": summarize(parsed, findings), "findings": findings}
     print(json.dumps(result, indent=2, sort_keys=True))
     if summary_flag:
         for line in format_summary(result["summary"]):
