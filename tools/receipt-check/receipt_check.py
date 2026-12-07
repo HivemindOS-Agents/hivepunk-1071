@@ -21,12 +21,18 @@ import sys
 from pathlib import Path
 
 LABELS = ("fact", "inference", "speculation")
-FILENAME_RE = re.compile(
-    r"^(?:.*/)?research/\d{4}-\d{2}-\d{2}-[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*\.json$")
+FILENAME_TAIL_RE = re.compile(
+    r"^\d{4}-\d{2}-\d{2}-[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*\.json$")
 URL_RE = re.compile(r"^https?://\S+$", re.I)
 TX_RE = re.compile(r"^(?:0x)?[0-9a-f]{64}$", re.I)
 COMMIT_RE = re.compile(r"^[0-9a-f]{7,40}$", re.I)
 USAGE = "usage: receipt_check.py [--hash] <receipt.json>"
+# research/ must be near the path root: at most this many path
+# components may precede it (e.g. /tmp/<tmpdir>/research/... or
+# research/... itself). A research folder nested deeper, such as
+# flat/research/... or a/b/c/research/..., is not the top-level
+# research folder the naming rule means, so it is FILENAME.
+MAX_PREFIX_PARTS = 2
 
 
 def _finding(code, field, detail):
@@ -49,12 +55,27 @@ def is_verifiable_source(source):
 
 
 def check_filename(path):
-    """Findings for a path that must be research/<YYYY-MM-DD>-<slug>.json."""
-    s = str(path)
-    if not FILENAME_RE.match(s):
+    """Findings for a path that must be research/<YYYY-MM-DD>-<slug>.json.
+
+    The research/ segment must be present and near the path root
+    (at most MAX_PREFIX_PARTS components before it). A path with
+    no research/ segment, or with research/ nested deeper than
+    that, is FILENAME rather than silently accepted.
+    """
+    s = str(path).replace("\\", "/")
+    parts = [p for p in s.split("/") if p not in ("", ".")]
+    if "research" not in parts:
         return [_finding("FILENAME", s,
                          "path must match research/<YYYY-MM-DD>-<slug>.json")]
-    date_part = s.rsplit("/", 1)[-1][:10]
+    idx = parts.index("research")
+    if idx > MAX_PREFIX_PARTS or len(parts) != idx + 2:
+        return [_finding("FILENAME", s,
+                         "path must match research/<YYYY-MM-DD>-<slug>.json")]
+    filename = parts[-1]
+    if not FILENAME_TAIL_RE.match(filename):
+        return [_finding("FILENAME", s,
+                         "path must match research/<YYYY-MM-DD>-<slug>.json")]
+    date_part = filename[:10]
     try:
         datetime.date.fromisoformat(date_part)
     except ValueError:
