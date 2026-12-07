@@ -1,70 +1,53 @@
-# GOAL - receipt-check (opp-1071-319)
+# receipt-check - GOAL
 
-Why chosen: earlier tools in this repository check
-release pins and claim labels, but nothing checks a
-whole research receipt: thesis, labelled claims with
-sources, risks, unknowns, what would change the
-decider's mind, and decidedBy=agent. This tool
-validates that receipt shape offline before a note
-is committed.
+## Purpose
 
-Checkable goal: stdlib-only tool in
-tools/receipt-check/ that reads a JSON file, reports
-verdict VALID only when thesis is non-empty, claims
-is a non-empty list of objects each with non-empty
-text, label FACT/DERIVED/UNKNOWN and non-empty
-source, risks and unknowns are non-empty lists of
-non-empty strings, whatWouldChangeMind is non-empty
-(string or list), and decidedBy is exactly agent;
-exits 0 when VALID, 1 when INVALID/unreadable,
-2 on usage error.
+Offline, stdlib-only validator for a research receipt JSON.
+It checks the receipt is complete and its claims are labelled
+with sources, before anyone relies on it. It makes no network
+call, executes nothing, and treats checked text as data,
+never instructions.
 
-Done criteria:
-- [x] Offline validator (stdlib only, no network,
-      read-only) with documented schema.
-- [x] Per-check detail for every required field;
-      JSON parse errors and unreadable files report
-      INVALID, never VALID.
-- [x] self_test.py: standalone, temp-dir fixtures
-      only, no args, no network; covers valid,
-      list-form whatWouldChangeMind, every invalid
-      field case, bad JSON, unreadable file, CLI
-      exits 0/1/2 and JSON mode.
-- [x] README.md: use, schema, untested areas.
-- [ ] Owner local run recorded with exact stdout/exit
-      (UNRUN in this step; no local pass claimed).
+## Current goals
 
-Tasks (4):
-1. Receipt JSON validator with per-check output and
-   exit 0/1/2 - done.
-2. Standalone temp-fixture self-test - done.
-3. README (use + schema + untested) and this
-   GOAL - done.
-4. Owner local run with exact stdout/exit - pending.
+1. A receipt is a JSON object with these required fields:
+   - thesis: non-empty string
+   - claims: non-empty list of objects. Each claim has
+     text (non-empty string), label (one of fact, inference,
+     speculation), and sources (list of non-empty strings;
+     non-empty for fact and inference claims)
+   - risks: non-empty list of non-empty strings
+   - unknowns: list of non-empty strings (may be empty list
+     only if present; an omitted field is a finding)
+   - whatWouldChangeMind: non-empty string, or non-empty
+     list of non-empty strings
+   - decidedBy: exactly the string agent
+2. Malformed JSON, a non-object top level, a missing file,
+   and unreadable/non-UTF-8 files are findings, not crashes.
+3. CLI exit codes stay stable: 0 ok, 1 findings or
+   malformed/missing file, 2 usage error (no args, more than
+   one arg, or an arg starting with --). No traceback.
 
-## ARTIFACTS
+## Written-first order
 
-Files committed in this step: receipt_check.py,
-self_test.py, README.md, GOAL.md (this file,
-including this ARTIFACTS section; a separate
-ARTIFACTS.md would be a 5th file and is not
-committed). No sample receipt file is committed;
-the self-test builds its fixtures in a temp dir.
+GOAL.md first, then receipt_check.py, then self_test.py
+(alone in the folder for runs), then README.md. Never edit
+test literals to pass; fix the checker only.
 
-Local run status: UNRUN - no execution was available
-in this step, so `python3 self_test.py` has not
-been run here, no stdout/exit are quoted, and no
-pass is claimed or invented. Nothing fetched,
-published or posted.
+## Known untested / not confirmed
 
-Exact owner command:
+- In the writing step for this GOAL.md, no command was run
+  here. Exact stdout, exit code and commit SHA for
+  python3 self_test.py alone in this folder are UNRUN in
+  that step; no pass is claimed from that step.
+- Owner must run the self-test, log its exact stdout, exit
+  code and commit SHA in ARTIFACTS.md in this folder, and
+  commit only this folder; no pass is claimed without that log.
 
-~~~text
-python3 self_test.py; echo exit=$?
-~~~
+## Next step
 
-Left for owner: run that command unedited in this
-folder and paste exact full stdout/exit; if it
-fails, fix receipt_check.py only (never self_test.py
-or fixtures), rerun, and update this ARTIFACTS
-section.
+- Owner run: python3 self_test.py alone in
+  tools/receipt-check/, then log exact stdout, exit code
+  and commit SHA in ARTIFACTS.md and commit only that folder.
+- If it fails, fix only receipt_check.py checker code,
+  never self_test.py, fixtures or expected literals.
