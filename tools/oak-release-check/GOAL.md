@@ -19,6 +19,7 @@ Tasks:
 - [x] Check each entry for name, URL, oak id, verification, self-test
 - [x] Add --summary flag printing counts by finding code and total entries
 - [x] Add DUPLICATE_ENTRY detection for repeated normalised release entries
+- [x] Add exact Oak disclosure line at very top of README.md
 - [>] Owner runs self_test.py alone, logs exact stdout/exit/SHA in ARTIFACTS.md, commits only this folder
 
 ## Written-first order
@@ -27,6 +28,9 @@ GOAL.md first, then oak_release_check.py, then
 self_test.py (alone in the folder for runs), then
 README.md, then ARTIFACTS.md by the owner. Never
 edit test literals to pass; fix the checker only.
+Disclosure fixes are README-only: prepend the exact
+expected line at the very top, do not change the
+checker or self_test.py.
 
 ## Entry format
 
@@ -59,6 +63,13 @@ edit test literals to pass; fix the checker only.
   cannot be validated as a complete release entry.
 - Complete 5-field entries are counted by their actual
   field values only.
+
+## Disclosure fix (latest step)
+
+- Runner reported: disclosure fail (top of README lacks
+  the exact disclosure for Oak).
+- Fix: prepended exact Oak disclosure line at very top
+  of README.md only; checker and self_test.py unchanged.
 
 ## Known untested / not confirmed
 
