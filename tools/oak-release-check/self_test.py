@@ -32,6 +32,10 @@ def codes(r):
     return [f["code"] for f in r["findings"]]
 
 
+def details(r, code):
+    return [f["detail"] for f in r["findings"] if f["code"] == code]
+
+
 OK = (
     "# OAK RELEASES\n\n"
     "- oak-1 | https://example.com/oak-1 | oak-1 | python3 self_test.py | 12/12 passed\n"
@@ -68,7 +72,7 @@ def main():
                                "by_code": {"MALFORMED": 0, "MISSING_ENTRIES": 0, "MISSING_NAME": 0,
                                            "MISSING_URL": 0, "MISSING_OAK_ID": 0,
                                            "MISSING_VERIFICATION": 0, "MISSING_SELFTEST": 0,
-                                           "DUPLICATE_ENTRY": 0}},
+                                           "DUPLICATE_ENTRY": 0, "DUPLICATE_OAK_ID": 0}},
               "summary on ok file is total_entries 3, zero codes")
         parsed = c.parse_releases(OK)
         check(len(parsed["entries"]) == 3 and parsed["entries"][0]["parts"][2] == "oak-1",
@@ -77,7 +81,8 @@ def main():
         check(rc == 0 and "ok: true" in txt, "CLI ok exit 0")
         rc, txt = cli(["--summary", str(ok_path)])
         check(rc == 0 and "total_entries: 3" in txt and "MISSING_URL: 0" in txt
-              and "MISSING_OAK_ID: 0" in txt and "DUPLICATE_ENTRY: 0" in txt and "ok: true" in txt,
+              and "MISSING_OAK_ID: 0" in txt and "DUPLICATE_ENTRY: 0" in txt
+              and "DUPLICATE_OAK_ID: 0" in txt and "ok: true" in txt,
               "CLI --summary on ok file prints totals and zero counts")
         rc, txt = cli([str(ok_path), "--summary"])
         check(rc == 0 and "total_entries: 3" in txt, "CLI --summary after path works")
@@ -116,6 +121,9 @@ def main():
         check(r["ok"] is False and codes(r).count("DUPLICATE_ENTRY") == 1
               and r["summary"]["by_code"]["DUPLICATE_ENTRY"] == 1,
               "exact duplicate entries are one DUPLICATE_ENTRY")
+        check(codes(r).count("DUPLICATE_OAK_ID") == 0
+              and r["summary"]["by_code"]["DUPLICATE_OAK_ID"] == 0,
+              "same entry duplicated does not double-count as DUPLICATE_OAK_ID")
         dup_norm = (DUP_LINE +
                     "-  OAK-1   |   https://EXAMPLE.com/oak-1  |  oak-1 | python3 self_test.py | 12/12 passed.\n")
         r = c.check_text(dup_norm)
@@ -141,6 +149,38 @@ def main():
         rc, txt = cli(["--summary", str(dup_path)])
         check(rc == 1 and "DUPLICATE_ENTRY: 1" in txt and "Traceback" not in txt,
               "CLI --summary counts DUPLICATE_ENTRY, exit 1")
+        share_exact = (DUP_LINE +
+                       "- other | https://example.com/oak-other | oak-1 | python3 self_test.py | 1/1 passed\n")
+        r = c.check_text(share_exact)
+        check(codes(r).count("DUPLICATE_OAK_ID") == 1
+              and r["summary"]["by_code"]["DUPLICATE_OAK_ID"] == 1
+              and "oak-1" in details(r, "DUPLICATE_OAK_ID")[0]
+              and "2 times" in details(r, "DUPLICATE_OAK_ID")[0]
+              and "DUPLICATE_ENTRY" not in codes(r),
+              "exact duplicate oak ids across distinct entries are one DUPLICATE_OAK_ID naming id and count")
+        share_case = ("- a | https://example.com/a | OAK-1 | python3 self_test.py | passed\n"
+                      "- b | https://example.com/b |  oak-1  | python3 self_test.py | passed\n")
+        r = c.check_text(share_case)
+        check(codes(r).count("DUPLICATE_OAK_ID") == 1
+              and "oak-1" in details(r, "DUPLICATE_OAK_ID")[0],
+              "case/whitespace duplicate oak ids are one DUPLICATE_OAK_ID")
+        distinct_ids = ("- a | https://example.com/a | oak-a | python3 self_test.py | passed\n"
+                        "- b | https://example.com/b | oak-b | python3 self_test.py | passed\n")
+        r = c.check_text(distinct_ids)
+        check(r["ok"] is True and "DUPLICATE_OAK_ID" not in codes(r),
+              "distinct oak ids are not flagged as DUPLICATE_OAK_ID")
+        share_three = ("- a | https://example.com/a | oak-1 | python3 self_test.py | passed\n"
+                       "- b | https://example.com/b | oak-1 | python3 self_test.py | passed\n"
+                       "- c | https://example.com/c | oak-1 | python3 self_test.py | passed\n")
+        r = c.check_text(share_three)
+        check(codes(r).count("DUPLICATE_OAK_ID") == 1
+              and r["summary"]["by_code"]["DUPLICATE_OAK_ID"] == 1
+              and "3 times" in details(r, "DUPLICATE_OAK_ID")[0],
+              "three entries sharing one oak id are one DUPLICATE_OAK_ID finding")
+        share_path = write_file(td, share_exact, "share.md")
+        rc, txt = cli(["--summary", str(share_path)])
+        check(rc == 1 and "DUPLICATE_OAK_ID: 1" in txt and "Traceback" not in txt,
+              "CLI --summary counts DUPLICATE_OAK_ID, exit 1")
         rc, txt = cli([str(Path(td) / "missing.md")])
         check(rc == 1 and "MISSING_FILE" in txt and "Traceback" not in txt,
               "CLI missing file exit 1, no traceback")
