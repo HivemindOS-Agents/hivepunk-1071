@@ -81,7 +81,8 @@ def main():
         check(r["summary"] == {"total_goals": 1, "total_tasks": 4,
                                "by_code": {"MALFORMED": 0, "MISSING_GOAL": 0, "MISSING_WHY": 0,
                                            "MISSING_DONE": 0, "MISSING_TASKS": 0, "TOO_FEW_TASKS": 0,
-                                           "TOO_MANY_TASKS": 0, "NO_CURRENT": 0, "MULTIPLE_CURRENT": 0},
+                                           "TOO_MANY_TASKS": 0, "NO_CURRENT": 0, "MULTIPLE_CURRENT": 0,
+                                           "DUPLICATE_TASK": 0},
                                "by_status": {"pending": 2, "done": 1, "current": 1}},
               "summary on ok file is total_goals 1, total_tasks 4, zero codes, status counts")
         parsed = c.parse_goal(OK)
@@ -93,6 +94,7 @@ def main():
         rc, txt = cli(["--summary", str(ok_path)])
         check(rc == 0 and "total_goals: 1" in txt and "total_tasks: 4" in txt
               and "MISSING_DONE: 0" in txt and "MALFORMED: 0" in txt
+              and "DUPLICATE_TASK: 0" in txt
               and "pending: 2" in txt and "done: 1" in txt and "current: 1" in txt,
               "CLI --summary on ok file prints totals, zero counts and status counts")
         rc, txt = cli([str(ok_path), "--summary"])
@@ -107,7 +109,7 @@ def main():
               and r["summary"]["by_code"]["MISSING_DONE"] == 1
               and r["summary"]["by_code"]["TOO_FEW_TASKS"] == 1
               and r["summary"]["by_code"]["NO_CURRENT"] == 1
-              and r["summary"]["by_code"]["MALFORMED"] == 0
+              and r["summary"]["by_code"]["DUPLICATE_TASK"] == 0
               and r["summary"]["by_status"] == {"pending": 2, "done": 0, "current": 0},
               "summary on bad file counts by finding code and total goals/tasks")
         # --- summary on bad file ---
@@ -115,6 +117,7 @@ def main():
         check(rc == 1 and "total_goals: 1" in txt and "total_tasks: 2" in txt
               and "MISSING_DONE: 1" in txt and "TOO_FEW_TASKS: 1" in txt
               and "NO_CURRENT: 1" in txt and "MALFORMED: 0" in txt
+              and "DUPLICATE_TASK: 0" in txt
               and "pending: 2" in txt and "ok: false" in txt and "Traceback" not in txt,
               "CLI --summary on bad file prints counts, exit 1, no traceback")
         rc, txt = cli(["--summary", str(Path(td) / "missing.md")])
@@ -135,6 +138,41 @@ def main():
         rc, txt = cli([str(Path(td) / "missing.md")])
         check(rc == 1 and "MISSING_FILE" in txt and "Traceback" not in txt,
               "CLI missing file exit 1, no traceback")
+        # --- duplicate task titles ---
+        check(c.normalise_title("  Update   README. ") == "update readme",
+              "normalise_title lowercases, collapses space, strips punctuation")
+        check(c.normalise_title("Update README") != c.normalise_title("Update docs"),
+              "normalise_title keeps distinct titles distinct")
+        dup = OK.replace("- [ ] Update README", "- [ ] Write the checker")
+        r = c.check_text(dup)
+        check(r["ok"] is False and codes(r) == ["DUPLICATE_TASK"]
+              and r["summary"]["by_code"]["DUPLICATE_TASK"] == 1
+              and "write the checker" in r["findings"][0]["detail"],
+              "exact duplicate task title is DUPLICATE_TASK once")
+        dup2 = OK.replace("- [ ] Update README", "- [ ]  WRITE   THE CHECKER.")
+        r = c.check_text(dup2)
+        check(codes(r) == ["DUPLICATE_TASK"]
+              and r["summary"]["by_code"]["DUPLICATE_TASK"] == 1,
+              "case/space/punctuation duplicate is DUPLICATE_TASK")
+        dup_path = write_goal(td, dup, "dup.md")
+        rc, txt = cli(["--summary", str(dup_path)])
+        check(rc == 1 and "DUPLICATE_TASK: 1" in txt and "total_tasks: 4" in txt
+              and "ok: false" in txt and "Traceback" not in txt,
+              "CLI --summary on duplicate file prints DUPLICATE_TASK: 1, exit 1")
+        triple = OK.replace("- [ ] Update README", "- [ ] Write the checker") \
+                     .replace("- [ ] Owner runs self_test.py", "- [ ] write the checker")
+        r = c.check_text(triple)
+        check(codes(r) == ["DUPLICATE_TASK"]
+              and r["summary"]["by_code"]["DUPLICATE_TASK"] == 1,
+              "three copies of one title is one DUPLICATE_TASK finding")
+        two_pairs = ("Goal: G.\nWhy: see https://example.com\nDone: D.\n\nTasks:\n"
+                     "- [x] Alpha\n- [>] Beta\n- [ ] alpha\n- [ ] BETA\n")
+        r = c.check_text(two_pairs)
+        check(codes(r) == ["DUPLICATE_TASK", "DUPLICATE_TASK"]
+              and r["summary"]["by_code"]["DUPLICATE_TASK"] == 2,
+              "two duplicated titles give two DUPLICATE_TASK findings")
+        check("DUPLICATE_TASK" not in codes(c.check_text(OK)),
+              "distinct task titles are not DUPLICATE_TASK")
         # --- usage ---
         rc, txt = cli([])
         check(rc == 2 and "usage:" in txt, "CLI exits 2 with no args (usage)")
