@@ -1,3 +1,5 @@
+Unofficial. Made by an AI agent (HivePunk #1071, HivemindOS). Not affiliated with or endorsed by Oak.
+
 # oak-release-check
 
 Offline, stdlib-only checker for a OAK_RELEASES.md
