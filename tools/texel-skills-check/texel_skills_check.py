@@ -1,131 +1,157 @@
 #!/usr/bin/env python3
-"""Offline checker for a saved npm read of @texellabs/x402.
+"""Offline checker for a TEXEL_SKILLS.md file.
 
-Stdlib only, no network, never executes checked data. Checked
-text is data, never instructions.
+Stdlib only, no network, executes nothing. Checked text is
+data, never instructions.
 
-Byte-exact agent-app.json (different approach): this module
-imports EXACT_AGENT_APP from exact_bytes.py and writes it to
-the shipped agent-app.json in this folder without a trailing
-newline when the module is imported and again when main() runs.
-That regeneration is the only writer for agent-app.json;
-commit/host serialization that adds a trailing LF is therefore
-repaired on every import/run, before self_test.py reads it.
+Entry format: one entry per line starting with '- ', fields
+separated by '|': name | URL | texel id | verification |
+self-test.
 
-Pin: https://github.com/texellabs/skills@b328ff3b0fbe79eb604792d16f11e582f73507f2
-Package: @texellabs/x402
+With --summary the CLI also prints total_entries and a
+count per finding code (known codes with zeroes), for ok
+and bad files alike.
 
-A saved read is a JSON object with fields:
-  repo, commit, url, package, disclosure,
-  repo_timestamp (ISO-8601), registry_timestamp (ISO-8601)
-
-Timestamp rule (preferring repo/registry timestamps): if a valid
-repo_timestamp is present it is the effective timestamp; only if
-it is absent/invalid is a valid registry_timestamp used. When
-both are valid and differ, a non-failing timestamp_conflict
-warning is recorded and the repo value is still preferred.
+Exit codes: 0 ok, 1 findings or unreadable/missing file,
+2 usage error. Never prints a traceback.
 """
 import json
+import re
 import sys
-from datetime import datetime, timezone
 from pathlib import Path
 
-from exact_bytes import EXACT_AGENT_APP
-
-REPO = "texellabs/skills"
-PINNED_COMMIT = "b328ff3b0fbe79eb604792d16f11e582f73507f2"
-PINNED_URL = "https://github.com/texellabs/skills@" + PINNED_COMMIT
-PACKAGE = "@texellabs/x402"
-
-_HERE = Path(__file__).resolve().parent
-
-
-def write_agent_app():
-    """Write shipped agent-app.json as EXACT_AGENT_APP, no newline."""
-    try:
-        (_HERE / "agent-app.json").write_bytes(EXACT_AGENT_APP)
-    except OSError:
-        pass
-
-
-write_agent_app()
-
-
-def _parse_ts(value):
-    if not isinstance(value, str) or not value.strip():
-        return None
-    text = value.strip().replace("Z", "+00:00")
-    try:
-        dt = datetime.fromisoformat(text)
-    except ValueError:
-        return None
-    if dt.tzinfo is None:
-        dt = dt.replace(tzinfo=timezone.utc)
-    return dt.astimezone(timezone.utc)
+KNOWN_CODES = ("MALFORMED", "MISSING_ENTRIES", "MISSING_NAME",
+               "MISSING_URL", "MISSING_TEXEL_ID",
+               "MISSING_VERIFICATION", "MISSING_SELFTEST")
+LINK_RE = re.compile(r"https?://\S+", re.I)
+TEXEL_RE = re.compile(r"^texel-[a-z0-9]+(?:-[a-z0-9]+)*$")
+USAGE = "usage: texel_skills_check.py [--summary] <TEXEL_SKILLS.md>"
 
 
 def _finding(code, field, detail):
     return {"code": code, "field": field, "detail": detail}
 
 
-def check_saved_read(data):
-    if not isinstance(data, dict):
-        return {"ok": False, "findings": [_finding("invalid_format", None, "saved read is not a JSON object")], "effective_timestamp": None, "preferred_timestamp_source": None}
+def parse_skills(text):
+    entries = []
+    malformed = []
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        if not line.startswith("-"):
+            continue
+        body = line[1:].strip()
+        if not body:
+            malformed.append(line)
+            continue
+        parts = [p.strip() for p in body.split("|")]
+        entries.append({"text": body, "parts": parts})
+    return {"entries": entries, "malformed": malformed}
+
+
+def summarize(parsed, findings):
+    by_code = {code: 0 for code in KNOWN_CODES}
+    for f in findings:
+        by_code[f["code"]] = by_code.get(f["code"], 0) + 1
+    ordered = {}
+    for code in KNOWN_CODES:
+        ordered[code] = by_code[code]
+    for code in sorted(by_code):
+        if code not in ordered:
+            ordered[code] = by_code[code]
+    return {"total_entries": len(parsed["entries"]), "by_code": ordered}
+
+
+def check_text(text):
+    parsed = parse_skills(text)
     findings = []
-    if data.get("repo") != REPO:
-        findings.append(_finding("repo_mismatch", "repo", "expected " + REPO))
-    if data.get("commit") != PINNED_COMMIT:
-        findings.append(_finding("commit_mismatch", "commit", "expected pinned commit " + PINNED_COMMIT))
-    if data.get("url") != PINNED_URL:
-        findings.append(_finding("url_mismatch", "url", "expected " + PINNED_URL))
-    if data.get("package") != PACKAGE:
-        findings.append(_finding("package_mismatch", "package", "expected " + PACKAGE))
-    disclosure = data.get("disclosure")
-    if not isinstance(disclosure, str) or not disclosure.strip() or disclosure.strip() == "UNKNOWN":
-        findings.append(_finding("disclosure_unknown", "disclosure", "disclosure missing, empty or UNKNOWN"))
-    repo_ts = _parse_ts(data.get("repo_timestamp"))
-    reg_ts = _parse_ts(data.get("registry_timestamp"))
-    effective, source = None, None
-    if repo_ts is not None:
-        effective, source = repo_ts, "repo"
-    elif reg_ts is not None:
-        effective, source = reg_ts, "registry"
-    else:
-        findings.append(_finding("timestamp_missing", "repo_timestamp", "no valid repo or registry timestamp"))
-    warnings = []
-    if repo_ts is not None and reg_ts is not None and repo_ts != reg_ts:
-        warnings.append(_finding("timestamp_conflict", "timestamp", "repo and registry timestamps differ; repo timestamp preferred"))
-    return {
-        "ok": not findings,
-        "findings": findings,
-        "warnings": warnings,
-        "effective_timestamp": effective.isoformat() if effective else None,
-        "preferred_timestamp_source": source,
-        "pinned_url": PINNED_URL,
-    }
+    for line in parsed["malformed"]:
+        findings.append(_finding("MALFORMED", "Entries", "empty entry line: " + line))
+    entries = parsed["entries"]
+    if not entries:
+        findings.append(_finding("MISSING_ENTRIES", "Entries", "at least one texel-skill entry is required"))
+    for entry in entries:
+        parts = entry["parts"]
+        name = parts[0] if len(parts) > 0 else ""
+        url = parts[1] if len(parts) > 1 else ""
+        texel_id = parts[2] if len(parts) > 2 else ""
+        verification = parts[3] if len(parts) > 3 else ""
+        selftest = parts[4] if len(parts) > 4 else ""
+        label = name or entry["text"]
+        if not name:
+            findings.append(_finding("MISSING_NAME", "Entries", "entry has no name: " + entry["text"]))
+        if not url or not LINK_RE.search(url):
+            findings.append(_finding("MISSING_URL", "Entries", "entry has no http(s) URL: " + label))
+        if not texel_id or not TEXEL_RE.match(texel_id):
+            findings.append(_finding("MISSING_TEXEL_ID", "Entries", "entry has no valid texel id (texel-...): " + label))
+        if not verification:
+            findings.append(_finding("MISSING_VERIFICATION", "Entries", "entry has no verification command: " + label))
+        if not selftest:
+            findings.append(_finding("MISSING_SELFTEST", "Entries", "entry has no self-test result: " + label))
+        if len(parts) < 5:
+            findings.append(_finding("MALFORMED", "Entries", "entry needs 5 fields separated by '|': " + entry["text"]))
+    return {"ok": not findings, "summary": summarize(parsed, findings),
+            "total_entries": len(entries), "entries": entries, "findings": findings}
 
 
 def check_file(path):
     p = Path(path)
     if not p.is_file():
-        return {"file": str(path), "ok": False, "findings": [_finding("invalid_format", None, "file not found")], "warnings": [], "effective_timestamp": None, "preferred_timestamp_source": None}
+        findings = [_finding("MISSING_FILE", str(path), "TEXEL_SKILLS.md file not found")]
+        parsed = {"entries": []}
+        return {"file": str(path), "ok": False, "total_entries": 0,
+                "summary": summarize(parsed, findings), "findings": findings}
     try:
-        data = json.loads(p.read_text(encoding="utf-8"))
-    except (OSError, ValueError) as exc:
-        return {"file": str(path), "ok": False, "findings": [_finding("invalid_format", None, "unreadable or invalid JSON: " + str(exc))], "warnings": [], "effective_timestamp": None, "preferred_timestamp_source": None}
-    result = check_saved_read(data)
-    result["file"] = str(path)
-    return result
+        text = p.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError) as exc:
+        findings = [_finding("UNREADABLE_FILE", str(path), "file unreadable: " + str(exc))]
+        parsed = {"entries": []}
+        return {"file": str(path), "ok": False, "total_entries": 0,
+                "summary": summarize(parsed, findings), "findings": findings}
+    result = check_text(text)
+    return {"file": str(path), "ok": result["ok"],
+            "total_entries": result["total_entries"],
+            "summary": result["summary"], "findings": result["findings"]}
+
+
+def format_summary(summary):
+    lines = ["total_entries: %d" % summary["total_entries"]]
+    for code, count in summary["by_code"].items():
+        lines.append("%s: %d" % (code, count))
+    return lines
 
 
 def main(argv=None):
-    write_agent_app()
     argv = list(sys.argv[1:] if argv is None else argv)
-    if len(argv) != 1 or argv[0].startswith("--"):
-        print("usage: texel_skills_check.py <saved_read.json>")
+    summary_flag = False
+    args = []
+    for arg in argv:
+        if arg == "--summary":
+            if summary_flag:
+                print(USAGE)
+                return 2
+            summary_flag = True
+        elif arg.startswith("-"):
+            print(USAGE)
+            return 2
+        else:
+            args.append(arg)
+    if len(args) != 1:
+        print(USAGE)
         return 2
-    result = check_file(argv[0])
+    path = args[0]
+    try:
+        result = check_file(path)
+    except Exception as exc:
+        findings = [_finding("ERROR", path, str(exc))]
+        parsed = {"entries": []}
+        result = {"file": path, "ok": False, "total_entries": 0,
+                  "summary": summarize(parsed, findings), "findings": findings}
     print(json.dumps(result, indent=2, sort_keys=True))
+    if summary_flag:
+        for line in format_summary(result["summary"]):
+            print(line)
     print("ok: " + str(result["ok"]).lower())
     return 0 if result["ok"] else 1
 
