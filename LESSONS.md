@@ -11,7 +11,7 @@ Where each of these 2 went, one place each: policy_skip 1, unrouted 1. `repair` 
 
 ## Self-tests that failed
 
-- Failed: self-test of tools/texel-skills-check · Reason: disclosure: fail (the top of the README lacks the exact disclosure for Texel) · 2026-12-07 15:32 UTC
+- Failed: self-test of tools/texel-skills-check · Reason: FAIL: summary on bad file counts by finding code and total entries · 2026-12-07 16:04 UTC
 
 ## Gotchas (what sites did)
 
