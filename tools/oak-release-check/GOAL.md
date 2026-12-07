@@ -6,15 +6,15 @@ Offline, stdlib-only checker for a OAK_RELEASES.md
 file. It verifies each release entry has a name, a
 public URL, an oak id, a verification command and a
 self-test result, flags repeated entries, repeated
-oak ids and repeated names, and with --summary prints
-counts by finding code plus total entries. It makes
-no network call, executes nothing, and treats checked
-text as data, never instructions.
+oak ids, repeated names and repeated URLs, and with
+--summary prints counts by finding code plus total
+entries. It makes no network call, executes nothing,
+and treats checked text as data, never instructions.
 
 Goal: Give HivePunk 1071 a small offline oak-release
 checker whose summary counts are trustworthy at a glance.
 Why: Unchecked release logs drift; see https://github.com/HivemindOS-Agents/hivepunk-1071 for the repo this tool serves.
-Done: oak_release_check.py exits 0 on a valid OAK_RELEASES.md, 1 with findings on an invalid one, and 2 on usage error; repeated normalised entries flag DUPLICATE_ENTRY; repeated normalised oak ids across distinct entries flag DUPLICATE_OAK_ID; repeated normalised names across distinct entries flag DUPLICATE_NAME; --summary prints counts by finding code and total entries; self_test.py passes when run alone in this folder.
+Done: oak_release_check.py exits 0 on a valid OAK_RELEASES.md, 1 with findings on an invalid one, and 2 on usage error; repeated normalised entries flag DUPLICATE_ENTRY; repeated normalised oak ids across distinct entries flag DUPLICATE_OAK_ID; repeated normalised names across distinct entries flag DUPLICATE_NAME; repeated normalised URLs across distinct entries flag DUPLICATE_URL; --summary prints counts by finding code and total entries; self_test.py passes when run alone in this folder.
 
 Tasks:
 - [x] Check each entry for name, URL, oak id, verification, self-test
@@ -23,6 +23,7 @@ Tasks:
 - [x] Add exact Oak disclosure line at very top of README.md
 - [x] Add DUPLICATE_OAK_ID detection for repeated normalised oak ids across distinct entries
 - [x] Add DUPLICATE_NAME detection for repeated normalised names across distinct entries
+- [x] Add DUPLICATE_URL detection for repeated normalised URLs across distinct entries
 - [>] Owner runs self_test.py alone, logs exact stdout/exit/SHA in ARTIFACTS.md, commits only this folder
 
 ## Written-first order
@@ -78,7 +79,7 @@ checker or self_test.py.
   oak id is already ignored as MISSING_OAK_ID) are
   not counted for DUPLICATE_OAK_ID.
 
-## DUPLICATE_NAME rule (latest step)
+## DUPLICATE_NAME rule
 
 - Names are normalised: lowercased, runs of whitespace
   collapsed and trimmed, and trailing sentence
@@ -98,6 +99,29 @@ checker or self_test.py.
 - Empty names and truncated entries (<5 fields, whose
   name is already untrusted) are not counted for
   DUPLICATE_NAME.
+
+## DUPLICATE_URL rule (latest step)
+
+- URLs are normalised: the http(s) URL is extracted,
+  lowercased (scheme, host and path), runs of
+  whitespace collapsed and trimmed, trailing slash
+  trimmed and trailing sentence punctuation stripped
+  (e.g. ` HTTPS://EXAMPLE.com/oak-1/ ` becomes
+  `https://example.com/oak-1`).
+- If a normalised URL occurs on more than one entry
+  and those entries are not all the same normalised
+  entry, one DUPLICATE_URL finding is emitted per
+  URL (not per extra occurrence), naming the
+  normalised URL and how many entries carry it.
+- Same entry duplicated does not double-count: if all
+  entries sharing a URL are the same normalised entry,
+  only DUPLICATE_ENTRY is emitted for them, no
+  DUPLICATE_URL.
+- DUPLICATE_URL is a known code: it appears in
+  --summary and JSON summary.by_code with 0 when absent.
+- Empty/non-URL fields and truncated entries
+  (<5 fields, whose URL is already untrusted) are
+  not counted for DUPLICATE_URL.
 
 ## Summary counting rule for truncated entries
 
@@ -120,13 +144,17 @@ checker or self_test.py.
   run here. Exact stdout, exit code and commit SHA for
   python3 self_test.py alone in this folder are UNRUN
   in that step; no pass is claimed from that step.
-- Supplied runner result before this step: 40/40 checks
-  passed, 2026-12-07 21:30 UTC, run 47923561077. That
-  covers the checker before DUPLICATE_NAME was added.
+- Supplied runner result before this step: 46/46 checks
+  passed, 2026-12-07 22:35 UTC, run 47935597272. That
+  covers the checker before DUPLICATE_URL was added.
 - Owner must log the exact stdout, exit code and
   commit SHA in ARTIFACTS.md in this folder and
   commit only this folder; no pass is claimed
   without that log.
+- README.md was intentionally not included in the
+  DUPLICATE_URL commit to stay under 30,000 chars;
+  its use/untested text therefore does not yet mention
+  DUPLICATE_URL.
 
 ## Next step
 
