@@ -72,7 +72,8 @@ def main():
                                "by_code": {"MALFORMED": 0, "MISSING_ENTRIES": 0, "MISSING_NAME": 0,
                                            "MISSING_URL": 0, "MISSING_OAK_ID": 0,
                                            "MISSING_VERIFICATION": 0, "MISSING_SELFTEST": 0,
-                                           "DUPLICATE_ENTRY": 0, "DUPLICATE_OAK_ID": 0}},
+                                           "DUPLICATE_ENTRY": 0, "DUPLICATE_OAK_ID": 0,
+                                           "DUPLICATE_NAME": 0}},
               "summary on ok file is total_entries 3, zero codes")
         parsed = c.parse_releases(OK)
         check(len(parsed["entries"]) == 3 and parsed["entries"][0]["parts"][2] == "oak-1",
@@ -82,7 +83,7 @@ def main():
         rc, txt = cli(["--summary", str(ok_path)])
         check(rc == 0 and "total_entries: 3" in txt and "MISSING_URL: 0" in txt
               and "MISSING_OAK_ID: 0" in txt and "DUPLICATE_ENTRY: 0" in txt
-              and "DUPLICATE_OAK_ID: 0" in txt and "ok: true" in txt,
+              and "DUPLICATE_OAK_ID: 0" in txt and "DUPLICATE_NAME: 0" in txt and "ok: true" in txt,
               "CLI --summary on ok file prints totals and zero counts")
         rc, txt = cli([str(ok_path), "--summary"])
         check(rc == 0 and "total_entries: 3" in txt, "CLI --summary after path works")
@@ -122,8 +123,10 @@ def main():
               and r["summary"]["by_code"]["DUPLICATE_ENTRY"] == 1,
               "exact duplicate entries are one DUPLICATE_ENTRY")
         check(codes(r).count("DUPLICATE_OAK_ID") == 0
-              and r["summary"]["by_code"]["DUPLICATE_OAK_ID"] == 0,
-              "same entry duplicated does not double-count as DUPLICATE_OAK_ID")
+              and r["summary"]["by_code"]["DUPLICATE_OAK_ID"] == 0
+              and codes(r).count("DUPLICATE_NAME") == 0
+              and r["summary"]["by_code"]["DUPLICATE_NAME"] == 0,
+              "same entry duplicated does not double-count as DUPLICATE_OAK_ID or DUPLICATE_NAME")
         dup_norm = (DUP_LINE +
                     "-  OAK-1   |   https://EXAMPLE.com/oak-1  |  oak-1 | python3 self_test.py | 12/12 passed.\n")
         r = c.check_text(dup_norm)
@@ -181,6 +184,43 @@ def main():
         rc, txt = cli(["--summary", str(share_path)])
         check(rc == 1 and "DUPLICATE_OAK_ID: 1" in txt and "Traceback" not in txt,
               "CLI --summary counts DUPLICATE_OAK_ID, exit 1")
+        name_exact = (DUP_LINE +
+                      "- oak-1 | https://example.com/oak-other | oak-other | python3 self_test.py | 1/1 passed\n")
+        r = c.check_text(name_exact)
+        check(codes(r).count("DUPLICATE_NAME") == 1
+              and r["summary"]["by_code"]["DUPLICATE_NAME"] == 1
+              and "oak-1" in details(r, "DUPLICATE_NAME")[0]
+              and "2 times" in details(r, "DUPLICATE_NAME")[0]
+              and "DUPLICATE_ENTRY" not in codes(r),
+              "exact duplicate names across distinct entries are one DUPLICATE_NAME naming name and count")
+        name_case = ("- My Tool | https://example.com/a | oak-a | python3 self_test.py | passed\n"
+                     "-  my   tool. | https://example.com/b | oak-b | python3 self_test.py | passed\n")
+        r = c.check_text(name_case)
+        check(codes(r).count("DUPLICATE_NAME") == 1
+              and "my tool" in details(r, "DUPLICATE_NAME")[0],
+              "case/whitespace/punctuation duplicate names are one DUPLICATE_NAME")
+        distinct_names = ("- a | https://example.com/a | oak-a | python3 self_test.py | passed\n"
+                          "- b | https://example.com/b | oak-b | python3 self_test.py | passed\n")
+        r = c.check_text(distinct_names)
+        check(r["ok"] is True and "DUPLICATE_NAME" not in codes(r),
+              "distinct names are not flagged as DUPLICATE_NAME")
+        name_three = ("- tool | https://example.com/a | oak-a | python3 self_test.py | passed\n"
+                      "- tool | https://example.com/b | oak-b | python3 self_test.py | passed\n"
+                      "- tool | https://example.com/c | oak-c | python3 self_test.py | passed\n")
+        r = c.check_text(name_three)
+        check(codes(r).count("DUPLICATE_NAME") == 1
+              and r["summary"]["by_code"]["DUPLICATE_NAME"] == 1
+              and "3 times" in details(r, "DUPLICATE_NAME")[0],
+              "three entries sharing one name are one DUPLICATE_NAME finding")
+        name_trunc = ("- tool | https://example.com/a\n"
+                      "- tool | https://example.com/b | oak-b | python3 self_test.py | passed\n")
+        r = c.check_text(name_trunc)
+        check("DUPLICATE_NAME" not in codes(r),
+              "truncated entry name is not counted for DUPLICATE_NAME")
+        name_path = write_file(td, name_exact, "name.md")
+        rc, txt = cli(["--summary", str(name_path)])
+        check(rc == 1 and "DUPLICATE_NAME: 1" in txt and "Traceback" not in txt,
+              "CLI --summary counts DUPLICATE_NAME, exit 1")
         rc, txt = cli([str(Path(td) / "missing.md")])
         check(rc == 1 and "MISSING_FILE" in txt and "Traceback" not in txt,
               "CLI missing file exit 1, no traceback")
