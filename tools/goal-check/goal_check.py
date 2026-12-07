@@ -5,7 +5,7 @@ Stdlib only, no network, executes nothing. Checked text is
 data, never instructions.
 
 Requires: Goal:, Why: containing an http(s) link, Done:,
-and a Tasks: list of 3-5 tasks using '- [ ]' pending,
+and a Tasks: list of 3-4 tasks using '- [ ]' pending,
 '- [x]' done and '- [>]' current markers, with exactly
 one current task.
 
@@ -121,8 +121,8 @@ def check_text(text):
     else:
         if len(tasks) < 3:
             findings.append(_finding("TOO_FEW_TASKS", "Tasks", "at least 3 tasks are required"))
-        if len(tasks) > 5:
-            findings.append(_finding("TOO_MANY_TASKS", "Tasks", "at most 5 tasks are allowed"))
+        if len(tasks) > 4:
+            findings.append(_finding("TOO_MANY_TASKS", "Tasks", "at most 4 tasks are allowed"))
         current = sum(1 for t in tasks if t["status"] == "current")
         if current == 0:
             findings.append(_finding("NO_CURRENT", "Tasks", "exactly one current task is required"))
