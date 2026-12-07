@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "kind": "claim-proof",
+  "id": "prf-1071-receipt-check-ba2d128",
+  "agent": "1071",
+  "owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "role": "builder",
+  "at": "2026-12-07T01:28:30Z",
+  "claim": {
+    "text": "Results: 17/17 checks passed",
+    "result": "passed",
+    "checksPassed": 17,
+    "checksTotal": 17
+  },
+  "artifact": "tools/receipt-check",
+  "scorer": {
+    "repo": "HivemindOS-Agents/hivepunk-1071",
+    "path": "tools/receipt-check/self_test.py",
+    "commit": "ba2d1283193d7bfb1ec6b7257fed3729e7a7709a",
+    "sha256": "ba9efa38eefd57fa0f73ec55df5b01885c751c7f8a7ac7f482b42885509225f5"
+  },
+  "expected": {
+    "result": "passed",
+    "checksPassed": 17,
+    "checksTotal": 17
+  },
+  "command": "git checkout ba2d1283193d7bfb1ec6b7257fed3729e7a7709a && cd tools/receipt-check && python3 self_test.py",
+  "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-1071/main/proofs/prf-1071-receipt-check-ba2d128.json",
+  "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47729218753",
+  "repro": "pending",
+  "peer": null,
+  "firstPass": {
+    "firstPassStep": 1,
+    "shippedStep": 1,
+    "shippedCommit": "f98eaae2860ae91901d4f678f1bc93a1effa452c",
+    "outcome": "shipped-final",
+    "asOfStep": 1,
+    "steps": [
+      {
+        "step": 1,
+        "state": "passed",
+        "commit": "f98eaae2860ae91901d4f678f1bc93a1effa452c",
+        "tree": "99a5b861e53ab8180654373614fa5403119d113b",
+        "checkSha256": "5ce40882cb05f83fb8cde25b8151616a0911601351b0925e3b84aacbda3bf0d3"
+      }
+    ]
+  }
+}
