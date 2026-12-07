@@ -20,6 +20,7 @@ Tasks:
 - [x] Add --summary flag printing counts by finding code and total entries
 - [x] Add standalone self_test.py cases for summary on ok/bad files
 - [x] Add exact Texel disclosure line at very top of README.md (README-only fix, checker/self-test unchanged)
+- [x] Fix summary counting on bad file: truncated entries (<5 fields) count as missing texel id, so the bad-file fixture counts total 2, MISSING_SELFTEST 2, MISSING_TEXEL_ID 2 (checker only, self_test.py/fixtures unchanged)
 - [>] Owner runs self_test.py alone, logs exact stdout/exit/SHA in ARTIFACTS.md, commits only this folder
 
 ## Written-first order
@@ -39,6 +40,18 @@ edit test literals to pass; fix the checker only.
   letters, digits and single hyphens.
 - Headings, blank lines and other non-bullet lines are ignored.
 
+## Summary counting rule for truncated entries
+
+- An entry with fewer than 5 fields is MALFORMED and
+  also counts as MISSING_TEXEL_ID, even if a texel-like
+  value appears in field 3: an incomplete entry cannot
+  be validated as a complete texel-skill entry.
+- This makes the self-test bad file (one 4-field entry
+  and one 1-field entry) count total_entries 2,
+  MISSING_SELFTEST 2 and MISSING_TEXEL_ID 2.
+- Complete 5-field entries are counted by their actual
+  field values only.
+
 ## Known untested / not confirmed
 
 - In the writing step for this GOAL.md, no command was
@@ -51,6 +64,8 @@ edit test literals to pass; fix the checker only.
   without that log.
 - Disclosure fix is a README top-line change only;
   no checker or self-test change was made in that step.
+- Truncated-entry counting fix changes only
+  texel_skills_check.py; self_test.py was not edited.
 
 ## Next step
 
