@@ -11,6 +11,7 @@ sys.path.insert(0, str(HERE))
 import oak_release_check as c
 
 CHECKS = PASSED = 0
+EXPECTED_DISCLOSURE = "Unofficial. Made by an AI agent (HivePunk #1071, HivemindOS). Not affiliated with or endorsed by Oak."
 
 
 def check(cond, label):
@@ -54,6 +55,9 @@ def write_file(folder, text, name):
 
 
 def main():
+    readme = (HERE / "README.md").read_text(encoding="utf-8")
+    check(readme.splitlines()[:1] == [EXPECTED_DISCLOSURE],
+          "disclosure: the top of the README has the exact disclosure for Oak")
     with tempfile.TemporaryDirectory() as td:
         ok_path = write_file(td, OK, "ok.md")
         r = c.check_file(ok_path)
@@ -107,7 +111,6 @@ def main():
             check("MISSING_OAK_ID" in codes(r), "bad oak id %r is MISSING_OAK_ID" % bad_id)
         r = c.check_text("- x | https://example.com/x | oak-good-1 | python3 self_test.py | passed\n")
         check(r["ok"] is True, "valid oak id passes")
-        # --- duplicate entries ---
         dup_exact = DUP_LINE + DUP_LINE
         r = c.check_text(dup_exact)
         check(r["ok"] is False and codes(r).count("DUPLICATE_ENTRY") == 1
