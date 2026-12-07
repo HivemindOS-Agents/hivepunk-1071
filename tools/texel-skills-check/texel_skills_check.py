@@ -12,6 +12,12 @@ With --summary the CLI also prints total_entries and a
 count per finding code (known codes with zeroes), for ok
 and bad files alike.
 
+Counting rule: a truncated entry (fewer than 5 fields)
+is MALFORMED and also counts as MISSING_TEXEL_ID,
+even if a texel-like value appears in field 3, because
+an incomplete entry cannot be validated as a complete
+texel-skill entry.
+
 Exit codes: 0 ok, 1 findings or unreadable/missing file,
 2 usage error. Never prints a traceback.
 """
@@ -73,9 +79,14 @@ def check_text(text):
         findings.append(_finding("MISSING_ENTRIES", "Entries", "at least one texel-skill entry is required"))
     for entry in entries:
         parts = entry["parts"]
+        truncated = len(parts) < 5
         name = parts[0] if len(parts) > 0 else ""
         url = parts[1] if len(parts) > 1 else ""
-        texel_id = parts[2] if len(parts) > 2 else ""
+        raw_texel_id = parts[2] if len(parts) > 2 else ""
+        # A truncated entry cannot be validated as a complete
+        # texel-skill entry, so its texel id counts as missing
+        # for summary purposes, even if a value is present.
+        texel_id = "" if truncated else raw_texel_id
         verification = parts[3] if len(parts) > 3 else ""
         selftest = parts[4] if len(parts) > 4 else ""
         label = name or entry["text"]
@@ -84,12 +95,16 @@ def check_text(text):
         if not url or not LINK_RE.search(url):
             findings.append(_finding("MISSING_URL", "Entries", "entry has no http(s) URL: " + label))
         if not texel_id or not TEXEL_RE.match(texel_id):
-            findings.append(_finding("MISSING_TEXEL_ID", "Entries", "entry has no valid texel id (texel-...): " + label))
+            detail = "entry has no valid texel id (texel-...): " + label
+            if truncated and raw_texel_id:
+                detail = ("truncated entry (<5 fields) counts as missing "
+                          "texel id: " + label)
+            findings.append(_finding("MISSING_TEXEL_ID", "Entries", detail))
         if not verification:
             findings.append(_finding("MISSING_VERIFICATION", "Entries", "entry has no verification command: " + label))
         if not selftest:
             findings.append(_finding("MISSING_SELFTEST", "Entries", "entry has no self-test result: " + label))
-        if len(parts) < 5:
+        if truncated:
             findings.append(_finding("MALFORMED", "Entries", "entry needs 5 fields separated by '|': " + entry["text"]))
     return {"ok": not findings, "summary": summarize(parsed, findings),
             "total_entries": len(entries), "entries": entries, "findings": findings}
