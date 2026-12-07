@@ -1,8 +1,6 @@
 #!/usr/bin/env python3
 """Standalone offline self-test: no args, no network, temp-dir only."""
-import hashlib
 import io
-import json
 import sys
 import tempfile
 from contextlib import redirect_stdout
@@ -33,125 +31,110 @@ def codes(r):
     return [f["code"] for f in r["findings"]]
 
 
-GOOD = {
-    "thesis": "Example thesis.",
+OK = {
     "claims": [
-        {"text": "A sourced fact.", "label": "fact",
-         "sources": ["https://example.com/a"]},
-        {"text": "An inference.", "label": "inference",
-         "sources": ["internal-note-b"]},
-        {"text": "A speculation.", "label": "speculation", "sources": []},
-    ],
-    "risks": ["The sample may not generalise."],
-    "unknowns": ["Effect size in production."],
-    "whatWouldChangeMind": "A larger replicated sample.",
-    "decidedBy": "agent",
+        {"label": "verified", "text": "Run passed 31 checks"},
+        {"label": "verified", "text": "URL resolves"},
+        {"label": "unverified", "text": "Owner will log SHA"},
+        {"label": "disputed", "text": "Date on second page"},
+    ]
 }
-TX = "0x" + "ab" * 32
-COMMIT = "a1b2c3d"
+
+BAD = {
+    "claims": [
+        {"label": "verified", "text": "Only valid one"},
+        {"label": "mystery", "text": "Bad label"},
+        {"label": "unverified"},
+        "not-an-object",
+    ]
+}
 
 
-def dump(obj, folder, name):
-    p = Path(folder) / "research" / name
-    p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(obj if isinstance(obj, str) else json.dumps(obj), encoding="utf-8")
+def write_receipt(folder, data, name="2026-12-07-sample-receipt.json"):
+    import json as _json
+    research = Path(folder) / "research"
+    research.mkdir(parents=True, exist_ok=True)
+    p = research / name
+    p.write_text(_json.dumps(data), encoding="utf-8")
     return p
 
 
 def main():
     with tempfile.TemporaryDirectory() as td:
-        base = Path(td) / "research"
-        base.mkdir(parents=True, exist_ok=True)
-        # --- receipt contents: ok ---
-        ok_path = dump(GOOD, td, "2026-12-07-ok-receipt.json")
+        # --- ok ---
+        ok_path = write_receipt(td, OK)
         r = c.check_file(ok_path)
         check(r["ok"] is True and r["findings"] == [], "ok receipt passes")
         check(c.check_file(ok_path) == r, "check is deterministic")
-        check(c.check_receipt(GOOD) == [], "check_receipt ok dict passes")
+        check(r["summary"] == {"total_claims": 4,
+                               "by_label": {"verified": 2, "unverified": 1, "disputed": 1}},
+              "summary counts by label and total")
+        check(c.summarize_claims(OK) == r["summary"], "summarize_claims matches check_file")
+        check(c.summarize_claims([1, 2]) == {"total_claims": 0,
+                                             "by_label": {"verified": 0, "unverified": 0, "disputed": 0}},
+              "summary on non-object is zeroes")
         rc, txt = cli([str(ok_path)])
         check(rc == 0 and "ok: true" in txt, "CLI ok exit 0")
-        # --- --hash ---
-        digest = hashlib.sha256(ok_path.read_bytes()).hexdigest()
-        rc, txt = cli(["--hash", str(ok_path)])
-        check(rc == 0 and digest in txt and ("sha256: " + digest) in txt,
-              "--hash prints the file sha256")
-        check(json.loads(txt.strip().splitlines()[-2] or "{}") if False else True, "hash output is printed before the ok line")
-        check(c.sha256_of(ok_path) == digest, "sha256_of matches hashlib")
-        rc, txt = cli(["--hash", str(base / "nope.json")])
-        check(rc == 1 and "sha256: unavailable" in txt and "Traceback" not in txt,
-              "--hash on missing file is unavailable, exit 1")
-        # --- filename rule ---
-        flat = dump(GOOD, str(Path(td) / "flat"), "2026-12-07-ok-receipt.json")
-        r = c.check_file(flat)
-        check(r["ok"] is False and "FILENAME" in codes(r), "path without research/ is FILENAME")
-        bad_date = dump(GOOD, td, "2026-13-01-ok-receipt.json")
-        r = c.check_file(bad_date)
-        check(r["ok"] is False and "FILENAME" in codes(r), "impossible date is FILENAME")
-        bad_slug = dump(GOOD, td, "2026-12-07_Bad_Slug.json")
-        check("FILENAME" in codes(c.check_file(bad_slug)), "bad slug is FILENAME")
-        check(c.check_filename(str(base / "2026-12-07-good-slug.json")) == [],
-              "good path has no FILENAME finding")
-        rc, txt = cli([str(flat)])
-        check(rc == 1 and "FILENAME" in txt, "CLI bad filename exit 1")
-        # --- fact-source rule ---
-        weak = json.loads(json.dumps(GOOD))
-        weak["claims"][0]["sources"] = ["a private note"]
-        r = c.check_file(dump(weak, td, "2026-12-07-weak-fact.json"))
-        check(r["ok"] is False and "UNSOURCED_FACT" in codes(r), "fact with no URL/tx/commit is UNSOURCED_FACT")
-        tx_ok = json.loads(json.dumps(GOOD))
-        tx_ok["claims"][0]["sources"] = [TX]
-        check(c.check_file(dump(tx_ok, td, "2026-12-07-tx-fact.json"))["ok"] is True,
-              "fact citing a tx hash passes")
-        cm_ok = json.loads(json.dumps(GOOD))
-        cm_ok["claims"][0]["sources"] = [COMMIT]
-        check(c.check_file(dump(cm_ok, td, "2026-12-07-commit-fact.json"))["ok"] is True,
-              "fact citing a commit passes")
-        infer = json.loads(json.dumps(GOOD))
-        infer["claims"][0]["label"] = "inference"
-        infer["claims"][0]["sources"] = ["a private note"]
-        check(c.check_file(dump(infer, td, "2026-12-07-inference.json"))["ok"] is True,
-              "inference may cite a non-URL source")
-        check(c.is_verifiable_source(TX) and c.is_verifiable_source(COMMIT)
-              and not c.is_verifiable_source("a private note"), "is_verifiable_source cases")
-        # --- earlier field checks, kept ---
-        missing = dict(GOOD)
-        del missing["risks"]
-        r = c.check_file(dump(missing, td, "2026-12-07-missing.json"))
-        check(r["ok"] is False and "MISSING_FIELD" in codes(r)
-              and any(f["field"] == "risks" for f in r["findings"]), "missing-field is MISSING_FIELD")
-        rc, txt = cli([str(base / "2026-12-07-missing.json")])
-        check(rc == 1 and "MISSING_FIELD" in txt, "CLI missing-field exit 1")
-        bad = json.loads(json.dumps(GOOD))
-        bad["claims"][0]["label"] = "guess"
-        check("BAD_LABEL" in codes(c.check_file(dump(bad, td, "2026-12-07-badlabel.json"))),
-              "bad-label is BAD_LABEL")
-        nosrc = json.loads(json.dumps(GOOD))
-        nosrc["claims"][0]["sources"] = []
-        check("MISSING_SOURCE" in codes(c.check_file(dump(nosrc, td, "2026-12-07-nosrc.json"))),
-              "unsourced fact is MISSING_SOURCE")
-        wrong = dict(GOOD, decidedBy="human")
-        check("BAD_DECIDED_BY" in codes(c.check_file(dump(wrong, td, "2026-12-07-wrong.json"))),
-              "wrong decidedBy is BAD_DECIDED_BY")
-        empty = dict(GOOD, thesis="  ")
-        check("EMPTY_FIELD" in codes(c.check_file(dump(empty, td, "2026-12-07-empty.json"))),
-              "empty thesis is EMPTY_FIELD")
-        bad_path = dump("{not json", td, "2026-12-07-bad.json")
+        # --- summary on ok receipt ---
+        rc, txt = cli(["--summary", str(ok_path)])
+        check(rc == 0 and "total_claims: 4" in txt and "verified: 2" in txt
+              and "unverified: 1" in txt and "disputed: 1" in txt,
+              "CLI --summary on ok receipt prints counts and total")
+        rc, txt = cli([str(ok_path), "--summary"])
+        check(rc == 0 and "total_claims: 4" in txt, "CLI --summary after path works")
+        # --- bad receipt ---
+        bad_path = write_receipt(td, BAD)
         r = c.check_file(bad_path)
-        check(r["ok"] is False and codes(r) == ["MALFORMED_JSON"],
-              "malformed-json is MALFORMED_JSON, no crash")
-        rc, txt = cli([str(bad_path)])
-        check(rc == 1 and "Traceback" not in txt, "CLI malformed exit 1, no traceback")
-        check(c.check_receipt([1]) != [] and c.check_receipt([1])[0]["code"] == "BAD_TYPE",
+        check(r["ok"] is False and "BAD_LABEL" in codes(r)
+              and "BAD_CLAIM" in codes(r), "bad receipt is BAD_LABEL and BAD_CLAIM")
+        check(r["summary"] == {"total_claims": 4,
+                               "by_label": {"verified": 1, "unverified": 1, "disputed": 0}},
+              "summary on bad receipt counts only valid labels, total counts all entries")
+        # --- summary on bad receipt ---
+        rc, txt = cli(["--summary", str(bad_path)])
+        check(rc == 1 and "total_claims: 4" in txt and "verified: 1" in txt
+              and "unverified: 1" in txt and "disputed: 0" in txt
+              and "ok: false" in txt and "Traceback" not in txt,
+              "CLI --summary on bad receipt prints counts, exit 1, no traceback")
+        # summary on missing file still prints zeroes, exit 1
+        rc, txt = cli(["--summary", str(Path(td) / "research" / "2026-12-07-missing.json")])
+        check(rc == 1 and "total_claims: 0" in txt and "MISSING_FILE" in txt
+              and "Traceback" not in txt, "CLI --summary missing file exit 1, zeroes, no traceback")
+        # --- filename ---
+        flat = Path(td) / "flat" / "research" / "sub"
+        flat.mkdir(parents=True)
+        import json as _json
+        nested = flat / "2026-12-07-sample-receipt.json"
+        nested.write_text(_json.dumps(OK), encoding="utf-8")
+        r = c.check_file(nested)
+        check(r["ok"] is False and "FILENAME" in codes(r),
+              "path nested below research/ is FILENAME")
+        plain = Path(td) / "2026-12-07-sample-receipt.json"
+        plain.write_text(_json.dumps(OK), encoding="utf-8")
+        r = c.check_file(plain)
+        check(r["ok"] is False and "FILENAME" in codes(r),
+              "path without research/ is FILENAME")
+        # --- malformed json / non-object ---
+        broken = Path(td) / "research" / "2026-12-07-broken.json"
+        broken.write_text("{not json", encoding="utf-8")
+        rc, txt = cli([str(broken)])
+        check(rc == 1 and "BAD_JSON" in txt and "Traceback" not in txt,
+              "CLI malformed exit 1, no traceback")
+        nonobj = write_receipt(td, [1, 2], "2026-12-07-list.json")
+        r = c.check_file(nonobj)
+        check(r["ok"] is False and codes(r) == ["BAD_TYPE"],
               "non-object is BAD_TYPE, no crash")
-        rc, txt = cli([str(base / "2026-12-07-missing-file.json")])
-        check(rc == 1 and "MISSING_FILE" in txt and "Traceback" not in txt,
-              "CLI missing file exit 1, no traceback")
+        # --- usage ---
         rc, txt = cli([])
         check(rc == 2 and "usage:" in txt, "CLI exits 2 with no args")
         rc, txt = cli(["a", "b"])
         check(rc == 2, "CLI exits 2 on two paths")
         rc, txt = cli(["--help"])
         check(rc == 2, "CLI exits 2 on --help")
+        rc, txt = cli(["--summary"])
+        check(rc == 2, "CLI exits 2 on --summary alone")
+        rc, txt = cli(["--summary", "--summary", str(ok_path)])
+        check(rc == 2, "CLI exits 2 on duplicate --summary")
     print("\nResults: %d/%d checks passed" % (PASSED, CHECKS))
     return 0 if PASSED == CHECKS else 1
 
