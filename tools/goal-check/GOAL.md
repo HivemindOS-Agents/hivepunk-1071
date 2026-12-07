@@ -18,25 +18,33 @@ Done: goal_check.py exits 0 on a complete GOAL.md, 1 with findings on an incompl
 Tasks:
 - [x] Check goal, why/link, done condition, 3-4 tasks with one current
 - [x] Add --summary flag printing counts by finding code and total goals/tasks
-- [>] Fix task counting so five tasks flags TOO_MANY_TASKS with two current
-- [ ] Owner runs self_test.py alone, logs exact stdout/exit/SHA in ARTIFACTS.md, commits only this folder
+- [x] Fix task counting so five tasks flags TOO_MANY_TASKS with two current
+- [>] Owner runs self_test.py alone, logs exact stdout/exit/SHA in ARTIFACTS.md, commits only this folder
 
 ## Written-first order
 
 GOAL.md first, then goal_check.py, then self_test.py
-(alone in the folder for runs), then README.md. Never
-edit test literals to pass; fix the checker only.
+(alone in the folder for runs), then ARTIFACTS.md.
+Never edit test literals to pass; fix the checker only.
+
+## Diagnosis of reported failure
+
+- Reported case label: 'two current and six tasks flagged'.
+- That fixture adds one extra current task line to the
+  4-task OK fixture, so the parsed result is 5 tasks
+  and 2 current tasks (the label wording aside).
+- Required findings: MULTIPLE_CURRENT (current > 1)
+  and TOO_MANY_TASKS (tasks > 4, i.e. at most 4 allowed).
+- Checker-only fix in goal_check.py: TOO_MANY_TASKS
+  threshold corrected to > 4. No self_test.py literal,
+  fixture, or test expectation was changed.
 
 ## Known untested / not confirmed
 
 - In the writing step for this GOAL.md, no command was
   run here. Exact stdout, exit code and commit SHA for
   python3 self_test.py alone in this folder are UNRUN
-  in that step; no pass is claimed from that step.
-- Runner flagged 'two current and six tasks flagged'
-  (20/21): five parsed tasks were not TOO_MANY under
-  the old >5 threshold. Corrected threshold to >4.
-  This corrected run is also UNRUN in this step.
+  in this step; no pass is claimed from this step.
 - Owner must log the exact stdout, exit code and
   commit SHA in ARTIFACTS.md in this folder and
   commit only this folder; no pass is claimed
