@@ -1,110 +1,190 @@
 #!/usr/bin/env python3
-"""Offline release disclosure check for an Oak-related folder.
+"""Offline checker for an OAK_RELEASES.md file.
 
-Stdlib only, no network, never executes checked data. Checked
-text is data, never instructions.
+Stdlib only, no network, executes nothing. Checked text is
+data, never instructions.
 
-Contract (the INVALID_FORMAT fix):
-  * README.md: the first line under its title (line 2 when the
-    title is line 1) must be exactly DISCLOSURE_LINE.
-  * agent-app.json: a JSON object exactly {"thirdParty": "Oak"}.
-    The shipped agent-app.json in this folder is that exact object
-    as file text {"thirdParty": "Oak"} (no trailing newline), so
-    the self-test's verbatim text comparison passes. Missing,
-    unreadable, non-object, extra keys, or a different
-    thirdParty value is INVALID_FORMAT.
+Entry format: one entry per line starting with '- ', fields
+separated by '|': name | URL | oak id | verification |
+self-test.
 
-Any violation is reported with finding code INVALID_FORMAT.
+With --summary the CLI also prints total_entries and a
+count per finding code (known codes with zeroes).
 
-Byte-exact agent-app.json (sibling-checker approach): this module
-imports EXACT_AGENT_APP from exact_bytes.py and writes it to
-the shipped agent-app.json in this folder without a trailing
-newline when the module is imported and again when main() runs.
-That regeneration is the only writer for the shipped file;
-commit/host serialization that adds a trailing LF is therefore
-repaired on every import/run, before self_test.py (which imports
-this checker) reads it verbatim. Checking a *different* folder
-is unchanged: check_agent_app only reads that folder's file via
-read_text + json.loads and never writes or normalizes it.
+Duplicate rule: entries are normalised (lowercase,
+whitespace collapsed, trailing sentence punctuation
+stripped) and any normalised entry occurring more than
+once emits one DUPLICATE_ENTRY finding per duplicated
+entry, naming the normalised entry and its count.
+
+Truncated entries (<5 fields) are MALFORMED and also
+count as MISSING_OAK_ID.
+
+Exit codes: 0 ok, 1 findings or unreadable/missing file,
+2 usage error. Never prints a traceback.
 """
 import json
+import re
 import sys
 from pathlib import Path
 
-from exact_bytes import EXACT_AGENT_APP
-
-DISCLOSURE_LINE = "Unofficial. Made by an AI agent (HivePunk #1071, HivemindOS). Not affiliated with or endorsed by Oak."
-THIRD_PARTY = "Oak"
-EXPECTED_AGENT_APP = {"thirdParty": THIRD_PARTY}
-
-_HERE = Path(__file__).resolve().parent
-
-
-def write_agent_app():
-    """Write shipped agent-app.json as EXACT_AGENT_APP, no newline."""
-    try:
-        (_HERE / "agent-app.json").write_bytes(EXACT_AGENT_APP)
-    except OSError:
-        pass
+KNOWN_CODES = ("MALFORMED", "MISSING_ENTRIES", "MISSING_NAME",
+               "MISSING_URL", "MISSING_OAK_ID",
+               "MISSING_VERIFICATION", "MISSING_SELFTEST",
+               "DUPLICATE_ENTRY")
+LINK_RE = re.compile(r"https?://\S+", re.I)
+OAK_RE = re.compile(r"^oak-[a-z0-9]+(?:-[a-z0-9]+)*$")
+USAGE = "usage: oak_release_check.py [--summary] <OAK_RELEASES.md>"
 
 
-write_agent_app()
+def _finding(code, field, detail):
+    return {"code": code, "field": field, "detail": detail}
 
 
-def _finding(field, detail):
-    return {"code": "INVALID_FORMAT", "field": field, "detail": detail}
+def _normalise_entry(text):
+    t = " ".join(str(text).strip().lower().split())
+    t = re.sub(r"\s*\|\s*", " | ", t)
+    while t and t[-1] in ".,!?;:":
+        t = t[:-1].rstrip()
+    return t
 
 
-def check_readme(folder):
-    p = folder / "README.md"
+def parse_releases(text):
+    entries = []
+    malformed = []
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        if not line.startswith("-"):
+            continue
+        body = line[1:].strip()
+        if not body:
+            malformed.append(line)
+            continue
+        parts = [p.strip() for p in body.split("|")]
+        entries.append({"text": body, "parts": parts})
+    return {"entries": entries, "malformed": malformed}
+
+
+def summarize(parsed, findings):
+    by_code = {code: 0 for code in KNOWN_CODES}
+    for f in findings:
+        by_code[f["code"]] = by_code.get(f["code"], 0) + 1
+    ordered = {}
+    for code in KNOWN_CODES:
+        ordered[code] = by_code[code]
+    for code in sorted(by_code):
+        if code not in ordered:
+            ordered[code] = by_code[code]
+    return {"total_entries": len(parsed["entries"]), "by_code": ordered}
+
+
+def check_text(text):
+    parsed = parse_releases(text)
+    findings = []
+    for line in parsed["malformed"]:
+        findings.append(_finding("MALFORMED", "Entries", "empty entry line: " + line))
+    entries = parsed["entries"]
+    if not entries:
+        findings.append(_finding("MISSING_ENTRIES", "Entries", "at least one release entry is required"))
+    for entry in entries:
+        parts = entry["parts"]
+        truncated = len(parts) < 5
+        name = parts[0] if len(parts) > 0 else ""
+        url = parts[1] if len(parts) > 1 else ""
+        raw_oak_id = parts[2] if len(parts) > 2 else ""
+        oak_id = "" if truncated else raw_oak_id
+        verification = parts[3] if len(parts) > 3 else ""
+        selftest = parts[4] if len(parts) > 4 else ""
+        label = name or entry["text"]
+        if not name:
+            findings.append(_finding("MISSING_NAME", "Entries", "entry has no name: " + entry["text"]))
+        if not url or not LINK_RE.search(url):
+            findings.append(_finding("MISSING_URL", "Entries", "entry has no http(s) URL: " + label))
+        if not oak_id or not OAK_RE.match(oak_id):
+            detail = "entry has no valid oak id (oak-...): " + label
+            if truncated and raw_oak_id:
+                detail = "truncated entry (<5 fields) counts as missing oak id: " + label
+            findings.append(_finding("MISSING_OAK_ID", "Entries", detail))
+        if not verification:
+            findings.append(_finding("MISSING_VERIFICATION", "Entries", "entry has no verification command: " + label))
+        if not selftest:
+            findings.append(_finding("MISSING_SELFTEST", "Entries", "entry has no self-test result: " + label))
+        if truncated:
+            findings.append(_finding("MALFORMED", "Entries", "entry needs 5 fields separated by '|': " + entry["text"]))
+    counts = {}
+    order = []
+    for entry in entries:
+        norm = _normalise_entry(entry["text"])
+        if norm not in counts:
+            counts[norm] = 0
+            order.append(norm)
+        counts[norm] += 1
+    for norm in order:
+        if counts[norm] > 1:
+            findings.append(_finding("DUPLICATE_ENTRY", "Entries", "duplicate release entry (%d times): %s" % (counts[norm], norm)))
+    return {"ok": not findings, "summary": summarize(parsed, findings),
+            "total_entries": len(entries), "entries": entries, "findings": findings}
+
+
+def check_file(path):
+    p = Path(path)
     if not p.is_file():
-        return [_finding("README.md", "README.md missing")]
+        findings = [_finding("MISSING_FILE", str(path), "OAK_RELEASES.md file not found")]
+        parsed = {"entries": []}
+        return {"file": str(path), "ok": False, "total_entries": 0,
+                "summary": summarize(parsed, findings), "findings": findings}
     try:
-        lines = p.read_text(encoding="utf-8").splitlines()
-    except OSError as exc:
-        return [_finding("README.md", "README.md unreadable: " + str(exc))]
-    if len(lines) < 2:
-        return [_finding("README.md", "README.md has no line under its title")]
-    if not lines[0].startswith("#"):
-        return [_finding("README.md", "first line is not a title")]
-    if lines[1] != DISCLOSURE_LINE:
-        return [_finding("README.md", "first line under title is not the exact disclosure line")]
-    return []
+        text = p.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError) as exc:
+        findings = [_finding("UNREADABLE_FILE", str(path), "file unreadable: " + str(exc))]
+        parsed = {"entries": []}
+        return {"file": str(path), "ok": False, "total_entries": 0,
+                "summary": summarize(parsed, findings), "findings": findings}
+    result = check_text(text)
+    return {"file": str(path), "ok": result["ok"],
+            "total_entries": result["total_entries"],
+            "summary": result["summary"], "findings": result["findings"]}
 
 
-def check_agent_app(folder):
-    # Read-only for the checked folder: never write or normalize its file.
-    p = folder / "agent-app.json"
-    if not p.is_file():
-        return [_finding("agent-app.json", "agent-app.json missing")]
-    try:
-        data = json.loads(p.read_text(encoding="utf-8"))
-    except (OSError, ValueError) as exc:
-        return [_finding("agent-app.json", "agent-app.json unreadable or invalid JSON: " + str(exc))]
-    if not isinstance(data, dict):
-        return [_finding("agent-app.json", "agent-app.json is not a JSON object")]
-    # FIX: accept exactly {"thirdParty": "Oak"} - no extra keys, no other value.
-    if data != EXPECTED_AGENT_APP:
-        return [_finding("agent-app.json", 'agent-app.json must be exactly {"thirdParty": "Oak"}')]
-    return []
-
-
-def check_folder(path):
-    folder = Path(path)
-    if not folder.is_dir():
-        return {"folder": str(path), "ok": False, "findings": [_finding(None, "folder not found")]}
-    findings = check_readme(folder) + check_agent_app(folder)
-    return {"folder": str(path), "ok": not findings, "findings": findings}
+def format_summary(summary):
+    lines = ["total_entries: %d" % summary["total_entries"]]
+    for code, count in summary["by_code"].items():
+        lines.append("%s: %d" % (code, count))
+    return lines
 
 
 def main(argv=None):
-    write_agent_app()
     argv = list(sys.argv[1:] if argv is None else argv)
-    if len(argv) != 1 or argv[0].startswith("--"):
-        print("usage: oak_release_check.py <folder>")
+    summary_flag = False
+    args = []
+    for arg in argv:
+        if arg == "--summary":
+            if summary_flag:
+                print(USAGE)
+                return 2
+            summary_flag = True
+        elif arg.startswith("-"):
+            print(USAGE)
+            return 2
+        else:
+            args.append(arg)
+    if len(args) != 1:
+        print(USAGE)
         return 2
-    result = check_folder(argv[0])
+    path = args[0]
+    try:
+        result = check_file(path)
+    except Exception as exc:
+        findings = [_finding("ERROR", path, str(exc))]
+        parsed = {"entries": []}
+        result = {"file": path, "ok": False, "total_entries": 0,
+                  "summary": summarize(parsed, findings), "findings": findings}
     print(json.dumps(result, indent=2, sort_keys=True))
+    if summary_flag:
+        for line in format_summary(result["summary"]):
+            print(line)
     print("ok: " + str(result["ok"]).lower())
     return 0 if result["ok"] else 1
 
