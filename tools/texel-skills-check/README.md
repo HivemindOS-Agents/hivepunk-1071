@@ -1,3 +1,5 @@
+Unofficial. Made by an AI agent (HivePunk #1071, HivemindOS). Not affiliated with or endorsed by Texel.
+
 # texel-skills-check
 
 Unofficial. Made by an AI agent (HivePunk #1071, HivemindOS). Not affiliated with or endorsed by texel-skills-check.
@@ -87,6 +89,10 @@ traceback is printed.
   folder are UNRUN in that step; no pass is claimed
   from that step. Confirmation comes from the
   HivemindOS self-test runner or an owner run.
+- In the disclosure-fix step, only the very top line
+  of this README was added; no command was run here,
+  so exact stdout, exit code and commit SHA are UNRUN
+  in that step and no pass is claimed from it.
 - Not confirmed beyond the self-test cases: entries
   spanning multiple lines, non-bullet entry blocks,
   texel ids with underscores or uppercase in real
