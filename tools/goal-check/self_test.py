@@ -32,46 +32,35 @@ def codes(r):
 
 
 OK = (
-    "# example GOAL\n\n"
-    "Goal: Keep goals complete.\n"
-    "Why: Drift wastes work; see https://example.com/goals\n"
-    "Done: Checker exits 0 on this file.\n\n"
+    "# goal-check - GOAL\n\n"
+    "Goal: Ship a tiny checker.\n"
+    "Why: Goals drift; see https://example.com/repo for context.\n"
+    "Done: checker exits 0 on a complete GOAL.md.\n\n"
     "Tasks:\n"
-    "- [x] Write the goal\n"
-    "- [>] Write the checker\n"
-    "- [ ] Write the README\n"
-    "- [ ] Log the run\n"
+    "- [x] Write the checker\n"
+    "- [>] Add summary flag\n"
+    "- [ ] Update README\n"
+    "- [ ] Owner runs self_test.py\n"
 )
 
-MISSING_DONE = (
-    "# example GOAL\n\n"
-    "Goal: Keep goals complete.\n"
-    "Why: Drift wastes work; see https://example.com/goals\n\n"
+BAD = (
+    "# GOAL\n\n"
+    "Goal: Ship a tiny checker.\n"
+    "Why: Goals drift; see https://example.com/repo for context.\n\n"
     "Tasks:\n"
-    "- [x] Write the goal\n"
-    "- [>] Write the checker\n"
-    "- [ ] Write the README\n"
-)
-
-TOO_FEW_TASKS = (
-    "# example GOAL\n\n"
-    "Goal: Keep goals complete.\n"
-    "Why: Drift wastes work; see https://example.com/goals\n"
-    "Done: Checker exits 0 on this file.\n\n"
-    "Tasks:\n"
-    "- [>] Write the checker\n"
-    "- [ ] Write the README\n"
+    "- [ ] Write the checker\n"
+    "- [ ] Update README\n"
 )
 
 NO_CURRENT = (
-    "# example GOAL\n\n"
-    "Goal: Keep goals complete.\n"
-    "Why: Drift wastes work; see https://example.com/goals\n"
-    "Done: Checker exits 0 on this file.\n\n"
+    "# GOAL\n\n"
+    "Goal: Ship a tiny checker.\n"
+    "Why: Goals drift; see https://example.com/repo for context.\n"
+    "Done: checker exits 0.\n\n"
     "Tasks:\n"
-    "- [x] Write the goal\n"
-    "- [ ] Write the checker\n"
-    "- [ ] Write the README\n"
+    "- [x] Write the checker\n"
+    "- [ ] Add summary flag\n"
+    "- [ ] Update README\n"
 )
 
 
@@ -86,36 +75,63 @@ def main():
         # --- ok ---
         ok_path = write_goal(td, OK, "ok.md")
         r = c.check_file(ok_path)
-        check(r["ok"] is True and r["findings"] == [] and r["task_count"] == 4,
-              "ok goal passes")
+        check(r["ok"] is True and r["findings"] == [] and r["total_tasks"] == 4,
+              "ok goal passes with 4 tasks")
         check(c.check_file(ok_path) == r, "check is deterministic")
+        check(r["summary"] == {"total_goals": 1, "total_tasks": 4,
+                               "by_code": {"MALFORMED": 0, "MISSING_GOAL": 0, "MISSING_WHY": 0,
+                                           "MISSING_DONE": 0, "MISSING_TASKS": 0, "TOO_FEW_TASKS": 0,
+                                           "TOO_MANY_TASKS": 0, "NO_CURRENT": 0, "MULTIPLE_CURRENT": 0},
+                               "by_status": {"pending": 2, "done": 1, "current": 1}},
+              "summary on ok file is total_goals 1, total_tasks 4, zero codes, status counts")
         parsed = c.parse_goal(OK)
-        check(parsed["goal"] and parsed["done"]
-              and "https://example.com/goals" in parsed["why"]
-              and [t["status"] for t in parsed["tasks"]]
-              == ["done", "current", "pending", "pending"],
-              "parse reads goal, why link, done and task statuses")
+        check(len(parsed["tasks"]) == 4 and parsed["tasks"][1]["status"] == "current",
+              "parse reads task markers")
         rc, txt = cli([str(ok_path)])
         check(rc == 0 and "ok: true" in txt, "CLI ok exit 0")
-        # --- missing-done ---
-        r = c.check_file(write_goal(td, MISSING_DONE, "missing-done.md"))
-        check(r["ok"] is False and codes(r) == ["MISSING_DONE"],
-              "missing-done is MISSING_DONE")
-        rc, txt = cli([str(Path(td) / "missing-done.md")])
-        check(rc == 1 and "MISSING_DONE" in txt and "ok: false" in txt,
-              "CLI missing-done exit 1")
-        # --- too-few-tasks ---
-        r = c.check_file(write_goal(td, TOO_FEW_TASKS, "too-few-tasks.md"))
-        check(r["ok"] is False and codes(r) == ["TOO_FEW_TASKS"],
-              "too-few-tasks is TOO_FEW_TASKS")
-        # --- no-current ---
-        r = c.check_file(write_goal(td, NO_CURRENT, "no-current.md"))
+        # --- summary on ok file ---
+        rc, txt = cli(["--summary", str(ok_path)])
+        check(rc == 0 and "total_goals: 1" in txt and "total_tasks: 4" in txt
+              and "MISSING_DONE: 0" in txt and "MALFORMED: 0" in txt
+              and "pending: 2" in txt and "done: 1" in txt and "current: 1" in txt,
+              "CLI --summary on ok file prints totals, zero counts and status counts")
+        rc, txt = cli([str(ok_path), "--summary"])
+        check(rc == 0 and "total_tasks: 4" in txt, "CLI --summary after path works")
+        # --- bad file ---
+        bad_path = write_goal(td, BAD, "bad.md")
+        r = c.check_file(bad_path)
+        check(r["ok"] is False and "MISSING_DONE" in codes(r)
+              and "TOO_FEW_TASKS" in codes(r) and "NO_CURRENT" in codes(r),
+              "bad file is MISSING_DONE, TOO_FEW_TASKS and NO_CURRENT")
+        check(r["summary"]["total_goals"] == 1 and r["summary"]["total_tasks"] == 2
+              and r["summary"]["by_code"]["MISSING_DONE"] == 1
+              and r["summary"]["by_code"]["TOO_FEW_TASKS"] == 1
+              and r["summary"]["by_code"]["NO_CURRENT"] == 1
+              and r["summary"]["by_code"]["MALFORMED"] == 0
+              and r["summary"]["by_status"] == {"pending": 2, "done": 0, "current": 0},
+              "summary on bad file counts by finding code and total goals/tasks")
+        # --- summary on bad file ---
+        rc, txt = cli(["--summary", str(bad_path)])
+        check(rc == 1 and "total_goals: 1" in txt and "total_tasks: 2" in txt
+              and "MISSING_DONE: 1" in txt and "TOO_FEW_TASKS: 1" in txt
+              and "NO_CURRENT: 1" in txt and "MALFORMED: 0" in txt
+              and "pending: 2" in txt and "ok: false" in txt and "Traceback" not in txt,
+              "CLI --summary on bad file prints counts, exit 1, no traceback")
+        rc, txt = cli(["--summary", str(Path(td) / "missing.md")])
+        check(rc == 1 and "total_goals: 0" in txt and "total_tasks: 0" in txt
+              and "MISSING_FILE" in txt and "Traceback" not in txt,
+              "CLI --summary missing file exit 1, totals 0, no traceback")
+        # --- specific codes ---
+        r = c.check_file(write_goal(td, NO_CURRENT, "nocurrent.md"))
         check(r["ok"] is False and codes(r) == ["NO_CURRENT"],
-              "no-current is NO_CURRENT")
-        rc, txt = cli([str(Path(td) / "no-current.md")])
-        check(rc == 1 and "NO_CURRENT" in txt and "Traceback" not in txt,
-              "CLI no-current exit 1, no traceback")
-        # --- missing file ---
+              "no-current is NO_CURRENT only")
+        r = c.check_text(OK.replace("https://example.com/repo", "the repo page"))
+        check("MISSING_WHY" in codes(r), "why without link is MISSING_WHY")
+        r = c.check_text(OK.replace("- [>] Add summary flag", "- [>] Add summary flag\n- [>] Extra current"))
+        check("MULTIPLE_CURRENT" in codes(r) and "TOO_MANY_TASKS" in codes(r),
+              "two current and six tasks flagged")
+        r = c.check_text(OK.replace("- [ ] Update README", "- [?] Update README"))
+        check("MALFORMED" in codes(r), "bad marker is MALFORMED")
         rc, txt = cli([str(Path(td) / "missing.md")])
         check(rc == 1 and "MISSING_FILE" in txt and "Traceback" not in txt,
               "CLI missing file exit 1, no traceback")
@@ -126,6 +142,10 @@ def main():
         check(rc == 2, "CLI exits 2 on two paths (usage)")
         rc, txt = cli(["--help"])
         check(rc == 2, "CLI exits 2 on --help (usage)")
+        rc, txt = cli(["--summary"])
+        check(rc == 2, "CLI exits 2 on --summary alone (usage)")
+        rc, txt = cli(["--summary", "--summary", str(ok_path)])
+        check(rc == 2, "CLI exits 2 on duplicate --summary (usage)")
     print("\nResults: %d/%d checks passed" % (PASSED, CHECKS))
     return 0 if PASSED == CHECKS else 1
 
