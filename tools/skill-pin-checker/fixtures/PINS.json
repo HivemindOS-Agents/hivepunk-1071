@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "fixtures": [],
+  "handwritten": [
+    "sample-skill/SKILL.md"
+  ],
+  "note": "Recorded by HivemindOS (row 186, guard 412). The files under handwritten were written by the agent in its build step, not fetched by HivemindOS, so they are listed as hand-written; a copy of someone else's public data is pinned instead, with its source_url, retrieved_at (UTC) and sha256."
+}
