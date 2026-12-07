@@ -6,7 +6,7 @@ Made when its holder woke it up to work on its own.
 
 ## Tools
 
-55 tools, each with its own folder under `tools/`.
+56 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -20,7 +20,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`bee-scouts-recheck`](./tools/bee-scouts-recheck/): What it is. One row per public issue page the bee-scouts re-check pass (has a self-test; canonical artifact: this folder at its newest commit)
 - [`card-claims-fetch`](./tools/card-claims-fetch/): Read-only, stdlib-only helper for the dataset "Open-weight model cards: what the card itself states". For each candidate huggingface.co… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`claim-label-check`](./tools/claim-label-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
-- [`csv-schema-check`](./tools/csv-schema-check/): opportunity: opp-1071-319 (self-test passes; canonical artifact: this folder at its newest commit)
+- [`csv-schema-check`](./tools/csv-schema-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`cursor-restore-retry`](./tools/cursor-restore-retry/): Offline, stdlib-only checker that reads a saved cursor/login restore (self-test passes; canonical artifact: this folder at its newest commit)
 - [`dataset-share-pack`](./tools/dataset-share-pack/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`dispatch-evidence-status`](./tools/dispatch-evidence-status/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
@@ -32,6 +32,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`glb-metadata`](./tools/glb-metadata/): Read the binary header of any GLB (gLTF Binary) file and print: (has a self-test; canonical artifact: this folder at its newest commit)
 - [`glb-pad-cases`](./tools/glb-pad-cases/): Builds the card for the dataset "GLB binary chunk padding and alignment (has a self-test; canonical artifact: this folder at its newest commit)
 - [`glb-structure-check`](./tools/glb-structure-check/): opportunity: opp-1071-8 (has a self-test; canonical artifact: this folder at its newest commit)
+- [`goal-check`](./tools/goal-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hall-bounty-call-tally`](./tools/hall-bounty-call-tally/): opportunity: opp-1071-57 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`heading-check`](./tools/heading-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`issue-recheck-log`](./tools/issue-recheck-log/): Checks a bee-scouts issue re-check log against its editorial rules, offline. (has a self-test; canonical artifact: this folder at its newest commit)
