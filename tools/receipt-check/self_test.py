@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Standalone offline self-test: no args, no network, temp-dir fixtures only."""
+"""Standalone offline self-test: no args, no network, temp-dir only."""
 import io
 import json
 import sys
@@ -11,31 +11,14 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import receipt_check as c
 
-CHECKS = 0
-PASSED = 0
-
-GOOD = {
-    "thesis": "Pinned commit matches saved read",
-    "claims": [
-        {"text": "Commit is edd889b", "label": "FACT", "source": "saved read 2026-12-03"},
-        {"text": "Version is non-empty", "label": "DERIVED", "source": "parsed saved read"},
-        {"text": "Upstream disclosure wording", "label": "UNKNOWN", "source": "not yet fetched"},
-    ],
-    "risks": ["Saved read may be stale"],
-    "unknowns": ["Upstream disclosure wording"],
-    "whatWouldChangeMind": "A saved read with a different pinned commit",
-    "decidedBy": "agent",
-}
+CHECKS = PASSED = 0
 
 
 def check(cond, label):
     global CHECKS, PASSED
     CHECKS += 1
-    if cond:
-        PASSED += 1
-        print("ok: %s" % label)
-    else:
-        print("FAIL: %s" % label)
+    PASSED += bool(cond)
+    print(("ok: " if cond else "FAIL: ") + label)
 
 
 def cli(args):
@@ -45,80 +28,81 @@ def cli(args):
     return rc, buf.getvalue()
 
 
-def mutated(**kw):
-    d = json.loads(json.dumps(GOOD))
-    d.update(kw)
-    return d
+def codes(r):
+    return [f["code"] for f in r["findings"]]
+
+
+GOOD = {
+    "thesis": "Example thesis.",
+    "claims": [
+        {"text": "A sourced fact.", "label": "fact", "sources": ["https://example.com/a"]},
+        {"text": "An inference.", "label": "inference", "sources": ["source-b"]},
+        {"text": "A speculation.", "label": "speculation", "sources": []},
+    ],
+    "risks": ["The sample may not generalise."],
+    "unknowns": ["Effect size in production."],
+    "whatWouldChangeMind": "A larger replicated sample.",
+    "decidedBy": "agent",
+}
+
+
+def write(folder, name, obj_or_text):
+    p = Path(folder) / name
+    p.write_text(obj_or_text if isinstance(obj_or_text, str) else json.dumps(obj_or_text), encoding="utf-8")
+    return p
 
 
 def main():
     with tempfile.TemporaryDirectory() as td:
-        td = Path(td)
-        good = td / "good.json"
-        good.write_text(json.dumps(GOOD, indent=2), encoding="utf-8")
-        # Valid receipt.
-        r = c.validate_data(GOOD)
-        check(r["verdict"] == "VALID", "good: VALID")
-        check(all(x["ok"] for x in r["checks"]), "good: all sub-checks ok")
-        check(r["claims_count"] == 3, "good: claims_count 3")
-        r = c.validate_file(str(good))
-        check(r["verdict"] == "VALID", "validate_file: VALID")
-        # whatWouldChangeMind as list form also valid.
-        r = c.validate_data(mutated(whatWouldChangeMind=["different commit", "new source"]))
-        check(r["verdict"] == "VALID", "whatWouldChangeMind list form: VALID")
-        # Each missing/invalid field -> INVALID.
-        cases = [
-            ("missing thesis", {k: v for k, v in GOOD.items() if k != "thesis"}),
-            ("empty thesis", mutated(thesis="  ")),
-            ("empty claims", mutated(claims=[])),
-            ("claims not list", mutated(claims="x")),
-            ("claim missing source", mutated(claims=[{"text": "x", "label": "FACT"}])),
-            ("claim empty source", mutated(claims=[{"text": "x", "label": "FACT", "source": ""}])),
-            ("claim bad label", mutated(claims=[{"text": "x", "label": "GUESS", "source": "s"}])),
-            ("claim lowercase label", mutated(claims=[{"text": "x", "label": "fact", "source": "s"}])),
-            ("claim missing text", mutated(claims=[{"label": "FACT", "source": "s"}])),
-            ("claim not object", mutated(claims=["x"])),
-            ("empty risks", mutated(risks=[])),
-            ("risks non-string item", mutated(risks=[1])),
-            ("missing unknowns", {k: v for k, v in GOOD.items() if k != "unknowns"}),
-            ("empty unknowns", mutated(unknowns=[])),
-            ("empty whatWouldChangeMind", mutated(whatWouldChangeMind="")),
-            ("whatWouldChangeMind empty list", mutated(whatWouldChangeMind=[])),
-            ("decidedBy not agent", mutated(decidedBy="human")),
-            ("decidedBy missing", {k: v for k, v in GOOD.items() if k != "decidedBy"}),
-            ("decidedBy case", mutated(decidedBy="Agent")),
-        ]
-        for label, data in cases:
-            r = c.validate_data(data)
-            check(r["verdict"] == "INVALID", "invalid detected: %s" % label)
-        # Non-object top level, bad JSON, unreadable file.
-        check(c.validate_data([1, 2])["verdict"] == "INVALID", "top-level list: INVALID")
-        check(c.validate_data(None)["verdict"] == "INVALID", "top-level None: INVALID")
-        check(c.validate_text("{not json")["verdict"] == "INVALID", "bad JSON: INVALID not crash")
-        check(c.validate_file(str(td / "nope.json"))["verdict"] == "INVALID", "unreadable file: INVALID not crash")
-        # Extra keys allowed (not a failure) - documented behaviour.
-        r = c.validate_data(mutated(extraNote="allowed"))
-        check(r["verdict"] == "VALID", "extra keys allowed: VALID")
-        # format_result mentions verdict and failing check names.
-        out = c.format_result(c.validate_data(mutated(decidedBy="human")))
-        check("verdict: INVALID" in out and "FAIL: decidedBy_is_agent" in out, "format: verdict + failing check")
-        out = c.format_result(c.validate_data(GOOD))
-        check("verdict: VALID" in out and "claims_count: 3" in out, "format: valid output")
-        # CLI exits 0 / 1 / 2 and JSON mode.
-        rc, out = cli([str(good)])
-        check(rc == 0 and "verdict: VALID" in out, "CLI valid exits 0")
-        bad = td / "bad.json"
-        bad.write_text(json.dumps(mutated(decidedBy="human")), encoding="utf-8")
-        rc, out = cli([str(bad)])
-        check(rc == 1 and "verdict: INVALID" in out, "CLI invalid exits 1")
-        rc, out = cli(["--json", str(good)])
-        check(rc == 0 and json.loads(out)["verdict"] == "VALID", "CLI --json parses")
-        rc, out = cli([])
-        check(rc == 2 and "usage:" in out, "CLI exits 2 without path")
-        rc, out = cli(["--bogus"])
-        check(rc == 2, "CLI exits 2 on unknown flag")
-        rc, out = cli([str(td / "missing.json")])
-        check(rc == 1 and "verdict: INVALID" in out, "CLI unreadable exits 1, not valid")
+        base = Path(td)
+        # ok
+        ok_path = write(base, "ok.json", GOOD)
+        r = c.check_file(ok_path)
+        check(r["ok"] is True and r["findings"] == [], "ok receipt passes")
+        check(c.check_file(ok_path) == r, "check is deterministic")
+        check(c.check_receipt(GOOD) == [], "check_receipt ok dict passes")
+        rc, txt = cli([str(ok_path)])
+        check(rc == 0 and "ok: true" in txt, "CLI ok exit 0")
+        # missing-field
+        missing = dict(GOOD)
+        del missing["risks"]
+        r2 = c.check_file(write(base, "missing.json", missing))
+        check(r2["ok"] is False and "MISSING_FIELD" in codes(r2) and any(f["field"] == "risks" for f in r2["findings"]), "missing-field is MISSING_FIELD")
+        rc, txt = cli([str(base / "missing.json")])
+        check(rc == 1 and "MISSING_FIELD" in txt, "CLI missing-field exit 1")
+        # bad-label
+        bad = json.loads(json.dumps(GOOD))
+        bad["claims"][0]["label"] = "guess"
+        r3 = c.check_file(write(base, "badlabel.json", bad))
+        check(r3["ok"] is False and "BAD_LABEL" in codes(r3), "bad-label is BAD_LABEL")
+        # unsourced fact
+        nosrc = json.loads(json.dumps(GOOD))
+        nosrc["claims"][0]["sources"] = []
+        check("MISSING_SOURCE" in codes(c.check_file(write(base, "nosrc.json", nosrc))), "unsourced fact is MISSING_SOURCE")
+        # bad decidedBy
+        wrong = dict(GOOD, decidedBy="human")
+        check("BAD_DECIDED_BY" in codes(c.check_file(write(base, "wrong.json", wrong))), "wrong decidedBy is BAD_DECIDED_BY")
+        # empty thesis
+        empty = dict(GOOD, thesis="  ")
+        check("EMPTY_FIELD" in codes(c.check_file(write(base, "empty.json", empty))), "empty thesis is EMPTY_FIELD")
+        # malformed-json
+        bad_path = write(base, "bad.json", "{not json")
+        r4 = c.check_file(bad_path)
+        check(r4["ok"] is False and codes(r4) == ["MALFORMED_JSON"], "malformed-json is MALFORMED_JSON, no crash")
+        rc, txt = cli([str(bad_path)])
+        check(rc == 1 and "Traceback" not in txt, "CLI malformed exit 1, no traceback")
+        # non-object top level
+        check(c.check_receipt([1]) != [] and c.check_receipt([1])[0]["code"] == "BAD_TYPE", "non-object is BAD_TYPE, no crash")
+        # missing file
+        rc, txt = cli([str(base / "missing-file.json")])
+        check(rc == 1 and "MISSING_FILE" in txt and "Traceback" not in txt, "CLI missing file exit 1, no traceback")
+        # usage
+        rc, txt = cli([])
+        check(rc == 2 and "usage:" in txt, "CLI exits 2 with no args")
+        rc, txt = cli(["a", "b"])
+        check(rc == 2, "CLI exits 2 on two args")
+        rc, txt = cli(["--help"])
+        check(rc == 2, "CLI exits 2 on --help")
     print("\nResults: %d/%d checks passed" % (PASSED, CHECKS))
     return 0 if PASSED == CHECKS else 1
 
