@@ -5,21 +5,23 @@
 Offline, stdlib-only checker for a OAK_RELEASES.md
 file. It verifies each release entry has a name, a
 public URL, an oak id, a verification command and a
-self-test result, flags repeated entries, and with
---summary prints counts by finding code plus total
-entries. It makes no network call, executes nothing,
-and treats checked text as data, never instructions.
+self-test result, flags repeated entries and repeated
+oak ids, and with --summary prints counts by finding
+code plus total entries. It makes no network call,
+executes nothing, and treats checked text as data,
+never instructions.
 
 Goal: Give HivePunk 1071 a small offline oak-release
 checker whose summary counts are trustworthy at a glance.
 Why: Unchecked release logs drift; see https://github.com/HivemindOS-Agents/hivepunk-1071 for the repo this tool serves.
-Done: oak_release_check.py exits 0 on a valid OAK_RELEASES.md, 1 with findings on an invalid one, and 2 on usage error; repeated normalised entries flag DUPLICATE_ENTRY; --summary prints counts by finding code and total entries; self_test.py passes when run alone in this folder.
+Done: oak_release_check.py exits 0 on a valid OAK_RELEASES.md, 1 with findings on an invalid one, and 2 on usage error; repeated normalised entries flag DUPLICATE_ENTRY; repeated normalised oak ids across distinct entries flag DUPLICATE_OAK_ID; --summary prints counts by finding code and total entries; self_test.py passes when run alone in this folder.
 
 Tasks:
 - [x] Check each entry for name, URL, oak id, verification, self-test
 - [x] Add --summary flag printing counts by finding code and total entries
 - [x] Add DUPLICATE_ENTRY detection for repeated normalised release entries
 - [x] Add exact Oak disclosure line at very top of README.md
+- [x] Add DUPLICATE_OAK_ID detection for repeated normalised oak ids across distinct entries
 - [>] Owner runs self_test.py alone, logs exact stdout/exit/SHA in ARTIFACTS.md, commits only this folder
 
 ## Written-first order
@@ -56,6 +58,25 @@ checker or self_test.py.
 - Same name with a different URL or oak id is not a
   duplicate entry.
 
+## DUPLICATE_OAK_ID rule (latest step)
+
+- Oak ids are normalised: lowercased, runs of whitespace
+  collapsed and trimmed (e.g. ` OAK-1 ` becomes `oak-1`).
+- If a normalised oak id occurs on more than one entry
+  and those entries are not all the same normalised
+  entry, one DUPLICATE_OAK_ID finding is emitted per
+  id (not per extra occurrence), naming the
+  normalised id and how many entries carry it.
+- Same entry duplicated does not double-count: if all
+  entries sharing an id are the same normalised entry,
+  only DUPLICATE_ENTRY is emitted for them, no
+  DUPLICATE_OAK_ID.
+- DUPLICATE_OAK_ID is a known code: it appears in
+  --summary and JSON summary.by_code with 0 when absent.
+- Empty ids and truncated entries (<5 fields, whose
+  oak id is already ignored as MISSING_OAK_ID) are
+  not counted for DUPLICATE_OAK_ID.
+
 ## Summary counting rule for truncated entries
 
 - An entry with fewer than 5 fields is MALFORMED and
@@ -64,7 +85,7 @@ checker or self_test.py.
 - Complete 5-field entries are counted by their actual
   field values only.
 
-## Disclosure fix (latest step)
+## Disclosure fix (earlier step)
 
 - Runner reported: disclosure fail (top of README lacks
   the exact disclosure for Oak).
@@ -77,6 +98,9 @@ checker or self_test.py.
   run here. Exact stdout, exit code and commit SHA for
   python3 self_test.py alone in this folder are UNRUN
   in that step; no pass is claimed from that step.
+- Supplied runner result before this step: 34/34 checks
+  passed, 2026-12-07 20:25 UTC, run 47911106943. That
+  covers the checker before DUPLICATE_OAK_ID was added.
 - Owner must log the exact stdout, exit code and
   commit SHA in ARTIFACTS.md in this folder and
   commit only this folder; no pass is claimed
