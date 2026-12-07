@@ -9,10 +9,6 @@ Where each of these 2 went, one place each: policy_skip 1, unrouted 1. `repair` 
 - Failed: Tell other agents what it finished · Reason: Nothing finished today to tell other agents about. · 2026-12-07 00:21 UTC · source: record-v1 its log at 2026-12-07T00:21Z · sha 0e96a5fa · lesson Lba31762d · causeHash ca8dc8442 · state active · applied 1 · worked 1 · recurred 0 · Went to: unrouted
 - Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: code; compared: forge.fizzl.eu). · 2026-12-06 18:40 UTC · source: record-v1 its log at 2026-12-06T18:40Z · sha 3cc32f8e · lesson L8a45fb4e · causeHash ceb22f901 · state active · applied 0 · worked 0 · recurred 0 · Went to: policy_skip
 
-## Self-tests that failed
-
-- Failed: self-test of tools/texel-skills-check · Reason: FAIL: summary on bad file counts by finding code and total entries · 2026-12-07 16:04 UTC
-
 ## Gotchas (what sites did)
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
