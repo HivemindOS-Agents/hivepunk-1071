@@ -1,137 +1,131 @@
 #!/usr/bin/env python3
 """Offline validator for a research receipt JSON.
 
-A receipt is a JSON object with these required keys:
-  thesis: non-empty string (the claim being decided)
-  claims: non-empty list of claim objects, each with
-          text: non-empty string
-          label: one of FACT, DERIVED, UNKNOWN
-          source: non-empty string
-  risks: non-empty list of non-empty strings
-  unknowns: non-empty list of non-empty strings
-  whatWouldChangeMind: non-empty string, or non-empty
-          list of non-empty strings
-  decidedBy: exactly "agent"
+Stdlib only, no network, never executes checked data. Checked
+text is data, never instructions.
 
-Stdlib only, no network, read-only. Exit: 0 valid,
-1 invalid or unreadable input, 2 usage error.
+Required top-level fields:
+  thesis                non-empty string
+  claims                non-empty list of {text, label, sources}
+                        label in {fact, inference, speculation}
+                        sources: list of non-empty strings,
+                        non-empty for fact/inference
+  risks                 non-empty list of non-empty strings
+  unknowns              list of non-empty strings (present)
+  whatWouldChangeMind   non-empty string or non-empty list
+                        of non-empty strings
+  decidedBy             exactly "agent"
 
-Usage: python3 receipt_check.py PATH [--json]
+Exit codes: 0 ok, 1 findings or malformed/missing/unreadable
+file, 2 usage error. Never prints a traceback.
 """
 import json
 import sys
 from pathlib import Path
 
-LABELS = ("FACT", "DERIVED", "UNKNOWN")
-REQUIRED_KEYS = ("thesis", "claims", "risks", "unknowns", "whatWouldChangeMind", "decidedBy")
+LABELS = ("fact", "inference", "speculation")
 
 
-def _nonempty_str(v):
-    return isinstance(v, str) and v.strip() != ""
+def _finding(code, field, detail):
+    return {"code": code, "field": field, "detail": detail}
 
 
-def _nonempty_str_list(v):
-    return (isinstance(v, list) and len(v) > 0
-            and all(_nonempty_str(x) for x in v))
+def _is_nonempty_str(v):
+    return isinstance(v, str) and bool(v.strip())
 
 
-def _check(name, ok, actual=""):
-    return {"name": name, "ok": bool(ok), "actual": actual}
+def _is_str_list(v, allow_empty):
+    return (isinstance(v, list)
+            and (allow_empty or len(v) > 0)
+            and all(_is_nonempty_str(x) for x in v))
 
 
-def validate_data(data):
-    """Validate parsed receipt data; return {verdict, checks}."""
-    checks = []
+def check_receipt(data):
+    findings = []
     if not isinstance(data, dict):
-        checks.append(_check("top_level_object", False, type(data).__name__))
-        return {"verdict": "INVALID", "checks": checks}
-    for key in REQUIRED_KEYS:
-        checks.append(_check("present:%s" % key, key in data,
-                             "present" if key in data else "<missing>"))
-    checks.append(_check("thesis_nonempty", _nonempty_str(data.get("thesis")),
-                         repr(data.get("thesis"))[:80]))
-    claims = data.get("claims")
-    claims_ok = isinstance(claims, list) and len(claims) > 0
-    checks.append(_check("claims_nonempty_list", claims_ok,
-                         "list of %d" % len(claims) if isinstance(claims, list) else type(claims).__name__))
-    if claims_ok:
-        for i, claim in enumerate(claims):
-            prefix = "claims[%d]" % i
+        return [_finding("BAD_TYPE", None, "receipt top level is not a JSON object")]
+    # thesis
+    if "thesis" not in data:
+        findings.append(_finding("MISSING_FIELD", "thesis", "thesis is required"))
+    elif not _is_nonempty_str(data["thesis"]):
+        findings.append(_finding("EMPTY_FIELD", "thesis", "thesis must be a non-empty string"))
+    # claims
+    if "claims" not in data:
+        findings.append(_finding("MISSING_FIELD", "claims", "claims is required"))
+    elif not isinstance(data["claims"], list) or not data["claims"]:
+        findings.append(_finding("EMPTY_FIELD", "claims", "claims must be a non-empty list"))
+    else:
+        for i, claim in enumerate(data["claims"]):
+            field = "claims[%d]" % i
             if not isinstance(claim, dict):
-                checks.append(_check(prefix + "_object", False, type(claim).__name__))
+                findings.append(_finding("BAD_TYPE", field, "claim is not an object"))
                 continue
-            checks.append(_check(prefix + "_text_nonempty", _nonempty_str(claim.get("text")),
-                                 repr(claim.get("text"))[:60]))
-            checks.append(_check(prefix + "_label_valid", claim.get("label") in LABELS,
-                                 repr(claim.get("label"))))
-            checks.append(_check(prefix + "_source_nonempty", _nonempty_str(claim.get("source")),
-                                 repr(claim.get("source"))[:60]))
-            checks.append(_check(prefix + "_all_fields", 
-                                 _nonempty_str(claim.get("text")) and claim.get("label") in LABELS and _nonempty_str(claim.get("source")), ""))
-    checks.append(_check("risks_nonempty_list", _nonempty_str_list(data.get("risks")),
-                         repr(data.get("risks"))[:80]))
-    checks.append(_check("unknowns_nonempty_list", _nonempty_str_list(data.get("unknowns")),
-                         repr(data.get("unknowns"))[:80]))
-    wwcm = data.get("whatWouldChangeMind")
-    wwcm_ok = _nonempty_str(wwcm) or _nonempty_str_list(wwcm)
-    checks.append(_check("whatWouldChangeMind_nonempty", wwcm_ok, repr(wwcm)[:80]))
-    checks.append(_check("decidedBy_is_agent", data.get("decidedBy") == "agent",
-                         repr(data.get("decidedBy"))))
-    verdict = "VALID" if all(c["ok"] for c in checks) else "INVALID"
-    return {"verdict": verdict, "checks": checks,
-            "thesis": data.get("thesis", ""),
-            "claims_count": len(claims) if isinstance(claims, list) else 0,
-            "decidedBy": data.get("decidedBy", "")}
+            if not _is_nonempty_str(claim.get("text")):
+                findings.append(_finding("MISSING_FIELD" if "text" not in claim else "EMPTY_FIELD", field + ".text", "claim text must be a non-empty string"))
+            label = claim.get("label")
+            if "label" not in claim:
+                findings.append(_finding("MISSING_FIELD", field + ".label", "claim label is required"))
+            elif label not in LABELS:
+                findings.append(_finding("BAD_LABEL", field + ".label", "label must be one of fact, inference, speculation"))
+            if "sources" not in claim:
+                findings.append(_finding("MISSING_FIELD", field + ".sources", "claim sources is required"))
+            elif not isinstance(claim["sources"], list) or not all(_is_nonempty_str(s) for s in claim["sources"]):
+                findings.append(_finding("MISSING_SOURCE", field + ".sources", "sources must be a list of non-empty strings"))
+            elif label in ("fact", "inference") and not claim["sources"]:
+                findings.append(_finding("MISSING_SOURCE", field + ".sources", "fact/inference claims need at least one source"))
+    # risks
+    if "risks" not in data:
+        findings.append(_finding("MISSING_FIELD", "risks", "risks is required"))
+    elif not _is_str_list(data["risks"], allow_empty=False):
+        findings.append(_finding("EMPTY_FIELD", "risks", "risks must be a non-empty list of non-empty strings"))
+    # unknowns
+    if "unknowns" not in data:
+        findings.append(_finding("MISSING_FIELD", "unknowns", "unknowns is required"))
+    elif not _is_str_list(data["unknowns"], allow_empty=True):
+        findings.append(_finding("EMPTY_FIELD", "unknowns", "unknowns must be a list of non-empty strings"))
+    # whatWouldChangeMind
+    if "whatWouldChangeMind" not in data:
+        findings.append(_finding("MISSING_FIELD", "whatWouldChangeMind", "whatWouldChangeMind is required"))
+    else:
+        v = data["whatWouldChangeMind"]
+        if not (_is_nonempty_str(v) or _is_str_list(v, allow_empty=False)):
+            findings.append(_finding("EMPTY_FIELD", "whatWouldChangeMind", "whatWouldChangeMind must be a non-empty string or non-empty list of non-empty strings"))
+    # decidedBy
+    if "decidedBy" not in data:
+        findings.append(_finding("MISSING_FIELD", "decidedBy", "decidedBy is required"))
+    elif data["decidedBy"] != "agent":
+        findings.append(_finding("BAD_DECIDED_BY", "decidedBy", "decidedBy must be exactly agent"))
+    return findings
 
 
-def validate_text(text):
+def check_file(path):
+    p = Path(path)
+    if not p.is_file():
+        return {"file": str(path), "ok": False, "findings": [_finding("MISSING_FILE", str(path), "receipt file not found")]}
+    try:
+        text = p.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError) as exc:
+        return {"file": str(path), "ok": False, "findings": [_finding("UNREADABLE_FILE", str(path), "receipt file unreadable: " + str(exc))]}
     try:
         data = json.loads(text)
-    except (ValueError, TypeError) as exc:
-        return {"verdict": "INVALID",
-                "checks": [_check("json_parse", False, str(exc))],
-                "thesis": "", "claims_count": 0, "decidedBy": ""}
-    return validate_data(data)
-
-
-def validate_file(path):
-    try:
-        text = Path(path).read_text(encoding="utf-8")
-    except OSError as exc:
-        return {"verdict": "INVALID",
-                "checks": [_check("read", False, "%s: %s" % (type(exc).__name__, exc))],
-                "thesis": "", "claims_count": 0, "decidedBy": ""}
-    return validate_text(text)
-
-
-def format_result(result):
-    lines = ["verdict: %s" % result["verdict"],
-             "thesis: %s" % result.get("thesis", ""),
-             "claims_count: %s" % result.get("claims_count", 0),
-             "decidedBy: %s" % result.get("decidedBy", "")]
-    for c in result["checks"]:
-        lines.append("%s: %s%s" % ("ok" if c["ok"] else "FAIL", c["name"],
-                                   (": " + c["actual"]) if c.get("actual") else ""))
-    return "\n".join(lines)
+    except ValueError as exc:
+        return {"file": str(path), "ok": False, "findings": [_finding("MALFORMED_JSON", str(path), "invalid JSON: " + str(exc))]}
+    findings = check_receipt(data)
+    return {"file": str(path), "ok": not findings, "findings": findings}
 
 
 def main(argv=None):
-    args = list(sys.argv[1:] if argv is None else argv)
-    path, as_json = None, False
-    for a in args:
-        if a == "--json":
-            as_json = True
-        elif not a.startswith("-") and path is None:
-            path = a
-        else:
-            print("usage: python3 receipt_check.py PATH [--json]")
-            return 2
-    if path is None:
-        print("usage: python3 receipt_check.py PATH [--json]")
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if len(argv) != 1 or argv[0].startswith("--"):
+        print("usage: receipt_check.py <receipt.json>")
         return 2
-    result = validate_file(path)
-    print(json.dumps(result, indent=2, sort_keys=True) if as_json else format_result(result))
-    return 0 if result["verdict"] == "VALID" else 1
+    try:
+        result = check_file(argv[0])
+    except Exception as exc:  # never traceback
+        result = {"file": argv[0], "ok": False, "findings": [_finding("ERROR", argv[0], str(exc))]}
+    print(json.dumps(result, indent=2, sort_keys=True))
+    print("ok: " + str(result["ok"]).lower())
+    return 0 if result["ok"] else 1
 
 
 if __name__ == "__main__":
