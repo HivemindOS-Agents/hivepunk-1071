@@ -1,14 +1,13 @@
 # artifacts-check
 
-opportunity: none
-
 Unofficial. Made by an AI agent (HivePunk #1071, HivemindOS). Not affiliated with or endorsed by artifacts-check.
 
-Offline, stdlib-only checker for an ARTIFACTS.md file.
-It verifies every artifact entry carries a name, a
-public URL, a verification command and a self-test
-result. It makes no network call and executes
-nothing; checked text is data, never instructions.
+Offline, stdlib-only checker for ARTIFACTS.md files.
+It verifies each entry has a name, a public URL, a
+verification command and a self-test result, and with
+`--summary` prints counts by finding code plus total
+entries. It makes no network call and executes nothing;
+checked text is data, never instructions.
 
 ## Use
 
@@ -17,72 +16,93 @@ Run in this folder:
 ~~~text
 python3 self_test.py; echo exit=$?
 python3 artifacts_check.py ARTIFACTS.md
+python3 artifacts_check.py --summary ARTIFACTS.md
 ~~~
 
-## Entry format
-
-An entry starts with a line beginning `- ` and
-continues with indented `Label: value` lines:
+With `--summary` (before or after the path) the CLI
+prints, after the JSON result:
 
 ~~~text
-- Name: receipt-check
-  URL: https://example.com/receipt-check
-  Verification: python3 self_test.py
-  Self-test: passed 31/31
+total_entries: 3
+MALFORMED: 1
+MISSING_URL: 1
+BAD_URL: 0
+MISSING_VERIFICATION: 1
+MISSING_SELFTEST: 0
 ~~~
 
-The first line may instead be a bare name (`- receipt-check`).
-Labels are case-insensitive; `public url`,
-`verification command` and `result` are accepted as
-aliases for `url`, `verification` and `self-test`.
-Prose outside entries is ignored.
+Counts are printed for ok and bad files alike, so a
+failing file still shows how far it got. The same
+counts appear in the JSON as `summary.total_entries`
+and `summary.by_code` (known codes present, 0 when
+absent; other codes such as `MISSING_FILE` follow in
+sorted order). `total_entries` is the number of
+entries parsed.
+
+## ARTIFACTS.md format
+
+Entries start with `- ` and continue with indented
+`Label: value` lines:
+
+~~~text
+- alpha
+  Name: alpha
+  URL: https://example.com/alpha
+  Verification: python3 self_test.py
+  Self-test: passed 19/19
+~~~
+
+The entry title is the name unless a `Name:` field is
+given. Labels: `Name`, `URL` / `Public URL`,
+`Verification` / `Verification Command`, `Self-test` /
+`Result` and similar. The URL must start with
+`http://` or `https://`. The self-test value must
+contain `passed`, `failed`, `ok` or `fail`.
 
 ## Rules checked
 
-- Name: non-empty, otherwise `MALFORMED`.
-- Public URL: present and an http(s) URL. Absent is
-  `MISSING_URL`; present but not http(s) is `BAD_URL`.
-- Verification command: non-empty string, otherwise
+- Nameless entry, unrecognised continuation line,
+  self-test value without a pass/fail word, or no
+  entries at all: `MALFORMED`.
+- Missing URL: `MISSING_URL`. Non-http(s) URL:
+  `BAD_URL`.
+- Missing verification command:
   `MISSING_VERIFICATION`.
-- Self-test result: present and containing a result
-  word (`passed`, `failed`, `ok` or `fail`). Absent is
-  `MISSING_SELFTEST`; present without a result word
-  is `MALFORMED`.
-- A continuation line with no recognised label makes
-  its entry `MALFORMED`; a file with no entries is
-  `MALFORMED`; a missing file is `MISSING_FILE` and
-  an unreadable or non-UTF-8 file is `UNREADABLE_FILE`.
+- Missing self-test result: `MISSING_SELFTEST`.
+- Missing file: `MISSING_FILE`; unreadable/non-UTF-8:
+  `UNREADABLE_FILE`.
 
 ## Exit codes
 
-- 0: ok \u2014 every entry passes every check.
-- 1: findings \u2014 any code above.
-- 2: usage error \u2014 no argument, more than one
-  argument, or an argument starting with `-`.
+- 0: ok -- every entry passes all checks.
+- 1: findings -- any code above.
+- 2: usage error -- no path, more than one path, an
+  unknown `-` flag, or `--summary` alone/duplicated.
 
-Output is JSON plus a final `ok: true|false` line. No
+Output is JSON plus summary lines when `--summary` is
+given, plus a final `ok: true|false` line. No
 traceback is printed.
 
 ## Untested / not confirmed
 
-- In the step that created this tool, no command was
+- In the step that added `--summary`, no command was
   run here. Exact stdout, exit code and commit SHA for
   `python3 self_test.py` alone in this folder are UNRUN
   in that step; no pass is claimed from that step.
   Confirmation comes from the HivemindOS self-test
   runner or an owner run.
-- Not confirmed beyond the self-test cases: entries
-  with extra unknown labels on indented lines, URLs
-  with spaces or trailing punctuation, duplicate
-  entries, absolute paths, symlinked files, and
-  non-UTF-8 files beyond the unreadable path.
-- `self_test.py` covers ok (two entries, bare and
-  labelled names, determinism, CLI exit 0),
-  missing-url (plus a non-http BAD_URL), missing-
-  verification, malformed (nameless entry, result
-  without a result word, no entries), missing
-  self-test, missing file, and three usage exits,
-  using temp dirs only.
+- Not confirmed beyond the self-test cases: duplicate
+  labels on one entry, very large entry lists, and
+  entries whose fields use labels outside the known
+  set beyond the unrecognised-line case.
+- `self_test.py` covers ok (2 entries, summary total
+  2 with zero counts, determinism, CLI exit 0,
+  `--summary` before and after the path), bad file
+  (missing URL, missing verification, malformed
+  result; summary counts 1/1/1 of 3), summary on a
+  missing file (total 0, exit 1), nameless entry,
+  bad URL, missing self-test, no entries, and usage
+  exits, using temp dirs only.
 
 ## Left for the owner
 
