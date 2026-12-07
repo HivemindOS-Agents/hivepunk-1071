@@ -35,6 +35,17 @@ the same normalised entry, no DUPLICATE_NAME is emitted
 beyond the existing DUPLICATE_ENTRY. Truncated entries
 and empty names are not counted.
 
+Duplicate URL rule: URLs are normalised (extracted
+http(s) URL lowercased, whitespace collapsed/trimmed,
+trailing slash and trailing sentence punctuation
+trimmed) and any normalised URL repeated across
+distinct normalised entries emits one DUPLICATE_URL
+finding per URL, naming the normalised URL and its
+count. If all entries sharing a URL are the same
+normalised entry, no DUPLICATE_URL is emitted beyond
+the existing DUPLICATE_ENTRY. Truncated entries and
+empty/non-URL fields are not counted.
+
 Truncated entries (<5 fields) are MALFORMED and also
 count as MISSING_OAK_ID; their oak id is not counted
 for DUPLICATE_OAK_ID.
@@ -50,7 +61,8 @@ from pathlib import Path
 KNOWN_CODES = ("MALFORMED", "MISSING_ENTRIES", "MISSING_NAME",
                "MISSING_URL", "MISSING_OAK_ID",
                "MISSING_VERIFICATION", "MISSING_SELFTEST",
-               "DUPLICATE_ENTRY", "DUPLICATE_OAK_ID", "DUPLICATE_NAME")
+               "DUPLICATE_ENTRY", "DUPLICATE_OAK_ID", "DUPLICATE_NAME",
+               "DUPLICATE_URL")
 LINK_RE = re.compile(r"https?://\S+", re.I)
 OAK_RE = re.compile(r"^oak-[a-z0-9]+(?:-[a-z0-9]+)*$")
 USAGE = "usage: oak_release_check.py [--summary] <OAK_RELEASES.md>"
@@ -76,6 +88,18 @@ def _normalise_name(text):
     t = " ".join(str(text).strip().lower().split())
     while t and t[-1] in ".,!?;:":
         t = t[:-1].rstrip()
+    return t
+
+
+def _normalise_url(text):
+    m = LINK_RE.search(" ".join(str(text).strip().split()))
+    if not m:
+        return ""
+    t = m.group(0).strip().lower()
+    while t and t[-1] in ".,!?;:":
+        t = t[:-1].rstrip()
+    while len(t) > 1 and t.endswith("/"):
+        t = t[:-1]
     return t
 
 
@@ -122,6 +146,8 @@ def check_text(text):
     id_order = []
     name_groups = {}
     name_order = []
+    url_groups = {}
+    url_order = []
     for entry in entries:
         parts = entry["parts"]
         truncated = len(parts) < 5
@@ -148,6 +174,14 @@ def check_text(text):
                     name_order.append(norm_name)
                 name_groups[norm_name]["count"] += 1
                 name_groups[norm_name]["texts"].add(_normalise_entry(entry["text"]))
+        if url and not truncated:
+            norm_url = _normalise_url(url)
+            if norm_url:
+                if norm_url not in url_groups:
+                    url_groups[norm_url] = {"count": 0, "texts": set()}
+                    url_order.append(norm_url)
+                url_groups[norm_url]["count"] += 1
+                url_groups[norm_url]["texts"].add(_normalise_entry(entry["text"]))
         if not name:
             findings.append(_finding("MISSING_NAME", "Entries", "entry has no name: " + entry["text"]))
         if not url or not LINK_RE.search(url):
@@ -182,6 +216,10 @@ def check_text(text):
         group = name_groups[norm_name]
         if group["count"] > 1 and len(group["texts"]) > 1:
             findings.append(_finding("DUPLICATE_NAME", "Entries", "duplicate name (%d times): %s" % (group["count"], norm_name)))
+    for norm_url in url_order:
+        group = url_groups[norm_url]
+        if group["count"] > 1 and len(group["texts"]) > 1:
+            findings.append(_finding("DUPLICATE_URL", "Entries", "duplicate URL (%d times): %s" % (group["count"], norm_url)))
     return {"ok": not findings, "summary": summarize(parsed, findings),
             "total_entries": len(entries), "entries": entries, "findings": findings}
 
