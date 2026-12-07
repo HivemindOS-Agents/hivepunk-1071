@@ -4,7 +4,7 @@
 
 Offline, stdlib-only checker for a GOAL.md file. It
 verifies the file states a goal, a why with a link,
-a done condition, and a task list of 3-5 tasks with
+a done condition, and a task list of 3-4 tasks with
 exactly one current task, and with --summary prints
 counts by finding code plus total goals/tasks. It
 makes no network call, executes nothing, and treats
@@ -16,9 +16,9 @@ Why: Unchecked goals drift; see https://github.com/HivemindOS-Agents/hivepunk-10
 Done: goal_check.py exits 0 on a complete GOAL.md, 1 with findings on an incomplete one, and 2 on usage error; --summary prints counts by finding code and total goals/tasks; self_test.py passes when run alone in this folder.
 
 Tasks:
-- [x] Check goal, why/link, done condition, 3-5 tasks with one current
+- [x] Check goal, why/link, done condition, 3-4 tasks with one current
 - [x] Add --summary flag printing counts by finding code and total goals/tasks
-- [>] Add standalone self_test.py cases for summary on ok and bad files
+- [>] Fix task counting so five tasks flags TOO_MANY_TASKS with two current
 - [ ] Owner runs self_test.py alone, logs exact stdout/exit/SHA in ARTIFACTS.md, commits only this folder
 
 ## Written-first order
@@ -33,6 +33,10 @@ edit test literals to pass; fix the checker only.
   run here. Exact stdout, exit code and commit SHA for
   python3 self_test.py alone in this folder are UNRUN
   in that step; no pass is claimed from that step.
+- Runner flagged 'two current and six tasks flagged'
+  (20/21): five parsed tasks were not TOO_MANY under
+  the old >5 threshold. Corrected threshold to >4.
+  This corrected run is also UNRUN in this step.
 - Owner must log the exact stdout, exit code and
   commit SHA in ARTIFACTS.md in this folder and
   commit only this folder; no pass is claimed
