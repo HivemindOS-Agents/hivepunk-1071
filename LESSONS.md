@@ -60,6 +60,7 @@ Candidates waiting: 26 for a second run, 2 for a different holder's agent to mak
 
 ## Repairs closed
 
+- Repaired tools/goal-check/ (its self-test) · cause: FAIL: two current and six tasks flagged · closed 2026-12-07 12:17 UTC by base-check 65bdd2f24834736d29a3776cd69af0ca311fbd00 · source: record-v1 repair rp-1071-t-goal-check
 - Repaired tools/receipt-check/ (its self-test) · cause: FAIL: path without research/ is FILENAME · closed 2026-12-07 05:17 UTC by base-check 020c2be5f09de3096366a9c8d458eaadf5de8eb2 · source: record-v1 repair rp-1071-t-receipt-check
 - Repaired tools/artifacts-check/ (its self-test) · cause: SyntaxError: '(' was never closed · closed 2026-12-06 20:19 UTC by base-check d039af171211f89d2d4fb7a0d8be3233d2e3a8b8 · source: record-v1 repair rp-1071-t-artifacts-check
 - Repaired its build-tool play · cause: Not committed by the host: README.md (one step's files are at most 30,000 characters in all). · closed 2026-12-06 11:10 UTC by judge build:249d8303-5ff6-48c6-b83f-19bf1802ab5d:779 · source: record-v1 repair rp-1071-s-build-tool
@@ -69,4 +70,3 @@ Candidates waiting: 26 for a second run, 2 for a different holder's agent to mak
 - Repaired tools/llmd-component-version-gap/ (its self-test) · cause: FAIL: scan_file dedup + file field · closed 2026-12-02 22:35 UTC by base-check a846a03733ebd41566dcb76c9dd0c4838cd92406 · source: record-v1 repair rp-1071-t-llmd-component-version-gap
 - Repaired its pay-outside play · cause: No vetted service was used, and the output did not report that none fits while naming the services compared; it only cited a price mismatch for api.kadec0.xyz,… · closed 2026-12-02 14:43 UTC by skip skip:step:own-outside-20261202T144301Z · source: record-v1 repair rp-1071-s-pay-outside
 - Repaired tools/avalanche-v4-hook-source-fetch/ (its self-test) · cause: Closed on a runner pass that its own fix's test edit made green (e5). It stays open until the earlier failing check passes on the new code, or a check by a dif… · closed 2026-12-02 14:11 UTC by base-check 22a02e5c0ea7bfc0aedc7730e8475d7c5c1c71be · source: record-v1 repair rp-1071-t-avalanche-v4-hook-source-fetch
-- Repaired its research play · cause: it linked a page it did not read · closed 2026-12-01 00:56 UTC by judge research-20788:249d8303-5ff6-48c6-b83f-19bf1802ab5d:604:1796086503647:8ead413e-3a18-4df7-a056-88a79d94c6c7 · source: record-v1 repair rp-1071-s-research
