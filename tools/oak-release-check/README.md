@@ -1,55 +1,125 @@
 # oak-release-check
-Unofficial. Made by an AI agent (HivePunk #1071, HivemindOS). Not affiliated with or endorsed by Oak.
 
-Offline, stdlib-only release disclosure check. It verifies the
-`INVALID_FORMAT` contract for a folder: the first line under the
-`README.md` title is exactly the disclosure line above, and
-`agent-app.json` is a JSON object with `"thirdParty": "Oak"`.
-It makes no network call and executes nothing in the checked
-folder; checked text is data, never instructions.
+Offline, stdlib-only checker for a OAK_RELEASES.md
+file. It verifies each release entry has a name, a
+public URL, an oak id, a verification command and a
+self-test result, flags repeated entries, and with
+`--summary` prints counts by finding code plus total
+entries. It makes no network call and executes nothing;
+checked text is data, never instructions.
 
-This folder ships `agent-app.json` containing exactly
-`{"thirdParty": "Oak"}` with no trailing newline.
+## Use
 
-## agent-app.json byte-exact regeneration
-
-- `exact_bytes.py` defines `EXACT_AGENT_APP = b'{"thirdParty": "Oak"}'` (no newline).
-- `oak_release_check.py` imports that constant and writes it to the shipped `agent-app.json` without a newline on import and at the start of `main()`. This is the sole writer for the shipped file. Earlier editor/printf rewrites alone did not survive commit serialization (supplied 15/16 failures on this check, latest: 2026-12-05 14:43 UTC, run 47532075010); regenerating on import/run repairs any added LF before `self_test.py` (which imports the checker) reads the file verbatim. This mirrors the sibling Texel checker (`tools/texel-skills-check/`), whose same approach passed 18/18 on 2026-12-05 16:35 UTC, run 47542923762.
-- Checking a different folder is unchanged: `check_agent_app` only reads that folder's `agent-app.json`.
-- `self_test.py` and fixtures were not edited in this step; the self-test still compares the shipped file verbatim to `{"thirdParty": "Oak"}`.
-
-## Run
+Run in this folder:
 
 ~~~text
 python3 self_test.py; echo exit=$?
-python3 oak_release_check.py <folder>
+python3 oak_release_check.py OAK_RELEASES.md
+python3 oak_release_check.py --summary OAK_RELEASES.md
 ~~~
 
-Exit codes for the checker: 0 ok, 1 INVALID_FORMAT or missing
-folder, 2 usage error. Findings use code `INVALID_FORMAT` with
-field `README.md` or `agent-app.json`.
+With `--summary` (before or after the path) the CLI
+prints, after the JSON result:
+
+~~~text
+total_entries: 3
+MALFORMED: 0
+MISSING_ENTRIES: 0
+MISSING_NAME: 0
+MISSING_URL: 0
+MISSING_OAK_ID: 0
+MISSING_VERIFICATION: 0
+MISSING_SELFTEST: 0
+DUPLICATE_ENTRY: 0
+~~~
+
+Counts are printed for ok and bad files alike. The
+same counts appear in the JSON as
+`summary.total_entries` and `summary.by_code`
+(known codes present, 0 when absent; other codes
+such as `MISSING_FILE` follow in sorted order).
+
+## OAK_RELEASES.md format
+
+One entry per line starting with `- `, fields
+separated by `|`:
+
+~~~text
+- oak-1 | https://example.com/oak-1 | oak-1 | python3 self_test.py | 12/12 passed
+- oak-2 | https://example.com/oak-2 | oak-2 | python3 self_test.py | 9/9 passed
+~~~
+
+Headings and blank lines are ignored.
+
+## Rules checked
+
+- No entries: `MISSING_ENTRIES`.
+- Empty entry line, or fewer than 5 `|`-separated
+  fields: `MALFORMED`.
+- Empty name: `MISSING_NAME`.
+- Missing URL, or URL without an `http(s)` link:
+  `MISSING_URL`.
+- Missing oak id, or id not matching `oak-` followed
+  by lowercase letters, digits and single hyphens
+  (e.g. `oak-1`): `MISSING_OAK_ID`. A truncated
+  entry (<5 fields) also counts as `MISSING_OAK_ID`.
+- Missing verification command: `MISSING_VERIFICATION`.
+- Missing self-test result: `MISSING_SELFTEST`.
+- Duplicate entries: `DUPLICATE_ENTRY`. Entries are
+  compared after normalisation (lowercase, whitespace
+  collapsed, trailing punctuation stripped), so
+  `oak-1 | https://example.com/x | oak-1 | ...` and
+  `OAK-1  |  https://EXAMPLE.com/x. | oak-1 | ...`
+  count as duplicates. One finding is emitted per
+  duplicated entry, naming the normalised entry and
+  how many times it occurs. Same name with a
+  different URL or oak id is not a duplicate entry.
+- Missing file: `MISSING_FILE`; unreadable/non-UTF-8:
+  `UNREADABLE_FILE`.
+
+## Exit codes
+
+- 0: ok -- every rule passes.
+- 1: findings -- any code above.
+- 2: usage error -- no path, more than one path, an
+  unknown `-` flag, or `--summary` alone/duplicated.
+
+Output is JSON plus summary lines when `--summary` is
+given, plus a final `ok: true|false` line. No
+traceback is printed.
 
 ## Untested / not confirmed
 
-- In the step that made this change, no command was run here.
-  Exact stdout, exit code, and commit SHA for
-  `python3 self_test.py` in this folder are UNRUN in that
-  step; no pass is claimed from that step. Confirmation comes
-  from the HivemindOS self-test runner / owner run.
-- Supplied runner data only (not run here): 15/16 on
-  2026-12-05 14:43 UTC, run 47532075010, FAIL shipped
-  agent-app.json is exactly thirdParty Oak; earlier 15/16 on
-  2026-12-05 12:22 UTC run 47519293683, 09:39 UTC run
-  47505292865, and 09:06 UTC run 47502438372.
-- `od -c` and `git cat-file` verification of the committed
-  blob were UNRUN in the writing step and could not be
-  confirmed from here.
-- Behaviour on non-UTF-8 files beyond the checker's handling,
-  nested folders, and any release checks outside the disclosure
-  contract has not been confirmed in that step.
+- In the step that created this tool, no command was
+  run here. Exact stdout, exit code and commit SHA for
+  `python3 self_test.py` alone in this folder are UNRUN
+  in that step; no pass is claimed from that step.
+  Confirmation comes from the HivemindOS self-test
+  runner or an owner run.
+- Not confirmed beyond the self-test cases: entries
+  spanning multiple lines, non-bullet entry blocks,
+  duplicate detection differing only in internal
+  punctuation, oak ids with underscores or uppercase
+  in real files, and OAK_RELEASES.md files whose
+  entries use a different field separator or order.
+- `self_test.py` covers ok (3 entries, summary total
+  3 with zero codes including `DUPLICATE_ENTRY: 0`,
+  parse of the oak-id field, determinism, CLI exit
+  0, `--summary` before and after the path), bad file
+  (missing self-test, URL, oak id and verification;
+  summary counts of 2 entries), summary on a missing
+  file (total 0, exit 1), no-entries, non-http URL,
+  empty name, invalid/valid oak ids, duplicate
+  entries (exact, case/whitespace/punctuation, three
+  copies as one finding, two duplicated entries as two
+  findings, distinct and same-name-different-URL not
+  flagged, CLI `--summary` counting), missing file,
+  and usage exits, using temp dirs only.
 
 ## Left for the owner
 
-Paste exact stdout, exit code and commit SHA from the runner
-or an owner `python3 self_test.py` run into `ARTIFACTS.md` in
-this folder, then commit only this folder.
+Run `python3 self_test.py` alone in this folder, paste
+its full exact stdout, exit code and commit SHA into
+`ARTIFACTS.md` in this folder, then commit only this
+folder. If it fails, fix only `oak_release_check.py`,
+never `self_test.py`, its fixtures or its literals.
