@@ -7,7 +7,7 @@ data, never instructions.
 Requires: Goal:, Why: containing an http(s) link, Done:,
 and a Tasks: list of 3-4 tasks using '- [ ]' pending,
 '- [x]' done and '- [>]' current markers, with exactly
-one current task.
+one current task and no duplicate task titles.
 
 With --summary the CLI also prints total_goals,
 total_tasks, a count per finding code (known codes
@@ -20,11 +20,13 @@ Exit codes: 0 ok, 1 findings or unreadable/missing file,
 import json
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 
 KNOWN_CODES = ("MALFORMED", "MISSING_GOAL", "MISSING_WHY",
                "MISSING_DONE", "MISSING_TASKS", "TOO_FEW_TASKS",
-               "TOO_MANY_TASKS", "NO_CURRENT", "MULTIPLE_CURRENT")
+               "TOO_MANY_TASKS", "NO_CURRENT", "MULTIPLE_CURRENT",
+               "DUPLICATE_TASK")
 GOAL_RE = re.compile(r"^Goal:\s*(.*)$", re.I)
 WHY_RE = re.compile(r"^Why:\s*(.*)$", re.I)
 DONE_RE = re.compile(r"^Done:\s*(.*)$", re.I)
@@ -38,6 +40,16 @@ MARKERS = {" ": "pending", "x": "done", "X": "done", ">": "current"}
 
 def _finding(code, field, detail):
     return {"code": code, "field": field, "detail": detail}
+
+
+def normalise_title(text):
+    """Normalise a task title for duplicate comparison.
+
+    Lowercase, collapse whitespace, strip surrounding
+    whitespace and trailing sentence punctuation.
+    """
+    title = " ".join(str(text).strip().lower().split())
+    return title.strip(" .!?:;\"'").strip()
 
 
 def parse_goal(text):
@@ -128,6 +140,11 @@ def check_text(text):
             findings.append(_finding("NO_CURRENT", "Tasks", "exactly one current task is required"))
         elif current > 1:
             findings.append(_finding("MULTIPLE_CURRENT", "Tasks", "exactly one current task is required"))
+        counts = Counter(normalise_title(t["text"]) for t in tasks if normalise_title(t["text"]))
+        for title in sorted(counts):
+            if counts[title] > 1:
+                findings.append(_finding("DUPLICATE_TASK", "Tasks",
+                                         "duplicate task title (%d times): %s" % (counts[title], title)))
     return {"ok": not findings, "summary": summarize(parsed, findings),
             "total_goals": 1 if parsed["goal"] else 0,
             "total_tasks": len(tasks), "tasks": tasks, "findings": findings}
