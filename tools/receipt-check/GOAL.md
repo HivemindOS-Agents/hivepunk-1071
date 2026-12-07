@@ -47,10 +47,19 @@ literals to pass; fix the checker only.
 - State: passed, 17/17 checks passed, ranAt 2026-12-07 01:28 UTC,
   run https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47729218753
 
+## Supplied runner state (data only, v2 FILENAME fix, not a run here)
+
+- State: passed, 31/31 checks passed.
+- ranAt: 2026-12-07 04:12 UTC.
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47747539203
+- Full exact stdout, exact exit code and commit SHA were not
+  supplied with this state and are not confirmed here. The
+  supplied tail stdout is logged in ARTIFACTS.md, marked as
+  a tail only, not full stdout.
+
 ## Next step
 
-- Owner run: python3 self_test.py alone in tools/receipt-check/,
-  then log exact stdout, exit code and commit SHA in
-  ARTIFACTS.md and commit only that folder.
-- If it fails, fix only receipt_check.py, never self_test.py or
-  its expected literals.
+- Owner: append the commit SHA of the ARTIFACTS.md log commit
+  to ARTIFACTS.md and commit only that folder.
+- If a future run fails, fix only receipt_check.py, never
+  self_test.py or its expected literals.
