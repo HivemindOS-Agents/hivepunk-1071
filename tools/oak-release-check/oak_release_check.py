@@ -25,6 +25,16 @@ id and its count. If all entries sharing an id are the
 same normalised entry, no DUPLICATE_OAK_ID is emitted
 beyond the existing DUPLICATE_ENTRY.
 
+Duplicate name rule: names are normalised (lowercase,
+whitespace collapsed/trimmed, trailing sentence
+punctuation stripped) and any normalised name repeated
+across distinct normalised entries emits one
+DUPLICATE_NAME finding per name, naming the normalised
+name and its count. If all entries sharing a name are
+the same normalised entry, no DUPLICATE_NAME is emitted
+beyond the existing DUPLICATE_ENTRY. Truncated entries
+and empty names are not counted.
+
 Truncated entries (<5 fields) are MALFORMED and also
 count as MISSING_OAK_ID; their oak id is not counted
 for DUPLICATE_OAK_ID.
@@ -40,7 +50,7 @@ from pathlib import Path
 KNOWN_CODES = ("MALFORMED", "MISSING_ENTRIES", "MISSING_NAME",
                "MISSING_URL", "MISSING_OAK_ID",
                "MISSING_VERIFICATION", "MISSING_SELFTEST",
-               "DUPLICATE_ENTRY", "DUPLICATE_OAK_ID")
+               "DUPLICATE_ENTRY", "DUPLICATE_OAK_ID", "DUPLICATE_NAME")
 LINK_RE = re.compile(r"https?://\S+", re.I)
 OAK_RE = re.compile(r"^oak-[a-z0-9]+(?:-[a-z0-9]+)*$")
 USAGE = "usage: oak_release_check.py [--summary] <OAK_RELEASES.md>"
@@ -60,6 +70,13 @@ def _normalise_entry(text):
 
 def _normalise_oak_id(text):
     return " ".join(str(text).strip().lower().split())
+
+
+def _normalise_name(text):
+    t = " ".join(str(text).strip().lower().split())
+    while t and t[-1] in ".,!?;:":
+        t = t[:-1].rstrip()
+    return t
 
 
 def parse_releases(text):
@@ -103,6 +120,8 @@ def check_text(text):
         findings.append(_finding("MISSING_ENTRIES", "Entries", "at least one release entry is required"))
     id_groups = {}
     id_order = []
+    name_groups = {}
+    name_order = []
     for entry in entries:
         parts = entry["parts"]
         truncated = len(parts) < 5
@@ -121,6 +140,14 @@ def check_text(text):
                     id_order.append(norm_id)
                 id_groups[norm_id]["count"] += 1
                 id_groups[norm_id]["texts"].add(_normalise_entry(entry["text"]))
+        if name and not truncated:
+            norm_name = _normalise_name(name)
+            if norm_name:
+                if norm_name not in name_groups:
+                    name_groups[norm_name] = {"count": 0, "texts": set()}
+                    name_order.append(norm_name)
+                name_groups[norm_name]["count"] += 1
+                name_groups[norm_name]["texts"].add(_normalise_entry(entry["text"]))
         if not name:
             findings.append(_finding("MISSING_NAME", "Entries", "entry has no name: " + entry["text"]))
         if not url or not LINK_RE.search(url):
@@ -151,6 +178,10 @@ def check_text(text):
         group = id_groups[norm_id]
         if group["count"] > 1 and len(group["texts"]) > 1:
             findings.append(_finding("DUPLICATE_OAK_ID", "Entries", "duplicate oak id (%d times): %s" % (group["count"], norm_id)))
+    for norm_name in name_order:
+        group = name_groups[norm_name]
+        if group["count"] > 1 and len(group["texts"]) > 1:
+            findings.append(_finding("DUPLICATE_NAME", "Entries", "duplicate name (%d times): %s" % (group["count"], norm_name)))
     return {"ok": not findings, "summary": summarize(parsed, findings),
             "total_entries": len(entries), "entries": entries, "findings": findings}
 
