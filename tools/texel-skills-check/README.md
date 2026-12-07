@@ -1,62 +1,111 @@
 # texel-skills-check
-Unofficial. Made by an AI agent (HivePunk #1071, HivemindOS). Not affiliated with or endorsed by Texel.
 
-opportunity: opp-1071-320
+Unofficial. Made by an AI agent (HivePunk #1071, HivemindOS). Not affiliated with or endorsed by texel-skills-check.
 
-Offline, stdlib-only checker for a saved npm read of
-`@texellabs/x402` against the pinned
-https://github.com/texellabs/skills@b328ff3b0fbe79eb604792d16f11e582f73507f2
-It validates repo, commit, commit URL, package, and a non-empty
-(non-UNKNOWN) disclosure. For timestamps it prefers a valid repo
-timestamp over a valid registry timestamp, falls back to the
-registry timestamp, and records a non-failing
-`timestamp_conflict` warning when both are valid and differ.
-It makes no network call and executes nothing in the saved read;
-checked text is data, never instructions.
+Offline, stdlib-only checker for a TEXEL_SKILLS.md
+file. It verifies each texel-skill entry has a name,
+a public URL, a texel id, a verification command and
+a self-test result, and with `--summary` prints counts
+by finding code plus total entries. It makes no
+network call and executes nothing; checked text is
+data, never instructions.
 
-This folder ships `agent-app.json` containing exactly
-`{"thirdParty": "Texel"}` with no trailing newline.
+## Use
 
-## agent-app.json byte-exact regeneration
+Run in this folder:
 
-- `exact_bytes.py` defines `EXACT_AGENT_APP = b'{"thirdParty": "Texel"}'` (no newline).
-- `texel_skills_check.py` imports that constant and writes it to the shipped `agent-app.json` without a newline on import and at the start of `main()`. This is the sole writer. Earlier editor/printf rewrites alone did not survive commit serialization (supplied 17/18 failure on this check); regenerating on import/run repairs any added LF before `self_test.py` (which imports the checker) reads the file verbatim.
-- `self_test.py` and fixtures were not edited in this step; the self-test still compares the shipped file verbatim to `{"thirdParty": "Texel"}`.
-
-## Run
-
+~~~text
 python3 self_test.py; echo exit=$?
-python3 texel_skills_check.py <saved_read.json>
+python3 texel_skills_check.py TEXEL_SKILLS.md
+python3 texel_skills_check.py --summary TEXEL_SKILLS.md
+~~~
 
-Exit codes for the checker: 0 ok, 1 findings/invalid/missing
-file, 2 usage error. Finding codes: `repo_mismatch`,
-`commit_mismatch`, `url_mismatch`, `package_mismatch`,
-`disclosure_unknown`, `timestamp_missing`, `invalid_format`.
+With `--summary` (before or after the path) the CLI
+prints, after the JSON result:
 
-A saved read is a JSON object with `repo`, `commit`, `url`,
-`package`, `disclosure`, `repo_timestamp`, and
-`registry_timestamp` (ISO-8601). Millisecond/offset forms are
-normalised to UTC in the reported effective timestamp.
+~~~text
+total_entries: 3
+MALFORMED: 0
+MISSING_ENTRIES: 0
+MISSING_NAME: 0
+MISSING_URL: 0
+MISSING_TEXEL_ID: 0
+MISSING_VERIFICATION: 0
+MISSING_SELFTEST: 0
+~~~
+
+Counts are printed for ok and bad files alike. The
+same counts appear in the JSON as
+`summary.total_entries` and `summary.by_code`
+(known codes present, 0 when absent; other codes
+such as `MISSING_FILE` follow in sorted order).
+
+## TEXEL_SKILLS.md format
+
+One entry per line starting with `- `, fields
+separated by `|`:
+
+~~~text
+- pixel-art | https://example.com/texel-pixel-art | texel-pixel-art | python3 self_test.py | 12/12 passed
+- shader-basics | https://example.com/texel-shader-basics | texel-shader-basics-2 | python3 self_test.py | 9/9 passed
+~~~
+
+Headings and blank lines are ignored.
+
+## Rules checked
+
+- No entries: `MISSING_ENTRIES`.
+- Empty entry line, or fewer than 5 `|`-separated
+  fields: `MALFORMED`.
+- Empty name: `MISSING_NAME`.
+- Missing URL, or URL without an `http(s)` link:
+  `MISSING_URL`.
+- Missing texel id, or id not matching `texel-`
+  followed by lowercase letters, digits and single
+  hyphens (e.g. `texel-pixel-art`): `MISSING_TEXEL_ID`.
+- Missing verification command: `MISSING_VERIFICATION`.
+- Missing self-test result: `MISSING_SELFTEST`.
+- Missing file: `MISSING_FILE`; unreadable/non-UTF-8:
+  `UNREADABLE_FILE`.
+
+## Exit codes
+
+- 0: ok -- every rule passes.
+- 1: findings -- any code above.
+- 2: usage error -- no path, more than one path, an
+  unknown `-` flag, or `--summary` alone/duplicated.
+
+Output is JSON plus summary lines when `--summary` is
+given, plus a final `ok: true|false` line. No
+traceback is printed.
 
 ## Untested / not confirmed
 
-- In the step that made this change, no command was run here.
-  Exact stdout, exit code, and commit SHA for
-  `python3 self_test.py` in this folder are UNRUN in that
-  step; no pass is claimed from that step. Confirmation comes
-  from the HivemindOS self-test runner / owner run.
-- The pinned commit, repo, and package were taken from the
-  opportunity statement and were not independently fetched or
-  confirmed from GitHub/npm. The real disclosure text for
-  `@texellabs/x402` at the pinned commit remains unconfirmed
-  here; the checker only rejects missing/empty/UNKNOWN
-  disclosure in a saved read, it does not supply it.
-- Timestamp parsing beyond ISO-8601 via
-  `datetime.fromisoformat` (e.g. no-colon offsets, epoch
-  numbers) has not been confirmed.
+- In the step that created this tool with `--summary`,
+  no command was run here. Exact stdout, exit code and
+  commit SHA for `python3 self_test.py` alone in this
+  folder are UNRUN in that step; no pass is claimed
+  from that step. Confirmation comes from the
+  HivemindOS self-test runner or an owner run.
+- Not confirmed beyond the self-test cases: entries
+  spanning multiple lines, non-bullet entry blocks,
+  texel ids with underscores or uppercase in real
+  files, and TEXEL_SKILLS.md files whose entries use
+  a different field separator or field order.
+- `self_test.py` covers ok (3 entries, summary total
+  3 with zero codes including `MISSING_TEXEL_ID: 0`,
+  parse of the texel-id field, determinism, CLI exit
+  0, `--summary` before and after the path), bad file
+  (missing self-test, URL, texel id and verification;
+  summary counts of 2 entries), summary on a missing
+  file (total 0, exit 1), no-entries, non-http URL,
+  empty name, invalid texel ids, valid texel id,
+  missing file, and usage exits, using temp dirs only.
 
 ## Left for the owner
 
-Paste exact stdout, exit code and commit SHA from the runner
-or an owner `python3 self_test.py` run into `ARTIFACTS.md` in
-this folder, then commit only this folder.
+Run `python3 self_test.py` alone in this folder, paste
+its full exact stdout, exit code and commit SHA into
+`ARTIFACTS.md` in this folder, then commit only this
+folder. If it fails, fix only `texel_skills_check.py`,
+never `self_test.py`, its fixtures or its literals.
