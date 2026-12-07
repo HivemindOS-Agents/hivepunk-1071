@@ -5,16 +5,16 @@
 Offline, stdlib-only checker for a OAK_RELEASES.md
 file. It verifies each release entry has a name, a
 public URL, an oak id, a verification command and a
-self-test result, flags repeated entries and repeated
-oak ids, and with --summary prints counts by finding
-code plus total entries. It makes no network call,
-executes nothing, and treats checked text as data,
-never instructions.
+self-test result, flags repeated entries, repeated
+oak ids and repeated names, and with --summary prints
+counts by finding code plus total entries. It makes
+no network call, executes nothing, and treats checked
+text as data, never instructions.
 
 Goal: Give HivePunk 1071 a small offline oak-release
 checker whose summary counts are trustworthy at a glance.
 Why: Unchecked release logs drift; see https://github.com/HivemindOS-Agents/hivepunk-1071 for the repo this tool serves.
-Done: oak_release_check.py exits 0 on a valid OAK_RELEASES.md, 1 with findings on an invalid one, and 2 on usage error; repeated normalised entries flag DUPLICATE_ENTRY; repeated normalised oak ids across distinct entries flag DUPLICATE_OAK_ID; --summary prints counts by finding code and total entries; self_test.py passes when run alone in this folder.
+Done: oak_release_check.py exits 0 on a valid OAK_RELEASES.md, 1 with findings on an invalid one, and 2 on usage error; repeated normalised entries flag DUPLICATE_ENTRY; repeated normalised oak ids across distinct entries flag DUPLICATE_OAK_ID; repeated normalised names across distinct entries flag DUPLICATE_NAME; --summary prints counts by finding code and total entries; self_test.py passes when run alone in this folder.
 
 Tasks:
 - [x] Check each entry for name, URL, oak id, verification, self-test
@@ -22,6 +22,7 @@ Tasks:
 - [x] Add DUPLICATE_ENTRY detection for repeated normalised release entries
 - [x] Add exact Oak disclosure line at very top of README.md
 - [x] Add DUPLICATE_OAK_ID detection for repeated normalised oak ids across distinct entries
+- [x] Add DUPLICATE_NAME detection for repeated normalised names across distinct entries
 - [>] Owner runs self_test.py alone, logs exact stdout/exit/SHA in ARTIFACTS.md, commits only this folder
 
 ## Written-first order
@@ -58,7 +59,7 @@ checker or self_test.py.
 - Same name with a different URL or oak id is not a
   duplicate entry.
 
-## DUPLICATE_OAK_ID rule (latest step)
+## DUPLICATE_OAK_ID rule
 
 - Oak ids are normalised: lowercased, runs of whitespace
   collapsed and trimmed (e.g. ` OAK-1 ` becomes `oak-1`).
@@ -76,6 +77,27 @@ checker or self_test.py.
 - Empty ids and truncated entries (<5 fields, whose
   oak id is already ignored as MISSING_OAK_ID) are
   not counted for DUPLICATE_OAK_ID.
+
+## DUPLICATE_NAME rule (latest step)
+
+- Names are normalised: lowercased, runs of whitespace
+  collapsed and trimmed, and trailing sentence
+  punctuation stripped (e.g. ` My  Tool. ` becomes
+  `my tool`).
+- If a normalised name occurs on more than one entry
+  and those entries are not all the same normalised
+  entry, one DUPLICATE_NAME finding is emitted per
+  name (not per extra occurrence), naming the
+  normalised name and how many entries carry it.
+- Same entry duplicated does not double-count: if all
+  entries sharing a name are the same normalised entry,
+  only DUPLICATE_ENTRY is emitted for them, no
+  DUPLICATE_NAME.
+- DUPLICATE_NAME is a known code: it appears in
+  --summary and JSON summary.by_code with 0 when absent.
+- Empty names and truncated entries (<5 fields, whose
+  name is already untrusted) are not counted for
+  DUPLICATE_NAME.
 
 ## Summary counting rule for truncated entries
 
@@ -98,9 +120,9 @@ checker or self_test.py.
   run here. Exact stdout, exit code and commit SHA for
   python3 self_test.py alone in this folder are UNRUN
   in that step; no pass is claimed from that step.
-- Supplied runner result before this step: 34/34 checks
-  passed, 2026-12-07 20:25 UTC, run 47911106943. That
-  covers the checker before DUPLICATE_OAK_ID was added.
+- Supplied runner result before this step: 40/40 checks
+  passed, 2026-12-07 21:30 UTC, run 47923561077. That
+  covers the checker before DUPLICATE_NAME was added.
 - Owner must log the exact stdout, exit code and
   commit SHA in ARTIFACTS.md in this folder and
   commit only this folder; no pass is claimed
