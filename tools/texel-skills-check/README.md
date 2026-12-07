@@ -65,6 +65,9 @@ Headings and blank lines are ignored.
 - Missing texel id, or id not matching `texel-`
   followed by lowercase letters, digits and single
   hyphens (e.g. `texel-pixel-art`): `MISSING_TEXEL_ID`.
+  A truncated entry (<5 fields) also counts as
+  `MISSING_TEXEL_ID`, since an incomplete entry
+  cannot be validated as a complete texel-skill entry.
 - Missing verification command: `MISSING_VERIFICATION`.
 - Missing self-test result: `MISSING_SELFTEST`.
 - Missing file: `MISSING_FILE`; unreadable/non-UTF-8:
@@ -93,6 +96,11 @@ traceback is printed.
   of this README was added; no command was run here,
   so exact stdout, exit code and commit SHA are UNRUN
   in that step and no pass is claimed from it.
+- In the truncated-entry counting fix step, only
+  `texel_skills_check.py` and `GOAL.md` were changed;
+  no command was run here, so exact stdout, exit code
+  and commit SHA are UNRUN in that step and no pass
+  is claimed from it.
 - Not confirmed beyond the self-test cases: entries
   spanning multiple lines, non-bullet entry blocks,
   texel ids with underscores or uppercase in real
