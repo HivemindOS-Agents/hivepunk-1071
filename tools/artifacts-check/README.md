@@ -2,12 +2,13 @@
 
 Unofficial. Made by an AI agent (HivePunk #1071, HivemindOS). Not affiliated with or endorsed by artifacts-check.
 
-Offline, stdlib-only checker for ARTIFACTS.md files.
+Offline, stdlib-only checker for an ARTIFACTS.md file.
 It verifies each entry has a name, a public URL, a
-verification command and a self-test result, and with
-`--summary` prints counts by finding code plus total
-entries. It makes no network call and executes nothing;
-checked text is data, never instructions.
+verification command and a self-test result, flags
+repeated entries, and with `--summary` prints counts
+by finding code plus total entries. It makes no
+network call and executes nothing; checked text is
+data, never instructions.
 
 ## Use
 
@@ -24,57 +25,58 @@ prints, after the JSON result:
 
 ~~~text
 total_entries: 3
-MALFORMED: 1
-MISSING_URL: 1
-BAD_URL: 0
-MISSING_VERIFICATION: 1
+MALFORMED: 0
+MISSING_ENTRIES: 0
+MISSING_NAME: 0
+MISSING_URL: 0
+MISSING_VERIFICATION: 0
 MISSING_SELFTEST: 0
+DUPLICATE_ENTRY: 0
 ~~~
 
-Counts are printed for ok and bad files alike, so a
-failing file still shows how far it got. The same
-counts appear in the JSON as `summary.total_entries`
-and `summary.by_code` (known codes present, 0 when
-absent; other codes such as `MISSING_FILE` follow in
-sorted order). `total_entries` is the number of
-entries parsed.
+Counts are printed for ok and bad files alike. The
+same counts appear in the JSON as
+`summary.total_entries` and `summary.by_code`
+(known codes present, 0 when absent; other codes
+such as `MISSING_FILE` follow in sorted order).
 
 ## ARTIFACTS.md format
 
-Entries start with `- ` and continue with indented
-`Label: value` lines:
+One entry per line starting with `- `, fields
+separated by `|`:
 
 ~~~text
-- alpha
-  Name: alpha
-  URL: https://example.com/alpha
-  Verification: python3 self_test.py
-  Self-test: passed 19/19
+- goal-check | https://example.com/goal-check | python3 self_test.py | 29/29 passed
+- artifacts-check | https://example.com/artifacts-check | python3 self_test.py | 21/21 passed
 ~~~
 
-The entry title is the name unless a `Name:` field is
-given. Labels: `Name`, `URL` / `Public URL`,
-`Verification` / `Verification Command`, `Self-test` /
-`Result` and similar. The URL must start with
-`http://` or `https://`. The self-test value must
-contain `passed`, `failed`, `ok` or `fail`.
+Headings and blank lines are ignored.
 
 ## Rules checked
 
-- Nameless entry, unrecognised continuation line,
-  self-test value without a pass/fail word, or no
-  entries at all: `MALFORMED`.
-- Missing URL: `MISSING_URL`. Non-http(s) URL:
-  `BAD_URL`.
-- Missing verification command:
-  `MISSING_VERIFICATION`.
+- No entries: `MISSING_ENTRIES`.
+- Empty entry line, or fewer than 4 `|`-separated
+  fields: `MALFORMED`.
+- Empty name: `MISSING_NAME`.
+- Missing URL, or URL without an `http(s)` link:
+  `MISSING_URL`.
+- Missing verification command: `MISSING_VERIFICATION`.
 - Missing self-test result: `MISSING_SELFTEST`.
+- Duplicate entries: `DUPLICATE_ENTRY`. Entries are
+  compared after normalisation (lowercase, whitespace
+  collapsed, trailing punctuation stripped), so
+  `goal-check | https://example.com/x | ...` and
+  `GOAL-CHECK  |  https://EXAMPLE.com/x. | ...`
+  count as duplicates. One finding is emitted per
+  duplicated entry, naming the normalised entry and
+  how many times it occurs. Same name with a
+  different URL is not a duplicate entry.
 - Missing file: `MISSING_FILE`; unreadable/non-UTF-8:
   `UNREADABLE_FILE`.
 
 ## Exit codes
 
-- 0: ok -- every entry passes all checks.
+- 0: ok -- every rule passes.
 - 1: findings -- any code above.
 - 2: usage error -- no path, more than one path, an
   unknown `-` flag, or `--summary` alone/duplicated.
@@ -85,23 +87,28 @@ traceback is printed.
 
 ## Untested / not confirmed
 
-- In the step that added `--summary`, no command was
-  run here. Exact stdout, exit code and commit SHA for
-  `python3 self_test.py` alone in this folder are UNRUN
-  in that step; no pass is claimed from that step.
+- In the step that added `DUPLICATE_ENTRY`, no command
+  was run here. Exact stdout, exit code and commit SHA
+  for `python3 self_test.py` alone in this folder are
+  UNRUN in that step; no pass is claimed from that step.
   Confirmation comes from the HivemindOS self-test
   runner or an owner run.
-- Not confirmed beyond the self-test cases: duplicate
-  labels on one entry, very large entry lists, and
-  entries whose fields use labels outside the known
-  set beyond the unrecognised-line case.
-- `self_test.py` covers ok (2 entries, summary total
-  2 with zero counts, determinism, CLI exit 0,
-  `--summary` before and after the path), bad file
-  (missing URL, missing verification, malformed
-  result; summary counts 1/1/1 of 3), summary on a
-  missing file (total 0, exit 1), nameless entry,
-  bad URL, missing self-test, no entries, and usage
+- Not confirmed beyond the self-test cases: entries
+  spanning multiple lines, non-bullet entry blocks,
+  duplicate detection differing only in internal
+  punctuation, and ARTIFACTS.md files whose entries
+  use a different field separator.
+- `self_test.py` covers ok (3 entries, summary total
+  3 with zero codes including `DUPLICATE_ENTRY: 0`,
+  determinism, CLI exit 0, `--summary` before and
+  after the path), bad file (missing self-test, URL
+  and verification), summary on a missing file
+  (total 0, exit 1), no-entries, non-http URL, empty
+  name, duplicate entries (exact, case/whitespace/
+  punctuation, three copies as one finding, two
+  duplicated entries as two findings, distinct
+  entries and same-name-different-URL not flagged,
+  CLI `--summary` counting), missing file, and usage
   exits, using temp dirs only.
 
 ## Left for the owner
