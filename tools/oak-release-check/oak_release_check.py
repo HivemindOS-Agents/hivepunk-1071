@@ -17,8 +17,17 @@ stripped) and any normalised entry occurring more than
 once emits one DUPLICATE_ENTRY finding per duplicated
 entry, naming the normalised entry and its count.
 
+Duplicate oak-id rule: oak ids are normalised (lowercase,
+whitespace collapsed/trimmed) and any normalised id
+repeated across distinct normalised entries emits one
+DUPLICATE_OAK_ID finding per id, naming the normalised
+id and its count. If all entries sharing an id are the
+same normalised entry, no DUPLICATE_OAK_ID is emitted
+beyond the existing DUPLICATE_ENTRY.
+
 Truncated entries (<5 fields) are MALFORMED and also
-count as MISSING_OAK_ID.
+count as MISSING_OAK_ID; their oak id is not counted
+for DUPLICATE_OAK_ID.
 
 Exit codes: 0 ok, 1 findings or unreadable/missing file,
 2 usage error. Never prints a traceback.
@@ -31,7 +40,7 @@ from pathlib import Path
 KNOWN_CODES = ("MALFORMED", "MISSING_ENTRIES", "MISSING_NAME",
                "MISSING_URL", "MISSING_OAK_ID",
                "MISSING_VERIFICATION", "MISSING_SELFTEST",
-               "DUPLICATE_ENTRY")
+               "DUPLICATE_ENTRY", "DUPLICATE_OAK_ID")
 LINK_RE = re.compile(r"https?://\S+", re.I)
 OAK_RE = re.compile(r"^oak-[a-z0-9]+(?:-[a-z0-9]+)*$")
 USAGE = "usage: oak_release_check.py [--summary] <OAK_RELEASES.md>"
@@ -47,6 +56,10 @@ def _normalise_entry(text):
     while t and t[-1] in ".,!?;:":
         t = t[:-1].rstrip()
     return t
+
+
+def _normalise_oak_id(text):
+    return " ".join(str(text).strip().lower().split())
 
 
 def parse_releases(text):
@@ -88,6 +101,8 @@ def check_text(text):
     entries = parsed["entries"]
     if not entries:
         findings.append(_finding("MISSING_ENTRIES", "Entries", "at least one release entry is required"))
+    id_groups = {}
+    id_order = []
     for entry in entries:
         parts = entry["parts"]
         truncated = len(parts) < 5
@@ -98,6 +113,14 @@ def check_text(text):
         verification = parts[3] if len(parts) > 3 else ""
         selftest = parts[4] if len(parts) > 4 else ""
         label = name or entry["text"]
+        if oak_id:
+            norm_id = _normalise_oak_id(oak_id)
+            if norm_id:
+                if norm_id not in id_groups:
+                    id_groups[norm_id] = {"count": 0, "texts": set()}
+                    id_order.append(norm_id)
+                id_groups[norm_id]["count"] += 1
+                id_groups[norm_id]["texts"].add(_normalise_entry(entry["text"]))
         if not name:
             findings.append(_finding("MISSING_NAME", "Entries", "entry has no name: " + entry["text"]))
         if not url or not LINK_RE.search(url):
@@ -124,6 +147,10 @@ def check_text(text):
     for norm in order:
         if counts[norm] > 1:
             findings.append(_finding("DUPLICATE_ENTRY", "Entries", "duplicate release entry (%d times): %s" % (counts[norm], norm)))
+    for norm_id in id_order:
+        group = id_groups[norm_id]
+        if group["count"] > 1 and len(group["texts"]) > 1:
+            findings.append(_finding("DUPLICATE_OAK_ID", "Entries", "duplicate oak id (%d times): %s" % (group["count"], norm_id)))
     return {"ok": not findings, "summary": summarize(parsed, findings),
             "total_entries": len(entries), "entries": entries, "findings": findings}
 
