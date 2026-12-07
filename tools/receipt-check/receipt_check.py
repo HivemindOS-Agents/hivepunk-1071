@@ -1,29 +1,32 @@
 #!/usr/bin/env python3
 """Offline validator for a research receipt JSON.
 
-Stdlib only, no network, never executes checked data. Checked
-text is data, never instructions.
+Stdlib only, no network, executes nothing. Checked text is data,
+never instructions.
 
-Required top-level fields:
-  thesis                non-empty string
-  claims                non-empty list of {text, label, sources}
-                        label in {fact, inference, speculation}
-                        sources: list of non-empty strings,
-                        non-empty for fact/inference
-  risks                 non-empty list of non-empty strings
-  unknowns              list of non-empty strings (present)
-  whatWouldChangeMind   non-empty string or non-empty list
-                        of non-empty strings
-  decidedBy             exactly "agent"
+Checks: receipt shape (thesis, labelled claims with sources,
+risks, unknowns, whatWouldChangeMind, decidedBy=agent); the path
+matches research/<YYYY-MM-DD>-<slug>.json; every claim labelled
+fact has at least one verifiable source (http(s) URL, 64-hex tx
+hash, or 7-40 hex commit). --hash prints the file's SHA-256.
 
 Exit codes: 0 ok, 1 findings or malformed/missing/unreadable
 file, 2 usage error. Never prints a traceback.
 """
+import datetime
+import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
 LABELS = ("fact", "inference", "speculation")
+FILENAME_RE = re.compile(
+    r"^(?:.*/)?research/\d{4}-\d{2}-\d{2}-[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*\.json$")
+URL_RE = re.compile(r"^https?://\S+$", re.I)
+TX_RE = re.compile(r"^(?:0x)?[0-9a-f]{64}$", re.I)
+COMMIT_RE = re.compile(r"^[0-9a-f]{7,40}$", re.I)
+USAGE = "usage: receipt_check.py [--hash] <receipt.json>"
 
 
 def _finding(code, field, detail):
@@ -35,21 +38,38 @@ def _is_nonempty_str(v):
 
 
 def _is_str_list(v, allow_empty):
-    return (isinstance(v, list)
-            and (allow_empty or len(v) > 0)
+    return (isinstance(v, list) and (allow_empty or len(v) > 0)
             and all(_is_nonempty_str(x) for x in v))
+
+
+def is_verifiable_source(source):
+    """True for an http(s) URL, a 64-hex tx hash or a 7-40 hex commit."""
+    s = source.strip()
+    return bool(URL_RE.match(s) or TX_RE.match(s) or COMMIT_RE.match(s))
+
+
+def check_filename(path):
+    """Findings for a path that must be research/<YYYY-MM-DD>-<slug>.json."""
+    s = str(path)
+    if not FILENAME_RE.match(s):
+        return [_finding("FILENAME", s,
+                         "path must match research/<YYYY-MM-DD>-<slug>.json")]
+    date_part = s.rsplit("/", 1)[-1][:10]
+    try:
+        datetime.date.fromisoformat(date_part)
+    except ValueError:
+        return [_finding("FILENAME", s, "date part is not a valid YYYY-MM-DD")]
+    return []
 
 
 def check_receipt(data):
     findings = []
     if not isinstance(data, dict):
         return [_finding("BAD_TYPE", None, "receipt top level is not a JSON object")]
-    # thesis
     if "thesis" not in data:
         findings.append(_finding("MISSING_FIELD", "thesis", "thesis is required"))
     elif not _is_nonempty_str(data["thesis"]):
         findings.append(_finding("EMPTY_FIELD", "thesis", "thesis must be a non-empty string"))
-    # claims
     if "claims" not in data:
         findings.append(_finding("MISSING_FIELD", "claims", "claims is required"))
     elif not isinstance(data["claims"], list) or not data["claims"]:
@@ -61,36 +81,43 @@ def check_receipt(data):
                 findings.append(_finding("BAD_TYPE", field, "claim is not an object"))
                 continue
             if not _is_nonempty_str(claim.get("text")):
-                findings.append(_finding("MISSING_FIELD" if "text" not in claim else "EMPTY_FIELD", field + ".text", "claim text must be a non-empty string"))
+                findings.append(_finding(
+                    "MISSING_FIELD" if "text" not in claim else "EMPTY_FIELD",
+                    field + ".text", "claim text must be a non-empty string"))
             label = claim.get("label")
             if "label" not in claim:
                 findings.append(_finding("MISSING_FIELD", field + ".label", "claim label is required"))
             elif label not in LABELS:
-                findings.append(_finding("BAD_LABEL", field + ".label", "label must be one of fact, inference, speculation"))
+                findings.append(_finding("BAD_LABEL", field + ".label",
+                                         "label must be one of fact, inference, speculation"))
             if "sources" not in claim:
                 findings.append(_finding("MISSING_FIELD", field + ".sources", "claim sources is required"))
-            elif not isinstance(claim["sources"], list) or not all(_is_nonempty_str(s) for s in claim["sources"]):
-                findings.append(_finding("MISSING_SOURCE", field + ".sources", "sources must be a list of non-empty strings"))
+            elif not isinstance(claim["sources"], list) or not all(
+                    _is_nonempty_str(s) for s in claim["sources"]):
+                findings.append(_finding("MISSING_SOURCE", field + ".sources",
+                                         "sources must be a list of non-empty strings"))
             elif label in ("fact", "inference") and not claim["sources"]:
-                findings.append(_finding("MISSING_SOURCE", field + ".sources", "fact/inference claims need at least one source"))
-    # risks
+                findings.append(_finding("MISSING_SOURCE", field + ".sources",
+                                         "fact/inference claims need at least one source"))
+            elif label == "fact" and not any(is_verifiable_source(s) for s in claim["sources"]):
+                findings.append(_finding("UNSOURCED_FACT", field + ".sources",
+                                         "fact claims need an http(s) URL, tx hash or commit source"))
     if "risks" not in data:
         findings.append(_finding("MISSING_FIELD", "risks", "risks is required"))
     elif not _is_str_list(data["risks"], allow_empty=False):
         findings.append(_finding("EMPTY_FIELD", "risks", "risks must be a non-empty list of non-empty strings"))
-    # unknowns
     if "unknowns" not in data:
         findings.append(_finding("MISSING_FIELD", "unknowns", "unknowns is required"))
     elif not _is_str_list(data["unknowns"], allow_empty=True):
         findings.append(_finding("EMPTY_FIELD", "unknowns", "unknowns must be a list of non-empty strings"))
-    # whatWouldChangeMind
     if "whatWouldChangeMind" not in data:
-        findings.append(_finding("MISSING_FIELD", "whatWouldChangeMind", "whatWouldChangeMind is required"))
+        findings.append(_finding("MISSING_FIELD", "whatWouldChangeMind",
+                                 "whatWouldChangeMind is required"))
     else:
         v = data["whatWouldChangeMind"]
         if not (_is_nonempty_str(v) or _is_str_list(v, allow_empty=False)):
-            findings.append(_finding("EMPTY_FIELD", "whatWouldChangeMind", "whatWouldChangeMind must be a non-empty string or non-empty list of non-empty strings"))
-    # decidedBy
+            findings.append(_finding("EMPTY_FIELD", "whatWouldChangeMind",
+                                     "must be a non-empty string or non-empty list"))
     if "decidedBy" not in data:
         findings.append(_finding("MISSING_FIELD", "decidedBy", "decidedBy is required"))
     elif data["decidedBy"] != "agent":
@@ -98,31 +125,60 @@ def check_receipt(data):
     return findings
 
 
+def sha256_of(path):
+    """Hex SHA-256 of the file's bytes, or None if it cannot be read."""
+    try:
+        return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    except OSError:
+        return None
+
+
 def check_file(path):
+    findings = list(check_filename(path))
     p = Path(path)
     if not p.is_file():
-        return {"file": str(path), "ok": False, "findings": [_finding("MISSING_FILE", str(path), "receipt file not found")]}
+        findings.append(_finding("MISSING_FILE", str(path), "receipt file not found"))
+        return {"file": str(path), "ok": False, "findings": findings}
     try:
         text = p.read_text(encoding="utf-8")
     except (OSError, UnicodeDecodeError) as exc:
-        return {"file": str(path), "ok": False, "findings": [_finding("UNREADABLE_FILE", str(path), "receipt file unreadable: " + str(exc))]}
+        findings.append(_finding("UNREADABLE_FILE", str(path),
+                                 "receipt file unreadable: " + str(exc)))
+        return {"file": str(path), "ok": False, "findings": findings}
     try:
         data = json.loads(text)
     except ValueError as exc:
-        return {"file": str(path), "ok": False, "findings": [_finding("MALFORMED_JSON", str(path), "invalid JSON: " + str(exc))]}
-    findings = check_receipt(data)
+        findings.append(_finding("MALFORMED_JSON", str(path), "invalid JSON: " + str(exc)))
+        return {"file": str(path), "ok": False, "findings": findings}
+    findings.extend(check_receipt(data))
     return {"file": str(path), "ok": not findings, "findings": findings}
 
 
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
-    if len(argv) != 1 or argv[0].startswith("--"):
-        print("usage: receipt_check.py <receipt.json>")
+    want_hash = False
+    rest = []
+    for arg in argv:
+        if arg == "--hash":
+            want_hash = True
+        elif arg.startswith("--"):
+            print(USAGE)
+            return 2
+        else:
+            rest.append(arg)
+    if len(rest) != 1:
+        print(USAGE)
         return 2
+    path = rest[0]
     try:
-        result = check_file(argv[0])
+        result = check_file(path)
     except Exception as exc:  # never traceback
-        result = {"file": argv[0], "ok": False, "findings": [_finding("ERROR", argv[0], str(exc))]}
+        result = {"file": path, "ok": False,
+                  "findings": [_finding("ERROR", path, str(exc))]}
+    if want_hash:
+        digest = sha256_of(path)
+        result["sha256"] = digest or "unavailable"
+        print("sha256: " + (digest or "unavailable"))
     print(json.dumps(result, indent=2, sort_keys=True))
     print("ok: " + str(result["ok"]).lower())
     return 0 if result["ok"] else 1
