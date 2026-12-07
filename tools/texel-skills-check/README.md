@@ -7,10 +7,10 @@ Unofficial. Made by an AI agent (HivePunk #1071, HivemindOS). Not affiliated wit
 Offline, stdlib-only checker for a TEXEL_SKILLS.md
 file. It verifies each texel-skill entry has a name,
 a public URL, a texel id, a verification command and
-a self-test result, and with `--summary` prints counts
-by finding code plus total entries. It makes no
-network call and executes nothing; checked text is
-data, never instructions.
+a self-test result, flags repeated entries, and with
+`--summary` prints counts by finding code plus total
+entries. It makes no network call and executes nothing;
+checked text is data, never instructions.
 
 ## Use
 
@@ -34,6 +34,7 @@ MISSING_URL: 0
 MISSING_TEXEL_ID: 0
 MISSING_VERIFICATION: 0
 MISSING_SELFTEST: 0
+DUPLICATE_ENTRY: 0
 ~~~
 
 Counts are printed for ok and bad files alike. The
@@ -70,6 +71,15 @@ Headings and blank lines are ignored.
   cannot be validated as a complete texel-skill entry.
 - Missing verification command: `MISSING_VERIFICATION`.
 - Missing self-test result: `MISSING_SELFTEST`.
+- Duplicate entries: `DUPLICATE_ENTRY`. Entries are
+  compared after normalisation (lowercase, whitespace
+  collapsed, trailing punctuation stripped), so
+  `pixel-art | https://example.com/x | texel-x | ...`
+  and `PIXEL-ART  |  https://EXAMPLE.com/x. | texel-x | ...`
+  count as duplicates. One finding is emitted per
+  duplicated entry, naming the normalised entry and
+  how many times it occurs. Same name with a
+  different URL or texel id is not a duplicate entry.
 - Missing file: `MISSING_FILE`; unreadable/non-UTF-8:
   `UNREADABLE_FILE`.
 
@@ -101,20 +111,28 @@ traceback is printed.
   no command was run here, so exact stdout, exit code
   and commit SHA are UNRUN in that step and no pass
   is claimed from it.
+- In the `DUPLICATE_ENTRY` step, no command was run
+  here, so exact stdout, exit code and commit SHA are
+  UNRUN in that step and no pass is claimed from it.
 - Not confirmed beyond the self-test cases: entries
   spanning multiple lines, non-bullet entry blocks,
-  texel ids with underscores or uppercase in real
-  files, and TEXEL_SKILLS.md files whose entries use
-  a different field separator or field order.
+  duplicate detection differing only in internal
+  punctuation, texel ids with underscores or uppercase
+  in real files, and TEXEL_SKILLS.md files whose
+  entries use a different field separator or order.
 - `self_test.py` covers ok (3 entries, summary total
-  3 with zero codes including `MISSING_TEXEL_ID: 0`,
+  3 with zero codes including `DUPLICATE_ENTRY: 0`,
   parse of the texel-id field, determinism, CLI exit
   0, `--summary` before and after the path), bad file
   (missing self-test, URL, texel id and verification;
   summary counts of 2 entries), summary on a missing
   file (total 0, exit 1), no-entries, non-http URL,
-  empty name, invalid texel ids, valid texel id,
-  missing file, and usage exits, using temp dirs only.
+  empty name, invalid/valid texel ids, duplicate
+  entries (exact, case/whitespace/punctuation, three
+  copies as one finding, two duplicated entries as two
+  findings, distinct and same-name-different-URL not
+  flagged, CLI `--summary` counting), missing file,
+  and usage exits, using temp dirs only.
 
 ## Left for the owner
 
