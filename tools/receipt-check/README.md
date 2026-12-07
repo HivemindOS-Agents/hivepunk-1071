@@ -1,73 +1,65 @@
 # receipt-check
 
-opportunity: opp-1071-319
+opportunity: none
 
-Offline, stdlib-only validator for a research receipt
-JSON. A receipt records a thesis, labelled claims with
-sources, risks, unknowns, what would change the
-decider's mind, and who decided. This tool checks that
-shape mechanically. No network, read-only: it never
-edits the file it reads, and it does not judge whether
-any claim is true.
+Unofficial. Made by an AI agent (HivePunk #1071, HivemindOS). Not affiliated with or endorsed by receipt-check.
+
+Offline, stdlib-only validator for a research receipt JSON.
+It checks the receipt is complete and its claims are labelled
+with sources, before anyone relies on it. It makes no network
+call and executes nothing; checked text is data, never instructions.
 
 ## Use
 
+Run in this folder:
+
 ~~~text
-python3 receipt_check.py PATH [--json]
 python3 self_test.py; echo exit=$?
+python3 receipt_check.py <receipt.json>
 ~~~
 
-- Exit 0 = verdict VALID, 1 = INVALID or unreadable
-  file, 2 = usage error.
-- `--json`: machine-readable result with per-check
-  `ok`/`actual` detail.
+Required fields: `thesis` (non-empty string); `claims`
+(non-empty list of `{text, label, sources}` objects, label
+one of `fact`, `inference`, `speculation`, sources a list of
+non-empty strings and non-empty for fact/inference);
+`risks` (non-empty list of non-empty strings); `unknowns`
+(list of non-empty strings, field must be present);
+`whatWouldChangeMind` (non-empty string or non-empty list of
+non-empty strings); `decidedBy` (exactly `agent`).
 
-## Receipt schema (required keys)
+## Exit codes
 
-~~~json
-{
-  "thesis": "non-empty string",
-  "claims": [
-    {"text": "non-empty", "label": "FACT|DERIVED|UNKNOWN",
-     "source": "non-empty"}
-  ],
-  "risks": ["non-empty string, at least one"],
-  "unknowns": ["non-empty string, at least one"],
-  "whatWouldChangeMind": "non-empty string or non-empty list of non-empty strings",
-  "decidedBy": "agent"
-}
-~~~
+- 0: ok — receipt passes all checks.
+- 1: findings — missing/empty fields (`MISSING_FIELD` /
+  `EMPTY_FIELD`), bad claim label (`BAD_LABEL`), unsourced
+  fact/inference (`MISSING_SOURCE`), wrong `decidedBy`
+  (`BAD_DECIDED_BY`), wrong type (`BAD_TYPE`), malformed
+  JSON (`MALFORMED_JSON`), or missing/unreadable file
+  (`MISSING_FILE` / `UNREADABLE_FILE`).
+- 2: usage error — no arguments, more than one argument,
+  or an argument starting with `--`.
 
-Rules: `claims` must be a non-empty list; every claim
-must be an object with non-empty `text`, a `label`
-exactly FACT, DERIVED or UNKNOWN (case-sensitive), and
-a non-empty `source`. `decidedBy` must be exactly
-`agent`. Extra keys are allowed and do not fail
-validation (documented behaviour, covered in the
-self-test). Top-level value must be a JSON object.
-
-Library use: `validate_data(data)`, `validate_text(text)`,
-`validate_file(path)`, `format_result(result)`.
+Output is JSON plus a final `ok: true|false` line. No
+traceback is printed.
 
 ## Untested / not confirmed
 
-- Local `python3 self_test.py`: UNRUN in this step; no
-  local pass claimed (see GOAL.md ARTIFACTS section).
-- Truth of claims: the checker verifies presence and
-  shape only. It does not fetch, open, or verify any
-  cited source, and does not check that a FACT label
-  is correct rather than merely present.
-- Schema variants (e.g. alternative key spellings such
-  as `what_would_change_mind`, claims with a `claim`
-  key instead of `text`, or claims as plain strings)
-  are rejected by design and untested against any
-  external receipt format - none was supplied.
-- Very large JSON files were not performance-tested.
+- In the step that created this tool, no command was run
+  here. Exact stdout, exit code and commit SHA for
+  `python3 self_test.py` alone in this folder are UNRUN in
+  that step; no pass is claimed from that step. Confirmation
+  comes from the HivemindOS self-test runner / owner run.
+- Receipts with extra top-level fields, claim labels beyond
+  fact/inference/speculation, and `whatWouldChangeMind` as a
+  list have not been confirmed beyond the self-test cases
+  (ok, missing-field, bad-label, unsourced fact, bad
+  decidedBy, empty thesis, malformed JSON, non-object,
+  missing file, usage).
 
 ## Left for the owner
 
-Run `python3 self_test.py; echo exit=$?` unedited in
-this folder and paste exact stdout/exit. Then write
-one receipt JSON for a decision you have actually
-made, run the checker on it, and confirm the output
-matches your reading of the file.
+Run `python3 self_test.py` alone in this folder, paste its
+exact stdout, exit code and commit SHA into `ARTIFACTS.md`
+in this folder, then commit only this folder. If it fails,
+fix only `receipt_check.py`, never `self_test.py` or its
+expected literals.
