@@ -21,6 +21,7 @@ python3 md_local_link_check.py path/to/note.md
 python3 self_test.py; echo exit=$?
 python3 test_anchor.py; echo exit=$?
 python3 test_duplicate_link.py; echo exit=$?
+python3 test_empty_link.py; echo exit=$?
 ~~~
 
 The checker scans each .md file given on the command line
@@ -92,15 +93,37 @@ a duplicated target that exists reports no `MISSING`
 entries, and a duplicated missing target still reports
 its `MISSING` lines in addition to `DUPLICATE_LINK`.
 
+## Empty-link detection
+
+Inline links and images whose target is empty or
+whitespace-only - `[]()`, `[x]()`, `[x]( )`,
+`![alt]()`, and the angle-bracket forms `[x](<>)` /
+`[x](< >)` - are reported once per occurrence,
+naming the source, line and link text (or image alt
+text; empty for `[]()`):
+
+~~~text
+EMPTY_LINK <source>:<line>: <text>
+~~~
+
+Empty-target links count toward exit 1. They are
+never also reported as `MISSING`, `ANCHOR_MISSING`
+or `DUPLICATE_LINK`: empty detection is separate
+from `scan_text()`, whose return value is unchanged.
+Links inside fenced code blocks are never flagged,
+and non-empty targets, including whitespace-padded
+ones such as `[x]( b.md )`, are never flagged.
+
 ## Exit codes
 
 - `0`: every relative local link resolves, every
-  checked fragment matches a heading slug, and no
-  local target is linked more than once in a file.
+  checked fragment matches a heading slug, no
+  local target is linked more than once in a file,
+  and no link/image has an empty target.
 - `1`: at least one missing target, at least one
   `ANCHOR_MISSING`, at least one `DUPLICATE_LINK`,
-  or an input file is missing/unreadable (an
-  `ERROR ...` line is printed).
+  at least one `EMPTY_LINK`, or an input file is
+  missing/unreadable (an `ERROR ...` line is printed).
 - `2`: usage error (no files, or an option-like argument).
 
 Reference-style links (`[text][ref]`), autolinks, and
@@ -108,15 +131,16 @@ HTML `<a href>` are not scanned.
 
 ## Untested status
 
-UNTESTED as written for the duplicate-link feature: no
+UNTESTED as written for the empty-link feature: no
 command was run in the step that added it, so
-`python3 test_duplicate_link.py` and the updated
-checker have not been run from here and no pass is
-claimed. `test_anchor.py` likewise remains UNRUN from
-here. The owner must run `python3 self_test.py`,
-`python3 test_anchor.py` and
-`python3 test_duplicate_link.py` alone in this folder,
+`python3 test_empty_link.py` and the updated checker
+have not been run from here and no pass is claimed.
+`test_anchor.py` and `test_duplicate_link.py` likewise
+remain UNRUN from here. The owner must run
+`python3 self_test.py`, `python3 test_anchor.py`,
+`python3 test_duplicate_link.py` and
+`python3 test_empty_link.py` alone in this folder,
 log the exact stdout, exit code and commit SHA in
-ARTIFACTS.md, and commit only this folder. All three
+ARTIFACTS.md, and commit only this folder. All four
 test files create their fixtures in a temporary
 directory at run time and use no network.
