@@ -15,10 +15,18 @@ of the line, not bytes, so one Unicode character
 counts once. Line endings are not counted, a line
 of exactly max characters is clean, and a final
 line without a newline is checked the same as any
-other line. Lines inside fenced code blocks or
-blockquotes are checked the same as any other line.
+other line.
 
-Usage: md_long_line_check.py [--max N] <file.md> ...
+Two opt-in filters, both off by default so default
+behaviour and exit codes are unchanged:
+
+    --skip-fences   ignore lines inside fenced code
+                    blocks (``` or ~~~)
+    --skip-urls     ignore lines that are only a
+                    bare http/https URL
+
+Usage: md_long_line_check.py [--max N]
+       [--skip-fences] [--skip-urls] <file.md> ...
 
 Exit codes: 0 no line exceeds the max, 1 long line
 found or unreadable input file, 2 usage error.
@@ -27,21 +35,85 @@ Never prints a traceback.
 import sys
 from pathlib import Path
 
-USAGE = "usage: md_long_line_check.py [--max N] <file.md> [file.md ...]"
+USAGE = ("usage: md_long_line_check.py [--max N] [--skip-fences] "
+         "[--skip-urls] <file.md> [file.md ...]")
 DEFAULT_MAX = 120
+URL_PREFIXES = ("http://", "https://")
+FENCE_CHARS = ("`", "~")
+MIN_FENCE = 3
 
 
-def scan_text(text, source_path, max_len=DEFAULT_MAX):
+def _fence_open(line):
+    """Return the fence marker (char, count) if line opens one."""
+    stripped = line.lstrip(" \t")
+    if not stripped:
+        return None
+    ch = stripped[0]
+    if ch not in FENCE_CHARS:
+        return None
+    count = 0
+    for c in stripped:
+        if c == ch:
+            count += 1
+        else:
+            break
+    if count < MIN_FENCE:
+        return None
+    return (ch, count)
+
+
+def _fence_close(line, marker):
+    """True if line closes a fence opened with the same marker."""
+    ch, count = marker
+    stripped = line.lstrip(" \t")
+    n = 0
+    for c in stripped:
+        if c == ch:
+            n += 1
+        else:
+            break
+    if n < count:
+        return False
+    return stripped[n:].strip(" \t") == ""
+
+
+def _is_bare_url(line):
+    """True if line is exactly one bare http/https URL."""
+    stripped = line.strip(" \t")
+    if not stripped.startswith(URL_PREFIXES):
+        return False
+    return not any(c.isspace() for c in stripped)
+
+
+def scan_text(text, source_path, max_len=DEFAULT_MAX,
+              skip_fences=False, skip_urls=False):
     """Return one dict per line longer than max_len.
 
     Each dict carries source, the 1-based line
     number and the line's character length, in
     line-number order. Line splitting follows
     str.splitlines(), so CR/LF line endings are
-    not counted in the length.
+    not counted in the length. With skip_fences
+    the fence lines themselves and everything
+    between a fence open and its close are not
+    checked; with skip_urls a line that is only
+    a bare http/https URL is not checked.
     """
     findings = []
+    marker = None
     for lineno, line in enumerate(str(text).splitlines(), 1):
+        if skip_fences:
+            if marker is None:
+                opened = _fence_open(line)
+                if opened is not None:
+                    marker = opened
+                    continue
+            else:
+                if _fence_close(line, marker):
+                    marker = None
+                continue
+        if skip_urls and _is_bare_url(line):
+            continue
         length = len(line)
         if length > max_len:
             findings.append({
@@ -57,7 +129,8 @@ def format_finding(item):
         item["source"], item["line"], item["length"])
 
 
-def scan_paths(paths, max_len=DEFAULT_MAX):
+def scan_paths(paths, max_len=DEFAULT_MAX,
+               skip_fences=False, skip_urls=False):
     """Return (findings, errors) for the given files."""
     findings = []
     errors = []
@@ -71,17 +144,28 @@ def scan_paths(paths, max_len=DEFAULT_MAX):
         except (OSError, UnicodeDecodeError) as exc:
             errors.append("ERROR %s: file unreadable: %s" % (path, exc))
             continue
-        findings.extend(scan_text(text, path, max_len))
+        findings.extend(scan_text(text, path, max_len,
+                                  skip_fences, skip_urls))
     return findings, errors
 
 
 def parse_args(argv):
-    """Return (paths, max_len), or None on usage error."""
+    """Return (paths, max_len, skip_fences, skip_urls), or None."""
     paths = []
     max_len = DEFAULT_MAX
+    skip_fences = False
+    skip_urls = False
     i = 0
     while i < len(argv):
         arg = argv[i]
+        if arg == "--skip-fences":
+            skip_fences = True
+            i += 1
+            continue
+        if arg == "--skip-urls":
+            skip_urls = True
+            i += 1
+            continue
         value = None
         if arg == "--max":
             if i + 1 >= len(argv):
@@ -105,7 +189,7 @@ def parse_args(argv):
             return None
     if not paths:
         return None
-    return paths, max_len
+    return paths, max_len, skip_fences, skip_urls
 
 
 def main(argv=None):
@@ -114,9 +198,10 @@ def main(argv=None):
     if parsed is None:
         print(USAGE)
         return 2
-    paths, max_len = parsed
+    paths, max_len, skip_fences, skip_urls = parsed
     try:
-        findings, errors = scan_paths(paths, max_len)
+        findings, errors = scan_paths(paths, max_len,
+                                      skip_fences, skip_urls)
     except Exception as exc:
         print("ERROR: %s" % exc)
         return 1
