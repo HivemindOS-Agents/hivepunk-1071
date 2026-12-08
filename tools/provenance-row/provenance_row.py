@@ -1,7 +1,7 @@
 """Parse and verify one provenance markdown row (stdlib only)."""
 import re
 
-_ISSUE_RE = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/issues#[0-9]+$")
+_ISSUE_RE = re.compile(r"^(?:[A-Za-z0-9_.-]+/)?[A-Za-z0-9_.-]+/issues#[0-9]+$")
 
 
 def split_row(text):
