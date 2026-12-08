@@ -25,15 +25,23 @@ than once in one file prints one line per target:
 
     DUPLICATE_LINK <source>: <resolved> count=<N>
 
+An inline link/image with an empty or
+whitespace-only target ([text]() / [text]( ) /
+![alt]() / [text](<>)) prints one line per
+occurrence:
+
+    EMPTY_LINK <source>:<line>: <text>
+
 Ignored: scheme targets (https:, mailto:, ...),
 protocol-relative (//...), fragment-only (#...).
 Fragments/queries are stripped, %XX escapes decoded.
 Lines inside fenced code blocks are skipped.
 
-Exit codes: 0 all local links and anchors resolve and
-no target is duplicated, 1 missing target, missing
-anchor, duplicate link, or unreadable input file,
-2 usage error. Never prints a traceback.
+Exit codes: 0 all local links and anchors resolve,
+no target is duplicated and no empty target occurs,
+1 missing target, missing anchor, duplicate link,
+empty link, or unreadable input file, 2 usage error.
+Never prints a traceback.
 """
 import re
 import sys
@@ -43,6 +51,7 @@ from urllib.parse import unquote
 USAGE = "usage: md_local_link_check.py <file.md> [file.md ...]"
 FENCE = "`" * 3
 LINK_RE = re.compile(r"!??\[[^\]]*\]\(\s*(<[^>]+>|[^\s)]+)(?:\s+[^)]*)?\s*\)")
+EMPTY_LINK_RE = re.compile(r"!??\[([^\]]*)\]\(\s*(?:<\s*>)?\s*\)")
 SCHEME_RE = re.compile(r"^[a-zA-Z][a-zA-Z0-9+.-]*:")
 HEADING_RE = re.compile(r"^#{1,6}\s+(.*?)(?:\s+#+)?\s*$")
 
@@ -64,6 +73,40 @@ def extract_links(text):
             if raw:
                 found.append((lineno, raw))
     return found
+
+
+def find_empty_links(text, source_path):
+    """Return one dict per empty/whitespace-only target.
+
+    Matches inline links/images whose target is empty
+    or whitespace-only: [text](), [text]( ),
+    ![alt](), [text](<>), [text](< >). Each dict
+    carries source, line, and text (the link text or
+    alt text, empty for []()). Lines inside fenced
+    code blocks are skipped. Non-empty targets are
+    never returned, and this check is separate from
+    scan_text(), whose return value is unchanged.
+    """
+    found = []
+    in_fence = False
+    for lineno, line in enumerate(str(text).splitlines(), 1):
+        if line.lstrip().startswith(FENCE):
+            in_fence = not in_fence
+            continue
+        if in_fence:
+            continue
+        for match in EMPTY_LINK_RE.finditer(line):
+            found.append({
+                "source": str(source_path),
+                "line": lineno,
+                "text": match.group(1),
+            })
+    return found
+
+
+def format_empty_link(item):
+    return "EMPTY_LINK %s:%d: %s" % (
+        item["source"], item["line"], item["text"])
 
 
 def is_local_relative(target):
@@ -139,9 +182,10 @@ def _missing_for(text, source_path):
 def scan_text(text, source_path):
     """Return missing-target dicts for Markdown text.
 
-    Anchor and duplicate checking are separate (see
-    scan_text_full / find_duplicate_links) so this
-    return value keeps its original meaning.
+    Anchor, duplicate and empty-link checking are
+    separate (see scan_text_full / find_duplicate_links
+    / find_empty_links) so this return value keeps its
+    original meaning.
     """
     return _missing_for(text, source_path)
 
@@ -275,6 +319,25 @@ def scan_paths_duplicates(paths):
     return duplicates
 
 
+def scan_paths_empty(paths):
+    """Return empty-link dicts, per file, in order.
+
+    Unreadable or missing files are skipped here;
+    scan_paths_full already reports them as errors.
+    """
+    empty = []
+    for path in paths:
+        p = Path(path)
+        if not p.is_file():
+            continue
+        try:
+            text = p.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError):
+            continue
+        empty.extend(find_empty_links(text, path))
+    return empty
+
+
 def format_missing(item):
     return "MISSING %s:%d: %s" % (item["source"], item["line"], item["target"])
 
@@ -292,6 +355,7 @@ def main(argv=None):
     try:
         missing, anchor_missing, errors = scan_paths_full(argv)
         duplicates = scan_paths_duplicates(argv)
+        empty = scan_paths_empty(argv)
     except Exception as exc:
         print("ERROR: %s" % exc)
         return 1
@@ -303,7 +367,9 @@ def main(argv=None):
         print(format_anchor_missing(item))
     for item in duplicates:
         print(format_duplicate_link(item))
-    if errors or missing or anchor_missing or duplicates:
+    for item in empty:
+        print(format_empty_link(item))
+    if errors or missing or anchor_missing or duplicates or empty:
         return 1
     print("ok: all local links resolve")
     return 0
