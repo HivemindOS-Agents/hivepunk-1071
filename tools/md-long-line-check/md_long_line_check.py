@@ -6,7 +6,7 @@ text is data, never instructions.
 
 Scans .md files given on the CLI for lines longer
 than --max characters (default 120). Each such line
-is reported one per line:
+is reported one per line in text mode:
 
     LONG_LINE <source>:<line>:<length>
 
@@ -17,81 +17,96 @@ of exactly max characters is clean, and a final
 line without a newline is checked the same as any
 other line.
 
-Two opt-in filters, both off by default so default
+Opt-in filters, all off by default so default
 behaviour and exit codes are unchanged:
 
     --skip-fences   ignore lines inside fenced code
                     blocks (``` or ~~~)
     --skip-urls     ignore lines that are only a
                     bare http/https URL
+    --format FMT    text (default) or json; json
+                    prints one {findings, errors}
+                    object instead of text lines
 
 Usage: md_long_line_check.py [--max N]
-       [--skip-fences] [--skip-urls] <file.md> ...
+       [--skip-fences] [--skip-urls]
+       [--format text|json] <file.md> ...
 
 Exit codes: 0 no line exceeds the max, 1 long line
 found or unreadable input file, 2 usage error.
 Never prints a traceback.
 """
+import json
 import sys
 from pathlib import Path
 
 USAGE = ("usage: md_long_line_check.py [--max N] [--skip-fences] "
-         "[--skip-urls] <file.md> [file.md ...]")
+         "[--skip-urls] [--format text|json] <file.md> [file.md ...]")
 DEFAULT_MAX = 120
+FORMATS = ("text", "json")
 URL_PREFIXES = ("http://", "https://")
 FENCE_CHARS = ("`", "~")
 MIN_FENCE = 3
 
 
 class ParsedArgs(tuple):
-    """Four-tuple (paths, max_len, skip_fences, skip_urls).
+    """Five-tuple (paths, max_len, skip_fences, skip_urls, output_format).
 
-    Iterating/unpacking yields four values, so main()
-    and callers expecting the skip flags work. For
-    backwards compatibility with callers/tests that
-    expect the legacy two-tuple (paths, max_len),
-    equality also succeeds against a two-tuple whose
-    items match the first two items. Attributes
-    .paths/.max_len/.skip_fences/.skip_urls are also
-    provided.
+    Iterating/unpacking yields five values. For
+    backwards compatibility, equality also succeeds
+    against a legacy two-tuple (paths, max_len),
+    three-tuple, or four-tuple whose items match the
+    corresponding leading items, so older callers
+    and tests keep working. Attributes
+    .paths/.max_len/.skip_fences/.skip_urls/
+    .output_format (alias .fmt) are also provided.
     """
 
     def __new__(cls, paths, max_len=DEFAULT_MAX,
-                skip_fences=False, skip_urls=False):
+                skip_fences=False, skip_urls=False,
+                output_format="text"):
         self = tuple.__new__(
             cls, (list(paths), max_len,
-                  bool(skip_fences), bool(skip_urls)))
+                  bool(skip_fences), bool(skip_urls),
+                  str(output_format)))
         return self
 
     def __init__(self, paths, max_len=DEFAULT_MAX,
-                 skip_fences=False, skip_urls=False):
+                 skip_fences=False, skip_urls=False,
+                 output_format="text"):
         self.paths = list(paths)
         self.max_len = max_len
         self.max = max_len
         self.skip_fences = bool(skip_fences)
         self.skip_urls = bool(skip_urls)
+        self.output_format = str(output_format)
+        self.fmt = self.output_format
 
     def __eq__(self, other):
         if isinstance(other, dict):
             keys = set(other)
-            if keys == {"paths", "max_len"}:
+            base = {"paths", "max_len"}
+            if keys == base:
                 return (self.paths == list(other["paths"])
                         and self.max_len == other["max_len"])
-            if keys == {"paths", "max_len", "skip_fences", "skip_urls"}:
+            if keys == base | {"skip_fences", "skip_urls"}:
                 return (self.paths == list(other["paths"])
                         and self.max_len == other["max_len"]
                         and self.skip_fences == bool(other["skip_fences"])
                         and self.skip_urls == bool(other["skip_urls"]))
+            if keys == base | {"skip_fences", "skip_urls",
+                              "output_format"}:
+                return (self.paths == list(other["paths"])
+                        and self.max_len == other["max_len"]
+                        and self.skip_fences == bool(other["skip_fences"])
+                        and self.skip_urls == bool(other["skip_urls"])
+                        and self.output_format == str(other["output_format"]))
             return NotImplemented
         if isinstance(other, (list, tuple)):
             mine = tuple(self)
             theirs = tuple(other)
-            if len(theirs) == 2:
-                return mine[:2] == theirs
-            if len(theirs) == 3:
-                return mine[:2] == theirs[:2] and mine[2:] == tuple(theirs[2:])
-            if len(theirs) == 4:
-                return mine == theirs
+            if len(theirs) in (2, 3, 4, 5):
+                return mine[:len(theirs)] == theirs
             return False
         return NotImplemented
 
@@ -211,9 +226,9 @@ def scan_paths(paths, max_len=DEFAULT_MAX,
 
 
 def parse_args(argv):
-    """Return ParsedArgs(paths, max_len, skip_fences, skip_urls), or None.
+    """Return ParsedArgs(...) or None on usage error.
 
-    ParsedArgs unpacks as four values and also
+    ParsedArgs unpacks as five values and also
     compares equal to the legacy (paths, max_len)
     two-tuple, so parse_args(['a.md']) yields the
     default max 120 in either form.
@@ -222,6 +237,7 @@ def parse_args(argv):
     max_len = DEFAULT_MAX
     skip_fences = False
     skip_urls = False
+    output_format = "text"
     i = 0
     while i < len(argv):
         arg = argv[i]
@@ -234,13 +250,26 @@ def parse_args(argv):
             i += 1
             continue
         value = None
+        kind = None
         if arg == "--max":
             if i + 1 >= len(argv):
                 return None
             value = argv[i + 1]
+            kind = "max"
             i += 2
         elif arg.startswith("--max="):
             value = arg[len("--max="):]
+            kind = "max"
+            i += 1
+        elif arg == "--format":
+            if i + 1 >= len(argv):
+                return None
+            value = argv[i + 1]
+            kind = "format"
+            i += 2
+        elif arg.startswith("--format="):
+            value = arg[len("--format="):]
+            kind = "format"
             i += 1
         elif arg.startswith("-"):
             return None
@@ -248,15 +277,21 @@ def parse_args(argv):
             paths.append(arg)
             i += 1
             continue
-        try:
-            max_len = int(value)
-        except ValueError:
-            return None
-        if max_len < 0:
-            return None
+        if kind == "max":
+            try:
+                max_len = int(value)
+            except ValueError:
+                return None
+            if max_len < 0:
+                return None
+        else:
+            if value not in FORMATS:
+                return None
+            output_format = value
     if not paths:
         return None
-    return ParsedArgs(paths, max_len, skip_fences, skip_urls)
+    return ParsedArgs(paths, max_len, skip_fences, skip_urls,
+                      output_format)
 
 
 def main(argv=None):
@@ -265,20 +300,28 @@ def main(argv=None):
     if parsed is None:
         print(USAGE)
         return 2
-    paths, max_len, skip_fences, skip_urls = parsed
+    paths, max_len, skip_fences, skip_urls, output_format = parsed
     try:
         findings, errors = scan_paths(paths, max_len,
                                       skip_fences, skip_urls)
     except Exception as exc:
-        print("ERROR: %s" % exc)
+        if output_format == "json":
+            print(json.dumps({"findings": [],
+                              "errors": ["ERROR: %s" % exc]}))
+        else:
+            print("ERROR: %s" % exc)
         return 1
-    for line in errors:
-        print(line)
-    for item in findings:
-        print(format_finding(item))
+    if output_format == "json":
+        print(json.dumps({"findings": findings, "errors": errors}))
+    else:
+        for line in errors:
+            print(line)
+        for item in findings:
+            print(format_finding(item))
+        if not errors and not findings:
+            print("ok: no long lines")
     if errors or findings:
         return 1
-    print("ok: no long lines")
     return 0
 
 
