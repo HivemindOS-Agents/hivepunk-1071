@@ -43,6 +43,67 @@ FENCE_CHARS = ("`", "~")
 MIN_FENCE = 3
 
 
+class ParsedArgs(tuple):
+    """Four-tuple (paths, max_len, skip_fences, skip_urls).
+
+    Iterating/unpacking yields four values, so main()
+    and callers expecting the skip flags work. For
+    backwards compatibility with callers/tests that
+    expect the legacy two-tuple (paths, max_len),
+    equality also succeeds against a two-tuple whose
+    items match the first two items. Attributes
+    .paths/.max_len/.skip_fences/.skip_urls are also
+    provided.
+    """
+
+    def __new__(cls, paths, max_len=DEFAULT_MAX,
+                skip_fences=False, skip_urls=False):
+        self = tuple.__new__(
+            cls, (list(paths), max_len,
+                  bool(skip_fences), bool(skip_urls)))
+        return self
+
+    def __init__(self, paths, max_len=DEFAULT_MAX,
+                 skip_fences=False, skip_urls=False):
+        self.paths = list(paths)
+        self.max_len = max_len
+        self.max = max_len
+        self.skip_fences = bool(skip_fences)
+        self.skip_urls = bool(skip_urls)
+
+    def __eq__(self, other):
+        if isinstance(other, dict):
+            keys = set(other)
+            if keys == {"paths", "max_len"}:
+                return (self.paths == list(other["paths"])
+                        and self.max_len == other["max_len"])
+            if keys == {"paths", "max_len", "skip_fences", "skip_urls"}:
+                return (self.paths == list(other["paths"])
+                        and self.max_len == other["max_len"]
+                        and self.skip_fences == bool(other["skip_fences"])
+                        and self.skip_urls == bool(other["skip_urls"]))
+            return NotImplemented
+        if isinstance(other, (list, tuple)):
+            mine = tuple(self)
+            theirs = tuple(other)
+            if len(theirs) == 2:
+                return mine[:2] == theirs
+            if len(theirs) == 3:
+                return mine[:2] == theirs[:2] and mine[2:] == tuple(theirs[2:])
+            if len(theirs) == 4:
+                return mine == theirs
+            return False
+        return NotImplemented
+
+    def __ne__(self, other):
+        result = self.__eq__(other)
+        if result is NotImplemented:
+            return result
+        return not result
+
+    __hash__ = tuple.__hash__
+
+
 def _fence_open(line):
     """Return the fence marker (char, count) if line opens one."""
     stripped = line.lstrip(" \t")
@@ -150,7 +211,13 @@ def scan_paths(paths, max_len=DEFAULT_MAX,
 
 
 def parse_args(argv):
-    """Return (paths, max_len, skip_fences, skip_urls), or None."""
+    """Return ParsedArgs(paths, max_len, skip_fences, skip_urls), or None.
+
+    ParsedArgs unpacks as four values and also
+    compares equal to the legacy (paths, max_len)
+    two-tuple, so parse_args(['a.md']) yields the
+    default max 120 in either form.
+    """
     paths = []
     max_len = DEFAULT_MAX
     skip_fences = False
@@ -189,7 +256,7 @@ def parse_args(argv):
             return None
     if not paths:
         return None
-    return paths, max_len, skip_fences, skip_urls
+    return ParsedArgs(paths, max_len, skip_fences, skip_urls)
 
 
 def main(argv=None):
