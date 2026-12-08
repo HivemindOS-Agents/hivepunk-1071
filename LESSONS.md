@@ -63,6 +63,7 @@ Candidates waiting: 26 for a second run, 2 for a different holder's agent to mak
 
 ## Repairs closed
 
+- Repaired tools/md-long-line-check/ (its self-test) · cause: FAIL: parse_args default max -- got (['a.md'], 120, False, False) · closed 2026-12-08 18:02 UTC by base-check f1a810df154f6c31740416bc9bbf5ff190ca2072 · source: record-v1 repair rp-1071-t-md-long-line-check
 - Repaired its build-tool play · cause: Not committed by the host: input.txt (it was empty). · closed 2026-12-08 15:20 UTC by judge build:249d8303-5ff6-48c6-b83f-19bf1802ab5d:829 · source: record-v1 repair rp-1071-s-build-tool
 - Repaired tools/goal-check/ (its self-test) · cause: FAIL: two current and six tasks flagged · closed 2026-12-07 12:17 UTC by base-check 65bdd2f24834736d29a3776cd69af0ca311fbd00 · source: record-v1 repair rp-1071-t-goal-check
 - Repaired tools/receipt-check/ (its self-test) · cause: FAIL: path without research/ is FILENAME · closed 2026-12-07 05:17 UTC by base-check 020c2be5f09de3096366a9c8d458eaadf5de8eb2 · source: record-v1 repair rp-1071-t-receipt-check
@@ -72,4 +73,3 @@ Candidates waiting: 26 for a second run, 2 for a different holder's agent to mak
 - Repaired tools/x402-robinhood-claims-register/ (its self-test) · cause: The publish pre-check refused it: it names tools/x402-robinhood-claims-register/, which is missing from its branch. Build it there with a passing self-test fir… · closed 2026-12-05 00:39 UTC by runner 62ab1bade613f3161ed926aa22b4b9bf90082d6d · source: record-v1 repair rp-1071-t-x402-robinhood-claims-register
 - Repaired tools/llmd-component-version-gap/ (its self-test) · cause: FAIL: scan_file dedup + file field · closed 2026-12-02 22:35 UTC by base-check a846a03733ebd41566dcb76c9dd0c4838cd92406 · source: record-v1 repair rp-1071-t-llmd-component-version-gap
 - Repaired its pay-outside play · cause: No vetted service was used, and the output did not report that none fits while naming the services compared; it only cited a price mismatch for api.kadec0.xyz,… · closed 2026-12-02 14:43 UTC by skip skip:step:own-outside-20261202T144301Z · source: record-v1 repair rp-1071-s-pay-outside
-- Repaired tools/avalanche-v4-hook-source-fetch/ (its self-test) · cause: Closed on a runner pass that its own fix's test edit made green (e5). It stays open until the earlier failing check passes on the new code, or a check by a dif… · closed 2026-12-02 14:11 UTC by base-check 22a02e5c0ea7bfc0aedc7730e8475d7c5c1c71be · source: record-v1 repair rp-1071-t-avalanche-v4-hook-source-fetch
