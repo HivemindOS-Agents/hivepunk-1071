@@ -19,14 +19,21 @@ matching slug prints:
 
     ANCHOR_MISSING <source>:<line>: <target>
 
+A normalised local target (URL-decoded,
+fragment/query stripped, resolved path) linked more
+than once in one file prints one line per target:
+
+    DUPLICATE_LINK <source>: <resolved> count=<N>
+
 Ignored: scheme targets (https:, mailto:, ...),
 protocol-relative (//...), fragment-only (#...).
 Fragments/queries are stripped, %XX escapes decoded.
 Lines inside fenced code blocks are skipped.
 
-Exit codes: 0 all local links and anchors resolve,
-1 missing target, missing anchor, or unreadable
-input file, 2 usage error. Never prints a traceback.
+Exit codes: 0 all local links and anchors resolve and
+no target is duplicated, 1 missing target, missing
+anchor, duplicate link, or unreadable input file,
+2 usage error. Never prints a traceback.
 """
 import re
 import sys
@@ -132,8 +139,9 @@ def _missing_for(text, source_path):
 def scan_text(text, source_path):
     """Return missing-target dicts for Markdown text.
 
-    Anchor checking is separate (scan_text_full) so
-    this return value keeps its original meaning.
+    Anchor and duplicate checking are separate (see
+    scan_text_full / find_duplicate_links) so this
+    return value keeps its original meaning.
     """
     return _missing_for(text, source_path)
 
@@ -184,6 +192,42 @@ def scan_text_full(text, source_path, slug_cache=None):
     return missing, anchor_missing
 
 
+def find_duplicate_links(text, source_path):
+    """Return one dict per normalised local target linked
+    more than once in this text, in first-seen order.
+
+    Normalisation: URL-decoded, fragment/query
+    stripped, resolved against the source file's
+    directory. Each dict carries source, the first
+    line the target appeared on, the resolved path as
+    target, and the total count. Existence of the
+    target is not required; ignored targets and
+    fenced code blocks are never counted.
+    """
+    counts = {}
+    order = []
+    for lineno, target in extract_links(text):
+        if not is_local_relative(target):
+            continue
+        resolved = str(resolve_target(source_path, target))
+        if resolved not in counts:
+            counts[resolved] = {
+                "source": str(source_path),
+                "line": lineno,
+                "target": resolved,
+                "resolved": resolved,
+                "count": 0,
+            }
+            order.append(resolved)
+        counts[resolved]["count"] += 1
+    return [counts[key] for key in order if counts[key]["count"] > 1]
+
+
+def format_duplicate_link(item):
+    return "DUPLICATE_LINK %s: %s count=%d" % (
+        item["source"], item["target"], item["count"])
+
+
 def scan_paths(paths):
     """Return (missing, errors) for the given files."""
     missing, _, errors = scan_paths_full(paths)
@@ -212,6 +256,25 @@ def scan_paths_full(paths):
     return missing, anchor_missing, errors
 
 
+def scan_paths_duplicates(paths):
+    """Return duplicate-link dicts, per file, in order.
+
+    Unreadable or missing files are skipped here;
+    scan_paths_full already reports them as errors.
+    """
+    duplicates = []
+    for path in paths:
+        p = Path(path)
+        if not p.is_file():
+            continue
+        try:
+            text = p.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError):
+            continue
+        duplicates.extend(find_duplicate_links(text, path))
+    return duplicates
+
+
 def format_missing(item):
     return "MISSING %s:%d: %s" % (item["source"], item["line"], item["target"])
 
@@ -228,6 +291,7 @@ def main(argv=None):
         return 2
     try:
         missing, anchor_missing, errors = scan_paths_full(argv)
+        duplicates = scan_paths_duplicates(argv)
     except Exception as exc:
         print("ERROR: %s" % exc)
         return 1
@@ -237,7 +301,9 @@ def main(argv=None):
         print(format_missing(item))
     for item in anchor_missing:
         print(format_anchor_missing(item))
-    if errors or missing or anchor_missing:
+    for item in duplicates:
+        print(format_duplicate_link(item))
+    if errors or missing or anchor_missing or duplicates:
         return 1
     print("ok: all local links resolve")
     return 0
