@@ -11,14 +11,22 @@ and prints one line per missing target:
 
     MISSING <source>:<line>: <target>
 
+For a relative link to an existing .md file with a
+#fragment, the fragment is also checked against the
+target's heading slugs (lowercase, punctuation
+stripped, spaces to hyphens); a fragment with no
+matching slug prints:
+
+    ANCHOR_MISSING <source>:<line>: <target>
+
 Ignored: scheme targets (https:, mailto:, ...),
 protocol-relative (//...), fragment-only (#...).
 Fragments/queries are stripped, %XX escapes decoded.
 Lines inside fenced code blocks are skipped.
 
-Exit codes: 0 all local links resolve, 1 missing
-target or unreadable input file, 2 usage error.
-Never prints a traceback.
+Exit codes: 0 all local links and anchors resolve,
+1 missing target, missing anchor, or unreadable
+input file, 2 usage error. Never prints a traceback.
 """
 import re
 import sys
@@ -29,6 +37,7 @@ USAGE = "usage: md_local_link_check.py <file.md> [file.md ...]"
 FENCE = "`" * 3
 LINK_RE = re.compile(r"!??\[[^\]]*\]\(\s*(<[^>]+>|[^\s)]+)(?:\s+[^)]*)?\s*\)")
 SCHEME_RE = re.compile(r"^[a-zA-Z][a-zA-Z0-9+.-]*:")
+HEADING_RE = re.compile(r"^#{1,6}\s+(.*?)(?:\s+#+)?\s*$")
 
 
 def extract_links(text):
@@ -60,17 +69,51 @@ def is_local_relative(target):
     return True
 
 
+def split_fragment(target):
+    """Return (path_part, fragment) split at the first #."""
+    t = str(target).strip()
+    if "#" in t:
+        path_part, fragment = t.split("#", 1)
+        return path_part, fragment
+    return t, ""
+
+
 def resolve_target(source_path, target):
     """Resolve a local target against the source file's dir."""
-    t = str(target).strip()
-    t = t.split("#", 1)[0].split("?", 1)[0]
+    path_part, _ = split_fragment(target)
+    t = path_part.split("?", 1)[0]
     t = unquote(t)
     base = Path(source_path).resolve().parent
     return (base / t).resolve()
 
 
-def scan_text(text, source_path):
-    """Return missing-target dicts for Markdown text."""
+def slugify_heading(text):
+    """Slug for a heading: lowercase, punctuation stripped,
+    spaces to hyphens."""
+    t = str(text).strip().lower()
+    t = re.sub(r"[^\w\s-]", "", t)
+    t = re.sub(r"\s+", "-", t.strip())
+    return t
+
+
+def heading_slugs(text):
+    """Return the set of heading slugs in Markdown text,
+    skipping fenced code blocks."""
+    slugs = set()
+    in_fence = False
+    for line in str(text).splitlines():
+        if line.lstrip().startswith(FENCE):
+            in_fence = not in_fence
+            continue
+        if in_fence:
+            continue
+        match = HEADING_RE.match(line.lstrip())
+        if match:
+            slugs.add(slugify_heading(match.group(1)))
+    return slugs
+
+
+def _missing_for(text, source_path):
     missing = []
     for lineno, target in extract_links(text):
         if not is_local_relative(target):
@@ -86,10 +129,73 @@ def scan_text(text, source_path):
     return missing
 
 
+def scan_text(text, source_path):
+    """Return missing-target dicts for Markdown text.
+
+    Anchor checking is separate (scan_text_full) so
+    this return value keeps its original meaning.
+    """
+    return _missing_for(text, source_path)
+
+
+def scan_text_full(text, source_path, slug_cache=None):
+    """Return (missing, anchor_missing) for Markdown text.
+
+    An anchor is checked only when the target exists,
+    is a .md file, and the link has a non-empty
+    fragment. slug_cache maps resolved path strings to
+    slug sets (or None when the target cannot be read).
+    """
+    if slug_cache is None:
+        slug_cache = {}
+    missing = []
+    anchor_missing = []
+    for lineno, target in extract_links(text):
+        if not is_local_relative(target):
+            continue
+        resolved = resolve_target(source_path, target)
+        if not resolved.exists():
+            missing.append({
+                "source": str(source_path),
+                "line": lineno,
+                "target": target,
+                "resolved": str(resolved),
+            })
+            continue
+        _, fragment = split_fragment(target)
+        fragment = unquote(fragment).strip()
+        if not fragment or resolved.suffix.lower() != ".md":
+            continue
+        key = str(resolved)
+        if key not in slug_cache:
+            try:
+                slug_cache[key] = heading_slugs(
+                    resolved.read_text(encoding="utf-8"))
+            except (OSError, UnicodeDecodeError):
+                slug_cache[key] = None
+        slugs = slug_cache[key]
+        if slugs is not None and fragment not in slugs:
+            anchor_missing.append({
+                "source": str(source_path),
+                "line": lineno,
+                "target": target,
+                "resolved": key,
+            })
+    return missing, anchor_missing
+
+
 def scan_paths(paths):
     """Return (missing, errors) for the given files."""
+    missing, _, errors = scan_paths_full(paths)
+    return missing, errors
+
+
+def scan_paths_full(paths):
+    """Return (missing, anchor_missing, errors)."""
     missing = []
+    anchor_missing = []
     errors = []
+    slug_cache = {}
     for path in paths:
         p = Path(path)
         if not p.is_file():
@@ -100,12 +206,19 @@ def scan_paths(paths):
         except (OSError, UnicodeDecodeError) as exc:
             errors.append("ERROR %s: file unreadable: %s" % (path, exc))
             continue
-        missing.extend(scan_text(text, path))
-    return missing, errors
+        miss, anch = scan_text_full(text, path, slug_cache)
+        missing.extend(miss)
+        anchor_missing.extend(anch)
+    return missing, anchor_missing, errors
 
 
 def format_missing(item):
     return "MISSING %s:%d: %s" % (item["source"], item["line"], item["target"])
+
+
+def format_anchor_missing(item):
+    return "ANCHOR_MISSING %s:%d: %s" % (
+        item["source"], item["line"], item["target"])
 
 
 def main(argv=None):
@@ -114,7 +227,7 @@ def main(argv=None):
         print(USAGE)
         return 2
     try:
-        missing, errors = scan_paths(argv)
+        missing, anchor_missing, errors = scan_paths_full(argv)
     except Exception as exc:
         print("ERROR: %s" % exc)
         return 1
@@ -122,7 +235,9 @@ def main(argv=None):
         print(line)
     for item in missing:
         print(format_missing(item))
-    if errors or missing:
+    for item in anchor_missing:
+        print(format_anchor_missing(item))
+    if errors or missing or anchor_missing:
         return 1
     print("ok: all local links resolve")
     return 0
