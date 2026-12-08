@@ -11,13 +11,20 @@ language tag and is reported one per line:
 
     FENCE_NO_LANGUAGE <source>:<line>
 
+An opening fence never closed by a matching fence
+(same character, run of 3+) before end of file is
+reported at its opening line:
+
+    FENCE_UNCLOSED <source>:<line>
+
 Closing fences are never reported; a fence run of the
 other character inside a block does not close it. An
 unterminated block runs to end of file.
 
-Exit codes: 0 every fenced block has a language tag,
-1 untagged opening fence or unreadable input file,
-2 usage error. Never prints a traceback.
+Exit codes: 0 every fenced block has a language tag
+and is closed, 1 untagged or unclosed opening fence
+or unreadable input file, 2 usage error. Never
+prints a traceback.
 """
 import re
 import sys
@@ -37,7 +44,8 @@ def scan_text(text, source_path):
     starts with 3+ backticks or 3+ tildes. A closing
     fence uses the same character as its opening;
     the other character's run inside a block is
-    ignored.
+    ignored. Unclosed fences are not reported here;
+    see find_unclosed_fences().
     """
     findings = []
     in_fence = False
@@ -63,8 +71,45 @@ def scan_text(text, source_path):
     return findings
 
 
+def find_unclosed_fences(text, source_path):
+    """Return one dict if a fence is never closed, else [].
+
+    Each dict carries source and the 1-based opening
+    line of the unclosed fence. A closing fence uses
+    the same character as its opening (run of 3+);
+    the other character's run inside a block does
+    not close it. At most one entry per text, since
+    only the last open block can be unclosed.
+    """
+    in_fence = False
+    fence_char = ""
+    open_line = 0
+    for lineno, line in enumerate(str(text).splitlines(), 1):
+        stripped = line.lstrip()
+        match = FENCE_RE.match(stripped)
+        if not match:
+            continue
+        run = match.group(1)
+        if in_fence:
+            if run[0] == fence_char:
+                in_fence = False
+                fence_char = ""
+                open_line = 0
+            continue
+        in_fence = True
+        fence_char = run[0]
+        open_line = lineno
+    if in_fence:
+        return [{"source": str(source_path), "line": open_line}]
+    return []
+
+
 def format_finding(item):
     return "FENCE_NO_LANGUAGE %s:%d" % (item["source"], item["line"])
+
+
+def format_unclosed(item):
+    return "FENCE_UNCLOSED %s:%d" % (item["source"], item["line"])
 
 
 def scan_paths(paths):
@@ -85,13 +130,33 @@ def scan_paths(paths):
     return findings, errors
 
 
+def scan_paths_full(paths):
+    """Return (findings, unclosed, errors) for the files."""
+    findings = []
+    unclosed = []
+    errors = []
+    for path in paths:
+        p = Path(path)
+        if not p.is_file():
+            errors.append("ERROR %s: file not found" % path)
+            continue
+        try:
+            text = p.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError) as exc:
+            errors.append("ERROR %s: file unreadable: %s" % (path, exc))
+            continue
+        findings.extend(scan_text(text, path))
+        unclosed.extend(find_unclosed_fences(text, path))
+    return findings, unclosed, errors
+
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     if not argv or any(a.startswith("-") for a in argv):
         print(USAGE)
         return 2
     try:
-        findings, errors = scan_paths(argv)
+        findings, unclosed, errors = scan_paths_full(argv)
     except Exception as exc:
         print("ERROR: %s" % exc)
         return 1
@@ -99,7 +164,9 @@ def main(argv=None):
         print(line)
     for item in findings:
         print(format_finding(item))
-    if errors or findings:
+    for item in unclosed:
+        print(format_unclosed(item))
+    if errors or findings or unclosed:
         return 1
     print("ok: all fenced code blocks have a language")
     return 0
