@@ -14,13 +14,15 @@ Why: Relative links in notes and docs rot silently; a
 tiny checker catches missing targets before committing.
 Done: `md_local_link_check.py` exits 0 when every
 relative local link in the given .md files resolves,
-1 with one `MISSING ...` line per missing target or
-one `ANCHOR_MISSING ...` line per missing local anchor,
-and 2 on usage error; `self_test.py` passes when run alone
-in this folder (owner run, see below); `test_anchor.py`
-written and run alone in this folder (owner run still
-to be logged); exact stdout, exit code and commit SHA
-logged in ARTIFACTS.md by the owner.
+1 with one `MISSING ...` line per missing target, one
+`ANCHOR_MISSING ...` line per missing local anchor, or
+one `DUPLICATE_LINK ...` line per duplicated local
+target, and 2 on usage error; `self_test.py` passes when
+run alone in this folder (owner run, see below);
+`test_anchor.py` and `test_duplicate_link.py` written
+and run alone in this folder (owner runs still to be
+logged); exact stdout, exit code and commit SHA logged
+in ARTIFACTS.md by the owner.
 
 Tasks:
 - [x] Scan .md files given on CLI for relative local links
@@ -30,14 +32,16 @@ Tasks:
 - [x] self_test.py: standalone, fixtures created at run time, run alone in this folder
 - [x] Add local anchor checking: ANCHOR_MISSING for fragments with no matching heading slug in an existing .md target
 - [x] Add test_anchor.py: standalone anchor cases (written, UNRUN)
-- [>] Owner runs `python3 self_test.py` and `python3 test_anchor.py` alone in this folder, logs exact stdout/exit/SHA in ARTIFACTS.md, commits only this folder
+- [x] Add DUPLICATE_LINK detection: one line per normalised local target linked more than once in one file, naming target and count, exit 1
+- [x] Add test_duplicate_link.py: standalone duplicate cases (written, UNRUN)
+- [>] Owner runs `python3 self_test.py`, `python3 test_anchor.py` and `python3 test_duplicate_link.py` alone in this folder, logs exact stdout/exit/SHA in ARTIFACTS.md, commits only this folder
 
 ## Written-first order
 
 GOAL.md first, then md_local_link_check.py, then
-README.md, then self_test.py / test_anchor.py, then
-ARTIFACTS.md by the owner. Never edit test literals
-to pass; fix the checker only.
+README.md, then self_test.py / test_anchor.py /
+test_duplicate_link.py, then ARTIFACTS.md by the owner.
+Never edit test literals to pass; fix the checker only.
 
 ## Link rules
 
@@ -58,7 +62,7 @@ to pass; fix the checker only.
 - Each missing target is reported on its own line:
   `MISSING <source>:<line>: <target>`.
 
-## Anchor rules (latest step)
+## Anchor rules
 
 - For a kept relative link whose target exists, is a
   `.md` file, and has a non-empty `#fragment`, the
@@ -81,32 +85,56 @@ to pass; fix the checker only.
   are not generated: a repeated heading yields the
   same slug twice (untested / out of scope).
 
+## Duplicate-link rules (latest step)
+
+- Within one scanned file, kept local-relative targets
+  are normalised by URL-decoding, stripping any
+  `#fragment` / `?query`, and resolving against the
+  source file's directory. Targets with the same
+  resolved path count as the same target, so
+  `b.md`, `./b.md`, `b.md#part`, `b.md?v=1` and
+  `my%20file.md` / `my file.md` variants coincide.
+- A normalised target linked more than once in one
+  file is reported once, on its own line:
+  `DUPLICATE_LINK <source>: <resolved> count=<N>`,
+  and counts toward exit 1 like `MISSING`. The same
+  target linked once in each of two files is not a
+  duplicate; duplicates never span files.
+- Ignored targets (scheme, protocol-relative,
+  fragment-only) are never counted. Links inside
+  fenced code blocks are never counted. A duplicated
+  missing target still also reports its `MISSING`
+  lines; duplicate detection is separate from
+  `scan_text()`, whose return value is unchanged.
+
 ## Known untested / not confirmed
 
 - In the writing step for this GOAL.md, no command was
-  run here. test_anchor.py has never been run: its
-  result, exact stdout, exit code and commit SHA are
-  UNRUN; no pass is claimed from that step. The
-  updated checker's anchor behavior is likewise
-  UNRUN from that step.
+  run here. test_duplicate_link.py has never been run:
+  its result, exact stdout, exit code and commit SHA
+  are UNRUN; no pass is claimed from that step. The
+  updated checker's duplicate behavior is likewise
+  UNRUN from that step. test_anchor.py likewise
+  remains UNRUN from here.
 - Supplied runner result for self_test.py before this
-  step: 36/36 checks passed, 2026-12-08 04:48 UTC, run
-  47989375398. It predates anchor checking and does
+  step: 36/36 checks passed, 2026-12-08 05:52 UTC, run
+  47997616463. It predates duplicate checking and does
   not cover it; self_test.py itself was not changed.
 - ARTIFACTS.md does not exist yet: this step permits
   at most 4 committed files, so the owner must create
-  it after running both tests alone in this folder.
+  it after running all three tests alone in this folder.
 - Reference-style links (`[text][ref]`), autolinks,
   and HTML `<a href>` are not scanned (untested /
 out of scope).
 
 ## Next step
 
-Owner run: `python3 self_test.py` and then
-`python3 test_anchor.py` alone in
+Owner run: `python3 self_test.py`, then
+`python3 test_anchor.py`, then
+`python3 test_duplicate_link.py`, each alone in
 tools/md-local-link-check/, then log exact stdout,
 exit code and commit SHA in ARTIFACTS.md and commit
-only that folder. If either fails, fix only
+only that folder. If any fails, fix only
 md_local_link_check.py (or, if a new test's expectation
-is wrong against the rules above, correct only
-test_anchor.py), never fixtures or literals.
+is wrong against the rules above, correct only that
+test file), never fixtures or literals.
