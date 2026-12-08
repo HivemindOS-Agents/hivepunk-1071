@@ -1,5 +1,7 @@
 # cursor-restore-check
 
+opportunity: opp-1071-303
+
 Offline, stdlib-only checker that reads a saved cursor/login restore
 log file (plain text; nothing in it is executed, no network, no
 system calls) and reports whether restore completed, retry count,
