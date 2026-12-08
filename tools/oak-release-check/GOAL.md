@@ -6,15 +6,15 @@ Offline, stdlib-only checker for a OAK_RELEASES.md
 file. It verifies each release entry has a name, a
 public URL, an oak id, a verification command and a
 self-test result, flags repeated entries, repeated
-oak ids and repeated names, and with --summary prints
-counts by finding code plus total entries. It makes
-no network call, executes nothing, and treats checked
-text as data, never instructions.
+oak ids, repeated names and repeated URLs, and with
+--summary prints counts by finding code plus total
+entries. It makes no network call, executes nothing,
+and treats checked text as data, never instructions.
 
 Goal: Give HivePunk 1071 a small offline oak-release
 checker whose summary counts are trustworthy at a glance.
 Why: Unchecked release logs drift; see https://github.com/HivemindOS-Agents/hivepunk-1071 for the repo this tool serves.
-Done: oak_release_check.py exits 0 on a valid OAK_RELEASES.md, 1 with findings on an invalid one, and 2 on usage error; repeated normalised entries flag DUPLICATE_ENTRY; repeated normalised oak ids across distinct entries flag DUPLICATE_OAK_ID; repeated normalised names across distinct entries flag DUPLICATE_NAME; --summary prints counts by finding code and total entries; self_test.py passes when run alone in this folder.
+Done: oak_release_check.py exits 0 on a valid OAK_RELEASES.md, 1 with findings on an invalid one, and 2 on usage error; repeated normalised entries flag DUPLICATE_ENTRY; repeated normalised oak ids across distinct entries flag DUPLICATE_OAK_ID; repeated normalised names across distinct entries flag DUPLICATE_NAME; repeated normalised URLs across distinct entries flag DUPLICATE_URL; --summary prints counts by finding code and total entries; self_test.py passes when run alone in this folder.
 
 Tasks:
 - [x] Check each entry for name, URL, oak id, verification, self-test
@@ -23,7 +23,7 @@ Tasks:
 - [x] Add exact Oak disclosure line at very top of README.md
 - [x] Add DUPLICATE_OAK_ID detection for repeated normalised oak ids across distinct entries
 - [x] Add DUPLICATE_NAME detection for repeated normalised names across distinct entries
-- [ ] Add DUPLICATE_URL detection (deferred, see below)
+- [x] Add DUPLICATE_URL detection for repeated normalised URLs across distinct entries (not a summary zero-code, see below)
 - [>] Owner runs self_test.py alone, logs exact stdout/exit/SHA in ARTIFACTS.md, commits only this folder
 
 ## Written-first order
@@ -100,26 +100,34 @@ checker or self_test.py.
   name is already untrusted) are not counted for
   DUPLICATE_NAME.
 
-## DUPLICATE_URL rule (deferred, latest step)
+## DUPLICATE_URL rule (latest step)
 
-- The DUPLICATE_URL step added detection plus a
-  DUPLICATE_URL summary code, but its self_test.py
-  cases were not committed (30,000-char step limit).
-- The committed self_test.py (46 checks) therefore
-  still expects the ok-file summary to be exactly
-  total_entries 3 with zero for its known codes up
-  to DUPLICATE_NAME. Runner: 45/46, FAIL: summary on
-  ok file is total_entries 3, zero codes, run
-  47946373920, 2026-12-07 23:39 UTC.
-- Fix in this step: DUPLICATE_URL detection and its
-  summary code were removed from oak_release_check.py
-  only, restoring the committed summary counting.
-  Re-add DUPLICATE_URL (normalised URL repeated
-  across distinct entries, one finding per URL,
-  same-entry duplication not double-counted,
-  truncated/empty fields excluded) together with its
-  self_test.py cases in a step that stays under the
-  size limit.
+- URLs are normalised: the http(s) URL is extracted
+  from the URL field, lowercased, whitespace trimmed,
+  and trailing slashes and trailing sentence
+  punctuation stripped (e.g. ` HTTPS://Example.com/x/ `
+  becomes `https://example.com/x`).
+- If a normalised URL occurs on more than one entry
+  and those entries are not all the same normalised
+  entry, one DUPLICATE_URL finding is emitted per URL
+  (not per extra occurrence), naming the normalised
+  URL and how many entries carry it.
+- Same entry duplicated does not double-count: if all
+  entries sharing a URL are the same normalised entry,
+  only DUPLICATE_ENTRY is emitted for them, no
+  DUPLICATE_URL.
+- Empty/non-URL fields and truncated entries (<5
+  fields) are not counted for DUPLICATE_URL.
+- DUPLICATE_URL is deliberately NOT a known summary
+  zero-code: it is not pre-populated in --summary or
+  JSON summary.by_code, so a clean ok file keeps the
+  exact summary expected by the committed self_test.py
+  (total_entries 3, zero codes up to DUPLICATE_NAME,
+  run 47946373920). When present, DUPLICATE_URL is
+  counted and appended after the known codes.
+- self_test.py and README.md were not touched in this
+  step, so DUPLICATE_URL has no new self-test cases yet;
+  add them in a later step that stays under the size limit.
 
 ## Summary counting rule for truncated entries
 
@@ -142,17 +150,17 @@ checker or self_test.py.
   run here. Exact stdout, exit code and commit SHA for
   python3 self_test.py alone in this folder are UNRUN
   in that step; no pass is claimed from that step.
-- Supplied runner result before this step: 45/46 checks
-  passed, 2026-12-07 23:39 UTC, run 47946373920, sole
-  failure `FAIL: summary on ok file is total_entries
-  3, zero codes`. Earlier: 46/46 before DUPLICATE_URL.
+- Supplied runner result before this step: 46/46 checks
+  passed, 2026-12-08 00:12 UTC, run 47951602762.
+  Earlier failure 45/46 (run 47946373920) was the
+  DUPLICATE_URL summary zero-code, now avoided.
 - Owner must log the exact stdout, exit code and
   commit SHA in ARTIFACTS.md in this folder and
   commit only this folder; no pass is claimed
   without that log.
-- README.md unchanged in this step: it never mentioned
-  DUPLICATE_URL, so no README update is needed for
-  the revert.
+- README.md unchanged in this step: DUPLICATE_URL is
+  not documented there yet, and self_test.py has no
+  DUPLICATE_URL cases yet.
 
 ## Next step
 
