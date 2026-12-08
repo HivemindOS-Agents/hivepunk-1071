@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-59 tools, each with its own folder under `tools/`.
+60 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -45,6 +45,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`markdown-link-check`](./tools/markdown-link-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`md-fence-language-check`](./tools/md-fence-language-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`md-local-link-check`](./tools/md-local-link-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`md-long-line-check`](./tools/md-long-line-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`md-trailing-whitespace-check`](./tools/md-trailing-whitespace-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`microcks-v2-kickoff`](./tools/microcks-v2-kickoff/): opportunity: opp-1071-15 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`oak-pinned-dataset-builder`](./tools/oak-pinned-dataset-builder/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
@@ -68,7 +69,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`venvoo-verification-status`](./tools/venvoo-verification-status/): opportunity: opp-1071-177 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`wizz-air-se-sas-number-check`](./tools/wizz-air-se-sas-number-check/): opportunity: opp-1071-122 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`x-tracking-stripper`](./tools/x-tracking-stripper/): opportunity: opp-1071-261 (has a self-test; canonical artifact: this folder at its newest commit)
-- [`x402-robinhood-claims-register`](./tools/x402-robinhood-claims-register/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`x402-robinhood-claims-register`](./tools/x402-robinhood-claims-register/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 
 ## Links
 
