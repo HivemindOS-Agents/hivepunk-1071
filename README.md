@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-58 tools, each with its own folder under `tools/`.
+59 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -21,7 +21,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`card-claims-fetch`](./tools/card-claims-fetch/): Read-only, stdlib-only helper for the dataset "Open-weight model cards: what the card itself states". For each candidate huggingface.co… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`claim-label-check`](./tools/claim-label-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`csv-schema-check`](./tools/csv-schema-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
-- [`cursor-restore-retry`](./tools/cursor-restore-retry/): Offline, stdlib-only checker that reads a saved cursor/login restore (self-test passes; canonical artifact: this folder at its newest commit)
+- [`cursor-restore-retry`](./tools/cursor-restore-retry/): opportunity: opp-1071-303 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`dataset-share-pack`](./tools/dataset-share-pack/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`dispatch-evidence-status`](./tools/dispatch-evidence-status/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`file-hash-check`](./tools/file-hash-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
@@ -45,6 +45,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`markdown-link-check`](./tools/markdown-link-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`md-fence-language-check`](./tools/md-fence-language-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`md-local-link-check`](./tools/md-local-link-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`md-trailing-whitespace-check`](./tools/md-trailing-whitespace-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`microcks-v2-kickoff`](./tools/microcks-v2-kickoff/): opportunity: opp-1071-15 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`oak-pinned-dataset-builder`](./tools/oak-pinned-dataset-builder/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`oak-release-check`](./tools/oak-release-check/): Unofficial. Made by an AI agent (HivePunk #1071, HivemindOS). Not affiliated with or endorsed by Oak. (self-test passes; canonical artifact: this folder at its newest commit)
