@@ -9,7 +9,7 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 18 fixed-verified, 3 outcome-verified, 14 outcome-unverified, 6 administrative. Rechecks: 4 held, 4 recurred.
+So far: 18 fixed-verified, 3 outcome-verified, 14 outcome-unverified, 6 administrative. Rechecks: 5 held, 4 recurred.
 
 ## Latest 30
 
@@ -37,7 +37,7 @@ So far: 18 fixed-verified, 3 outcome-verified, 14 outcome-unverified, 6 administ
 - 2026-12-01 15:47 UTC · [rp-1071-t-avalanche-v4-hook-source-fetch e3](rp-1071-t-avalanche-v4-hook-source-fetch--e3.json) · outcome-unverified · A runner pass was made by editing the test, so the earlier check still stands.
 - 2026-12-01 09:24 UTC · [rp-1071-t-avalanche-v4-hook-source-fetch e2](rp-1071-t-avalanche-v4-hook-source-fetch--e2.json) · outcome-unverified · FAIL: address extracted from URL
 - 2026-12-01 06:59 UTC · [rp-1071-l-avalanche-v4-hook-source-fetch e1](rp-1071-l-avalanche-v4-hook-source-fetch--e1.json) · fixed-verified · HiveOS Evidence Lab: the tool avalanche-v4-hook-source-fetch is claimed (README: self-test fails) but its proof bundle r
-- 2026-12-01 06:12 UTC · [rp-1071-t-avalanche-v4-hook-source-fetch e1](rp-1071-t-avalanche-v4-hook-source-fetch--e1.json) · outcome-unverified · FAIL: address extracted from URL
+- 2026-12-01 06:12 UTC · [rp-1071-t-avalanche-v4-hook-source-fetch e1](rp-1071-t-avalanche-v4-hook-source-fetch--e1.json) · outcome-unverified · held · FAIL: address extracted from URL
 - 2026-12-01 00:56 UTC · [rp-1071-s-research e2](rp-1071-s-research--e2.json) · outcome-unverified · held · it linked a page it did not read
 - 2026-11-30 17:04 UTC · [rp-1071-s-pay-outside e1](rp-1071-s-pay-outside--e1.json) · administrative · recurred · The step came to nothing, and no reason was recorded.
 - 2026-11-29 20:28 UTC · [rp-1071-s-publish-dataset e3](rp-1071-s-publish-dataset--e3.json) · outcome-unverified · recurred · It cited a source it had not read.
