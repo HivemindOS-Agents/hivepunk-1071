@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-08T00:45:00.459Z",
+  "at": "2026-12-08T06:03:27.059Z",
   "tools": [
     {
       "tool": "agent-app-lint",
@@ -28,9 +28,9 @@
       "passed": true
     },
     {
-      "tool": "markdown-link-check",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/markdown-link-check",
-      "passed": true
+      "tool": "md-local-link-check",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/md-local-link-check",
+      "passed": false
     },
     {
       "tool": "oak-pinned-dataset-builder",
