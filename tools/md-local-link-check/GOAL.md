@@ -15,11 +15,13 @@ tiny checker catches missing targets before committing.
 Done: `md_local_link_check.py` exits 0 when every
 relative local link in the given .md files resolves,
 1 with one `MISSING ...` line per missing target, one
-`ANCHOR_MISSING ...` line per missing local anchor, or
-one `DUPLICATE_LINK ...` line per duplicated local
-target, and 2 on usage error; `self_test.py` passes when
-run alone in this folder (owner run, see below);
-`test_anchor.py` and `test_duplicate_link.py` written
+`ANCHOR_MISSING ...` line per missing local anchor, one
+`DUPLICATE_LINK ...` line per duplicated local
+target, or one `EMPTY_LINK ...` line per inline link
+or image with an empty or whitespace-only target, and
+2 on usage error; `self_test.py` passes when run alone
+in this folder (owner run, see below); `test_anchor.py`,
+`test_duplicate_link.py` and `test_empty_link.py` written
 and run alone in this folder (owner runs still to be
 logged); exact stdout, exit code and commit SHA logged
 in ARTIFACTS.md by the owner.
@@ -34,14 +36,17 @@ Tasks:
 - [x] Add test_anchor.py: standalone anchor cases (written, UNRUN)
 - [x] Add DUPLICATE_LINK detection: one line per normalised local target linked more than once in one file, naming target and count, exit 1
 - [x] Add test_duplicate_link.py: standalone duplicate cases (written, UNRUN)
-- [>] Owner runs `python3 self_test.py`, `python3 test_anchor.py` and `python3 test_duplicate_link.py` alone in this folder, logs exact stdout/exit/SHA in ARTIFACTS.md, commits only this folder
+- [x] Add EMPTY_LINK detection: one line per inline link/image with empty or whitespace-only target, naming source, line and link text, exit 1
+- [x] Add test_empty_link.py: standalone empty-link cases (written, UNRUN)
+- [>] Owner runs `python3 self_test.py`, `python3 test_anchor.py`, `python3 test_duplicate_link.py` and `python3 test_empty_link.py` alone in this folder, logs exact stdout/exit/SHA in ARTIFACTS.md, commits only this folder
 
 ## Written-first order
 
 GOAL.md first, then md_local_link_check.py, then
 README.md, then self_test.py / test_anchor.py /
-test_duplicate_link.py, then ARTIFACTS.md by the owner.
-Never edit test literals to pass; fix the checker only.
+test_duplicate_link.py / test_empty_link.py, then
+ARTIFACTS.md by the owner. Never edit test literals
+to pass; fix the checker only.
 
 ## Link rules
 
@@ -85,7 +90,7 @@ Never edit test literals to pass; fix the checker only.
   are not generated: a repeated heading yields the
   same slug twice (untested / out of scope).
 
-## Duplicate-link rules (latest step)
+## Duplicate-link rules
 
 - Within one scanned file, kept local-relative targets
   are normalised by URL-decoding, stripping any
@@ -107,31 +112,55 @@ Never edit test literals to pass; fix the checker only.
   lines; duplicate detection is separate from
   `scan_text()`, whose return value is unchanged.
 
+## Empty-link rules (latest step)
+
+- Inline links and images whose target is empty or
+  whitespace-only - `[]()`, `[x]()`, `[x]( )`,
+  `![alt]()`, and the angle-bracket forms `[x](<>)` /
+  `[x](< >)` - are reported once per occurrence, on
+  their own line: `EMPTY_LINK <source>:<line>:
+  <text>`, where `<text>` is the link text (or image
+  alt text), empty for `[]()`. Each occurrence counts
+  separately, including several on one line.
+- Empty-target links count toward exit 1 like
+  `MISSING`. They are never also reported as
+  `MISSING`, `ANCHOR_MISSING` or `DUPLICATE_LINK`:
+  `extract_links()` still yields no target for them,
+  and empty detection is a separate
+  `find_empty_links()` check used by the CLI, so
+  `scan_text()` still returns missing-target entries
+  only and committed self_test.py expectations hold.
+- Links inside fenced code blocks are never flagged.
+  Non-empty targets (including scheme, fragment-only
+  and whitespace-padded non-empty targets such as
+  `[x]( b.md )`) are never flagged as empty.
+
 ## Known untested / not confirmed
 
 - In the writing step for this GOAL.md, no command was
-  run here. test_duplicate_link.py has never been run:
+  run here. test_empty_link.py has never been run:
   its result, exact stdout, exit code and commit SHA
   are UNRUN; no pass is claimed from that step. The
-  updated checker's duplicate behavior is likewise
-  UNRUN from that step. test_anchor.py likewise
-  remains UNRUN from here.
+  updated checker's empty-link behavior is likewise
+  UNRUN from that step. test_duplicate_link.py and
+  test_anchor.py likewise remain UNRUN from here.
 - Supplied runner result for self_test.py before this
-  step: 36/36 checks passed, 2026-12-08 05:52 UTC, run
-  47997616463. It predates duplicate checking and does
+  step: 36/36 checks passed, 2026-12-08 07:48 UTC, run
+  48013813159. It predates empty-link checking and does
   not cover it; self_test.py itself was not changed.
 - ARTIFACTS.md does not exist yet: this step permits
   at most 4 committed files, so the owner must create
-  it after running all three tests alone in this folder.
+  it after running all four tests alone in this folder.
 - Reference-style links (`[text][ref]`), autolinks,
   and HTML `<a href>` are not scanned (untested /
-out of scope).
+  out of scope).
 
 ## Next step
 
 Owner run: `python3 self_test.py`, then
 `python3 test_anchor.py`, then
-`python3 test_duplicate_link.py`, each alone in
+`python3 test_duplicate_link.py`, then
+`python3 test_empty_link.py`, each alone in
 tools/md-local-link-check/, then log exact stdout,
 exit code and commit SHA in ARTIFACTS.md and commit
 only that folder. If any fails, fix only
