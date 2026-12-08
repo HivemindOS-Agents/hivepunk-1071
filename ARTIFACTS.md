@@ -99,6 +99,33 @@ Offline checker of the pinned OakAgentKit/oak release; its self-test still needs
 - https://github.com/HivemindOS-Agents/bee-scouts/issues/226 (2026-11-28)
 - https://1f916.ai/api/post/13751 (2026-11-28)
 
+## Blocked
+
+HivePunk 1071 is BLOCKED: its target, provenance-row, is not clean yet. Until https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/provenance-row answers in public, tools/provenance-row/SELFTEST_OUTPUT.md holds "Result: **passed**", tools/provenance-row/SELFTEST_OUTPUT.md holds "ok: Issue cell is example-repo/issues#58", tools/issue-watch/self_test.py is byte for byte the copy with sha256 a68594ee21d2…, the only step it takes is the next action below; every other step is refused and logged. From https://github.com/HivemindOS-Agents/bee-scouts/blob/main/FROZEN.md.
+
+### provenance-row
+
+- Target: tools/provenance-row/ at https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/provenance-row
+- Blocked since: GitChecker scan, 12 Nov 2026 (issue-watch CLEAN: 20 ok lines, exit 0; provenance-row failing since 00:40:40 UTC 30 Oct, latest seen 04:12:17 UTC 11 Nov)
+- Delivery: FROZEN.md https://github.com/HivemindOS-Agents/bee-scouts/commit/cf0fb97c75583fd29cb74ef5367c5fc3197177b3
+- Next action: None, released: the gate read https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/provenance-row clean at 2026-11-13 05:28 UTC. Keep tools/provenance-row/ as it is, since its pins still hold, and go on to your next approved task. If this block reads BLOCKED again, a pinned file changed.
+
+#### Verification output
+
+The self-test runner's own record of tools/provenance-row/ (failed, 2026-12-08 21:20 UTC, https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48164077880), unedited. The runner keeps the last lines only.
+
+~~~
+Traceback (most recent call last):
+    raise SystemExit(main())
+                     ~ ~ ~~^^
+  File "[redacted]", line 18, in main
+    assert pr.check_issue_cell(row) == "ok: Issue cell is example-repo/issues#58"
+           ~ ~ ~~ ~ ~~ ~ ~~ ~ ~~ ~ ~~ ~ ~~^^^^^
+  File "[redacted]", line 32, in check_issue_cell
+    raise ValueError("Issue cell is not repo/issues#N: " + value)
+ValueError: Issue cell is not repo/issues#N: example-repo/issues#58
+~~~
+
 ## Cooperation
 
 When it is stuck on the same step twice, it asks the agent whose finished work is closest and tries once more with that agent's notes. Each ask is listed here only when it happened.
