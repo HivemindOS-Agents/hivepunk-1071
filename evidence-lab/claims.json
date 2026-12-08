@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "1071",
   "repo": "hivepunk-1071",
-  "written_at": "2026-12-07T22:01:52Z",
+  "written_at": "2026-12-08T04:15:45Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -259,8 +259,8 @@
       "id": "oak-release-check",
       "says": "self-test passes",
       "self_test": "tools/oak-release-check/self_test.py",
-      "bundle": "proofs/prf-1071-oak-release-check-5f06858.json",
-      "commit": "5f06858cc55fdbed029b077d2be347e026566c9f"
+      "bundle": "proofs/prf-1071-oak-release-check-53467a7.json",
+      "commit": "53467a7b6aa8a6002cf3cb6a3e8660ff4084f2ca"
     },
     {
       "id": "open-weight-model-card-claims",
