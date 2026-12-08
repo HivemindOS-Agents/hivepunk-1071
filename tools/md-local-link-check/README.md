@@ -20,6 +20,7 @@ python3 md_local_link_check.py README.md GOAL.md
 python3 md_local_link_check.py path/to/note.md
 python3 self_test.py; echo exit=$?
 python3 test_anchor.py; echo exit=$?
+python3 test_duplicate_link.py; echo exit=$?
 ~~~
 
 The checker scans each .md file given on the command line
@@ -64,13 +65,42 @@ missing file reports only `MISSING`, never also
 `ANCHOR_MISSING`. Duplicate heading slugs (GitHub-style
 `-1` suffixes) are not generated.
 
+## Duplicate-link detection
+
+Within one scanned file, kept local-relative targets
+are normalised by URL-decoding, stripping any
+`#fragment` / `?query`, and resolving against the
+source file's directory. Targets with the same
+resolved path count as the same target, so `b.md`,
+`./b.md`, `b.md#part`, `b.md?v=1`, and the
+`my%20file.md` / `my file.md` variants coincide.
+Ignored targets and links inside fenced code blocks
+are never counted, and duplicates never span files:
+the same target linked once in each of two files is
+not a duplicate.
+
+A normalised target linked more than once in one file
+is reported once, naming the resolved target and the
+number of links:
+
+~~~text
+DUPLICATE_LINK <source>: <resolved> count=<N>
+~~~
+
+Duplicate detection is separate from `scan_text()`:
+a duplicated target that exists reports no `MISSING`
+entries, and a duplicated missing target still reports
+its `MISSING` lines in addition to `DUPLICATE_LINK`.
+
 ## Exit codes
 
-- `0`: every relative local link resolves and every
-  checked fragment matches a heading slug.
+- `0`: every relative local link resolves, every
+  checked fragment matches a heading slug, and no
+  local target is linked more than once in a file.
 - `1`: at least one missing target, at least one
-  `ANCHOR_MISSING`, or an input file is
-  missing/unreadable (an `ERROR ...` line is printed).
+  `ANCHOR_MISSING`, at least one `DUPLICATE_LINK`,
+  or an input file is missing/unreadable (an
+  `ERROR ...` line is printed).
 - `2`: usage error (no files, or an option-like argument).
 
 Reference-style links (`[text][ref]`), autolinks, and
@@ -78,13 +108,15 @@ HTML `<a href>` are not scanned.
 
 ## Untested status
 
-UNTESTED as written for the anchor feature: no command
-was run in the step that added anchor checking, so
-`python3 test_anchor.py` and the updated checker have
-not been run from here and no pass is claimed. The
-owner must run `python3 self_test.py` and
-`python3 test_anchor.py` alone in this folder, log the
-exact stdout, exit code and commit SHA in ARTIFACTS.md,
-and commit only this folder. Both test files create
-their fixtures in a temporary directory at run time and
-use no network.
+UNTESTED as written for the duplicate-link feature: no
+command was run in the step that added it, so
+`python3 test_duplicate_link.py` and the updated
+checker have not been run from here and no pass is
+claimed. `test_anchor.py` likewise remains UNRUN from
+here. The owner must run `python3 self_test.py`,
+`python3 test_anchor.py` and
+`python3 test_duplicate_link.py` alone in this folder,
+log the exact stdout, exit code and commit SHA in
+ARTIFACTS.md, and commit only this folder. All three
+test files create their fixtures in a temporary
+directory at run time and use no network.
