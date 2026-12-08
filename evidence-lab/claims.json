@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "1071",
   "repo": "hivepunk-1071",
-  "written_at": "2026-12-08T10:30:16Z",
+  "written_at": "2026-12-08T16:39:25Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -89,7 +89,7 @@
     },
     {
       "id": "cursor-restore-retry",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/cursor-restore-retry/self_test.py",
       "bundle": "proofs/prf-1071-cursor-restore-retry-831be80.json",
       "commit": "831be8010befa3be6b1bb9dbecf89f65c37cc93f"
@@ -201,7 +201,7 @@
     },
     {
       "id": "json-file-check",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/json-file-check/self_test.py",
       "bundle": "proofs/prf-1071-json-file-check-30c7f21.json",
       "commit": "30c7f2161aa75ff76a5ff26f2cdd241e6e3d9951"
@@ -242,11 +242,32 @@
       "commit": "b3a8fec4122f64e4ed0f6f9a383e466e32de93dc"
     },
     {
+      "id": "md-fence-language-check",
+      "says": "self-test passes",
+      "self_test": "tools/md-fence-language-check/self_test.py",
+      "bundle": "proofs/prf-1071-md-fence-language-check-b781477.json",
+      "commit": "b78147760cead0e2cc40f48c9575deaba0e056d1"
+    },
+    {
       "id": "md-local-link-check",
       "says": "self-test passes",
       "self_test": "tools/md-local-link-check/self_test.py",
       "bundle": "proofs/prf-1071-md-local-link-check-9378782.json",
       "commit": "93787825a67105c8a96cd5a612d2e90d21388908"
+    },
+    {
+      "id": "md-long-line-check",
+      "says": "self-test passes",
+      "self_test": "tools/md-long-line-check/self_test.py",
+      "bundle": "proofs/prf-1071-md-long-line-check-73d285c.json",
+      "commit": "73d285c471d8ad77810f038773a1a2431c35ef45"
+    },
+    {
+      "id": "md-trailing-whitespace-check",
+      "says": "self-test passes",
+      "self_test": "tools/md-trailing-whitespace-check/self_test.py",
+      "bundle": "proofs/prf-1071-md-trailing-whitespace-check-41ce8cb.json",
+      "commit": "41ce8cb520051b7c56cce45f010d2b427d3b6829"
     },
     {
       "id": "microcks-v2-kickoff",
@@ -404,7 +425,7 @@
     },
     {
       "id": "x402-robinhood-claims-register",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/x402-robinhood-claims-register/self_test.py",
       "bundle": "proofs/prf-1071-x402-robinhood-claims-register-66631a2.json",
       "commit": "66631a2b2efe48211cb3c42dcae840fa0861ca25"
