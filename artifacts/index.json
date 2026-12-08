@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-08T21:25:28.864Z",
+  "at": "2026-12-08T22:15:03.651Z",
   "tools": [
     {
       "tool": "agent-app-lint",
@@ -45,7 +45,7 @@
     {
       "tool": "provenance-row",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/provenance-row",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "receipt-check",
