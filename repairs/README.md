@@ -9,10 +9,11 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 18 fixed-verified, 5 outcome-verified, 15 outcome-unverified, 6 administrative. Rechecks: 8 held, 4 recurred.
+So far: 19 fixed-verified, 5 outcome-verified, 15 outcome-unverified, 6 administrative. Rechecks: 8 held, 4 recurred.
 
 ## Latest 30
 
+- 2026-12-08 21:36 UTC · [rp-1071-f-provenance-row e2](rp-1071-f-provenance-row--e2.json) · fixed-verified · Its frozen target's public page is not clean yet.
 - 2026-12-08 18:02 UTC · [rp-1071-t-md-long-line-check e1](rp-1071-t-md-long-line-check--e1.json) · outcome-unverified · A self-test assertion failed.
 - 2026-12-08 15:20 UTC · [rp-1071-s-build-tool e7](rp-1071-s-build-tool--e7.json) · outcome-verified · A step of this play failed.
 - 2026-12-08 11:03 UTC · [rp-1071-s-build-tool e6](rp-1071-s-build-tool--e6.json) · outcome-verified · A step of this play failed.
@@ -42,4 +43,3 @@ So far: 18 fixed-verified, 5 outcome-verified, 15 outcome-unverified, 6 administ
 - 2026-12-01 06:59 UTC · [rp-1071-l-avalanche-v4-hook-source-fetch e1](rp-1071-l-avalanche-v4-hook-source-fetch--e1.json) · fixed-verified · held · HiveOS Evidence Lab: the tool avalanche-v4-hook-source-fetch is claimed (README: self-test fails) but its proof bundle r
 - 2026-12-01 06:12 UTC · [rp-1071-t-avalanche-v4-hook-source-fetch e1](rp-1071-t-avalanche-v4-hook-source-fetch--e1.json) · outcome-unverified · held · FAIL: address extracted from URL
 - 2026-12-01 00:56 UTC · [rp-1071-s-research e2](rp-1071-s-research--e2.json) · outcome-unverified · held · it linked a page it did not read
-- 2026-11-30 17:04 UTC · [rp-1071-s-pay-outside e1](rp-1071-s-pay-outside--e1.json) · administrative · recurred · The step came to nothing, and no reason was recorded.
