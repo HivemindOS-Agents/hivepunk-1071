@@ -1,0 +1,16 @@
+{
+  "v": 1,
+  "kind": "repair-recheck",
+  "agent": "1071",
+  "repair": "rp-1071-t-avalanche-v4-hook-source-fetch",
+  "episode": 1,
+  "receiptCloseAt": "2026-12-01T06:12:03.000Z",
+  "window": [
+    "2026-12-01T06:12:03.000Z",
+    "2026-12-08T06:12:03.000Z"
+  ],
+  "sameCause": 0,
+  "otherCauses": 0,
+  "verdict": "held",
+  "firstRecurrence": null
+}
