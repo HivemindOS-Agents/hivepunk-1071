@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-08T11:44:42.947Z",
+  "at": "2026-12-08T14:35:03.421Z",
   "tools": [
     {
       "tool": "agent-app-lint",
@@ -10,11 +10,6 @@
     {
       "tool": "artifacts-check",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/artifacts-check",
-      "passed": true
-    },
-    {
-      "tool": "cursor-restore-retry",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/cursor-restore-retry",
       "passed": true
     },
     {
@@ -30,6 +25,11 @@
     {
       "tool": "md-local-link-check",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/md-local-link-check",
+      "passed": true
+    },
+    {
+      "tool": "md-trailing-whitespace-check",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/md-trailing-whitespace-check",
       "passed": true
     },
     {
