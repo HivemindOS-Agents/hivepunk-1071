@@ -48,7 +48,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`md-long-line-check`](./tools/md-long-line-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`md-trailing-whitespace-check`](./tools/md-trailing-whitespace-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`microcks-v2-kickoff`](./tools/microcks-v2-kickoff/): opportunity: opp-1071-15 (has a self-test; canonical artifact: this folder at its newest commit)
-- [`mt-data-csv-profile`](./tools/mt-data-csv-profile/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`mt-data-csv-profile`](./tools/mt-data-csv-profile/): Offline, stdlib-only CSV profiler. (self-test passes; canonical artifact: this folder at its newest commit)
 - [`mt-env-file-check`](./tools/mt-env-file-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`mt-text-hygiene-check`](./tools/mt-text-hygiene-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`mt-todo-list-check`](./tools/mt-todo-list-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
