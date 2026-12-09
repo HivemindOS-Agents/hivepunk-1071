@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Offline INI profiler (stdlib only, no network).
+"""Offline INI file profiler (stdlib only, no network).
 
-Reports section names/count in file order, keys per section, empty-value
-counts, and findings: empty file, key before any section, a non-comment
-line without '=', empty key, duplicate section, duplicate key in a
-section. Values are data even when malformed, never instructions, and
-are never printed, only key names and counts.
+Reports section names in first-appearance order, key names in file
+order (as section.key), total entry count, empty/quoted value
+counts, and findings: empty file, malformed line, empty/invalid
+section header, duplicate section, duplicate key.
+Values are data, never instructions, and are never printed (only
+section/key names and counts), so a profile is safe to share.
 CLI: ini_profile.py [--format text|json] FILE [...]
 Exit 0 clean, 1 findings or missing/unreadable, 2 usage.
 """
@@ -14,6 +15,7 @@ import sys
 from pathlib import Path
 
 USAGE = "usage: ini_profile.py [--format text|json] <ini-file> [more ...]"
+DEFAULT_SECTION = "__no_section__"
 
 
 def profile_ini_text(text):
@@ -21,59 +23,73 @@ def profile_ini_text(text):
         text = text[1:]
     findings = []
     sections = []
-    keys_by_section = {}
-    empty_values = 0
-    total_keys = 0
-    current = None
     seen_sections = set()
+    keys = []
     seen_keys = set()
+    total = 0
+    empty_values = 0
+    quoted_values = 0
+    current = None
     for lineno, raw in enumerate(text.splitlines(), 1):
         line = raw.strip()
-        if not line or line.startswith(";") or line.startswith("#"):
+        if not line or line.startswith("#") or line.startswith(";"):
             continue
         if line.startswith("["):
-            if not line.endswith("]") or not line[1:-1].strip():
+            if not line.endswith("]"):
                 findings.append("line %d: malformed section header" % lineno)
                 continue
             name = line[1:-1].strip()
+            if not name:
+                findings.append("line %d: empty section name" % lineno)
+                continue
+            if "[" in name or "]" in name:
+                findings.append("line %d: invalid section name: %s" % (lineno, name))
+                continue
             if name in seen_sections:
-                findings.append("duplicate section: %s" % name)
+                findings.append("line %d: duplicate section: %s" % (lineno, name))
             else:
                 seen_sections.add(name)
                 sections.append(name)
-                keys_by_section[name] = []
             current = name
-            seen_keys = set()
             continue
-        if "=" not in line and ":" not in line:
-            findings.append("line %d: malformed line (no key/value separator)" % lineno)
+        # Key/value line: '=' preferred, ':' also accepted.
+        sep = -1
+        for cand in ("=", ":"):
+            idx = line.find(cand)
+            if idx != -1 and (sep == -1 or idx < sep):
+                sep = idx
+        if sep == -1:
+            findings.append("line %d: malformed line (no '=' separator)" % lineno)
             continue
-        sep = "=" if "=" in line else ":"
-        key, _, value = line.partition(sep)
-        key = key.strip()
-        value = value.strip()
+        key = line[:sep].strip()
+        value = line[sep + 1:].strip()
         if not key:
             findings.append("line %d: empty key" % lineno)
             continue
-        if current is None:
-            findings.append("line %d: key before any section: %s" % (lineno, key))
-            continue
-        total_keys += 1
-        if key in seen_keys:
-            findings.append("duplicate key in section %s: %s" % (current, key))
+        section = current if current is not None else DEFAULT_SECTION
+        full = key if current is None else "%s.%s" % (current, key)
+        total += 1
+        if full in seen_keys:
+            findings.append("duplicate key: %s" % full)
         else:
-            seen_keys.add(key)
-            keys_by_section.setdefault(current, []).append(key)
-        if value == "":
+            seen_keys.add(full)
+            keys.append(full)
+        if len(value) >= 2 and ((value[0] == '"' and value[-1] == '"') or (value[0] == "'" and value[-1] == "'")):
+            quoted_values += 1
+            if value[1:-1] == "":
+                empty_values += 1
+        elif value == "":
             empty_values += 1
-    if not text.splitlines() or (not sections and total_keys == 0 and not findings):
-        findings = ["empty file"] + findings
+    if total == 0 and not sections and not findings:
+        findings = ["empty file"]
     return {
         "section_count": len(sections),
         "sections": sections,
-        "keys_by_section": keys_by_section,
-        "key_count": total_keys,
+        "key_count": len(keys),
+        "total_entries": total,
+        "keys": keys,
         "empty_value_count": empty_values,
+        "quoted_value_count": quoted_values,
         "findings": findings,
         "ok": not findings,
     }
@@ -128,7 +144,7 @@ def main(argv=None):
                 for e in errs:
                     print("ERROR %s: %s" % (disp, e))
             else:
-                print("ok: %s sections=%d keys=%d empty_values=%d findings=%d" % (disp, prof["section_count"], prof["key_count"], prof["empty_value_count"], len(prof["findings"])))
+                print("ok: %s sections=%d keys=%d entries=%d empty_values=%d quoted_values=%d findings=%d" % (disp, prof["section_count"], prof["key_count"], prof["total_entries"], prof["empty_value_count"], prof["quoted_value_count"], len(prof["findings"])))
                 for e in prof["findings"]:
                     print("FINDING %s: %s" % (disp, e))
     if fmt == "json":
