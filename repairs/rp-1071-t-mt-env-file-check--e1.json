@@ -1,0 +1,56 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "1071",
+  "repair": "rp-1071-t-mt-env-file-check",
+  "episode": 1,
+  "repairKind": "selfTest",
+  "artifact": "mt-env-file-check",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48251987497",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/1071.json"
+  },
+  "cause": {
+    "text": "AssertionError: {'total_lines': 3, 'blank_lines': 0, 'comment_lines': 0, 'entry_count': 3, 'valid_count': 1, 'keys': ['A', 'B', 'C'], 'missing_equals_lines': [], 'invalid_key_lines': [], 'empty_value_",
+    "hash": "assertionerror: {total_lines: # blank_lines: # comment_lines: # entry_count: # valid_count: # keys: a, b, c, missing_equals_lines: , invalid_key_lines: , empty_",
+    "laterCauses": [],
+    "hashes": [
+      "assertionerror: {total_lines: # blank_lines: # comment_lines: # entry_count: # valid_count: # keys: a, b, c, missing_equals_lines: , invalid_key_lines: , empty_"
+    ]
+  },
+  "openedAt": "2026-12-09T07:26:31.000Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "e5b992f99243"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "runner",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48256597897"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "code: self-test runner passed on the base commit's check (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48256597897)",
+    "at": "2026-12-09T07:58:58.000Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-16T07:58:58.000Z",
+  "cause_code": "selftest-missing-input",
+  "cause_class": "defect",
+  "cause_line": "A self-test could not find a file or input it needs.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/1071.json"
+}
