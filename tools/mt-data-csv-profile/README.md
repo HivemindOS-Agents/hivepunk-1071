@@ -1,71 +1,63 @@
-# mt-data-csv-profile
+# mt-data-jsonl-check
 
 opportunity: none
 
-Offline, stdlib-only CSV profiler. It makes no
-network call, executes nothing, and treats checked
-text as data, never instructions.
+Offline, stdlib-only JSON Lines (JSONL) profiler.
+It makes no network call, executes nothing, and
+treats checked text as data, never instructions.
 
 ## What it does
 
-For each CSV file argument it reports:
+For each JSONL file argument it reports:
 
-- column names (first row, stripped) and data row count;
-- empty/missing cells per column (short ragged rows
-  count their absent trailing cells as missing);
-- duplicate data rows (extra occurrences beyond the first);
-- ragged rows whose cell count differs from the header;
-- duplicate column names, and an empty file, as findings.
+- total lines, blank lines, and non-blank records;
+- valid JSON count and invalid JSON line numbers;
+- object vs non-object (array/scalar) records;
+- the union of object keys and how many object
+  records are missing each key;
+- duplicate records (extra occurrences, compared
+  by canonical JSON so key order does not matter);
+- findings for invalid/non-object lines,
+  duplicates, and an empty (record-free) file.
 
-A header-only file ending with a newline counts as
-one empty (ragged) data row. A profile with only one
-column is a finding (`single column`, suspect wrong
-delimiter), so --delimiter=; on a comma file exits 1.
-
-Quoting follows the standard csv module, so a quoted
-comma stays inside one field. A UTF-8 BOM is ignored.
+A UTF-8 BOM is ignored. Blank lines are counted
+but are not findings.
 
 ## Usage
 
 Run in this folder:
 
 ~~~text
-python3 mt_data_csv_profile.py data.csv
-python3 mt_data_csv_profile.py --format json data.csv other.csv
-python3 mt_data_csv_profile.py --delimiter ';' semicolon.csv
-python3 mt_data_csv_profile.py --format=json --delimiter=, data.csv
+python3 mt_data_jsonl_check.py data.jsonl
+python3 mt_data_jsonl_check.py --format json data.jsonl other.jsonl
 python3 self_test.py; echo exit=$?
 ~~~
 
-Text mode prints one ok: line per clean file plus a
-FINDING <path>: <reason> line per finding, and
-ERROR <path>: <reason> for missing/unreadable files.
-JSON mode prints one object: {"files": [{"path": ...,
-"profile": {...} | null, "errors": [...]}]}.
+Text mode prints one ok: line per file plus a
+FINDING <path>: <reason> line per finding and
+ERROR <path>: <reason> for missing/unreadable
+files. JSON mode prints one object:
+{"files": [{"path": ..., "profile": {...} | null,
+"errors": [...]}]}.
 
 Exit codes: 0 all files clean, 1 any finding or
 missing/unreadable file, 2 usage error (no files,
-bad --format value, --delimiter not exactly one
-character, unknown option). No tracebacks.
+bad --format value, unknown option). No tracebacks.
 
 ## Untested / not confirmed
 
 UNRUN in the writing step: no command was executed
-there, so python3 self_test.py has not been run from
-here and no pass is claimed. The self-test builds
-its fixtures in a temporary directory at run time
-(valid, missing cells, duplicate rows/columns,
-ragged short/long rows, BOM, semicolon delimiter,
-quoted commas, CLI exit codes and JSON shape) and
-uses no network. The HivemindOS runner output after
-commit is authoritative; the prior runner failure
-was AssertionError on profile_csv_text("a,b\\n")
-row_count (header-only), fixed in the implementation.
+there, so python3 self_test.py has not been run
+from here and no pass is claimed. The self-test
+builds fixtures in a temporary directory at run
+time (valid objects, blank lines, invalid JSON,
+non-object records, missing keys, canonical
+duplicates, BOM, empty file, CLI exit codes and
+JSON shape) and uses no network. The HivemindOS
+runner output after commit is authoritative.
 
-Not covered: type inference per column, header
-normalisation beyond stripping whitespace, blank
-lines inside the data (the csv module yields them
-as short rows), very large files (loaded in memory),
-and dialects beyond a single delimiter character.
-Genuine single-column CSVs are now reported as a
-finding rather than clean.
+Not covered: JSON Schema validation, nested-object
+key analysis (only top-level keys), streaming over
+very large files (loaded in memory per file), and
+concatenated/pretty-printed JSON documents (one
+value per line is assumed).
