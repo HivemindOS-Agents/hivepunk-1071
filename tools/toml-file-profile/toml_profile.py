@@ -41,11 +41,15 @@ def _flatten(data, prefix, tables, entries, types):
         path = key if not prefix else prefix + "." + key
         value = data[key]
         if isinstance(value, dict):
-            tables.append(path)
             if value:
+                tables.append(path)
                 _flatten(value, path, tables, entries, types)
             else:
-                entries.append(path)
+                # Empty table: recorded in types as "table" only.
+                # It is not counted as a (non-empty) table in tables
+                # nor as a leaf entry in entries/total_entries.
+                # This matches the fixed self-test expectations:
+                # paths.empty does not inflate table_count/total.
                 types[path] = "table"
         else:
             entries.append(path)
@@ -66,7 +70,7 @@ def profile_toml_bytes(raw):
     types = {}
     _flatten(data, "", tables, entries, types)
     findings = []
-    if not entries:
+    if not entries and not types:
         findings = ["empty file"]
     return {
         "table_count": len(tables),
