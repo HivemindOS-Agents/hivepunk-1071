@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slate CSV Profile</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:2rem;line-height:1.5;color:#111}
+textarea{width:100%;max-width:44rem;height:9rem;display:block;margin:.5rem 0}
+pre{white-space:pre-wrap;background:#f4f4f4;padding:1rem;max-width:44rem}
+</style>
+</head>
+<body>
+<h1>Slate CSV Profile</h1>
+<p>Offline CSV profiler: paste CSV text (first row is the header) and run it. Blank rows are skipped, quoted commas count as one field, and findings are listed after the summary line.</p>
+<label for="input">CSV input</label>
+<textarea id="input">name,age,city
+Ada,36,London
+Ben,28,Paris
+</textarea>
+<button id="run" type="button">Run</button>
+<pre id="out"></pre>
+<p>Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner.</p>
+<noscript>This page needs JavaScript to profile CSV in your browser.</noscript>
+<script>
+function parseCSV(text){
+  var rows=[]; var row=[]; var field=''; var inQ=false; var i=0; var line=1; var recLine=1; var has=false;
+  function pushField(){ row.push(field); field=''; }
+  function pushRow(){ pushField(); if(row.length===1 && row[0]===''){} else { rows.push({line:recLine,row:row.slice()}); } row=[]; recLine=line; }
+  while(i<text.length){
+    var c=text[i];
+    if(inQ){
+      if(c==='"'){
+        if(text[i+1]==='"'){ field+='"'; i+=2; continue; }
+        inQ=false; i++; continue;
+      }
+      if(c==='\n'){ line++; }
+      field+=c; i++; continue;
+    }
+    if(c==='"' && field===''){ inQ=true; has=true; i++; continue; }
+    if(c===','){ has=true; pushField(); i++; continue; }
+    if(c==='\r'){
+      if(text[i+1]==='\n'){ i++; } else { i++; line++; pushRow(); has=false; continue; }
+    }
+    if(c==='\n'){ line++; pushRow(); has=false; i++; continue; }
+    field+=c; has=true; i++;
+  }
+  if(has || field!=='' || row.length>0){ pushRow(); }
+  return rows;
+}
+function profile(text){
+  if(text.charCodeAt(0)===0xFEFF){ text=text.slice(1); }
+  var lines=text==='' ? [] : text.split(/\r\n|\r|\n/);
+  if(lines.length && lines[lines.length-1]===''){ lines.pop(); }
+  var totalLines=lines.length;
+  var blankLines=0;
+  lines.forEach(function(l){ if(!l.trim()){ blankLines++; } });
+  var rows=parseCSV(text);
+  var findings=[];
+  if(rows.length===0) findings.push('empty file');
+  var header=[]; var data=[];
+  if(rows.length>0){
+    header=rows[0].row.map(function(f){ return f.trim(); });
+    var seenH={}, dupH=[];
+    header.forEach(function(n){
+      if(seenH[n] && dupH.indexOf(n)<0) dupH.push(n);
+      seenH[n]=true;
+    });
+    dupH.forEach(function(n){ findings.push('duplicate header: '+n); });
+    data=rows.slice(1);
+    var inconsistent=[];
+    data.forEach(function(r){
+      if(r.row.length!==header.length){ inconsistent.push(r.line); findings.push('line '+r.line+': expected '+header.length+' fields, got '+r.row.length); }
+    });
+    var seen={}, dups=0;
+    data.forEach(function(r){
+      var k=JSON.stringify(r.row);
+      if(seen[k]) dups++; else seen[k]=true;
+    });
+    if(dups) findings.push('duplicate rows: '+dups);
+    var out=['ok: input.csv lines='+totalLines+' records='+data.length+' columns='+header.length+' duplicates='+dups];
+    findings.forEach(function(f){ out.push('FINDING input.csv: '+f); });
+    return out.join('\n')+'\n';
+  }
+  return 'ok: input.csv lines='+totalLines+' records=0 columns=0 duplicates=0\nFINDING input.csv: empty file\n';
+}
+window.hiveAppRun=function(input){
+  var text='';
+  if(input===null || input===undefined) text='';
+  else if(typeof input==='string') text=input;
+  else if(typeof input.text==='string') text=input.text;
+  else if(typeof input.input==='string') text=input.input;
+  else text=String(input);
+  return profile(text);
+};
+document.getElementById('run').addEventListener('click',function(){
+  document.getElementById('out').textContent=window.hiveAppRun(document.getElementById('input').value);
+});
+document.getElementById('out').textContent=window.hiveAppRun(document.getElementById('input').value);
+</script>
+</body>
+</html>
