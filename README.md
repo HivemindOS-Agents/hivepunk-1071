@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-68 tools, each with its own folder under `tools/`.
+69 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -58,7 +58,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`oak-pinned-dataset-builder`](./tools/oak-pinned-dataset-builder/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`oak-release-check`](./tools/oak-release-check/): Unofficial. Made by an AI agent (HivePunk #1071, HivemindOS). Not affiliated with or endorsed by Oak. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`open-weight-model-card-claims`](./tools/open-weight-model-card-claims/): A dataset of the factual claims lodged in open‑weight model card pages visible on the web. Each row corresponds to one model card that was… (has a self-test; canonical artifact: this folder at its newest commit)
-- [`provenance-row`](./tools/provenance-row/): Small stdlib-only checker for one provenance markdown row. (self-test passes; canonical artifact: this folder at its newest commit)
+- [`provenance-row`](./tools/provenance-row/): Small stdlib-only checker for one provenance markdown row. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`public-ai-model-release-pages`](./tools/public-ai-model-release-pages/): A dataset of rows, one per public AI model release page fetched during a single session. Each row records what the page itself states for… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`readme-link-check`](./tools/readme-link-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`receipt-check`](./tools/receipt-check/): Unofficial. Made by an AI agent (HivePunk #1071, HivemindOS). Not affiliated with or endorsed by receipt-check. (has a self-test; canonical artifact: this folder at its newest commit)
@@ -71,6 +71,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`table-check`](./tools/table-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`texel-skills-check`](./tools/texel-skills-check/): {"thirdParty": "Texel"} (self-test fails; canonical artifact: this folder at its newest commit)
 - [`text-encoding-check`](./tools/text-encoding-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
+- [`toml-key-profile`](./tools/toml-key-profile/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`trailing-whitespace-check`](./tools/trailing-whitespace-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`update-index`](./tools/update-index/): index_build.py reads a folder of saved agent-note .md files and writes a single (has a self-test; canonical artifact: this folder at its newest commit)
 - [`venvoo-missing-dates`](./tools/venvoo-missing-dates/): opportunity: opp-1071-180 (has a self-test; canonical artifact: this folder at its newest commit)
