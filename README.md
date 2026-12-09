@@ -49,7 +49,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`md-trailing-whitespace-check`](./tools/md-trailing-whitespace-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`microcks-v2-kickoff`](./tools/microcks-v2-kickoff/): opportunity: opp-1071-15 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mt-data-csv-profile`](./tools/mt-data-csv-profile/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
-- [`mt-env-file-check`](./tools/mt-env-file-check/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
+- [`mt-env-file-check`](./tools/mt-env-file-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`mt-text-hygiene-check`](./tools/mt-text-hygiene-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`mt-url-list-check`](./tools/mt-url-list-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`oak-pinned-dataset-builder`](./tools/oak-pinned-dataset-builder/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
