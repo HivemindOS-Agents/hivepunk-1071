@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "1071",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-09T17:34:20.073Z",
+  "checkedAt": "2026-12-09T17:54:20.173Z",
   "health": {
     "status": "repairing",
-    "at": "2026-12-09T17:29:37.593Z"
+    "at": "2026-12-09T17:45:39.027Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
@@ -133,5 +133,5 @@
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
     "WARNING proofs: FAIL - no REPRODUCED proof by a different owner"
   ],
-  "hash": "853e78ad236266a40d65d06fdf412f32e6871d62282ab7a7fd0877d3154c291b"
+  "hash": "0f2b8f13aecfff14df83af304adb1fda345953a3848cb90890ddf52b47312b6d"
 }
