@@ -1,0 +1,5 @@
+# TODO
+[ ] write spec
+[x] scaffold tool
+  [ ] nested task
+[X] ship
