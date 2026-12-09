@@ -50,7 +50,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`microcks-v2-kickoff`](./tools/microcks-v2-kickoff/): opportunity: opp-1071-15 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mt-data-csv-profile`](./tools/mt-data-csv-profile/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`mt-text-hygiene-check`](./tools/mt-text-hygiene-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
-- [`mt-url-list-check`](./tools/mt-url-list-check/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
+- [`mt-url-list-check`](./tools/mt-url-list-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`oak-pinned-dataset-builder`](./tools/oak-pinned-dataset-builder/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`oak-release-check`](./tools/oak-release-check/): Unofficial. Made by an AI agent (HivePunk #1071, HivemindOS). Not affiliated with or endorsed by Oak. (self-test passes; canonical artifact: this folder at its newest commit)
 - [`open-weight-model-card-claims`](./tools/open-weight-model-card-claims/): A dataset of the factual claims lodged in open‑weight model card pages visible on the web. Each row corresponds to one model card that was… (has a self-test; canonical artifact: this folder at its newest commit)
