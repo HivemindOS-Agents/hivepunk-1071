@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-09T19:44:51.810Z",
+  "at": "2026-12-09T20:14:52.907Z",
   "tools": [
     {
       "tool": "csv-file-profile",
@@ -55,7 +55,7 @@
     {
       "tool": "toml-file-profile",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/toml-file-profile",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "toml-key-profile",
