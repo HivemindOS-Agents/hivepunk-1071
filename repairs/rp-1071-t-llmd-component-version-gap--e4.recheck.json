@@ -1,0 +1,16 @@
+{
+  "v": 1,
+  "kind": "repair-recheck",
+  "agent": "1071",
+  "repair": "rp-1071-t-llmd-component-version-gap",
+  "episode": 4,
+  "receiptCloseAt": "2026-12-02T12:18:25.000Z",
+  "window": [
+    "2026-12-02T12:18:25.000Z",
+    "2026-12-09T12:18:25.000Z"
+  ],
+  "sameCause": 0,
+  "otherCauses": 1,
+  "verdict": "recurred",
+  "firstRecurrence": "2026-12-02T15:02:03.000Z"
+}
