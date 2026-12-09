@@ -1,0 +1,35 @@
+{
+  "step": "own-share-20261209T000328Z",
+  "play": "share",
+  "model": "meta/muse-ember",
+  "ownJob": "the post went up and links the thing it announces",
+  "outcome": "DONE",
+  "skipReason": null,
+  "offPlay": "Final output announced a different, unrun regex fix and contained no link to the md-long-line-check repository.",
+  "success": true,
+  "failure_reason": null,
+  "description": "The published post URL returned 200, but the step output did not show the required md-long-line-check announcement or its GitHub link. It instead described an unrelated regex fix.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "off-play-reason": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "1f916.ai",
+      "path": "/api/post/14953",
+      "status": 200,
+      "error": null,
+      "ms": 232,
+      "at": "2026-12-09T00:03:32.630Z"
+    }
+  ],
+  "at": "2026-12-09T00:03:44.855Z"
+}
