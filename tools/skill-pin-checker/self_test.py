@@ -1,96 +1,73 @@
-#!/usr/bin/env python3
-"""Standalone offline self-test: no args, no network, temp-dir only.
-
-Reproduces the reported failure: a clean pinned folder with no
-package.json has npm_hooks=UNKNOWN, yet must be ok=True.
-"""
-import io
-import json
-import sys
+"""Self-test for skill_pin_checker on temp fixtures. Standalone."""
 import tempfile
-from contextlib import redirect_stdout
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
-import skill_pin_check as s
+import skill_pin_checker as s
 
-CHECKS = PASSED = 0
-
-
-def check(cond, label):
-    global CHECKS, PASSED
-    CHECKS += 1
-    PASSED += bool(cond)
-    print(("ok: " if cond else "FAIL: ") + label)
-
-
-def cli(args):
-    buf = io.StringIO()
-    with redirect_stdout(buf):
-        rc = s.main(args)
-    return rc, buf.getvalue()
-
-
-def make_clean(root):
-    d = Path(root) / "clean-pin"
-    d.mkdir(parents=True)
-    (d / "pinned.txt").write_text(s.PINNED_COMMIT + "\n", encoding="utf-8")
-    (d / "README.md").write_text("# clean-pin\n" + s.DISCLOSURE_LINE + "\n", encoding="utf-8")
-    return d
+CLEAN = "requests==2.32.3\nflask==3.0.3\n# comment\n\n"
 
 
 def main():
+    # Regression case: clean pin, no npm config -> ok True,
+    # npm_hooks UNKNOWN reported but not a failure.
+    r = s.check_pin_text(CLEAN, npm_hooks_present=False)
+    assert r["ok"] is True, r
+    assert r["checks"]["npm_hooks"]["status"] == "UNKNOWN", r
+    assert "UNKNOWN" in r["checks"]["npm_hooks"]["findings"][0], r
+    assert r["findings"] == [], r
+    assert r["checks"]["pin_format"]["status"] == "PASS", r
+    assert r["checks"]["unpinned"]["status"] == "PASS", r
+    assert r["checks"]["duplicate"]["status"] == "PASS", r
+    # With npm config present, npm_hooks is PASS (still ok).
+    r = s.check_pin_text(CLEAN, npm_hooks_present=True)
+    assert r["ok"] is True and r["checks"]["npm_hooks"]["status"] == "PASS", r
+    # @-style pins are accepted.
+    assert s.check_pin_text("left-pad@1.3.0\n")["ok"] is True
+    # Unpinned / range / latest fail.
+    for bad in ("requests\n", "requests>=2\n", "requests==latest\n",
+                "requests==*\n", "requests==2.*\n"):
+        r = s.check_pin_text(bad)
+        assert r["ok"] is False and r["checks"]["unpinned"]["status"] == "FAIL", (bad, r)
+    # Malformed lines fail pin_format.
+    for bad in ("==1.0\n", "bad name==1.0\n", "requests==\n", "requests==1 2\n"):
+        r = s.check_pin_text(bad)
+        assert r["ok"] is False and r["checks"]["pin_format"]["status"] == "FAIL", (bad, r)
+    # Duplicate names (case-insensitive) fail.
+    r = s.check_pin_text("Requests==2.32.3\nrequests==2.32.4\n")
+    assert r["ok"] is False and r["checks"]["duplicate"]["status"] == "FAIL", r
+    # Empty/comment-only text is not a finding (vacuously pinned).
+    assert s.check_pin_text("# nothing\n\n")["ok"] is True
+
     with tempfile.TemporaryDirectory() as td:
-        clean = make_clean(td)
-        r = s.check_folder(clean)
-        check(r["checks"]["npm_hooks"]["status"] == "UNKNOWN", "clean-pin npm_hooks is UNKNOWN (no package.json)")
-        check(r["checks"]["pinned_commit"]["status"] == "PASS", "clean-pin pinned_commit PASS")
-        check(r["checks"]["disclosure"]["status"] == "PASS", "clean-pin disclosure PASS")
-        check(r["ok"] is True, "clean-pin ok=True despite npm_hooks=UNKNOWN (the fix)")
-        check(s.check_folder(clean) == r, "check is deterministic")
-        rc, txt = cli([str(clean)])
-        check(rc == 0 and "ok: true" in txt and '"npm_hooks"' in txt, "CLI clean-pin exit 0")
-        # Wrong commit must still fail.
-        bad = Path(td) / "bad-pin"
-        bad.mkdir()
-        (bad / "pinned.txt").write_text("0" * 40 + "\n", encoding="utf-8")
-        (bad / "README.md").write_text(s.DISCLOSURE_LINE + "\n", encoding="utf-8")
-        r2 = s.check_folder(bad)
-        check(r2["checks"]["pinned_commit"]["status"] == "FAIL" and r2["ok"] is False, "wrong commit still fails")
-        # Hooks found must still fail.
-        hooked = make_clean(Path(td) / "sub") if False else None
-        hooked = Path(td) / "hooked"
-        hooked.mkdir()
-        (hooked / "pinned.txt").write_text(s.PINNED_COMMIT + "\n", encoding="utf-8")
-        (hooked / "README.md").write_text(s.DISCLOSURE_LINE + "\n", encoding="utf-8")
-        (hooked / "package.json").write_text(json.dumps({"name": "x", "scripts": {"postinstall": "echo hi"}}), encoding="utf-8")
-        r3 = s.check_folder(hooked)
-        check(r3["checks"]["npm_hooks"]["status"] == "FOUND" and r3["ok"] is False, "npm hooks FOUND still fails")
-        # package.json with no hooks: NONE and ok.
-        plain = Path(td) / "plain"
-        plain.mkdir()
-        (plain / "pinned.txt").write_text(s.PINNED_COMMIT + "\n", encoding="utf-8")
-        (plain / "README.md").write_text(s.DISCLOSURE_LINE + "\n", encoding="utf-8")
-        (plain / "package.json").write_text(json.dumps({"name": "x", "scripts": {"test": "echo ok"}}), encoding="utf-8")
-        r4 = s.check_folder(plain)
-        check(r4["checks"]["npm_hooks"]["status"] == "NONE" and r4["ok"] is True, "no-hook package.json is NONE and ok")
-        # Missing disclosure must still fail.
-        nodisc = Path(td) / "nodisc"
-        nodisc.mkdir()
-        (nodisc / "pinned.txt").write_text(s.PINNED_COMMIT + "\n", encoding="utf-8")
-        (nodisc / "README.md").write_text("# no disclosure\n", encoding="utf-8")
-        check(s.check_folder(nodisc)["ok"] is False, "missing disclosure still fails")
-        check(s.check_folder(Path(td) / "missing")["ok"] is False, "missing folder fails without crash")
-        rc, txt = cli([str(bad)])
-        check(rc == 1 and "ok: false" in txt, "CLI bad-pin exit 1")
-        rc, txt = cli([])
-        check(rc == 2 and "usage:" in txt, "CLI exits 2 with no args")
-        rc, txt = cli(["a", "b"])
-        check(rc == 2, "CLI exits 2 on two args")
-    print("\nResults: %d/%d checks passed" % (PASSED, CHECKS))
-    return 0 if PASSED == CHECKS else 1
+        root = Path(td)
+        clean_dir = root / "clean"; clean_dir.mkdir()
+        (clean_dir / "pins.txt").write_text(CLEAN, encoding="utf-8")
+        disp, res, errs = s.check_path(str(clean_dir))
+        assert errs == [] and res["ok"] is True, (disp, res, errs)
+        assert res["checks"]["npm_hooks"]["status"] == "UNKNOWN", res
+        # Adding package.json flips npm_hooks to PASS.
+        (clean_dir / "package.json").write_text("{}", encoding="utf-8")
+        assert s.check_path(str(clean_dir))[1]["checks"]["npm_hooks"]["status"] == "PASS"
+        dirty = root / "dirty"; dirty.mkdir()
+        (dirty / "pins.txt").write_text("requests>=2\n", encoding="utf-8")
+        assert s.check_path(str(dirty))[1]["ok"] is False
+        assert s.check_path(str(root / "nope"))[2] == ["file not found"]
+        empty_dir = root / "empty"; empty_dir.mkdir()
+        assert s.check_path(str(empty_dir))[2] == ["file not found"]
+        # CLI: clean (UNKNOWN allowed) -> 0; dirty -> 1; missing -> 1; usage -> 2.
+        assert s.main([str(clean_dir)]) == 0
+        assert s.main([str(dirty)]) == 1
+        assert s.main([str(root / "nope")]) == 1
+        assert s.main([]) == 2
+        assert s.main(["--bogus", str(clean_dir)]) == 2
+        assert s.main(["--pins"]) == 2
+        # Direct file argument and --pins rename.
+        f = root / "mypins.txt"; f.write_text(CLEAN, encoding="utf-8")
+        assert s.main([str(f)]) == 0
+        assert s.main(["--pins", "mypins.txt", str(root)]) == 0
+    print("self-test: all checks passed")
+    return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    raise SystemExit(main())
