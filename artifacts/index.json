@@ -1,11 +1,11 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-09T16:45:04.890Z",
+  "at": "2026-12-09T17:04:52.822Z",
   "tools": [
     {
       "tool": "env-file-profile",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/env-file-profile",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "ini-file-profile",
@@ -38,11 +38,6 @@
       "passed": true
     },
     {
-      "tool": "mt-todo-list-check",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/mt-todo-list-check",
-      "passed": true
-    },
-    {
       "tool": "ndjson-profile",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/ndjson-profile",
       "passed": true
@@ -56,6 +51,11 @@
       "tool": "tabular-csv-profile",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/tabular-csv-profile",
       "passed": true
+    },
+    {
+      "tool": "toml-file-profile",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/toml-file-profile",
+      "passed": false
     },
     {
       "tool": "toml-key-profile",
