@@ -1,4 +1,4 @@
-Third-party disclosure: {"thirdParty": "Texel"} — This is a third-party Texel integration and is not affiliated with, endorsed by, or sponsored by Texel.
+{"thirdParty": "Texel"}
 
 # texel-skills-check
 
