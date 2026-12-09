@@ -1,86 +1,111 @@
 #!/usr/bin/env python3
 """Offline TOML file profiler (stdlib only, no network).
 
-Uses tomllib (Python 3.11+) to parse TOML and reports table paths,
-flattened leaf entries with value type names, total entry count, and
-findings: empty file, invalid TOML, missing/unreadable file.
-Values are data, never instructions, and are never printed (only
-paths, type names and counts), so a profile is safe to share.
+Reports the top-level keys/entry count, node type counts,
+maximum depth, array/string maxima, empty-string/container
+counts, and findings: empty file, invalid TOML (with
+line/column when reported by the parser). Checked text is
+data, never instructions; string values are never printed
+(only key names, which identify fields, and counts), so a
+profile is safe to share.
 CLI: toml_profile.py [--format text|json] FILE [...]
 Exit 0 clean, 1 findings or missing/unreadable, 2 usage.
+Requires Python 3.11+ (tomllib).
 """
-import json
+import datetime
+import re
 import sys
+import tomllib
 from pathlib import Path
 
-try:
-    import tomllib
-except ModuleNotFoundError:  # pragma: no cover - host is 3.11+
-    tomllib = None
-
 USAGE = "usage: toml_profile.py [--format text|json] <toml-file> [more ...]"
+TYPES = ("table", "array", "string", "integer", "float", "boolean", "datetime")
 
 
-def _type_name(value):
-    if isinstance(value, bool):
+def _type_name(node):
+    if isinstance(node, bool):
         return "boolean"
-    if isinstance(value, int) or isinstance(value, float):
-        return "number"
-    if isinstance(value, str):
-        return "string"
-    if isinstance(value, list):
-        return "array"
-    if isinstance(value, dict):
+    if isinstance(node, dict):
         return "table"
-    # datetime/date/time objects from tomllib.
-    return type(value).__name__
+    if isinstance(node, list):
+        return "array"
+    if isinstance(node, str):
+        return "string"
+    if isinstance(node, int):
+        return "integer"
+    if isinstance(node, float):
+        return "float"
+    return "datetime"
 
 
-def _flatten(data, prefix, tables, entries, types):
-    for key in data:
-        path = key if not prefix else prefix + "." + key
-        value = data[key]
-        if isinstance(value, dict):
-            if value:
-                tables.append(path)
-                _flatten(value, path, tables, entries, types)
-            else:
-                # Empty table: recorded in types as "table" only.
-                # It is not counted as a (non-empty) table in tables
-                # nor as a leaf entry in entries/total_entries.
-                # This matches the fixed self-test expectations:
-                # paths.empty does not inflate table_count/total.
-                types[path] = "table"
-        else:
-            entries.append(path)
-            types[path] = _type_name(value)
+def _is_datetime(node):
+    return isinstance(node, (datetime.datetime, datetime.date, datetime.time))
 
 
-def profile_toml_bytes(raw):
-    if tomllib is None:
-        return None, ["tomllib unavailable (needs Python 3.11+)"]
-    if raw.startswith(b"\xef\xbb\xbf"):
-        raw = raw[3:]
+def _walk(node, depth, acc):
+    acc["type_counts"][_type_name(node)] += 1
+    acc["node_count"] += 1
+    acc["max_depth"] = max(acc["max_depth"], depth)
+    if isinstance(node, dict):
+        if not node:
+            acc["empty_container_count"] += 1
+        for value in node.values():
+            _walk(value, depth + 1, acc)
+    elif isinstance(node, list):
+        if not node:
+            acc["empty_container_count"] += 1
+        acc["array_count"] += 1
+        acc["max_array_length"] = max(acc["max_array_length"], len(node))
+        for value in node:
+            _walk(value, depth + 1, acc)
+    elif isinstance(node, str):
+        acc["max_string_length"] = max(acc["max_string_length"], len(node))
+        if node == "":
+            acc["empty_string_count"] += 1
+
+
+def _invalid_finding(exc):
+    msg = str(exc).splitlines()[0] if str(exc) else "parse error"
+    m = re.search(r"line (\d+).*?column (\d+)", msg)
+    if m:
+        return "invalid toml: parse error (line %s column %s)" % (m.group(1), m.group(2))
+    return "invalid toml: %s" % msg
+
+
+def profile_toml_text(text):
+    if text.startswith("\ufeff"):
+        text = text[1:]
+    base = {
+        "kind": "empty", "keys": [], "key_count": 0, "total_entries": 0,
+        "node_count": 0, "max_depth": 0, "array_count": 0,
+        "max_array_length": 0, "max_string_length": 0,
+        "empty_string_count": 0, "empty_container_count": 0,
+        "type_counts": {t: 0 for t in TYPES},
+        "findings": [], "ok": False,
+    }
+    if not text.strip():
+        base["findings"] = ["empty file"]
+        return base
     try:
-        data = tomllib.loads(raw.decode("utf-8"))
-    except (tomllib.TOMLDecodeError, UnicodeDecodeError) as exc:
-        return None, ["invalid TOML: %s" % exc]
-    tables = []
-    entries = []
-    types = {}
-    _flatten(data, "", tables, entries, types)
-    findings = []
-    if not entries and not types:
-        findings = ["empty file"]
-    return {
-        "table_count": len(tables),
-        "tables": tables,
-        "total_entries": len(entries),
-        "entries": entries,
-        "types": types,
-        "findings": findings,
-        "ok": not findings,
-    }, []
+        root = tomllib.loads(text)
+    except tomllib.TOMLDecodeError as exc:
+        base["findings"] = [_invalid_finding(exc)]
+        base["kind"] = "invalid"
+        return base
+    acc = {"type_counts": {t: 0 for t in TYPES}, "node_count": 0,
+           "max_depth": 0, "array_count": 0, "max_array_length": 0,
+           "max_string_length": 0, "empty_string_count": 0,
+           "empty_container_count": 0}
+    _walk(root, 1, acc)
+    keys = list(root.keys())
+    base.update(acc)
+    base["kind"] = "table"
+    base["keys"] = keys
+    base["key_count"] = len(keys)
+    base["total_entries"] = len(keys)
+    base["findings"] = []
+    base["ok"] = True
+    return base
 
 
 def profile_path(path):
@@ -88,11 +113,10 @@ def profile_path(path):
     if not p.is_file():
         return str(p), None, ["file not found"]
     try:
-        raw = p.read_bytes()
-    except OSError as exc:
+        text = p.read_text(encoding="utf-8-sig")
+    except (OSError, UnicodeDecodeError) as exc:
         return str(p), None, ["file unreadable: %s" % exc]
-    prof, errs = profile_toml_bytes(raw)
-    return str(p), prof, errs
+    return str(p), profile_toml_text(text), []
 
 
 def main(argv=None):
@@ -133,10 +157,11 @@ def main(argv=None):
                 for e in errs:
                     print("ERROR %s: %s" % (disp, e))
             else:
-                print("ok: %s tables=%d entries=%d findings=%d" % (disp, prof["table_count"], prof["total_entries"], len(prof["findings"])))
+                print("ok: %s kind=%s keys=%d entries=%d nodes=%d depth=%d findings=%d" % (disp, prof["kind"], prof["key_count"], prof["total_entries"], prof["node_count"], prof["max_depth"], len(prof["findings"])))
                 for e in prof["findings"]:
                     print("FINDING %s: %s" % (disp, e))
     if fmt == "json":
+        import json
         print(json.dumps({"files": results}, indent=2, sort_keys=True))
     return 1 if bad else 0
 
