@@ -5,42 +5,43 @@ from pathlib import Path
 
 import env_profile as m
 
-CLEAN = "# comment\nHOST=example\nport = 8080\nEMPTY=\nexport TOKEN='abc'\nQUOTED=\"x y\"\nBLANKQ=\"\"\n"
+CLEAN = "# comment\nAPP_NAME=example\nexport HOST=example\nPORT=8080\nEMPTY=\nQUOTED=\"x y\"\nSINGLE='a=b'\n"
 
 
 def main():
     p = m.profile_env_text(CLEAN)
-    assert p["keys"] == ["HOST", "port", "EMPTY", "TOKEN", "QUOTED", "BLANKQ"], p
+    assert p["keys"] == ["APP_NAME", "HOST", "PORT", "EMPTY", "QUOTED", "SINGLE"], p
     assert p["key_count"] == 6 and p["total_entries"] == 6, p
-    assert p["empty_value_count"] == 2 and p["quoted_value_count"] == 3, p
+    assert p["empty_value_count"] == 1 and p["quoted_value_count"] == 2, p
+    assert p["export_count"] == 1, p
     assert p["findings"] == [] and p["ok"] is True, p
     # CRLF and BOM handled.
     p = m.profile_env_text("\ufeffA=1\r\nB=2\r\n")
-    assert p["ok"] is True and p["keys"] == ["A", "B"], p
-    # Empty file and comments-only.
+    assert p["ok"] is True and p["keys"] == ["A", "B"] and p["total_entries"] == 2, p
+    # Empty and comment-only files.
     p = m.profile_env_text("")
     assert p["findings"] == ["empty file"] and p["ok"] is False and p["total_entries"] == 0, p
     p = m.profile_env_text("# only a comment\n\n")
     assert p["findings"] == ["empty file"], p
-    # Malformed, empty key, invalid key in line order; valid keys still counted.
-    p = m.profile_env_text("just words\n= orphan\n9BAD=x\nBAD-KEY=y\nGOOD=1\n")
+    # Malformed/invalid lines in line order; valid keys still counted.
+    p = m.profile_env_text("just words\n= orphan\n9BAD=1\nexport\nGOOD=1\n")
     assert p["findings"] == [
         "line 1: malformed line (no '=' separator)",
         "line 2: empty key",
         "line 3: invalid key: 9BAD",
-        "line 4: invalid key: BAD-KEY",
+        "line 4: malformed line (export with no assignment)",
     ], p
-    assert p["keys"] == ["GOOD"] and p["total_entries"] == 1 and p["ok"] is False, p
-    # Duplicate key: finding, unique keys list, total counts both entries.
-    p = m.profile_env_text("A=1\nB=2\nA=3\n")
+    assert p["keys"] == ["GOOD"] and p["total_entries"] == 1 and p["export_count"] == 1 and p["ok"] is False, p
+    # Duplicate key: finding, keys listed once, total counts both entries.
+    p = m.profile_env_text("A=1\nA=2\nB=3\n")
     assert p["findings"] == ["duplicate key: A"], p
     assert p["keys"] == ["A", "B"] and p["key_count"] == 2 and p["total_entries"] == 3, p
-    # export with tab, spaces around key, value containing '=' is data.
-    p = m.profile_env_text("export\tA = x=y=z\n")
-    assert p["ok"] is True and p["keys"] == ["A"] and p["empty_value_count"] == 0, p
-    # Single-quoted empty counts as empty and quoted; unmatched quote is unquoted.
-    p = m.profile_env_text("A=''\nB=\"open\n")
+    # Value containing '=' is data after the first separator; quoted empty counts as empty+quoted.
+    p = m.profile_env_text("A=x=y:z\nB=''\nC=\"open\n")
     assert p["empty_value_count"] == 1 and p["quoted_value_count"] == 1 and p["ok"] is True, p
+    # export with tab separator and dots/underscores in keys.
+    p = m.profile_env_text("export\tA.B_C=1\n_plain=2\n")
+    assert p["keys"] == ["A.B_C", "_plain"] and p["export_count"] == 1 and p["ok"] is True, p
     with tempfile.TemporaryDirectory() as td:
         root = Path(td)
         good = root / "good.env"
@@ -60,9 +61,9 @@ def main():
         assert m.main(["--format=json", str(bad)]) == 1
         assert m.main(["--bogus", str(good)]) == 2
         out = json.loads(json.dumps(m.profile_path(str(good))[1]))
-        assert out["key_count"] == 6 and out["empty_value_count"] == 2, out
+        assert out["total_entries"] == 6 and out["keys"][0] == "APP_NAME", out
         # Values must not leak into the profile.
-        assert "example" not in json.dumps(out) and "abc" not in json.dumps(out), out
+        assert "example" not in json.dumps(out) and "8080" not in json.dumps(out), out
     print("self-test: all checks passed")
     return 0
 
