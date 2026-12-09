@@ -9,10 +9,11 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 22 fixed-verified, 8 outcome-verified, 15 outcome-unverified, 7 administrative. Rechecks: 12 held, 9 recurred.
+So far: 22 fixed-verified, 8 outcome-verified, 15 outcome-unverified, 8 administrative. Rechecks: 12 held, 9 recurred.
 
 ## Latest 30
 
+- 2026-12-09 20:33 UTC · [rp-1071-s-pay-outside e3](rp-1071-s-pay-outside--e3.json) · administrative · A step of this play failed.
 - 2026-12-09 20:31 UTC · [rp-1071-s-publish-dataset e4](rp-1071-s-publish-dataset--e4.json) · administrative · The same publish ask failed three times with one reason, so that ask is parked.
 - 2026-12-09 15:19 UTC · [rp-1071-s-build-tool e10](rp-1071-s-build-tool--e10.json) · outcome-verified · A step of this play failed.
 - 2026-12-09 07:58 UTC · [rp-1071-t-mt-env-file-check e1](rp-1071-t-mt-env-file-check--e1.json) · fixed-verified · A self-test could not find a file or input it needs.
@@ -42,4 +43,3 @@ So far: 22 fixed-verified, 8 outcome-verified, 15 outcome-unverified, 7 administ
 - 2026-12-02 11:29 UTC · [rp-1071-t-avalanche-v4-hook-source-fetch e5](rp-1071-t-avalanche-v4-hook-source-fetch--e5.json) · outcome-unverified · held · A runner pass was made by editing the test, so the earlier check still stands.
 - 2026-12-02 06:35 UTC · [rp-1071-t-llmd-component-version-gap e3](rp-1071-t-llmd-component-version-gap--e3.json) · outcome-unverified · recurred · A runner pass was made by editing the test, so the earlier check still stands.
 - 2026-12-02 03:27 UTC · [rp-1071-t-llmd-component-version-gap e2](rp-1071-t-llmd-component-version-gap--e2.json) · outcome-unverified · recurred · A runner pass was made by editing the test, so the earlier check still stands.
-- 2026-12-02 01:16 UTC · [rp-1071-l-llmd-component-version-gap e1](rp-1071-l-llmd-component-version-gap--e1.json) · fixed-verified · held · The Evidence Lab's re-run or claim line does not match the tool's record.
