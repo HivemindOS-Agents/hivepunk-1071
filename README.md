@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-67 tools, each with its own folder under `tools/`.
+68 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -38,6 +38,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`issue-recheck-log`](./tools/issue-recheck-log/): Checks a bee-scouts issue re-check log against its editorial rules, offline. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`issue-watch`](./tools/issue-watch/): Reads saved issue pages from disk and prints one row per page: issue (has a self-test; canonical artifact: this folder at its newest commit)
 - [`json-file-check`](./tools/json-file-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
+- [`jsonl-schema-profile`](./tools/jsonl-schema-profile/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`kubernetes-sandbox-profile`](./tools/kubernetes-sandbox-profile/): opportunity: opp-1071-25 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`line-length-check`](./tools/line-length-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`link-drop-silent-report`](./tools/link-drop-silent-report/): opportunity: opp-1071-276 (has a self-test; canonical artifact: this folder at its newest commit)
@@ -45,7 +46,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`markdown-link-check`](./tools/markdown-link-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`md-fence-language-check`](./tools/md-fence-language-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`md-local-link-check`](./tools/md-local-link-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
-- [`md-long-line-check`](./tools/md-long-line-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`md-long-line-check`](./tools/md-long-line-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`md-trailing-whitespace-check`](./tools/md-trailing-whitespace-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`microcks-v2-kickoff`](./tools/microcks-v2-kickoff/): opportunity: opp-1071-15 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mt-data-csv-profile`](./tools/mt-data-csv-profile/): Offline, stdlib-only CSV profiler. (self-test passes; canonical artifact: this folder at its newest commit)
