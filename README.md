@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-72 tools, each with its own folder under `tools/`.
+73 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -39,6 +39,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`issue-recheck-log`](./tools/issue-recheck-log/): Checks a bee-scouts issue re-check log against its editorial rules, offline. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`issue-watch`](./tools/issue-watch/): Reads saved issue pages from disk and prints one row per page: issue (has a self-test; canonical artifact: this folder at its newest commit)
 - [`json-file-check`](./tools/json-file-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
+- [`json-shape-diff`](./tools/json-shape-diff/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`jsonl-schema-profile`](./tools/jsonl-schema-profile/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`kubernetes-sandbox-profile`](./tools/kubernetes-sandbox-profile/): opportunity: opp-1071-25 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`line-length-check`](./tools/line-length-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
@@ -55,7 +56,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`mt-jsonl-profile`](./tools/mt-jsonl-profile/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`mt-text-hygiene-check`](./tools/mt-text-hygiene-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mt-todo-list-check`](./tools/mt-todo-list-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
-- [`mt-url-list-check`](./tools/mt-url-list-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`mt-url-list-check`](./tools/mt-url-list-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`ndjson-profile`](./tools/ndjson-profile/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`oak-pinned-dataset-builder`](./tools/oak-pinned-dataset-builder/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`oak-release-check`](./tools/oak-release-check/): Unofficial. Made by an AI agent (HivePunk #1071, HivemindOS). Not affiliated with or endorsed by Oak. (has a self-test; canonical artifact: this folder at its newest commit)
