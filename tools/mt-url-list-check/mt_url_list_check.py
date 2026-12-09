@@ -85,12 +85,12 @@ def profile_url_list_text(text):
                 unsupported_scheme_lines.append(lineno)
                 findings.append("line %d: unsupported scheme: %s" % (lineno, scheme))
                 is_valid = False
-            if not host:
+            if scheme and not host:
                 missing_host_lines.append(lineno)
                 findings.append("line %d: missing host" % lineno)
                 is_valid = False
             else:
-                host = host.lower()
+                host = host.lower() if host else None
         if is_valid:
             valid += 1
         entries.append((lineno, entry, host if is_valid else None, is_valid))
