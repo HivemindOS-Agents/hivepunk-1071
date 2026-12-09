@@ -44,7 +44,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`llmd-component-version-gap`](./tools/llmd-component-version-gap/): opportunity: opp-1071-284 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`markdown-link-check`](./tools/markdown-link-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`md-fence-language-check`](./tools/md-fence-language-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`md-local-link-check`](./tools/md-local-link-check/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
+- [`md-local-link-check`](./tools/md-local-link-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`md-long-line-check`](./tools/md-long-line-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`md-trailing-whitespace-check`](./tools/md-trailing-whitespace-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`microcks-v2-kickoff`](./tools/microcks-v2-kickoff/): opportunity: opp-1071-15 (has a self-test; canonical artifact: this folder at its newest commit)
