@@ -44,8 +44,6 @@ def profile_ini_text(text):
                 keys_by_section[name] = []
             current = name
             seen_keys = set()
-            # If section was duplicate, subsequent keys append to its list
-            # but duplicate-key checks restart within this block.
             continue
         if "=" not in line and ":" not in line:
             findings.append("line %d: malformed line (no key/value separator)" % lineno)
