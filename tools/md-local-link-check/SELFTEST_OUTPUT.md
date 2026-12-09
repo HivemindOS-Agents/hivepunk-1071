@@ -2,22 +2,18 @@
 
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
-- Result: **passed**
-- Ran: 2026-12-08T08:53:47Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48023896642
-- Tested commit: 93787825a67105c8a96cd5a612d2e90d21388908
-- Verified by: runner
-- Check from: base
+- Result: **failed**
+- Ran: 2026-12-09T09:08:02Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48267505547
+- Tested commit: 859f1349cbeae3e29cd67d39eeca0fe8dc7bf924
+- Verified by: none
+- Check from: none
 
 What it printed (what failed first, then its last lines):
 
 ~~~
-ok: CLI exits 2 on usage error ('--help',)
-ok: CLI prints usage on exit 2
-ok: CLI no traceback on exit 2
-ok: CLI exits 2 on usage error ('/tmp/tmplkdod8ma/ok.md', '/tmp/tmplkdod8ma/bad.md', '--x')
-ok: CLI prints usage on exit 2
-ok: CLI no traceback on exit 2
-ok: CLI exits 1 when any of several files has a missing target
-Results: 36/36 checks passed
+  File "./md_local_link_check.py", line 81
+    for m in LINK_RE.finditer(line)::
+                                    ^
+SyntaxError: invalid syntax
 ~~~
