@@ -78,7 +78,7 @@ def profile_markdown_text(text, base_dir=None):
     total = 0
     base = Path(base_dir) if base_dir is not None else None
     for lineno, line in enumerate(lines, 1):
-        for m in LINK_RE.finditer(line)::
+        for m in LINK_RE.finditer(line):
             total += 1
             link_text, raw_target = m.group(1), m.group(2)
             target = _clean_target(raw_target)
