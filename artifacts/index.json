@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-09T17:35:05.423Z",
+  "at": "2026-12-09T18:05:25.182Z",
   "tools": [
     {
       "tool": "env-file-profile",
@@ -10,7 +10,7 @@
     {
       "tool": "ini-file-profile",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/ini-file-profile",
-      "passed": true
+      "passed": false
     },
     {
       "tool": "json-shape-diff",
@@ -20,7 +20,7 @@
     {
       "tool": "jsonl-file-profile",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/jsonl-file-profile",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "jsonl-schema-profile",
