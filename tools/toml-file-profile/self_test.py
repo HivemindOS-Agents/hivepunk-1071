@@ -26,7 +26,8 @@ def main():
     assert p["keys"] == ["title", "count", "pi", "ok", "when", "tags", "owner", "empty"], p
     assert p["key_count"] == 8 and p["total_entries"] == 8, p
     assert p["type_counts"] == {"table": 3, "array": 3, "string": 4, "integer": 2, "float": 1, "boolean": 2, "datetime": 1}, p
-    assert p["node_count"] == 16 and p["max_depth"] == 4, p
+    # Depth is node depth with root=1: root -> [empty] -> arr -> [true] -> true is 5.
+    assert p["node_count"] == 16 and p["max_depth"] == 5, p
     assert p["array_count"] == 3 and p["max_array_length"] == 2, p
     assert p["max_string_length"] == 3 and p["empty_string_count"] == 1, p
     assert p["empty_container_count"] == 0, p
