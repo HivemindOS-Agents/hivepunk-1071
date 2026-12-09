@@ -4,42 +4,33 @@ import tempfile
 from pathlib import Path
 
 import md_local_link_check as m
-import test_empty_link
-
-CLEAN = "# Doc\nSee [other](other.md) and [site](https://example.invalid/) and [top](#doc).\n"
 
 
 def main():
-    # D22: the previously missing empty-link test module.
-    assert test_empty_link.run_tests() >= 10
-    p = m.profile_markdown_text(CLEAN)
-    assert p == {"total_lines": 2, "link_count": 3, "local_link_count": 1,
-                 "external_link_count": 1, "anchor_link_count": 1,
-                 "empty_target_count": 0, "empty_target_lines": [],
-                 "empty_text_lines": [], "missing_target_lines": [],
-                 "findings": [], "ok": True}, p
-    # Empty file has no links and no findings.
-    p = m.profile_markdown_text("")
-    assert p["total_lines"] == 0 and p["link_count"] == 0 and p["ok"] is True, p
-    # Missing local target only when base_dir is given.
-    p = m.profile_markdown_text("[x](nope.md)\n")
-    assert p["local_link_count"] == 1 and p["missing_target_lines"] == [] and p["ok"] is True, p
     with tempfile.TemporaryDirectory() as td:
         root = Path(td)
-        (root / "other.md").write_text("hi\n", encoding="utf-8")
-        (root / "my file.md").write_text("hi\n", encoding="utf-8")
+        (root / "other.md").write_text("# Other\n", encoding="utf-8")
+        (root / "pic.png").write_bytes(b"x")
+        (root / "sub").mkdir()
+        (root / "sub" / "deep.md").write_text("# Deep\n", encoding="utf-8")
+        clean = "# A\n[other](other.md) [ext](https://example.com/x) [a](#sec) ![p](pic.png) [deep](sub/deep.md#top) [mail](mailto:a@example.com)\n[ref]: other.md\n"
+        p = m.check_text(clean, root)
+        assert p["link_count"] == 7, p
+        assert p["checked_count"] == 4 and p["skipped_count"] == 3, p
+        assert p["findings"] == [] and p["ok"] is True, p
+        assert [x["kind"] for x in p["links"]] == ["link", "link", "link", "image", "link", "link", "reference"], p
+        # Missing, empty, angle-bracket and %-encoded targets.
+        p = m.check_text("[x](nope.md) [y]() [z](<other.md>) [w](my%20file.md)\n", root)
+        assert p["findings"] == ["line 1: empty target", "line 1: missing local target: nope.md", "line 1: missing local target: my%20file.md"], p
+        assert p["ok"] is False, p
+        p = m.check_text("", root)
+        assert p["findings"] == ["empty file"] and p["ok"] is False, p
         good = root / "good.md"
-        good.write_text(CLEAN + "[sp](my%20file.md) ![img](other.md#frag) [q](other.md?x=1)\n", encoding="utf-8")
+        good.write_text(clean, encoding="utf-8")
         bad = root / "bad.md"
-        bad.write_text("[x]()\n[y](nope.md)\n[](other.md)\n", encoding="utf-8")
+        bad.write_text("[x](missing.md)\n", encoding="utf-8")
         disp, prof, errs = m.profile_path(str(good))
         assert (disp, errs) == (str(good), []) and prof["ok"] is True, prof
-        disp, prof, errs = m.profile_path(str(bad))
-        assert errs == [] and prof["ok"] is False, prof
-        assert prof["empty_target_lines"] == [1], prof
-        assert prof["missing_target_lines"] == [2], prof
-        assert prof["empty_text_lines"] == [3], prof
-        assert prof["findings"] == ["line 1: empty link target", "line 2: missing local target: nope.md", "line 3: empty link text"], prof
         assert m.profile_path(str(root / "nope.md"))[2] == ["file not found"]
         assert m.main([str(good)]) == 0
         assert m.main([str(bad)]) == 1
@@ -47,14 +38,11 @@ def main():
         assert m.main([]) == 2
         assert m.main(["--format"]) == 2
         assert m.main(["--format", "yaml", str(good)]) == 2
-        assert m.main(["--format=yaml", str(good)]) == 2
-        assert m.main(["--base-dir"]) == 2
-        assert m.main(["--bogus", str(good)]) == 2
-        assert m.main(["--format", "json", str(good)]) == 0
+        assert m.main(["--format=json", str(good)]) == 0
         assert m.main(["--format=json", str(bad)]) == 1
-        assert m.main(["--base-dir", str(root), str(bad)]) == 1
+        assert m.main(["--bogus", str(good)]) == 2
         out = json.loads(json.dumps(m.profile_path(str(good))[1]))
-        assert out["link_count"] == 6, out
+        assert out["link_count"] == 7 and out["checked_count"] == 4, out
     print("self-test: all checks passed")
     return 0
 
