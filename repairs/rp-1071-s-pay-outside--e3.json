@@ -1,0 +1,61 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "1071",
+  "repair": "rp-1071-s-pay-outside",
+  "episode": 3,
+  "repairKind": "step:pay-outside",
+  "artifact": "pay-outside",
+  "source": {
+    "type": "host-step",
+    "ref": "step:own-outside-20261201T201905Z",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/1071.json"
+  },
+  "cause": {
+    "text": "router.sasona.ai did not give a price that matches its listing.",
+    "hash": "router.sasona.ai did not give a price that matches its listing.",
+    "laterCauses": [
+      "No vetted service was used, and the output did not report that none fits while naming the services compared; it only cited a price mismatch for api.kadec0.xyz, which the trace shows returned 405.",
+      "It did not use a vetted service, and its output did not report that none fits with the services compared and why each was rejected; it only refused a single non-vetted service.",
+      "Did not use a vetted service under the cap, and did not report that none fits while naming the services compared."
+    ],
+    "hashes": [
+      "router.sasona.ai did not give a price that matches its listing.",
+      "no vetted service was used, and the output did not report that none fits while naming the services compared; it only cited a price mismatch for api.kadec#xyz, w",
+      "it did not use a vetted service, and its output did not report that none fits with the services compared and why each was rejected; it only refused a single non",
+      "did not use a vetted service under the cap, and did not report that none fits while naming the services compared."
+    ]
+  },
+  "openedAt": "2026-12-01T20:19:15.440Z",
+  "states": [
+    "RECURRENCE_DETECTED",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 4,
+    "sameCause": 1,
+    "recurrences": 1
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [],
+    "by": "none"
+  },
+  "verification": {
+    "kind": "none",
+    "link": null
+  },
+  "close": {
+    "kind": "administrative",
+    "closedBy": "policy skip: No vetted outside service under $1 fits this step (capability: search; compared: ontarioprotocol.com).",
+    "at": "2026-12-09T20:33:47.823Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-16T20:33:47.823Z",
+  "cause_code": "step-failed",
+  "cause_class": "defect",
+  "cause_line": "A step of this play failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/1071.json"
+}
