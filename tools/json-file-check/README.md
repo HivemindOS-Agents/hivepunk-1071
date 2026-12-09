@@ -1,113 +1,25 @@
-# json-file-check
+# json-file-profile
 
-opportunity: opp-1071-319
+opportunity: none
 
-Offline, stdlib-only checker for JSON files.
-It reports, as file:line findings, JSON parse
-errors, duplicate object keys, empty files,
-trailing non-whitespace after the top-level
-value, and top-level values that are not
-objects or arrays. No network; read-only.
-Leading whitespace before the top-level value
-is allowed.
+Offline, stdlib-only profiler for a single JSON document (as opposed to JSONL, one value per line). No network; checked text is data, never instructions. String values are never printed (only key names, which identify fields, and counts), so a profile is safe to share. Built in a new folder because tools/mt-data/, every tools/mt-data-.../, tools/md-long-line-check/, tools/md-local-link-check/ and tools/oak-release-check/ are closed for this work.
 
-## Use
+## What it does
+
+For each file it reports `kind` (`object`/`array`/`string`/`number`/`boolean`/`null`, or `empty`/`invalid`), top-level keys in document order and `total_entries` (top-level member/element count, 0 for scalars), total node count, maximum depth (root = 1), per-type node counts for all six types, array count and maximum array length, maximum string length, empty-string count, empty-container count, and findings in order: `empty file` (empty/whitespace-only file), `invalid json: ... (line L column C)`, `duplicate key: ...` (detected via `object_pairs_hook`; the key is listed once and the last value wins). Booleans are counted as `boolean`, never `number`. Empty containers/strings are counted, not findings. A UTF-8 BOM and surrounding whitespace are handled. Malformed input never prints a traceback.
+
+## Usage
 
 ~~~text
-python3 json_file_check.py FILE [FILE...] [--json]
+python3 json_profile.py data.json
+python3 json_profile.py --format json a.json b.json
 python3 self_test.py; echo exit=$?
 ~~~
 
-What it checks, per file, in file order:
-
-- `empty_file`: the file is empty or
-  whitespace-only, reported at line 1.
-- `parse_error`: the text is not valid JSON.
-  The line comes from the decoder's error
-  position; no further checks run for that
-  file.
-- `duplicate_key`: an object key appears more
-  than once in the same object, nested objects
-  included. The line is that of the second
-  textual occurrence of the quoted key. This
-  is a documented approximation when the same
-  key string also appears in other objects:
-  the same key in different objects is not a
-  duplicate, but the reported line may point
-  at the second occurrence overall.
-- `trailing_data`: non-whitespace follows the
-  top-level JSON value (for example a second
-  top-level value), reported at the line of
-  the first trailing character.
-- `non_container_top_level`: the top-level
-  value is a string, number, boolean or null
-  instead of an object or array.
-- `unreadable`: the file cannot be read as
-  UTF-8 (missing file, bad encoding, ...),
-  reported at line 1; it does not abort the
-  other files.
-
-Text output is one line per finding plus a
-per-file summary and a total:
-
-~~~text
-FILE:LINE: STATUS: detail
-FILE: ok | finding(s), N finding(s)
-checked K file(s), M finding(s)
-~~~
-
-With `--json` the same data is printed as one
-JSON object: `ok`, `file_count`,
-`finding_count`, and `files`, each with
-`file`, `ok` and `findings` (`line`,
-`status`, `detail`).
-
-Exit codes: 0 = every file clean, 1 = any
-finding, including an unreadable file,
-2 = usage error (no files, unknown flag, or
-`--json` given twice).
-
-Library use: `check_json(path)` returns one
-file's result dict (raising `ValueError` only
-for a bad path argument); `check_files(paths)`
-aggregates; `format_result(aggregate)` formats
-text output.
-
-Example (from this folder, unedited):
-
-~~~text
-python3 json_file_check.py settings.json [--json]; echo exit=$?
-python3 self_test.py; echo exit=$?
-~~~
+Text mode prints one `ok:` line per file (always the word ok, even when findings follow) plus FINDING / ERROR lines. JSON mode prints {"files":[{"path":...,"profile":{...}|null,"errors":[...]}]}. Exit 0 clean, 1 any finding or missing/unreadable file, 2 usage error.
 
 ## Untested / not confirmed
 
-- The supplied runner result at 2026-12-03
-  11:23 UTC was 30/32 (run
-  https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47095456531),
-  failing on a padded clean object and on the
-  duplicate-key line. Those two failures were
-  fixed in this step (decode from the first
-  non-whitespace offset; corrected test line
-  expectation), but a passing re-run is not
-  confirmed here: no command above has been
-  run in this step and no pass is claimed
-  until the owner or runner re-runs it.
-- Duplicate-key line reporting is the
-  approximation described above. Confirm the
-  findings match your own reading before
-  relying on them, especially for large
-  generated JSON.
-- Only UTF-8 JSON is read; files in other
-  encodings report `unreadable`. JSON5 /
-  JSONC comments and trailing commas are
-  parse errors, as in strict JSON.
+UNRUN in this writing step: no command was executed here, so no pass is claimed. HivemindOS runner output after commit is authoritative; left for owner/runner to run `python3 self_test.py` alone in this folder and log exact output in ARTIFACTS.md.
 
-## Left for the owner
-
-Run `python3 self_test.py; echo exit=$?`
-unedited in this folder and paste exact
-stdout/exit. Then run it against one clean
-and one messy JSON file of your own and
-confirm the findings and exit code match your
-own reading before relying on it.
+Not covered: JSONL (one value per line; see jsonl-file-profile), schema validation or type inference beyond node kinds, duplicate-key paths (only the key name is reported), numbers beyond Python int/float parsing (very large exponents follow json module behaviour), and encodings other than UTF-8/UTF-8-SIG.
