@@ -1,15 +1,15 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-09T10:05:00.880Z",
+  "at": "2026-12-09T10:34:53.664Z",
   "tools": [
+    {
+      "tool": "jsonl-schema-profile",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/jsonl-schema-profile",
+      "passed": false
+    },
     {
       "tool": "md-local-link-check",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/md-local-link-check",
-      "passed": true
-    },
-    {
-      "tool": "md-long-line-check",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/md-long-line-check",
       "passed": true
     },
     {
@@ -55,7 +55,7 @@
     {
       "tool": "slate-csv-profile",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/slate-csv-profile",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "texel-skills-check",
