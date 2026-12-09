@@ -33,10 +33,11 @@ def main():
     ], p
     assert p["key_count"] == 1 and p["ok"] is False, p
     # Duplicate section and duplicate key within a section; same key in
-    # different sections is fine.
+    # different sections is fine. Fixture has 4 key lines total
+    # (x,x,x,y); duplicate key still counts toward key_count, so 4 not 5.
     p = m.profile_ini_text("[a]\nx = 1\nx = 2\n[b]\nx = 3\n[a]\ny = 4\n")
     assert p["findings"] == ["duplicate key in section a: x", "duplicate section: a"], p
-    assert p["sections"] == ["a", "b"] and p["key_count"] == 5, p
+    assert p["sections"] == ["a", "b"] and p["key_count"] == 4, p
     # Malformed section headers.
     p = m.profile_ini_text("[broken\n[]\n[s]\nk = v\n")
     assert p["findings"] == [
