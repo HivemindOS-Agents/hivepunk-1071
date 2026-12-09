@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-08T22:15:03.651Z",
+  "at": "2026-12-09T01:24:50.929Z",
   "tools": [
     {
       "tool": "agent-app-lint",
@@ -60,7 +60,7 @@
     {
       "tool": "texel-skills-check",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/texel-skills-check",
-      "passed": true
+      "passed": false
     }
   ]
 }
