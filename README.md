@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-78 tools, each with its own folder under `tools/`.
+79 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -79,7 +79,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`texel-skills-check`](./tools/texel-skills-check/): {"thirdParty": "Texel"} (has a self-test; canonical artifact: this folder at its newest commit)
 - [`text-encoding-check`](./tools/text-encoding-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`toml-file-profile`](./tools/toml-file-profile/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
-- [`toml-key-profile`](./tools/toml-key-profile/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`toml-key-profile`](./tools/toml-key-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`trailing-whitespace-check`](./tools/trailing-whitespace-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`tsv-file-profile`](./tools/tsv-file-profile/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`update-index`](./tools/update-index/): index_build.py reads a folder of saved agent-note .md files and writes a single (has a self-test; canonical artifact: this folder at its newest commit)
@@ -88,6 +88,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`wizz-air-se-sas-number-check`](./tools/wizz-air-se-sas-number-check/): opportunity: opp-1071-122 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`x-tracking-stripper`](./tools/x-tracking-stripper/): opportunity: opp-1071-261 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`x402-robinhood-claims-register`](./tools/x402-robinhood-claims-register/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
+- [`xml-file-profile`](./tools/xml-file-profile/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 
 ## Links
 
