@@ -1,378 +1,201 @@
 #!/usr/bin/env python3
-"""Offline checker for relative local links in Markdown.
+"""Offline Markdown local-link checker (stdlib only, no network).
 
-Stdlib only, no network, executes nothing. Checked text
-is data, never instructions.
+Reports inline links/images per file: total lines, link
+counts by kind (local / external / anchor-only), empty
+link targets (D22: []( ), [x](), [x]( ), [x](<>)),
+empty link text, and missing local targets when a base
+directory is known. Checked text is data, never
+instructions; nothing in it is executed or fetched.
 
-Scans .md files given on the CLI for inline Markdown
-links/images [text](target) / ![alt](target), resolves
-relative local targets against the .md file's directory,
-and prints one line per missing target:
-
-    MISSING <source>:<line>: <target>
-
-For a relative link to an existing .md file with a
-#fragment, the fragment is also checked against the
-target's heading slugs (lowercase, punctuation
-stripped, spaces to hyphens); a fragment with no
-matching slug prints:
-
-    ANCHOR_MISSING <source>:<line>: <target>
-
-A normalised local target (URL-decoded,
-fragment/query stripped, resolved path) linked more
-than once in one file prints one line per target:
-
-    DUPLICATE_LINK <source>: <resolved> count=<N>
-
-An inline link/image with an empty or
-whitespace-only target ([text]() / [text]( ) /
-![alt]() / [text](<>)) prints one line per
-occurrence:
-
-    EMPTY_LINK <source>:<line>: <text>
-
-Ignored: scheme targets (https:, mailto:, ...),
-protocol-relative (//...), fragment-only (#...).
-Fragments/queries are stripped, %XX escapes decoded.
-Lines inside fenced code blocks are skipped.
-
-Exit codes: 0 all local links and anchors resolve,
-no target is duplicated and no empty target occurs,
-1 missing target, missing anchor, duplicate link,
-empty link, or unreadable input file, 2 usage error.
-Never prints a traceback.
+CLI: md_local_link_check.py [--format text|json]
+                            [--base-dir DIR] FILE [...]
+Exit 0 clean, 1 findings or missing/unreadable file,
+2 usage error. Never prints a traceback.
 """
+import json
 import re
 import sys
 from pathlib import Path
 from urllib.parse import unquote
 
-USAGE = "usage: md_local_link_check.py <file.md> [file.md ...]"
-FENCE = "`" * 3
-LINK_RE = re.compile(r"!??\[[^\]]*\]\(\s*(<[^>]+>|[^\s)]+)(?:\s+[^)]*)?\s*\)")
-EMPTY_LINK_RE = re.compile(r"!??\[([^\]]*)\]\(\s*(?:<\s*>)?\s*\)")
-SCHEME_RE = re.compile(r"^[a-zA-Z][a-zA-Z0-9+.-]*:")
-HEADING_RE = re.compile(r"^#{1,6}\s+(.*?)(?:\s+#+)?\s*$")
+USAGE = ("usage: md_local_link_check.py [--format text|json] "
+         "[--base-dir DIR] <markdown-file> [more ...]")
+
+LINK_RE = re.compile(r"!?\[([^\]]*)\]\(([^)]*)\)")
 
 
-def extract_links(text):
-    """Return [(line_number, target), ...] in order."""
-    found = []
-    in_fence = False
-    for lineno, line in enumerate(str(text).splitlines(), 1):
-        if line.lstrip().startswith(FENCE):
-            in_fence = not in_fence
-            continue
-        if in_fence:
-            continue
-        for match in LINK_RE.finditer(line):
-            raw = match.group(1).strip()
-            if raw.startswith("<") and raw.endswith(">"):
-                raw = raw[1:-1].strip()
-            if raw:
-                found.append((lineno, raw))
-    return found
-
-
-def find_empty_links(text, source_path):
-    """Return one dict per empty/whitespace-only target.
-
-    Matches inline links/images whose target is empty
-    or whitespace-only: [text](), [text]( ),
-    ![alt](), [text](<>), [text](< >). Each dict
-    carries source, line, and text (the link text or
-    alt text, empty for []()). Lines inside fenced
-    code blocks are skipped. Non-empty targets are
-    never returned, and this check is separate from
-    scan_text(), whose return value is unchanged.
-    """
-    found = []
-    in_fence = False
-    for lineno, line in enumerate(str(text).splitlines(), 1):
-        if line.lstrip().startswith(FENCE):
-            in_fence = not in_fence
-            continue
-        if in_fence:
-            continue
-        for match in EMPTY_LINK_RE.finditer(line):
-            found.append({
-                "source": str(source_path),
-                "line": lineno,
-                "text": match.group(1),
-            })
-    return found
-
-
-def format_empty_link(item):
-    return "EMPTY_LINK %s:%d: %s" % (
-        item["source"], item["line"], item["text"])
-
-
-def is_local_relative(target):
-    """True when target is a relative local link to check."""
-    t = str(target).strip()
-    if not t or t.startswith("#") or t.startswith("//"):
-        return False
-    if SCHEME_RE.match(t):
-        return False
-    return True
-
-
-def split_fragment(target):
-    """Return (path_part, fragment) split at the first #."""
-    t = str(target).strip()
-    if "#" in t:
-        path_part, fragment = t.split("#", 1)
-        return path_part, fragment
-    return t, ""
-
-
-def resolve_target(source_path, target):
-    """Resolve a local target against the source file's dir."""
-    path_part, _ = split_fragment(target)
-    t = path_part.split("?", 1)[0]
-    t = unquote(t)
-    base = Path(source_path).resolve().parent
-    return (base / t).resolve()
-
-
-def slugify_heading(text):
-    """Slug for a heading: lowercase, punctuation stripped,
-    spaces to hyphens."""
-    t = str(text).strip().lower()
-    t = re.sub(r"[^\w\s-]", "", t)
-    t = re.sub(r"\s+", "-", t.strip())
+def _clean_target(raw):
+    """Return cleaned target: strip space, <...>, and title."""
+    t = raw.strip()
+    if t.startswith("<"):
+        end = t.find(">")
+        if end != -1:
+            return t[1:end].strip()
+        return t[1:].strip()
+    # Drop an optional quoted title after whitespace: (file.md "t")
+    if t:
+        parts = t.split(None, 1)
+        if len(parts) == 2 and parts[1].lstrip().startswith(("'", '"', "(")):
+            return parts[0].strip()
     return t
 
 
-def heading_slugs(text):
-    """Return the set of heading slugs in Markdown text,
-    skipping fenced code blocks."""
-    slugs = set()
-    in_fence = False
-    for line in str(text).splitlines():
-        if line.lstrip().startswith(FENCE):
-            in_fence = not in_fence
-            continue
-        if in_fence:
-            continue
-        match = HEADING_RE.match(line.lstrip())
-        if match:
-            slugs.add(slugify_heading(match.group(1)))
-    return slugs
+def _kind(target):
+    if target == "":
+        return "empty"
+    if target.startswith("#"):
+        return "anchor"
+    low = target.lower()
+    if "://" in target or low.startswith(("mailto:", "tel:", "data:")):
+        return "external"
+    return "local"
 
 
-def _missing_for(text, source_path):
-    missing = []
-    for lineno, target in extract_links(text):
-        if not is_local_relative(target):
-            continue
-        resolved = resolve_target(source_path, target)
-        if not resolved.exists():
-            missing.append({
-                "source": str(source_path),
-                "line": lineno,
-                "target": target,
-                "resolved": str(resolved),
-            })
-    return missing
+def profile_markdown_text(text, base_dir=None):
+    """Return profile dict for Markdown text.
 
-
-def scan_text(text, source_path):
-    """Return missing-target dicts for Markdown text.
-
-    Anchor, duplicate and empty-link checking are
-    separate (see scan_text_full / find_duplicate_links
-    / find_empty_links) so this return value keeps its
-    original meaning.
+    Keys: total_lines, link_count, local_link_count,
+    external_link_count, anchor_link_count,
+    empty_target_count, empty_target_lines,
+    empty_text_lines, missing_target_lines, findings, ok.
+    Findings are in line order; per link: empty target,
+    empty text, missing local target. A link whose
+    cleaned target is empty counts only as empty (D22),
+    never as local/external/anchor, and is never
+    reported missing. Local targets are checked only
+    when base_dir is given; fragments/queries and
+    %-escapes are resolved before the existence check.
     """
-    return _missing_for(text, source_path)
+    if text.startswith("\ufeff"):
+        text = text[1:]
+    lines = text.splitlines()
+    findings = []
+    local = external = anchor = empty = 0
+    empty_target_lines = []
+    empty_text_lines = []
+    missing_lines = []
+    total = 0
+    base = Path(base_dir) if base_dir is not None else None
+    for lineno, line in enumerate(lines, 1):
+        for m in LINK_RE.finditer(line)::
+            total += 1
+            link_text, raw_target = m.group(1), m.group(2)
+            target = _clean_target(raw_target)
+            kind = _kind(target)
+            if kind == "empty":
+                empty += 1
+                empty_target_lines.append(lineno)
+                findings.append("line %d: empty link target" % lineno)
+            elif kind == "anchor":
+                anchor += 1
+            elif kind == "external":
+                external += 1
+            else:
+                local += 1
+            if link_text.strip() == "":
+                empty_text_lines.append(lineno)
+                findings.append("line %d: empty link text" % lineno)
+            if kind == "local" and base is not None:
+                rel = target.split("#", 1)[0].split("?", 1)[0]
+                if rel:
+                    candidate = base / unquote(rel)
+                    if not candidate.exists():
+                        missing_lines.append(lineno)
+                        findings.append("line %d: missing local target: %s" % (lineno, target))
+    return {"total_lines": len(lines), "link_count": total,
+            "local_link_count": local, "external_link_count": external,
+            "anchor_link_count": anchor, "empty_target_count": empty,
+            "empty_target_lines": empty_target_lines,
+            "empty_text_lines": empty_text_lines,
+            "missing_target_lines": missing_lines,
+            "findings": findings, "ok": not findings}
 
 
-def scan_text_full(text, source_path, slug_cache=None):
-    """Return (missing, anchor_missing) for Markdown text.
-
-    An anchor is checked only when the target exists,
-    is a .md file, and the link has a non-empty
-    fragment. slug_cache maps resolved path strings to
-    slug sets (or None when the target cannot be read).
-    """
-    if slug_cache is None:
-        slug_cache = {}
-    missing = []
-    anchor_missing = []
-    for lineno, target in extract_links(text):
-        if not is_local_relative(target):
-            continue
-        resolved = resolve_target(source_path, target)
-        if not resolved.exists():
-            missing.append({
-                "source": str(source_path),
-                "line": lineno,
-                "target": target,
-                "resolved": str(resolved),
-            })
-            continue
-        _, fragment = split_fragment(target)
-        fragment = unquote(fragment).strip()
-        if not fragment or resolved.suffix.lower() != ".md":
-            continue
-        key = str(resolved)
-        if key not in slug_cache:
-            try:
-                slug_cache[key] = heading_slugs(
-                    resolved.read_text(encoding="utf-8"))
-            except (OSError, UnicodeDecodeError):
-                slug_cache[key] = None
-        slugs = slug_cache[key]
-        if slugs is not None and fragment not in slugs:
-            anchor_missing.append({
-                "source": str(source_path),
-                "line": lineno,
-                "target": target,
-                "resolved": key,
-            })
-    return missing, anchor_missing
+# Short alias sometimes convenient for callers/tests.
+profile_text = profile_markdown_text
 
 
-def find_duplicate_links(text, source_path):
-    """Return one dict per normalised local target linked
-    more than once in this text, in first-seen order.
-
-    Normalisation: URL-decoded, fragment/query
-    stripped, resolved against the source file's
-    directory. Each dict carries source, the first
-    line the target appeared on, the resolved path as
-    target, and the total count. Existence of the
-    target is not required; ignored targets and
-    fenced code blocks are never counted.
-    """
-    counts = {}
-    order = []
-    for lineno, target in extract_links(text):
-        if not is_local_relative(target):
-            continue
-        resolved = str(resolve_target(source_path, target))
-        if resolved not in counts:
-            counts[resolved] = {
-                "source": str(source_path),
-                "line": lineno,
-                "target": resolved,
-                "resolved": resolved,
-                "count": 0,
-            }
-            order.append(resolved)
-        counts[resolved]["count"] += 1
-    return [counts[key] for key in order if counts[key]["count"] > 1]
-
-
-def format_duplicate_link(item):
-    return "DUPLICATE_LINK %s: %s count=%d" % (
-        item["source"], item["target"], item["count"])
-
-
-def scan_paths(paths):
-    """Return (missing, errors) for the given files."""
-    missing, _, errors = scan_paths_full(paths)
-    return missing, errors
-
-
-def scan_paths_full(paths):
-    """Return (missing, anchor_missing, errors)."""
-    missing = []
-    anchor_missing = []
-    errors = []
-    slug_cache = {}
-    for path in paths:
-        p = Path(path)
-        if not p.is_file():
-            errors.append("ERROR %s: file not found" % path)
-            continue
-        try:
-            text = p.read_text(encoding="utf-8")
-        except (OSError, UnicodeDecodeError) as exc:
-            errors.append("ERROR %s: file unreadable: %s" % (path, exc))
-            continue
-        miss, anch = scan_text_full(text, path, slug_cache)
-        missing.extend(miss)
-        anchor_missing.extend(anch)
-    return missing, anchor_missing, errors
-
-
-def scan_paths_duplicates(paths):
-    """Return duplicate-link dicts, per file, in order.
-
-    Unreadable or missing files are skipped here;
-    scan_paths_full already reports them as errors.
-    """
-    duplicates = []
-    for path in paths:
-        p = Path(path)
-        if not p.is_file():
-            continue
-        try:
-            text = p.read_text(encoding="utf-8")
-        except (OSError, UnicodeDecodeError):
-            continue
-        duplicates.extend(find_duplicate_links(text, path))
-    return duplicates
-
-
-def scan_paths_empty(paths):
-    """Return empty-link dicts, per file, in order.
-
-    Unreadable or missing files are skipped here;
-    scan_paths_full already reports them as errors.
-    """
-    empty = []
-    for path in paths:
-        p = Path(path)
-        if not p.is_file():
-            continue
-        try:
-            text = p.read_text(encoding="utf-8")
-        except (OSError, UnicodeDecodeError):
-            continue
-        empty.extend(find_empty_links(text, path))
-    return empty
-
-
-def format_missing(item):
-    return "MISSING %s:%d: %s" % (item["source"], item["line"], item["target"])
-
-
-def format_anchor_missing(item):
-    return "ANCHOR_MISSING %s:%d: %s" % (
-        item["source"], item["line"], item["target"])
+def profile_path(path):
+    """Return (display, profile_or_None, errors); base is file's dir."""
+    p = Path(path)
+    if not p.is_file():
+        return str(p), None, ["file not found"]
+    try:
+        text = p.read_text(encoding="utf-8-sig")
+    except (OSError, UnicodeDecodeError) as exc:
+        return str(p), None, ["file unreadable: %s" % exc]
+    return str(p), profile_markdown_text(text, base_dir=p.parent), []
 
 
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
-    if not argv or any(a.startswith("-") for a in argv):
-        print(USAGE)
-        return 2
-    try:
-        missing, anchor_missing, errors = scan_paths_full(argv)
-        duplicates = scan_paths_duplicates(argv)
-        empty = scan_paths_empty(argv)
-    except Exception as exc:
-        print("ERROR: %s" % exc)
-        return 1
-    for line in errors:
-        print(line)
-    for item in missing:
-        print(format_missing(item))
-    for item in anchor_missing:
-        print(format_anchor_missing(item))
-    for item in duplicates:
-        print(format_duplicate_link(item))
-    for item in empty:
-        print(format_empty_link(item))
-    if errors or missing or anchor_missing or duplicates or empty:
-        return 1
-    print("ok: all local links resolve")
-    return 0
+    fmt = "text"
+    base_dir = None
+    files = []
+    i = 0
+    while i < len(argv):
+        arg = argv[i]
+        if arg == "--format" or arg.startswith("--format="):
+            if arg == "--format":
+                if i + 1 >= len(argv) or argv[i + 1].startswith("-"):
+                    print(USAGE); return 2
+                fmt = argv[i + 1]; i += 2
+            else:
+                fmt = arg.split("=", 1)[1]; i += 1
+            if fmt not in ("text", "json"):
+                print(USAGE); return 2
+            continue
+        if arg == "--base-dir" or arg.startswith("--base-dir="):
+            if arg == "--base-dir":
+                if i + 1 >= len(argv) or argv[i + 1].startswith("-"):
+                    print(USAGE); return 2
+                base_dir = argv[i + 1]; i += 2
+            else:
+                base_dir = arg.split("=", 1)[1]; i += 1
+            if not base_dir:
+                print(USAGE); return 2
+            continue
+        if arg.startswith("-"):
+            print(USAGE); return 2
+        files.append(arg); i += 1
+    if not files:
+        print(USAGE); return 2
+    bad = False
+    results = []
+    for f in files:
+        if base_dir is not None:
+            p = Path(f)
+            if not p.is_file():
+                display, prof, errors = str(p), None, ["file not found"]
+            else:
+                try:
+                    text = p.read_text(encoding="utf-8-sig")
+                    display, errors = str(p), []
+                    prof = profile_markdown_text(text, base_dir=base_dir)
+                except (OSError, UnicodeDecodeError) as exc:
+                    display, prof, errors = str(p), None, ["file unreadable: %s" % exc]
+        else:
+            display, prof, errors = profile_path(f)
+        if errors:
+            bad = True
+            entry = {"path": display, "profile": None, "errors": errors}
+        else:
+            entry = {"path": display, "profile": prof, "errors": []}
+            if prof["findings"]:
+                bad = True
+        results.append(entry)
+        if fmt == "text":
+            if errors:
+                for e in errors:
+                    print("ERROR %s: %s" % (display, e))
+            else:
+                print("ok: %s lines=%d links=%d local=%d external=%d anchors=%d empty=%d missing=%d" % (display, prof["total_lines"], prof["link_count"], prof["local_link_count"], prof["external_link_count"], prof["anchor_link_count"], prof["empty_target_count"], len(prof["missing_target_lines"])))
+                for e in prof["findings"]:
+                    print("FINDING %s: %s" % (display, e))
+    if fmt == "json":
+        print(json.dumps({"files": results}, indent=2, sort_keys=True))
+    return 1 if bad else 0
 
 
 if __name__ == "__main__":
