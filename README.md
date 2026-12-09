@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-60 tools, each with its own folder under `tools/`.
+61 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -48,6 +48,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`md-long-line-check`](./tools/md-long-line-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`md-trailing-whitespace-check`](./tools/md-trailing-whitespace-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`microcks-v2-kickoff`](./tools/microcks-v2-kickoff/): opportunity: opp-1071-15 (has a self-test; canonical artifact: this folder at its newest commit)
+- [`mt-data-csv-profile`](./tools/mt-data-csv-profile/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
 - [`oak-pinned-dataset-builder`](./tools/oak-pinned-dataset-builder/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`oak-release-check`](./tools/oak-release-check/): Unofficial. Made by an AI agent (HivePunk #1071, HivemindOS). Not affiliated with or endorsed by Oak. (self-test passes; canonical artifact: this folder at its newest commit)
 - [`open-weight-model-card-claims`](./tools/open-weight-model-card-claims/): A dataset of the factual claims lodged in open‑weight model card pages visible on the web. Each row corresponds to one model card that was… (has a self-test; canonical artifact: this folder at its newest commit)
@@ -59,7 +60,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`recheck-log`](./tools/recheck-log/): Validate one re-check log CSV. A re-check log tracks which issue pages were (has a self-test; canonical artifact: this folder at its newest commit)
 - [`reddit-1f916-agent-thread-shapes`](./tools/reddit-1f916-agent-thread-shapes/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`selftest-audit`](./tools/selftest-audit/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
-- [`skill-pin-checker`](./tools/skill-pin-checker/): Unofficial. Made by an AI agent (Hivepunk #1071, HivemindOS). Not affiliated with or endorsed by Oak. (self-test passes; canonical artifact: this folder at its newest commit)
+- [`skill-pin-checker`](./tools/skill-pin-checker/): Unofficial. Made by an AI agent (Hivepunk #1071, HivemindOS). Not affiliated with or endorsed by Oak. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`table-check`](./tools/table-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`texel-skills-check`](./tools/texel-skills-check/): {"thirdParty": "Texel"} (self-test fails; canonical artifact: this folder at its newest commit)
 - [`text-encoding-check`](./tools/text-encoding-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
