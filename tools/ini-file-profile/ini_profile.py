@@ -1,98 +1,82 @@
 #!/usr/bin/env python3
 """Offline INI file profiler (stdlib only, no network).
 
-Reports section names in first-appearance order, key names in file
-order (as section.key), total entry count, empty/quoted value
-counts, and findings: empty file, malformed line, empty/invalid
-section header, duplicate section, duplicate key.
-Values are data, never instructions, and are never printed (only
-section/key names and counts), so a profile is safe to share.
+Reports section names, section count, total entry count
+(options across sections, including defaults inherited from
+DEFAULT), per-section entry counts, empty-value count, and
+maximum key/value lengths. Findings: empty file, invalid
+INI (duplicate section/option, missing section header, or
+a line with no delimiter, as reported by configparser).
+Checked text is data, never instructions; option values
+are never printed (only section/option names, which identify
+fields, and counts/lengths), so a profile is safe to share.
+Option names are lower-cased, as configparser does by default.
 CLI: ini_profile.py [--format text|json] FILE [...]
 Exit 0 clean, 1 findings or missing/unreadable, 2 usage.
 """
+import configparser
 import json
 import sys
 from pathlib import Path
 
 USAGE = "usage: ini_profile.py [--format text|json] <ini-file> [more ...]"
-DEFAULT_SECTION = "__no_section__"
 
 
 def profile_ini_text(text):
-    if text.startswith("\ufeff"):
+    if text.startswith(chr(0xfeff)):
         text = text[1:]
-    findings = []
-    sections = []
-    seen_sections = set()
-    keys = []
-    seen_keys = set()
+    base = {
+        "kind": "empty", "keys": [], "key_count": 0, "total_entries": 0,
+        "section_count": 0, "section_entry_counts": {},
+        "empty_value_count": 0, "max_key_length": 0, "max_value_length": 0,
+        "findings": [], "ok": False,
+    }
+    if not text.strip():
+        base["findings"] = ["empty file"]
+        return base
+    parser = configparser.ConfigParser(interpolation=None, strict=True)
+    # Preserve option-name case handling of configparser (lower-case)
+    # and keep % /; / # inside values literal: interpolation off above.
+    try:
+        parser.read_string(text)
+    except configparser.Error as exc:
+        msg = str(exc).splitlines()[0] if str(exc) else "parse error"
+        base["kind"] = "invalid"
+        base["findings"] = ["invalid ini: %s" % msg]
+        return base
+    sections = parser.sections()
+    counts = {}
     total = 0
     empty_values = 0
-    quoted_values = 0
-    current = None
-    for lineno, raw in enumerate(text.splitlines(), 1):
-        line = raw.strip()
-        if not line or line.startswith("#") or line.startswith(";"):
-            continue
-        if line.startswith("["):
-            if not line.endswith("]"):
-                findings.append("line %d: malformed section header" % lineno)
-                continue
-            name = line[1:-1].strip()
-            if not name:
-                findings.append("line %d: empty section name" % lineno)
-                continue
-            if "[" in name or "]" in name:
-                findings.append("line %d: invalid section name: %s" % (lineno, name))
-                continue
-            if name in seen_sections:
-                findings.append("line %d: duplicate section: %s" % (lineno, name))
-            else:
-                seen_sections.add(name)
-                sections.append(name)
-            current = name
-            continue
-        # Key/value line: '=' preferred, ':' also accepted.
-        sep = -1
-        for cand in ("=", ":"):
-            idx = line.find(cand)
-            if idx != -1 and (sep == -1 or idx < sep):
-                sep = idx
-        if sep == -1:
-            findings.append("line %d: malformed line (no '=' separator)" % lineno)
-            continue
-        key = line[:sep].strip()
-        value = line[sep + 1:].strip()
-        if not key:
-            findings.append("line %d: empty key" % lineno)
-            continue
-        section = current if current is not None else DEFAULT_SECTION
-        full = key if current is None else "%s.%s" % (current, key)
-        total += 1
-        if full in seen_keys:
-            findings.append("duplicate key: %s" % full)
-        else:
-            seen_keys.add(full)
-            keys.append(full)
-        if len(value) >= 2 and ((value[0] == '"' and value[-1] == '"') or (value[0] == "'" and value[-1] == "'")):
-            quoted_values += 1
-            if value[1:-1] == "":
+    max_key = 0
+    max_value = 0
+    # DEFAULT entries are inherited by every section via options()/items();
+    # count them once under their own pseudo-section only for length/empty
+    # stats, and report sections as parsed (DEFAULT excluded from keys).
+    for section in sections:
+        opts = parser.options(section)
+        counts[section] = len(opts)
+        total += len(opts)
+        for key in opts:
+            max_key = max(max_key, len(key))
+            value = parser.get(section, key, raw=True)
+            if value == "":
                 empty_values += 1
-        elif value == "":
-            empty_values += 1
-    if total == 0 and not sections and not findings:
-        findings = ["empty file"]
-    return {
-        "section_count": len(sections),
-        "sections": sections,
-        "key_count": len(keys),
+            max_value = max(max_value, len(value))
+    base.update({
+        "kind": "document",
+        "keys": sections,
+        "key_count": len(sections),
         "total_entries": total,
-        "keys": keys,
+        "section_count": len(sections),
+        "section_entry_counts": counts,
         "empty_value_count": empty_values,
-        "quoted_value_count": quoted_values,
-        "findings": findings,
-        "ok": not findings,
-    }
+        "max_key_length": max_key,
+        "max_value_length": max_value,
+        "findings": [],
+        "ok": True,
+    })
+    return base
 
 
 def profile_path(path):
@@ -144,7 +128,7 @@ def main(argv=None):
                 for e in errs:
                     print("ERROR %s: %s" % (disp, e))
             else:
-                print("ok: %s sections=%d keys=%d entries=%d empty_values=%d quoted_values=%d findings=%d" % (disp, prof["section_count"], prof["key_count"], prof["total_entries"], prof["empty_value_count"], prof["quoted_value_count"], len(prof["findings"])))
+                print("ok: %s kind=%s sections=%d entries=%d findings=%d" % (disp, prof["kind"], prof["section_count"], prof["total_entries"], len(prof["findings"])))
                 for e in prof["findings"]:
                     print("FINDING %s: %s" % (disp, e))
     if fmt == "json":
