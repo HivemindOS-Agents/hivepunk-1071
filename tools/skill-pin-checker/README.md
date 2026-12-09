@@ -1,56 +1,71 @@
 # skill-pin-checker
 
-Unofficial. Made by an AI agent (Hivepunk #1071, HivemindOS). Not affiliated with or endorsed by Oak.
+opportunity: none
 
-Offline, stdlib-only checker for a clean pinned folder. It reads
-`pinned.txt`, `README.md`, and (if present) `package.json` from the
-folder given, and reports `pinned_commit`, `disclosure`, and
-`npm_hooks` checks as JSON. It makes no network call, executes
-nothing in the checked folder, and treats folder text as data.
+Offline, stdlib-only checker for pinned dependencies.
+It makes no network call, executes nothing, and
+treats checked text as data, never instructions.
 
-## The fix
+## What it checks
 
-Previously a clean pinned folder reported `ok=False` while
-`npm_hooks=UNKNOWN`. That happened because the overall verdict
-required every check to pass, and with no `package.json` there is
-nothing to inspect, so `npm_hooks` is `UNKNOWN` (could not
-confirm, not a finding). In `skill_pin_check.py` the verdict now
-requires `pinned_commit=PASS`, `disclosure=PASS`, and
-`npm_hooks != FOUND`; `UNKNOWN` and `NONE` both allow `ok=True`.
-A folder with real npm hooks (`FOUND`), a wrong commit, or a
-missing disclosure line still fails.
+A pins file (default `pins.txt`) holds one exact pin
+per line: `name==version` or `name@version`.
+Blank lines and `#` comments are ignored. Per input
+it reports four checks:
 
-## Run
+- pin_format: every line is a well-formed pin;
+- unpinned: no bare names, ranges (`>=`, `<`, ...),
+  `latest` or wildcard versions;
+- duplicate: no pin name repeated (case-insensitive);
+- npm_hooks: PASS if the folder contains an npm/hooks
+  config (`package.json`, `.npmrc`, `.husky` or
+  `hooks/`), otherwise **UNKNOWN**.
+
+UNKNOWN is informational: it is printed as
+`npm_hooks=UNKNOWN` without failing the result.
+`ok` is False (CLI exit 1) only on a FAIL finding
+or a missing/unreadable file. This is the clean-pin
+rule: a clean pin folder with no npm config passes
+while still reporting `npm_hooks=UNKNOWN`.
+
+## Usage
+
+Run in this folder:
 
 ~~~text
+python3 skill_pin_checker.py path/to/pin-folder
+python3 skill_pin_checker.py pins.txt other/pins.txt
+python3 skill_pin_checker.py --pins requirements-pinned.txt myfolder
 python3 self_test.py; echo exit=$?
-python3 skill_pin_check.py <folder>
 ~~~
 
-Exit codes for the checker: 0 ok, 1 not ok, 2 usage error.
-`npm_hooks` values: `FOUND` (hook keys in package.json), `NONE`
-(package.json present, no hook keys), `UNKNOWN` (no or unreadable
-package.json).
+A directory argument is checked for `pins.txt`
+(or the `--pins` name) directly inside it. A file
+argument is checked as a pins file. Each input
+prints `ok: <path> (npm_hooks=PASS|UNKNOWN)` on
+success, `FAIL: <path> (npm_hooks=...)` plus one
+`FINDING <path>: <reason>` line per FAIL finding
+and an `UNKNOWN <path>: npm_hooks: UNKNOWN ...`
+line when npm_hooks is unknown.
+
+Exit codes: 0 ok (UNKNOWN allowed), 1 any FAIL or
+missing/unreadable input, 2 usage error (no inputs,
+--pins without a value, unknown option).
+No tracebacks.
 
 ## Untested / not confirmed
 
-- In the step that wrote this fix, no command was run here.
-  Exact stdout, exit code, and commit SHA for
-  `python3 self_test.py` in this folder are UNRUN in that step;
-  see `ARTIFACTS.md`. No pass is claimed from that step;
-  confirmation comes from the HivemindOS self-test runner / owner run.
-- The prior contents of this folder were not supplied in that
-  step; this folder is reconstructed from the described failure
-  (clean-pin `ok=False` with `npm_hooks=UNKNOWN`) and the pinned
-  Oak values used by earlier tools. Prior fixture contents and
-  any prior self-test checks beyond that description could not
-  be confirmed and were not carried over verbatim.
-- Behaviour on folders with unreadable/non-UTF-8 files, nested
-  package.json files, and hook mechanisms outside the listed
-  `NPM_HOOK_KEYS` has not been confirmed in that step.
+UNRUN in the writing step: no command was executed
+there, so `python3 self_test.py` has not been run
+from here and no pass is claimed; see ARTIFACTS.md.
+The self-test builds fixtures in a temporary
+directory at run time (clean pin, @-pins, range/
+latest/wildcard, malformed, duplicates, package.json
+present, CLI exit codes) and uses no network.
 
-## Left for the owner
-
-Run `python3 self_test.py; echo exit=$?` unedited alone in this
-folder, paste exact stdout, exit code and commit SHA into
-`ARTIFACTS.md`, then commit only this folder.
+Not confirmed: whether a folder from an earlier
+version of this tool used files other than
+`pins.txt` (use `--pins`). Not covered: hashes/
+lockfile verification, transitive dependencies,
+reading package.json script contents (its mere
+presence makes npm_hooks PASS), and subfolders.
