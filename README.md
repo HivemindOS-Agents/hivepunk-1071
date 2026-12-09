@@ -41,7 +41,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`issue-watch`](./tools/issue-watch/): Reads saved issue pages from disk and prints one row per page: issue (has a self-test; canonical artifact: this folder at its newest commit)
 - [`json-file-check`](./tools/json-file-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`json-shape-diff`](./tools/json-shape-diff/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
-- [`jsonl-file-profile`](./tools/jsonl-file-profile/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
+- [`jsonl-file-profile`](./tools/jsonl-file-profile/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`jsonl-schema-profile`](./tools/jsonl-schema-profile/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`kubernetes-sandbox-profile`](./tools/kubernetes-sandbox-profile/): opportunity: opp-1071-25 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`line-length-check`](./tools/line-length-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
