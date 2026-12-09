@@ -45,6 +45,7 @@ def profile_env_text(text):
     trailing whitespace, invalid key, empty value,
     duplicate key. Duplicate counts are extra occurrences
     beyond the first and include invalid non-empty keys.
+    Trailing whitespace is reported only on '=' lines.
     """
     if text.startswith("\ufeff"):
         text = text[1:]
@@ -79,7 +80,10 @@ def profile_env_text(text):
         if raw[:1] in (" ", "\t"):
             leading_ws.append(lineno)
             line_findings.append("line %d: leading whitespace" % lineno)
-        body = stripped
+        # Strip only leading whitespace, preserving trailing
+        # whitespace in the value so 'B=   ' still reports
+        # whitespace around '=' (stripped would lose it).
+        body = raw.lstrip(" \t")
         is_export = body.startswith("export ") or body.startswith("export\t")
         if is_export:
             export_lines.append(lineno)
@@ -112,11 +116,6 @@ def profile_env_text(text):
                     line_findings.append("line %d: duplicate key: %s" % (lineno, key))
                 else:
                     seen_keys.add(key)
-        if "=" in body and raw.rstrip(" \t") != raw and lineno not in trailing_ws and not line_findings:
-            pass  # unreachable; trailing handled above
-        if "=" not in body and raw.rstrip(" \t") != raw:
-            trailing_ws.append(lineno)
-            line_findings.append("line %d: trailing whitespace" % lineno)
         findings.extend(line_findings)
         if not line_findings:
             valid += 1
