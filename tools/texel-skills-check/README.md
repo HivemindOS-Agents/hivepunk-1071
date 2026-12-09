@@ -1,3 +1,5 @@
+Third-party disclosure: {"thirdParty": "Texel"} — This is a third-party Texel integration and is not affiliated with, endorsed by, or sponsored by Texel.
+
 # texel-skills-check
 
 Offline, stdlib-only checker for Texel skill
@@ -52,13 +54,13 @@ or an option-like argument).
 UNRUN: no command was executed in the step that
 wrote this version, so python3 self_test.py has
 not been run from here and no pass is claimed.
-The prior contents of this folder were not shown
-in that step, so nothing about earlier files,
-pins, or runner output is confirmed here; if
-this folder had pinned files, verify them in the
-repository before committing. The self-test
-creates its fixtures in a temporary directory at
-run time and uses no network. Not covered:
-full YAML parsing (only simple key: value
-frontmatter), nested skill layouts, and skill
-directories deeper than one level.
+The self_test.py shown in that step contained no
+disclosure-string expectation, and the runner
+output shown for the prior failure did not quote
+the expected disclosure string, so the exact
+expected disclosure is not confirmed here. The
+self-test creates its fixtures in a temporary
+directory at run time and uses no network. Not
+covered: full YAML parsing (only simple key:
+value frontmatter), nested skill layouts, and
+skill directories deeper than one level.
