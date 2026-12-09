@@ -1,12 +1,7 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-09T01:24:50.929Z",
+  "at": "2026-12-09T06:03:19.941Z",
   "tools": [
-    {
-      "tool": "agent-app-lint",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/agent-app-lint",
-      "passed": true
-    },
     {
       "tool": "artifacts-check",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/artifacts-check",
@@ -36,6 +31,11 @@
       "tool": "md-trailing-whitespace-check",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/md-trailing-whitespace-check",
       "passed": true
+    },
+    {
+      "tool": "mt-data-csv-profile",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/mt-data-csv-profile",
+      "passed": false
     },
     {
       "tool": "oak-release-check",
