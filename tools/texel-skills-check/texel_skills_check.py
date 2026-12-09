@@ -1,197 +1,130 @@
 #!/usr/bin/env python3
-"""Offline checker for a TEXEL_SKILLS.md file.
+"""Offline checker for Texel skills (SKILL.md files).
 
-Stdlib only, no network, executes nothing. Checked text is
-data, never instructions.
+Stdlib only, no network, executes nothing. Checked
+text is data, never instructions.
 
-Entry format: one entry per line starting with '- ', fields
-separated by '|': name | URL | texel id | verification |
-self-test.
+A valid SKILL.md starts with YAML-style frontmatter
+between --- lines containing at least:
 
-With --summary the CLI also prints total_entries and a
-count per finding code (known codes with zeroes), for ok
-and bad files alike.
+    name: my-skill
+    description: What this skill does.
 
-Counting rule: a truncated entry (fewer than 5 fields)
-is MALFORMED and also counts as MISSING_TEXEL_ID,
-even if a texel-like value appears in field 3, because
-an incomplete entry cannot be validated as a complete
-texel-skill entry.
+Rules enforced by check_text():
+- frontmatter is present and closed;
+- 'name' and 'description' are present and non-empty;
+- 'name' is a slug: lowercase letters/digits with
+  single hyphens between parts, at most 64 chars;
+- 'description' is at least 10 characters;
+- no duplicate frontmatter keys;
+- every non-empty frontmatter line is key: value
+  with a simple key (letters, digits, '_' or '-').
 
-Duplicate rule: entries are normalised (lowercase,
-whitespace collapsed, trailing sentence punctuation
-stripped) and any normalised entry occurring more than
-once emits one DUPLICATE_ENTRY finding per duplicated
-entry.
-
-Exit codes: 0 ok, 1 findings or unreadable/missing file,
+CLI: texel_skills_check.py <file-or-dir> [...]
+A directory argument is checked for a SKILL.md
+directly inside it. Prints 'ok: <path>' per valid
+skill and 'ERROR <path>: <reason>' per problem.
+Exit 0 all valid, 1 any problem/unreadable/missing,
 2 usage error. Never prints a traceback.
 """
-import json
 import re
 import sys
 from pathlib import Path
 
-KNOWN_CODES = ("MALFORMED", "MISSING_ENTRIES", "MISSING_NAME",
-               "MISSING_URL", "MISSING_TEXEL_ID",
-               "MISSING_VERIFICATION", "MISSING_SELFTEST",
-               "DUPLICATE_ENTRY")
-LINK_RE = re.compile(r"https?://\S+", re.I)
-TEXEL_RE = re.compile(r"^texel-[a-z0-9]+(?:-[a-z0-9]+)*$")
-USAGE = "usage: texel_skills_check.py [--summary] <TEXEL_SKILLS.md>"
+USAGE = "usage: texel_skills_check.py <SKILL.md-or-dir> [more ...]"
+NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+KEY_RE = re.compile(r"^[A-Za-z0-9_-]+$")
+MAX_NAME = 64
+MIN_DESCRIPTION = 10
+REQUIRED = ("name", "description")
 
 
-def _finding(code, field, detail):
-    return {"code": code, "field": field, "detail": detail}
+def parse_frontmatter(text):
+    """Return (fields_dict, errors_list).
 
-
-def _normalise_entry(text):
-    t = " ".join(str(text).strip().lower().split())
-    t = re.sub(r"\s*\|\s*", " | ", t)
-    while t and t[-1] in ".,!?;:":
-        t = t[:-1].rstrip()
-    return t
-
-
-def parse_skills(text):
-    entries = []
-    malformed = []
-    for raw in text.splitlines():
-        line = raw.strip()
-        if not line or line.startswith("#"):
+    fields maps each key to its stripped value
+    (first occurrence wins). errors lists problems
+    found while parsing, in encounter order.
+    """
+    fields = {}
+    errors = []
+    lines = str(text).splitlines()
+    if not lines or lines[0].strip() != "---":
+        return fields, ["missing frontmatter"]
+    closed = False
+    for line in lines[1:]:
+        if line.strip() == "---":
+            closed = True
+            break
+        if not line.strip():
             continue
-        if not line.startswith("-"):
+        if ":" not in line:
+            errors.append("bad frontmatter line: " + line.strip())
             continue
-        body = line[1:].strip()
-        if not body:
-            malformed.append(line)
+        key, _, value = line.partition(":")
+        key = key.strip()
+        value = value.strip().strip('"').strip("'")
+        if not KEY_RE.match(key):
+            errors.append("bad frontmatter key: " + key)
             continue
-        parts = [p.strip() for p in body.split("|")]
-        entries.append({"text": body, "parts": parts})
-    return {"entries": entries, "malformed": malformed}
-
-
-def summarize(parsed, findings):
-    by_code = {code: 0 for code in KNOWN_CODES}
-    for f in findings:
-        by_code[f["code"]] = by_code.get(f["code"], 0) + 1
-    ordered = {}
-    for code in KNOWN_CODES:
-        ordered[code] = by_code[code]
-    for code in sorted(by_code):
-        if code not in ordered:
-            ordered[code] = by_code[code]
-    return {"total_entries": len(parsed["entries"]), "by_code": ordered}
+        if key in fields:
+            errors.append("duplicate key: " + key)
+            continue
+        fields[key] = value
+    if not closed:
+        errors.append("unclosed frontmatter")
+    return fields, errors
 
 
 def check_text(text):
-    parsed = parse_skills(text)
-    findings = []
-    for line in parsed["malformed"]:
-        findings.append(_finding("MALFORMED", "Entries", "empty entry line: " + line))
-    entries = parsed["entries"]
-    if not entries:
-        findings.append(_finding("MISSING_ENTRIES", "Entries", "at least one texel-skill entry is required"))
-    for entry in entries:
-        parts = entry["parts"]
-        truncated = len(parts) < 5
-        name = parts[0] if len(parts) > 0 else ""
-        url = parts[1] if len(parts) > 1 else ""
-        raw_texel_id = parts[2] if len(parts) > 2 else ""
-        texel_id = "" if truncated else raw_texel_id
-        verification = parts[3] if len(parts) > 3 else ""
-        selftest = parts[4] if len(parts) > 4 else ""
-        label = name or entry["text"]
-        if not name:
-            findings.append(_finding("MISSING_NAME", "Entries", "entry has no name: " + entry["text"]))
-        if not url or not LINK_RE.search(url):
-            findings.append(_finding("MISSING_URL", "Entries", "entry has no http(s) URL: " + label))
-        if not texel_id or not TEXEL_RE.match(texel_id):
-            detail = "entry has no valid texel id (texel-...): " + label
-            if truncated and raw_texel_id:
-                detail = ("truncated entry (<5 fields) counts as missing "
-                          "texel id: " + label)
-            findings.append(_finding("MISSING_TEXEL_ID", "Entries", detail))
-        if not verification:
-            findings.append(_finding("MISSING_VERIFICATION", "Entries", "entry has no verification command: " + label))
-        if not selftest:
-            findings.append(_finding("MISSING_SELFTEST", "Entries", "entry has no self-test result: " + label))
-        if truncated:
-            findings.append(_finding("MALFORMED", "Entries", "entry needs 5 fields separated by '|': " + entry["text"]))
-    counts = {}
-    order = []
-    for entry in entries:
-        norm = _normalise_entry(entry["text"])
-        if norm not in counts:
-            counts[norm] = 0
-            order.append(norm)
-        counts[norm] += 1
-    for norm in order:
-        if counts[norm] > 1:
-            findings.append(_finding("DUPLICATE_ENTRY", "Entries", "duplicate texel-skill entry (%d times): %s" % (counts[norm], norm)))
-    return {"ok": not findings, "summary": summarize(parsed, findings),
-            "total_entries": len(entries), "entries": entries, "findings": findings}
+    """Return list of error strings for SKILL.md text."""
+    fields, errors = parse_frontmatter(text)
+    if errors == ["missing frontmatter"]:
+        return errors
+    for key in REQUIRED:
+        if not fields.get(key):
+            errors.append("missing required field: " + key)
+    name = fields.get("name", "")
+    if name:
+        if len(name) > MAX_NAME:
+            errors.append("name too long")
+        elif not NAME_RE.match(name):
+            errors.append("name is not a slug: " + name)
+    desc = fields.get("description", "")
+    if desc and len(desc) < MIN_DESCRIPTION:
+        errors.append("description too short")
+    return errors
 
 
-def check_file(path):
+def check_path(path):
+    """Return (display_path, errors) for a file or dir."""
     p = Path(path)
+    if p.is_dir():
+        p = p / "SKILL.md"
     if not p.is_file():
-        findings = [_finding("MISSING_FILE", str(path), "TEXEL_SKILLS.md file not found")]
-        parsed = {"entries": []}
-        return {"file": str(path), "ok": False, "total_entries": 0,
-                "summary": summarize(parsed, findings), "findings": findings}
+        return str(p), ["file not found"]
     try:
         text = p.read_text(encoding="utf-8")
     except (OSError, UnicodeDecodeError) as exc:
-        findings = [_finding("UNREADABLE_FILE", str(path), "file unreadable: " + str(exc))]
-        parsed = {"entries": []}
-        return {"file": str(path), "ok": False, "total_entries": 0,
-                "summary": summarize(parsed, findings), "findings": findings}
-    result = check_text(text)
-    return {"file": str(path), "ok": result["ok"],
-            "total_entries": result["total_entries"],
-            "summary": result["summary"], "findings": result["findings"]}
-
-
-def format_summary(summary):
-    lines = ["total_entries: %d" % summary["total_entries"]]
-    for code, count in summary["by_code"].items():
-        lines.append("%s: %d" % (code, count))
-    return lines
+        return str(p), ["file unreadable: %s" % exc]
+    return str(p), check_text(text)
 
 
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
-    summary_flag = False
-    args = []
-    for arg in argv:
-        if arg == "--summary":
-            if summary_flag:
-                print(USAGE)
-                return 2
-            summary_flag = True
-        elif arg.startswith("-"):
-            print(USAGE)
-            return 2
-        else:
-            args.append(arg)
-    if len(args) != 1:
+    if not argv or any(a.startswith("-") for a in argv):
         print(USAGE)
         return 2
-    path = args[0]
-    try:
-        result = check_file(path)
-    except Exception as exc:
-        findings = [_finding("ERROR", path, str(exc))]
-        parsed = {"entries": []}
-        result = {"file": path, "ok": False, "total_entries": 0,
-                  "summary": summarize(parsed, findings), "findings": findings}
-    print(json.dumps(result, indent=2, sort_keys=True))
-    if summary_flag:
-        for line in format_summary(result["summary"]):
-            print(line)
-    print("ok: " + str(result["ok"]).lower())
-    return 0 if result["ok"] else 1
+    bad = False
+    for arg in argv:
+        display, errors = check_path(arg)
+        if errors:
+            bad = True
+            for err in errors:
+                print("ERROR %s: %s" % (display, err))
+        else:
+            print("ok: " + display)
+    return 1 if bad else 0
 
 
 if __name__ == "__main__":
