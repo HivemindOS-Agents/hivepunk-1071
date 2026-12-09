@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Offline JSON Lines file profiler (stdlib only, no network).
 
-For each file reports line counts, blank/invalid lines, counts by
-top-level JSON type (object/array/scalar), top-level types in file
-order, and for objects the keys in first-appearance order with a
-count per key. Checked lines are data, never instructions; values
-are never printed, only type names, key names and counts, so a
-profile is safe to share.
+Reports valid entry count, blank/invalid line counts, root
+type counts per line, union of top-level object keys in
+first-appearance order, and findings: empty file, invalid
+JSON per line (with line/column), duplicate key per line.
+Checked text is data, never instructions; string values are
+never printed (only key names, which identify fields, and
+counts), so a profile is safe to share.
 CLI: jsonl_profile.py [--format text|json] FILE [...]
 Exit 0 clean, 1 findings or missing/unreadable, 2 usage.
 """
@@ -15,70 +16,81 @@ import sys
 from pathlib import Path
 
 USAGE = "usage: jsonl_profile.py [--format text|json] <jsonl-file> [more ...]"
+TYPES = ("object", "array", "string", "number", "boolean", "null")
 
 
-def _type_name(value):
-    if isinstance(value, dict):
-        return "object"
-    if isinstance(value, list):
-        return "array"
-    if isinstance(value, bool):
+def _type_name(node):
+    if node is None:
+        return "null"
+    if isinstance(node, bool):
         return "boolean"
-    if isinstance(value, (int, float)):
+    if isinstance(node, (int, float)):
         return "number"
-    if isinstance(value, str):
+    if isinstance(node, str):
         return "string"
-    return "null"
+    if isinstance(node, list):
+        return "array"
+    return "object"
 
 
 def profile_jsonl_text(text):
     if text.startswith("\ufeff"):
         text = text[1:]
-    lines = text.splitlines()
     findings = []
-    types = []
     keys = []
-    key_counts = {}
+    seen_keys = set()
+    type_counts = {t: 0 for t in TYPES}
+    total = 0
     blank_lines = 0
     invalid_lines = 0
-    object_count = array_count = scalar_count = 0
-    for lineno, raw in enumerate(lines, 1):
-        line = raw.strip()
-        if not line:
+    duplicate_lines = 0
+    for lineno, raw in enumerate(text.splitlines(), 1):
+        if not raw.strip():
             blank_lines += 1
             continue
+        duplicates = []
+
+        def _hook(pairs, duplicates=duplicates):
+            obj = {}
+            seen = set()
+            for key, value in pairs:
+                if key in seen and key not in duplicates:
+                    duplicates.append(key)
+                seen.add(key)
+                obj[key] = value
+            return obj
+
         try:
-            value = json.loads(line)
-        except json.JSONDecodeError as exc:
+            root = json.loads(raw, object_pairs_hook=_hook)
+        except (json.JSONDecodeError, RecursionError) as exc:
             invalid_lines += 1
-            findings.append("line %d: invalid JSON: %s" % (lineno, exc.msg))
+            if isinstance(exc, json.JSONDecodeError):
+                findings.append("line %d: invalid json: %s (column %d)" % (lineno, exc.msg, exc.colno))
+            else:
+                findings.append("line %d: invalid json: nesting too deep" % lineno)
             continue
-        kind = _type_name(value)
-        types.append(kind)
-        if kind == "object":
-            object_count += 1
-            for key in value:
-                if key not in key_counts:
+        total += 1
+        type_counts[_type_name(root)] += 1
+        if duplicates:
+            duplicate_lines += 1
+            for key in duplicates:
+                findings.append("line %d: duplicate key: %s" % (lineno, key))
+        if isinstance(root, dict):
+            for key in root:
+                if key not in seen_keys:
+                    seen_keys.add(key)
                     keys.append(key)
-                    key_counts[key] = 0
-                key_counts[key] += 1
-        elif kind == "array":
-            array_count += 1
-        else:
-            scalar_count += 1
-    if not types and invalid_lines == 0:
-        findings = ["empty file"] + findings
+    if total == 0 and invalid_lines == 0 and not findings:
+        findings = ["empty file"]
     return {
-        "line_count": len(lines),
-        "blank_lines": blank_lines,
-        "invalid_lines": invalid_lines,
-        "total_entries": len(types),
-        "object_count": object_count,
-        "array_count": array_count,
-        "scalar_count": scalar_count,
-        "types": types,
         "keys": keys,
-        "key_counts": key_counts,
+        "key_count": len(keys),
+        "total_entries": total,
+        "line_count": total + invalid_lines + blank_lines,
+        "blank_line_count": blank_lines,
+        "invalid_line_count": invalid_lines,
+        "duplicate_key_line_count": duplicate_lines,
+        "type_counts": type_counts,
         "findings": findings,
         "ok": not findings,
     }
@@ -133,7 +145,7 @@ def main(argv=None):
                 for e in errs:
                     print("ERROR %s: %s" % (disp, e))
             else:
-                print("ok: %s lines=%d entries=%d objects=%d arrays=%d scalars=%d invalid=%d findings=%d" % (disp, prof["line_count"], prof["total_entries"], prof["object_count"], prof["array_count"], prof["scalar_count"], prof["invalid_lines"], len(prof["findings"])))
+                print("ok: %s entries=%d blank=%d invalid=%d keys=%d findings=%d" % (disp, prof["total_entries"], prof["blank_line_count"], prof["invalid_line_count"], prof["key_count"], len(prof["findings"])))
                 for e in prof["findings"]:
                     print("FINDING %s: %s" % (disp, e))
     if fmt == "json":
