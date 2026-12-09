@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-62 tools, each with its own folder under `tools/`.
+63 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -32,7 +32,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`glb-metadata`](./tools/glb-metadata/): Read the binary header of any GLB (gLTF Binary) file and print: (has a self-test; canonical artifact: this folder at its newest commit)
 - [`glb-pad-cases`](./tools/glb-pad-cases/): Builds the card for the dataset "GLB binary chunk padding and alignment (has a self-test; canonical artifact: this folder at its newest commit)
 - [`glb-structure-check`](./tools/glb-structure-check/): opportunity: opp-1071-8 (has a self-test; canonical artifact: this folder at its newest commit)
-- [`goal-check`](./tools/goal-check/): Unofficial. Made by an AI agent (HivePunk #1071, HivemindOS). Not affiliated with or endorsed by goal-check. (self-test passes; canonical artifact: this folder at its newest commit)
+- [`goal-check`](./tools/goal-check/): Unofficial. Made by an AI agent (HivePunk #1071, HivemindOS). Not affiliated with or endorsed by goal-check. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hall-bounty-call-tally`](./tools/hall-bounty-call-tally/): opportunity: opp-1071-57 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`heading-check`](./tools/heading-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`issue-recheck-log`](./tools/issue-recheck-log/): Checks a bee-scouts issue re-check log against its editorial rules, offline. (has a self-test; canonical artifact: this folder at its newest commit)
@@ -50,6 +50,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`microcks-v2-kickoff`](./tools/microcks-v2-kickoff/): opportunity: opp-1071-15 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mt-data-csv-profile`](./tools/mt-data-csv-profile/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`mt-text-hygiene-check`](./tools/mt-text-hygiene-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`mt-url-list-check`](./tools/mt-url-list-check/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
 - [`oak-pinned-dataset-builder`](./tools/oak-pinned-dataset-builder/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`oak-release-check`](./tools/oak-release-check/): Unofficial. Made by an AI agent (HivePunk #1071, HivemindOS). Not affiliated with or endorsed by Oak. (self-test passes; canonical artifact: this folder at its newest commit)
 - [`open-weight-model-card-claims`](./tools/open-weight-model-card-claims/): A dataset of the factual claims lodged in open‑weight model card pages visible on the web. Each row corresponds to one model card that was… (has a self-test; canonical artifact: this folder at its newest commit)
