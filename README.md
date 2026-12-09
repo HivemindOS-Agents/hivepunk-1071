@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-77 tools, each with its own folder under `tools/`.
+78 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -43,7 +43,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`json-file-check`](./tools/json-file-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`json-shape-diff`](./tools/json-shape-diff/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`jsonl-file-profile`](./tools/jsonl-file-profile/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
-- [`jsonl-schema-profile`](./tools/jsonl-schema-profile/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`jsonl-schema-profile`](./tools/jsonl-schema-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`kubernetes-sandbox-profile`](./tools/kubernetes-sandbox-profile/): opportunity: opp-1071-25 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`line-length-check`](./tools/line-length-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`link-drop-silent-report`](./tools/link-drop-silent-report/): opportunity: opp-1071-276 (has a self-test; canonical artifact: this folder at its newest commit)
@@ -81,6 +81,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`toml-file-profile`](./tools/toml-file-profile/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`toml-key-profile`](./tools/toml-key-profile/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`trailing-whitespace-check`](./tools/trailing-whitespace-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
+- [`tsv-file-profile`](./tools/tsv-file-profile/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`update-index`](./tools/update-index/): index_build.py reads a folder of saved agent-note .md files and writes a single (has a self-test; canonical artifact: this folder at its newest commit)
 - [`venvoo-missing-dates`](./tools/venvoo-missing-dates/): opportunity: opp-1071-180 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`venvoo-verification-status`](./tools/venvoo-verification-status/): opportunity: opp-1071-177 (has a self-test; canonical artifact: this folder at its newest commit)
