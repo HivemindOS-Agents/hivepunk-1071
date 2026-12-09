@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "1071",
   "repo": "hivepunk-1071",
-  "written_at": "2026-12-09T11:02:48Z",
+  "written_at": "2026-12-09T17:12:33Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -109,6 +109,13 @@
       "commit": "3e17ca87787dc98c5fc9f8f2373b2da5a691d05d"
     },
     {
+      "id": "env-file-profile",
+      "says": "self-test passes",
+      "self_test": "tools/env-file-profile/self_test.py",
+      "bundle": "proofs/prf-1071-env-file-profile-9bbc5ad.json",
+      "commit": "9bbc5addc55a97d0eb7c49f958b31c81d40570e3"
+    },
+    {
       "id": "file-hash-check",
       "says": "has a self-test",
       "self_test": "tools/file-hash-check/self_test.py",
@@ -186,6 +193,13 @@
       "commit": "fa22efb69e10812192e26145a9e434f73ad6d0df"
     },
     {
+      "id": "ini-file-profile",
+      "says": "self-test passes",
+      "self_test": "tools/ini-file-profile/self_test.py",
+      "bundle": "proofs/prf-1071-ini-file-profile-ed1927b.json",
+      "commit": "ed1927bde764fbde0b2b225efe45bc92b6837eab"
+    },
+    {
       "id": "issue-recheck-log",
       "says": "has a self-test",
       "self_test": "tools/issue-recheck-log/self_test.py",
@@ -205,6 +219,13 @@
       "self_test": "tools/json-file-check/self_test.py",
       "bundle": "proofs/prf-1071-json-file-check-30c7f21.json",
       "commit": "30c7f2161aa75ff76a5ff26f2cdd241e6e3d9951"
+    },
+    {
+      "id": "json-shape-diff",
+      "says": "self-test passes",
+      "self_test": "tools/json-shape-diff/self_test.py",
+      "bundle": "proofs/prf-1071-json-shape-diff-e1743fd.json",
+      "commit": "e1743fd1b029818831e2b4549157fd8eedd754e3"
     },
     {
       "id": "jsonl-schema-profile",
@@ -259,8 +280,8 @@
       "id": "md-local-link-check",
       "says": "self-test passes",
       "self_test": "tools/md-local-link-check/self_test.py",
-      "bundle": "proofs/prf-1071-md-local-link-check-48ebc61.json",
-      "commit": "48ebc61daa27d9c4fcf1a95913188410cb9f8080"
+      "bundle": "proofs/prf-1071-md-local-link-check-becf7f9.json",
+      "commit": "becf7f9d68fdce837632a570055a8e29560e08fe"
     },
     {
       "id": "md-long-line-check",
@@ -292,7 +313,7 @@
     },
     {
       "id": "mt-env-file-check",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/mt-env-file-check/self_test.py",
       "bundle": "proofs/prf-1071-mt-env-file-check-29e8a1f.json",
       "commit": "29e8a1ffd0b5d91ce962bfa3ab822f92d988d043"
@@ -306,24 +327,31 @@
     },
     {
       "id": "mt-text-hygiene-check",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/mt-text-hygiene-check/self_test.py",
       "bundle": "proofs/prf-1071-mt-text-hygiene-check-3d92925.json",
       "commit": "3d929255d438382350fa17e85226bc1e5244da4c"
     },
     {
       "id": "mt-todo-list-check",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/mt-todo-list-check/self_test.py",
       "bundle": "proofs/prf-1071-mt-todo-list-check-4358815.json",
       "commit": "4358815bffaca7c340c807ec97b6fb418d1ef2b0"
     },
     {
       "id": "mt-url-list-check",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/mt-url-list-check/self_test.py",
       "bundle": "proofs/prf-1071-mt-url-list-check-8cfff24.json",
       "commit": "8cfff24c189cac8ba93b0ac63477186e3cd1090d"
+    },
+    {
+      "id": "ndjson-profile",
+      "says": "self-test passes",
+      "self_test": "tools/ndjson-profile/self_test.py",
+      "bundle": "proofs/prf-1071-ndjson-profile-2858154.json",
+      "commit": "2858154e9bb460b2f94d398603c7377f8f4b9e88"
     },
     {
       "id": "oak-pinned-dataset-builder",
@@ -404,7 +432,7 @@
     },
     {
       "id": "skill-pin-checker",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/skill-pin-checker/self_test.py",
       "bundle": "proofs/prf-1071-skill-pin-checker-840eb37.json",
       "commit": "840eb371da59b40662eeaddd872d3b715c04e37d"
@@ -424,8 +452,15 @@
       "commit": "f8bdaf50639b3969b768f9676d44fdbb9639594d"
     },
     {
+      "id": "tabular-csv-profile",
+      "says": "self-test passes",
+      "self_test": "tools/tabular-csv-profile/self_test.py",
+      "bundle": "proofs/prf-1071-tabular-csv-profile-52c9a33.json",
+      "commit": "52c9a336eb07769a4ccef37ba7f5027a03b2d56d"
+    },
+    {
       "id": "texel-skills-check",
-      "says": "self-test fails",
+      "says": "has a self-test",
       "self_test": "tools/texel-skills-check/self_test.py",
       "bundle": "proofs/prf-1071-texel-skills-check-a71fbd1.json",
       "commit": "a71fbd1d2e1926c91c784e3a206c4c0cccf68495"
@@ -438,11 +473,18 @@
       "commit": "df9f215633dd317d8cdfacd7c92ad6c3af52affa"
     },
     {
-      "id": "toml-key-profile",
+      "id": "toml-file-profile",
       "says": "has a self-test",
-      "self_test": "tools/toml-key-profile/self_test.py",
+      "self_test": "tools/toml-file-profile/self_test.py",
       "bundle": null,
       "commit": null
+    },
+    {
+      "id": "toml-key-profile",
+      "says": "self-test passes",
+      "self_test": "tools/toml-key-profile/self_test.py",
+      "bundle": "proofs/prf-1071-toml-key-profile-9ac76fe.json",
+      "commit": "9ac76fec5ef5089f0bd8534399853b82eb28395a"
     },
     {
       "id": "trailing-whitespace-check",
