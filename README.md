@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-69 tools, each with its own folder under `tools/`.
+70 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -24,6 +24,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`cursor-restore-retry`](./tools/cursor-restore-retry/): opportunity: opp-1071-303 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`dataset-share-pack`](./tools/dataset-share-pack/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`dispatch-evidence-status`](./tools/dispatch-evidence-status/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
+- [`env-file-profile`](./tools/env-file-profile/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`file-hash-check`](./tools/file-hash-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`fixprotocol-modifyliquidities-reentrancy-cases`](./tools/fixprotocol-modifyliquidities-reentrancy-cases/): opportunity: opp-1071-48 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`glb-fixture-byte-layouts`](./tools/glb-fixture-byte-layouts/): license: mit (has a self-test; canonical artifact: this folder at its newest commit)
@@ -69,7 +70,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`skill-pin-checker`](./tools/skill-pin-checker/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`slate-csv-profile`](./tools/slate-csv-profile/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`table-check`](./tools/table-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
-- [`texel-skills-check`](./tools/texel-skills-check/): {"thirdParty": "Texel"} (self-test fails; canonical artifact: this folder at its newest commit)
+- [`texel-skills-check`](./tools/texel-skills-check/): {"thirdParty": "Texel"} (has a self-test; canonical artifact: this folder at its newest commit)
 - [`text-encoding-check`](./tools/text-encoding-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`toml-key-profile`](./tools/toml-key-profile/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`trailing-whitespace-check`](./tools/trailing-whitespace-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
