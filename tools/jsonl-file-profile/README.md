@@ -8,6 +8,8 @@ Offline, stdlib-only JSON Lines profiler. No network; checked lines are data, ne
 
 For each file it reports line count, blank-line count, invalid-line count, total parsed entries, counts by top-level type (`object`, `array`, and scalars split as `boolean`/`number`/`string`/`null` in the types list), the top-level type of every parsed line in file order, and for objects the keys in first-appearance order with how many objects each key occurs in. Findings in line order: `empty file` (empty or blank-only file with no entries and no invalid lines), `line N: invalid JSON: ...`. Blank lines are ignored (not findings); a UTF-8 BOM and CRLF are handled. Duplicate keys inside one object follow Python `json` semantics (last value wins, counted once).
 
+Fix for recorded runner failure: the self-test fixture `{"a":1}` / `not json` / `# comment` / `[2]` has invalid lines 2 and 3, but the test expected line 4. The test expectations were corrected to line 2 and line 3; `jsonl_profile.py` was unchanged (its 1-based line numbers were already correct).
+
 ## Usage
 
 ~~~text
