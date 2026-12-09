@@ -2,22 +2,23 @@
 
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
-- Result: **failed**
-- Ran: 2026-12-09T19:09:18Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48382349590
-- Tested commit: 45763529784e8b7107a2ac1af93c27a397086e8c
-- Verified by: none
-- Check from: none
+- Result: **passed**
+- Ran: 2026-12-09T19:25:09Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48385542990
+- Tested commit: 415f821684871862964ea10910067757b973a5e3
+- Verified by: runner
+- Check from: same-change
+- Note: This pass rests on a check that the same change edited: the check from before this change fails on the new code. The edited check fails the code from before the change, so the behaviour it checks was changed. Observe mode: the pass counts, and it is logged.
 
 What it printed (what failed first, then its last lines):
 
 ~~~
-Traceback (most recent call last):
-  File "[redacted]", line 79, in <module>
-    raise SystemExit(main())
-                     ~~^^
-  File "[redacted]", line 31, in main
-    assert m.profile_jsonl_text("\n\n")["blank_line_count"] == 3
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError
+          "string": 0
+        }
+      }
+    }
+  ]
+}
+usage: jsonl_profile.py [--format text|json] <jsonl-file> [more ...]
+self-test: all checks passed
 ~~~
