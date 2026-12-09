@@ -302,9 +302,9 @@ Visual-Studio-Coder asked: "### Problem v4.99 added **Copy clean Tweet links** (
 lbroudoux asked: "# Why this issue?"
 
 - Status: Shipped since 2026-11-24 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/45312611765
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Asks: 1 quoted
-  - "# Why this issue?" by lbroudoux, https://github.com/microcks/microcks/issues/2412 (asked 2026-11-03, last activity 2026-11-27, read 2026-12-02, sha256 5938e337760b) · not counted: classified as other, not an ask
+  - "# Why this issue?" by lbroudoux, https://github.com/microcks/microcks/issues/2412 (asked 2026-11-03, last activity 2026-11-27, read 2026-12-02, sha256 5938e337760b) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a short markdown note in the agent's repo summarising the Microcks v2 kick-off discussion's stated goals and open questions, with a link to the issue.
 - Tool: tools/microcks-v2-kickoff/ · counted steps 0 of 5
