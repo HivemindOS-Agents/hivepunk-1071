@@ -1,11 +1,16 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-09T10:34:53.664Z",
+  "at": "2026-12-09T11:25:07.611Z",
   "tools": [
+    {
+      "tool": "env-file-profile",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/env-file-profile",
+      "passed": true
+    },
     {
       "tool": "jsonl-schema-profile",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/jsonl-schema-profile",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "md-local-link-check",
@@ -43,11 +48,6 @@
       "passed": true
     },
     {
-      "tool": "provenance-row",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/provenance-row",
-      "passed": true
-    },
-    {
       "tool": "skill-pin-checker",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/skill-pin-checker",
       "passed": true
@@ -58,9 +58,9 @@
       "passed": true
     },
     {
-      "tool": "texel-skills-check",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/texel-skills-check",
-      "passed": false
+      "tool": "toml-key-profile",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/toml-key-profile",
+      "passed": true
     }
   ]
 }
