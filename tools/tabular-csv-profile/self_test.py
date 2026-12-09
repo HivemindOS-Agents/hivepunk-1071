@@ -25,7 +25,8 @@ def main():
     p = m.profile_csv_text("a,b\n")
     assert p["row_count"] == 0 and p["ok"] is True and p["empty_cell_counts"] == {"a": 0, "b": 0}, p
     # Ragged rows, duplicate and empty headers, exact lines/order.
-    p = m.profile_csv_text("id,name,id,\n1,Ada,x,extra\n2,Bob\n3,,y,z\n")
+    # Row3 is 3 fields ("3,,y") so it is ragged line 4; "3,,y,z" would be 4 fields and not ragged.
+    p = m.profile_csv_text("id,name,id,\n1,Ada,x,extra\n2,Bob\n3,,y\n")
     assert p["findings"] == ["empty header at column 4", "duplicate header: id",
         "line 3: expected 4 fields, got 2", "line 4: expected 4 fields, got 3"], p
     assert p["ragged_lines"] == [3, 4] and p["row_count"] == 3 and p["ok"] is False, p
