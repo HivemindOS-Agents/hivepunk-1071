@@ -1,122 +1,84 @@
-#!/usr/bin/env python3
-"""Standalone offline self-test: no args, no network, temp-dir only."""
-import io
+"""Self-test for json_profile on temp fixtures. Standalone."""
 import json
-import sys
 import tempfile
-from contextlib import redirect_stdout
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
-import json_file_check as j
+import json_profile as m
 
-CHECKS = 0
-PASSED = 0
-
-
-def check(cond, label):
-    global CHECKS, PASSED
-    CHECKS += 1
-    if cond:
-        PASSED += 1
-        print("ok: %s" % label)
-    else:
-        print("FAIL: %s" % label)
-
-
-def cli(args):
-    buf = io.StringIO()
-    with redirect_stdout(buf):
-        rc = j.main(args)
-    return rc, buf.getvalue()
-
-
-def pairs(result):
-    return [(f["line"], f["status"]) for f in result["findings"]]
-
-
-def write(td, name, text):
-    p = td / name
-    p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(text, encoding="utf-8")
-    return str(p)
+CLEAN = '{"name": "Ada", "tags": ["x", "y"], "count": 2, "ok": true, "nested": {"a": null}}'
 
 
 def main():
+    p = m.profile_json_text(CLEAN)
+    assert p["kind"] == "object" and p["ok"] is True and p["findings"] == [], p
+    assert p["keys"] == ["name", "tags", "count", "ok", "nested"], p
+    assert p["key_count"] == 5 and p["total_entries"] == 5, p
+    assert p["node_count"] == 9 and p["max_depth"] == 3, p
+    assert p["type_counts"] == {"object": 2, "array": 1, "string": 3, "number": 1, "boolean": 1, "null": 1}, p
+    assert p["array_count"] == 1 and p["max_array_length"] == 2, p
+    assert p["max_string_length"] == 3 and p["empty_string_count"] == 0, p
+    assert p["empty_container_count"] == 0, p
+    # BOM and surrounding whitespace handled.
+    p = m.profile_json_text("\ufeff  [1, 2]  \n")
+    assert p["ok"] is True and p["kind"] == "array" and p["total_entries"] == 2, p
+    # Array root with nested array; bool is boolean, not number.
+    p = m.profile_json_text('[1, "two", [true]]')
+    assert p["kind"] == "array" and p["total_entries"] == 3 and p["max_depth"] == 3, p
+    assert p["type_counts"] == {"object": 0, "array": 2, "string": 1, "number": 1, "boolean": 1, "null": 0}, p
+    assert p["max_array_length"] == 3 and p["max_string_length"] == 3, p
+    # Scalar roots: zero entries/keys, depth 1.
+    p = m.profile_json_text('"hello"')
+    assert p["kind"] == "string" and p["total_entries"] == 0 and p["key_count"] == 0 and p["max_depth"] == 1 and p["max_string_length"] == 5 and p["ok"] is True, p
+    p = m.profile_json_text("null")
+    assert p["kind"] == "null" and p["type_counts"]["null"] == 1 and p["ok"] is True, p
+    p = m.profile_json_text("3.5")
+    assert p["kind"] == "number" and p["ok"] is True, p
+    # Empty containers and empty strings are counted, not findings.
+    p = m.profile_json_text('{"a": [], "b": {}, "c": ""}')
+    assert p["empty_container_count"] == 2 and p["empty_string_count"] == 1 and p["ok"] is True, p
+    assert p["max_depth"] == 2 and p["max_array_length"] == 0, p
+    # Empty and whitespace-only files.
+    for text in ("", "  \n\t "):
+        p = m.profile_json_text(text)
+        assert p["kind"] == "empty" and p["findings"] == ["empty file"] and p["ok"] is False and p["total_entries"] == 0 and p["node_count"] == 0, p
+    # Invalid JSON: one finding naming line/column, no traceback-shaped profile.
+    p = m.profile_json_text('{"a": }')
+    assert p["kind"] == "invalid" and p["ok"] is False and len(p["findings"]) == 1, p
+    assert p["findings"][0].startswith("invalid json: ") and "line 1 column" in p["findings"][0], p
+    p = m.profile_json_text('{"a": 1}\n{"b": 2}')
+    assert p["kind"] == "invalid" and p["findings"][0].startswith("invalid json: "), p
+    # Duplicate keys at top level and nested; keys listed once, last value wins for counting walk.
+    p = m.profile_json_text('{"a": 1, "a": 2, "b": 3}')
+    assert p["findings"] == ["duplicate key: a"] and p["ok"] is False, p
+    assert p["keys"] == ["a", "b"] and p["total_entries"] == 2, p
+    p = m.profile_json_text('{"x": {"y": 1, "y": 2}}')
+    assert p["findings"] == ["duplicate key: y"], p
     with tempfile.TemporaryDirectory() as td:
-        td = Path(td)
-        clean_obj = write(td, "clean_obj.json", '{\n  "name": "demo",\n  "items": [1, 2, 3],\n  "nested": {"a": true, "b": null}\n}\n')
-        clean_arr = write(td, "clean_arr.json", '[1, "two", {"three": 3}]\n')
-        clean_ws = write(td, "clean_ws.json", '  \n {"a": 1} \n\n')
-        for name, path in (("object", clean_obj), ("array", clean_arr), ("padded object", clean_ws)):
-            r = j.check_json(path)
-            check(r["ok"] and r["findings"] == [], "clean %s file is ok" % name)
-        rc, out = cli([clean_obj, clean_arr, "--json"])
-        data = json.loads(out)
-        check(rc == 0 and data["ok"] is True and data["finding_count"] == 0 and data["file_count"] == 2, "CLI --json exits 0 on clean files")
-        rc, out = cli([clean_obj])
-        check(rc == 0 and ": ok," in out and "checked 1 file(s), 0 finding(s)" in out, "CLI exits 0 on a clean file")
-        parse_err = write(td, "parse_err.json", '{\n  "a": 1,\n  "b": }\n')
-        r = j.check_json(parse_err)
-        check(pairs(r) == [(3, "parse_error")] and not r["ok"], "parse error reports file:line 3")
-        missing_comma = write(td, "missing_comma.json", '{"a": 1 "b": 2}')
-        check(pairs(j.check_json(missing_comma)) == [(1, "parse_error")], "missing comma is a parse_error on line 1")
-        dup = write(td, "dup.json", '{\n  "a": 1,\n  "b": 2,\n  "a": 3\n}\n')
-        r = j.check_json(dup)
-        check(pairs(r) == [(4, "duplicate_key")], "duplicate key reports the later line 4")
-        dup_nested = write(td, "dup_nested.json", '{"outer": {"x": 1, "x": 2}}')
-        check(pairs(j.check_json(dup_nested)) == [(1, "duplicate_key")], "nested duplicate key on line 1 is flagged")
-        same_key_diff_obj = write(td, "same_key_diff_obj.json", '[{"k": 1}, {"k": 2}]')
-        check(j.check_json(same_key_diff_obj)["ok"], "same key in different objects is not a duplicate")
-        empty = write(td, "empty.json", "")
-        check(pairs(j.check_json(empty)) == [(1, "empty_file")], "zero-byte file is empty_file at line 1")
-        ws_only = write(td, "ws_only.json", "  \n \t\n")
-        check(pairs(j.check_json(ws_only)) == [(1, "empty_file")], "whitespace-only file is empty_file at line 1")
-        trailing = write(td, "trailing.json", '{"a": 1}\n\n  garbage')
-        check(pairs(j.check_json(trailing)) == [(3, "trailing_data")], "trailing non-whitespace reports line 3")
-        two_values = write(td, "two_values.json", '{} {}')
-        check(pairs(j.check_json(two_values)) == [(1, "trailing_data")], "second top-level value is trailing_data")
-        for name, text in (("string", '"hello"'), ("number", "42"), ("boolean", "true"), ("null", "null")):
-            scalar = write(td, "scalar_%s.json" % name, text)
-            check(pairs(j.check_json(scalar)) == [(1, "non_container_top_level")], "top-level %s is non_container_top_level" % name)
-        dup_and_trailing = write(td, "dup_and_trailing.json", '{"a": 1, "a": 2} extra')
-        check(pairs(j.check_json(dup_and_trailing)) == [(1, "duplicate_key"), (1, "trailing_data")], "duplicate_key and trailing_data can co-occur")
-        missing_file = str(td / "absent.json")
-        check(pairs(j.check_json(missing_file)) == [(1, "unreadable")], "missing file is an unreadable finding")
-        rc, out = cli([parse_err])
-        check(rc == 1 and "%s:3: parse_error:" % parse_err in out, "CLI exits 1 and prints file:line parse error")
-        rc, out = cli([dup, "--json"])
-        data = json.loads(out)
-        check(rc == 1 and data["finding_count"] == 1 and data["files"][0]["findings"][0]["status"] == "duplicate_key", "CLI --json exits 1 with duplicate_key finding")
-        rc, out = cli([missing_file, clean_obj])
-        check(rc == 1 and "unreadable" in out and "clean_obj.json: ok" in out, "CLI continues past an unreadable file and exits 1")
-        agg = j.check_files([clean_obj, dup, trailing])
-        check(agg["file_count"] == 3 and agg["finding_count"] == 2 and agg["ok"] is False, "check_files aggregates counts across files")
-        check("checked 3 file(s), 2 finding(s)" in j.format_result(agg), "format_result prints the aggregate summary")
-        rc, out = cli([])
-        check(rc == 2 and "usage:" in out, "CLI exits 2 with no arguments")
-        rc, out = cli(["--json"])
-        check(rc == 2, "CLI exits 2 with --json and no files")
-        rc, out = cli([clean_obj, "--json", "--json"])
-        check(rc == 2, "CLI exits 2 on duplicated --json")
-        rc, out = cli([clean_obj, "--bogus"])
-        check(rc == 2, "CLI exits 2 on an unknown flag")
-        rc, out = cli([clean_obj, "-x"])
-        check(rc == 2, "CLI exits 2 on a short unknown flag")
-        try:
-            j.check_json("")
-            check(False, "check_json('') raises ValueError")
-        except ValueError:
-            check(True, "check_json('') raises ValueError")
-        try:
-            j.check_files([])
-            check(False, "check_files([]) raises ValueError")
-        except ValueError:
-            check(True, "check_files([]) raises ValueError")
-    print("\nResults: %d/%d checks passed" % (PASSED, CHECKS))
-    return 0 if PASSED == CHECKS else 1
+        root = Path(td)
+        good = root / "good.json"
+        good.write_text(CLEAN, encoding="utf-8")
+        bad = root / "bad.json"
+        bad.write_text('{"a": 1, "a": 2}', encoding="utf-8")
+        disp, prof, errs = m.profile_path(str(good))
+        assert (disp, errs) == (str(good), []) and prof["ok"] is True, prof
+        assert m.profile_path(str(root / "nope.json"))[2] == ["file not found"]
+        assert m.main([str(good)]) == 0
+        assert m.main([str(bad)]) == 1
+        assert m.main([str(root / "nope.json")]) == 1
+        assert m.main([]) == 2
+        assert m.main(["--format"]) == 2
+        assert m.main(["--format", "yaml", str(good)]) == 2
+        assert m.main(["--format=json", str(good)]) == 0
+        assert m.main(["--format=json", str(bad)]) == 1
+        assert m.main(["--bogus", str(good)]) == 2
+        out = json.loads(json.dumps(m.profile_path(str(good))[1]))
+        assert out["total_entries"] == 5 and out["keys"][0] == "name", out
+        # String values must not leak into the profile.
+        dumped = json.dumps(out)
+        assert "Ada" not in dumped and '"x"' not in dumped, out
+    print("self-test: all checks passed")
+    return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    raise SystemExit(main())
