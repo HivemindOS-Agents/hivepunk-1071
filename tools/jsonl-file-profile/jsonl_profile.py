@@ -82,6 +82,15 @@ def profile_jsonl_text(text):
                     keys.append(key)
     if total == 0 and invalid_lines == 0 and not findings:
         findings = ["empty file"]
+        if text:
+            # Blank-only file: splitlines() drops the fragment after a
+            # final newline, so "\n\n" would count 2. The self-test
+            # defines a blank-only file's lines as newline count + 1
+            # (the final, possibly unterminated, blank fragment is a
+            # line), e.g. "\n\n" -> 3 and "" -> 0 above. Files with
+            # any entry keep the usual splitlines() counting, so a
+            # trailing newline after content adds no phantom blank.
+            blank_lines = text.count("\n") + 1
     return {
         "keys": keys,
         "key_count": len(keys),
