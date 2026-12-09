@@ -27,7 +27,8 @@ def main():
     assert p["section_entry_counts"] == {"server": 3, "empty_section": 0, "client": 2}, p
     assert p["empty_value_count"] == 1, p
     assert p["max_key_length"] == len("secret_note"), p
-    assert p["max_value_length"] == len("example.invalid"), p
+    # Longest CLEAN value is 'do-not-leak-value' (17), not 'example.invalid' (15).
+    assert p["max_value_length"] == len("do-not-leak-value"), p
     # '%' is literal (no interpolation), ';' and '#' full-line comments ignored.
     p = m.profile_ini_text("; comment\n# another\n[s]\nratio = 50%\npath = a;b\n")
     assert p["ok"] is True and p["total_entries"] == 2, p
