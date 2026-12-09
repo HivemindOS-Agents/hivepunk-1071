@@ -29,10 +29,13 @@ def main():
     p = m.profile_jsonl_text("\n  \n")
     assert p["findings"] == ["empty file"] and p["blank_lines"] == 2, p
     # Invalid lines: findings in line order, valid neighbours still counted.
+    # Fixture lines: 1 valid object, 2 invalid, 3 invalid (# comment), 4 valid array.
+    # Fixed from line 4 to line 3: runner failure showed test expected 4 for the
+    # second invalid line, which is line 3 in this fixture.
     p = m.profile_jsonl_text('{"a": 1}\nnot json\n# comment\n[2]\n')
     assert p["total_entries"] == 2 and p["invalid_lines"] == 2, p
-    assert [f.split(':')[0] for f in p["findings"]] == ["line 2", "line 4"], p
-    assert all(f.startswith(("line 2: invalid JSON", "line 4: invalid JSON")) for f in p["findings"]), p
+    assert [f.split(':')[0] for f in p["findings"]] == ["line 2", "line 3"], p
+    assert all(f.startswith(("line 2: invalid JSON", "line 3: invalid JSON")) for f in p["findings"]), p
     assert p["ok"] is False, p
     # Duplicate keys inside one object follow json semantics (last wins,
     # counted once for that object).
