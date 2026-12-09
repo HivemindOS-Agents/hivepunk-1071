@@ -1,11 +1,11 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-09T23:14:51.709Z",
+  "at": "2026-12-09T23:24:46.485Z",
   "tools": [
     {
       "tool": "csv-file-profile",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/csv-file-profile",
-      "passed": true
+      "passed": false
     },
     {
       "tool": "env-file-profile",
@@ -40,7 +40,7 @@
     {
       "tool": "properties-file-profile",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/properties-file-profile",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "tabular-csv-profile",
