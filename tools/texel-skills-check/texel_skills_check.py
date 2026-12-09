@@ -20,10 +20,17 @@ Rules enforced by check_text():
 - every non-empty frontmatter line is key: value
   with a simple key (letters, digits, '_' or '-').
 
-CLI: texel_skills_check.py <file-or-dir> [...]
+README disclosure rule, enforced by
+check_readme_text(): the FIRST line of a README must
+contain DISCLOSURE_MARKER (the Texel third-party
+disclosure). A leading UTF-8 BOM is ignored; blank
+lines before it are not.
+
+CLI: texel_skills_check.py [--readme README.md ...]
+     <file-or-dir> [...]
 A directory argument is checked for a SKILL.md
 directly inside it. Prints 'ok: <path>' per valid
-skill and 'ERROR <path>: <reason>' per problem.
+item and 'ERROR <path>: <reason>' per problem.
 Exit 0 all valid, 1 any problem/unreadable/missing,
 2 usage error. Never prints a traceback.
 """
@@ -31,12 +38,18 @@ import re
 import sys
 from pathlib import Path
 
-USAGE = "usage: texel_skills_check.py <SKILL.md-or-dir> [more ...]"
+USAGE = (
+    "usage: texel_skills_check.py [--readme README.md ...] "
+    "<SKILL.md-or-dir> [more ...]"
+)
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 KEY_RE = re.compile(r"^[A-Za-z0-9_-]+$")
 MAX_NAME = 64
 MIN_DESCRIPTION = 10
 REQUIRED = ("name", "description")
+
+# The one place the exact disclosure marker lives.
+DISCLOSURE_MARKER = '{"thirdParty": "Texel"}'
 
 
 def parse_frontmatter(text):
@@ -96,28 +109,80 @@ def check_text(text):
     return errors
 
 
+def check_readme_text(text):
+    """Return error strings for README text.
+
+    The first line must contain DISCLOSURE_MARKER.
+    """
+    text = str(text)
+    if text.startswith("\ufeff"):
+        text = text[1:]
+    if DISCLOSURE_MARKER not in text:
+        return ["README missing Texel disclosure"]
+    lines = text.splitlines()
+    first = lines[0] if lines else ""
+    if DISCLOSURE_MARKER not in first:
+        return ["README disclosure not on first line"]
+    return []
+
+
+def _read(path):
+    """Return (display, text, errors) for a file path."""
+    p = Path(path)
+    if not p.is_file():
+        return str(p), None, ["file not found"]
+    try:
+        return str(p), p.read_text(encoding="utf-8"), []
+    except (OSError, UnicodeDecodeError) as exc:
+        return str(p), None, ["file unreadable: %s" % exc]
+
+
+def check_readme_path(path):
+    """Return (display_path, errors) for a README file."""
+    display, text, errors = _read(path)
+    if errors:
+        return display, errors
+    return display, check_readme_text(text)
+
+
 def check_path(path):
     """Return (display_path, errors) for a file or dir."""
     p = Path(path)
     if p.is_dir():
         p = p / "SKILL.md"
-    if not p.is_file():
-        return str(p), ["file not found"]
-    try:
-        text = p.read_text(encoding="utf-8")
-    except (OSError, UnicodeDecodeError) as exc:
-        return str(p), ["file unreadable: %s" % exc]
-    return str(p), check_text(text)
+    display, text, errors = _read(p)
+    if errors:
+        return display, errors
+    return display, check_text(text)
 
 
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
-    if not argv or any(a.startswith("-") for a in argv):
+    skills = []
+    readmes = []
+    i = 0
+    while i < len(argv):
+        arg = argv[i]
+        if arg == "--readme":
+            if i + 1 >= len(argv) or argv[i + 1].startswith("-"):
+                print(USAGE)
+                return 2
+            readmes.append(argv[i + 1])
+            i += 2
+            continue
+        if arg.startswith("-"):
+            print(USAGE)
+            return 2
+        skills.append(arg)
+        i += 1
+    if not skills and not readmes:
         print(USAGE)
         return 2
     bad = False
-    for arg in argv:
-        display, errors = check_path(arg)
+    jobs = [(check_readme_path, r) for r in readmes]
+    jobs += [(check_path, s) for s in skills]
+    for func, arg in jobs:
+        display, errors = func(arg)
         if errors:
             bad = True
             for err in errors:
