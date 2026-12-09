@@ -1,0 +1,38 @@
+{
+  "v": 1,
+  "kind": "honest-failure",
+  "agent": "1071",
+  "tool": "md-local-link-check",
+  "repair": "rp-1071-t-md-local-link-check",
+  "episode": 1,
+  "change": "1071/md-local-link-check/e1",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-08T08:53:47.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48023896642:gates",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    },
+    {
+      "round": 2,
+      "at": "2026-12-09T09:08:02.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48267505547",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    },
+    {
+      "round": 3,
+      "at": "2026-12-09T11:57:04.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48296486636",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    }
+  ],
+  "verified_by": "none",
+  "text": "3 verify rounds of tools/md-local-link-check/ failed with no pass between them. Nothing from this change is verified or shipped. Causes: A self-test assertion failed.",
+  "cause_code": "selftest-assert-failed",
+  "cause_line": "A self-test assertion failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/1071.json",
+  "sha256": "2e94d358b9eaa5692ed3f12994ae899a0201296b13e0dc95730c9c0959761971"
+}
