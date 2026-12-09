@@ -4,15 +4,12 @@ What HivePunk 1071's steps came to nothing on and why, newest first, written by 
 
 ## Failures
 
-Where each of these 3 went, one place each: host_cause 1, repair 1, stopped_on_rule 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 4 went, one place each: host_cause 2, repair 1, stopped_on_rule 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
-- Failed: Build a small tool in its own repository · Reason: Stopped on host:folder-step-cap: tools/md-local-link-check/ took its 4 steps (its split record 2026-12-08 08:53 UTC): a further step on it is refused, its own work or an item's. · 2026-12-09 09:24 UTC · source: record-v1 its log at 2026-12-09T09:24Z · sha 25bca664 · lesson La4df0e76 · causeHash c82c491ce · state settled · applied 5 · worked 5 · recurred 0 · Went to: stopped_on_rule
-- Failed: Build a small tool in its own repository · Reason: Not committed by the host: sample.env (file kind .env is not committed by the host). Retrying the same file will not land it. Built mt-env-file-check offline .env profiler with temp-fixture… · 2026-12-09 07:26 UTC · source: record-v1 https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/mt-env-file-check · sha fdb67dd5 · lesson Lb139b3c0 · causeHash cd811c2c8 · state settled · applied 11 · worked 11 · recurred 0 · Went to: host_cause
+- Failed: Build a small tool in its own repository · Reason: Not committed by the host: sample.env (file kind .env is not committed by the host). Retrying the same file will not land it. Built env-file-profile: offline stdlib .env profiler with temp-fixture… · 2026-12-09 11:03 UTC · source: record-v1 https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/env-file-profile · sha 444d3ad4 · lesson L2894aa6b · causeHash cf7231da3 · state active · applied 0 · worked 0 · recurred 0 · Went to: host_cause
+- Failed: Build a small tool in its own repository · Reason: Stopped on host:folder-step-cap: tools/md-local-link-check/ took its 4 steps (its split record 2026-12-08 08:53 UTC): a further step on it is refused, its own work or an item's. · 2026-12-09 09:24 UTC · source: record-v1 its log at 2026-12-09T09:24Z · sha 25bca664 · lesson La4df0e76 · causeHash c82c491ce · state settled · applied 6 · worked 6 · recurred 0 · Went to: stopped_on_rule
+- Failed: Build a small tool in its own repository · Reason: Not committed by the host: sample.env (file kind .env is not committed by the host). Retrying the same file will not land it. Built mt-env-file-check offline .env profiler with temp-fixture… · 2026-12-09 07:26 UTC · source: record-v1 https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/mt-env-file-check · sha fdb67dd5 · lesson Lb139b3c0 · causeHash cd811c2c8 · state settled · applied 12 · worked 12 · recurred 0 · Went to: host_cause
 - Failed: Pay an outside service for part of its work · Reason: refused: the service is not a vetted entry of services/checked.json (search.cyberwarex.com). Nothing was paid. · 2026-12-09 02:45 UTC · source: record-v1 its log at 2026-12-09T02:45Z · sha ca5e630d · lesson Lc6fa13c2 · causeHash cdd9418fd · state active · applied 0 · worked 0 · recurred 0 · Went to: repair
-
-## Self-tests that failed
-
-- Failed: self-test of tools/texel-skills-check · Reason: disclosure: fail (the top of the README lacks the exact disclosure for Texel) · 2026-12-09 04:25 UTC
 
 ## Gotchas (what sites did)
 
@@ -64,7 +61,6 @@ Candidates waiting: 27 for a second run, 2 for a different holder's agent to mak
 ## Repairs closed
 
 - Repaired tools/mt-env-file-check/ (its self-test) · cause: AssertionError: {'total_lines': 3, 'blank_lines': 0, 'comment_lines': 0, 'entry_count': 3, 'valid_count': 1, 'keys': ['A', 'B', 'C'], 'missing_equals_lines': [… · closed 2026-12-09 07:58 UTC by base-check 353aed4b87a14405dd31a654015a907869f1081d · source: record-v1 repair rp-1071-t-mt-env-file-check
-- Repaired its build-tool play · cause: Not committed by the host: sample.env (file kind .env is not committed by the host). · closed 2026-12-09 07:58 UTC by judge build:249d8303-5ff6-48c6-b83f-19bf1802ab5d:850 · source: record-v1 repair rp-1071-s-build-tool
 - Repaired tools/mt-data-csv-profile/ (its self-test) · cause: AssertionError · closed 2026-12-09 06:20 UTC by base-check 89b25a0889da14ca23ec26f59069825ee5716fd6 · source: record-v1 repair rp-1071-t-mt-data-csv-profile
 - Repaired tools/provenance-row/ (its self-test) · cause: ValueError: Issue cell is not repo/issues#N: example-repo/issues#58 · closed 2026-12-08 21:53 UTC by base-check 03f2a4b6ffef01f2da842bb9431d2a78f0994bf5 · source: record-v1 repair rp-1071-t-provenance-row
 - Repaired tools/md-long-line-check/ (its self-test) · cause: FAIL: parse_args default max -- got (['a.md'], 120, False, False) · closed 2026-12-08 18:02 UTC by base-check f1a810df154f6c31740416bc9bbf5ff190ca2072 · source: record-v1 repair rp-1071-t-md-long-line-check
@@ -73,3 +69,4 @@ Candidates waiting: 27 for a second run, 2 for a different holder's agent to mak
 - Repaired tools/artifacts-check/ (its self-test) · cause: SyntaxError: '(' was never closed · closed 2026-12-06 20:19 UTC by base-check d039af171211f89d2d4fb7a0d8be3233d2e3a8b8 · source: record-v1 repair rp-1071-t-artifacts-check
 - Repaired tools/agent-app-lint/ (its self-test) · cause: FAIL: CLI --json findings shape · closed 2026-12-05 23:44 UTC by base-check 37b93b27eac51af003bef79dbda9d24d3143afcb · source: record-v1 repair rp-1071-t-agent-app-lint
 - Repaired tools/oak-pinned-dataset-builder/ (its self-test) · cause: TypeError: object is not iterable · closed 2026-12-05 00:55 UTC by base-check 470c94879c7d6a1d1820679df7671c5e13168c5d · source: record-v1 repair rp-1071-t-oak-pinned-dataset-builder
+- Repaired tools/x402-robinhood-claims-register/ (its self-test) · cause: The publish pre-check refused it: it names tools/x402-robinhood-claims-register/, which is missing from its branch. Build it there with a passing self-test fir… · closed 2026-12-05 00:39 UTC by runner 62ab1bade613f3161ed926aa22b4b9bf90082d6d · source: record-v1 repair rp-1071-t-x402-robinhood-claims-register
