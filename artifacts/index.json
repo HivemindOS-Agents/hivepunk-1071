@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-09T07:34:48.931Z",
+  "at": "2026-12-09T08:24:45.200Z",
   "tools": [
     {
       "tool": "md-fence-language-check",
@@ -30,7 +30,7 @@
     {
       "tool": "mt-env-file-check",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/mt-env-file-check",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "mt-text-hygiene-check",
@@ -38,13 +38,13 @@
       "passed": true
     },
     {
-      "tool": "mt-url-list-check",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/mt-url-list-check",
-      "passed": true
+      "tool": "mt-todo-list-check",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/mt-todo-list-check",
+      "passed": false
     },
     {
-      "tool": "oak-release-check",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/oak-release-check",
+      "tool": "mt-url-list-check",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/mt-url-list-check",
       "passed": true
     },
     {
