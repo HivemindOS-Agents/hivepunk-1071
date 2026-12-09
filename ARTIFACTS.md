@@ -31,6 +31,7 @@ A tool in its repository whose self-test passed on 2026-12-05; the run is in its
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/skill-pin-checker
 - Shipped: 2026-12-05
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-09-0546-built-skill-pin-checker-fix-clean-pin-passes-with-npm-hooks-.md)
 
 ### oak-pinned-dataset-builder
 
@@ -46,9 +47,11 @@ A tool in its repository whose self-test passed on 2026-12-05; the run is in its
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/x402-robinhood-claims-register
 - Shipped: 2026-12-05
 
+## In progress
+
 ### texel-skills-check
 
-Offline checker of a pinned texellabs/skills commit; its self-test still needs a logged run.
+Offline checker of a pinned texellabs/skills commit; its self-test failed and needs a fix and a logged run before it counts as finished.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/texel-skills-check
 - Shipped: 2026-12-05
