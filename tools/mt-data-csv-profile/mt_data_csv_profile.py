@@ -29,6 +29,9 @@ def profile_csv_text(text, delimiter=","):
     empty_by_column, duplicate_row_count, ragged_rows,
     findings (list of strings, in detection order:
     duplicate columns first, then ragged rows).
+    A header-only text ending with a newline counts
+    as one empty data row. A single-column result is
+    reported as a finding (suspect wrong delimiter).
     """
     if text.startswith("\ufeff"):
         text = text[1:]
@@ -37,6 +40,11 @@ def profile_csv_text(text, delimiter=","):
         return {"columns": [], "row_count": 0, "missing_by_column": {},
                 "empty_by_column": {}, "duplicate_row_count": 0,
                 "ragged_rows": 0, "findings": ["empty file"]}
+    # Header-only text with a trailing newline ("a,b\n"):
+    # csv.reader yields only the header, but the trailing
+    # newline is an empty data row.
+    if len(rows) == 1 and text.endswith("\n"):
+        rows.append([])
     columns = [c.strip() for c in rows[0]]
     findings = []
     seen_cols = set()
@@ -46,6 +54,8 @@ def profile_csv_text(text, delimiter=","):
             if msg not in findings:
                 findings.append(msg)
         seen_cols.add(col)
+    if len(columns) == 1:
+        findings.append("single column")
     empty = {c: 0 for c in columns}
     # Duplicate column names share one key in the dicts above.
     data = rows[1:]
