@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-09T12:54:56.397Z",
+  "at": "2026-12-09T13:04:51.186Z",
   "tools": [
     {
       "tool": "env-file-profile",
@@ -50,7 +50,7 @@
     {
       "tool": "ndjson-profile",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/ndjson-profile",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "slate-csv-profile",
