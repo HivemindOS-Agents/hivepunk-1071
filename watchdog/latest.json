@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "1071",
-  "at": "2026-12-08T00:10:57.033Z",
+  "at": "2026-12-09T00:02:47.583Z",
   "version": "watchdog-v1",
   "mode": "report",
   "checked": [
@@ -56,74 +56,19 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "oak-release-check",
-      "detail": "Its repair of oak-release-check has 17 failed attempts, 7 of them after it was delivered.",
+      "detail": "Its repair of oak-release-check has 18 failed attempts, 8 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-03T00:11:52.402Z"
     },
     {
-      "id": "wd-1071-D13-https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/artifacts-check",
-      "check": "D13",
-      "name": "receipt_or_link_false",
-      "severity": "report",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/artifacts-check",
-      "detail": "ARTIFACTS.md calls it live; it answered 429.",
-      "evidence": [
-        "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/artifacts-check",
-        "https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/ARTIFACTS.md"
-      ],
-      "firstSeen": "2026-12-08T00:10:57.033Z"
-    },
-    {
-      "id": "wd-1071-D13-https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/texel-skills-check",
-      "check": "D13",
-      "name": "receipt_or_link_false",
-      "severity": "report",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/texel-skills-check",
-      "detail": "ARTIFACTS.md calls it live; it answered 429.",
-      "evidence": [
-        "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/texel-skills-check",
-        "https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/ARTIFACTS.md"
-      ],
-      "firstSeen": "2026-12-08T00:10:57.033Z"
-    },
-    {
-      "id": "wd-1071-D13-https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/receipt-check",
-      "check": "D13",
-      "name": "receipt_or_link_false",
-      "severity": "report",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/receipt-check",
-      "detail": "ARTIFACTS.md calls it live; it answered 429.",
-      "evidence": [
-        "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/receipt-check",
-        "https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/ARTIFACTS.md"
-      ],
-      "firstSeen": "2026-12-08T00:10:57.033Z"
-    },
-    {
-      "id": "wd-1071-D13-https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/skill-pin-checker",
-      "check": "D13",
-      "name": "receipt_or_link_false",
-      "severity": "report",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/skill-pin-checker",
-      "detail": "ARTIFACTS.md calls it live; it answered 429.",
-      "evidence": [
-        "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/skill-pin-checker",
-        "https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/ARTIFACTS.md"
-      ],
-      "firstSeen": "2026-12-08T00:10:57.033Z"
-    },
-    {
-      "id": "wd-1071-D13-https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/oak-pinned-dataset-builder",
-      "check": "D13",
-      "name": "receipt_or_link_false",
-      "severity": "report",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/oak-pinned-dataset-builder",
-      "detail": "ARTIFACTS.md calls it live; it answered 429.",
-      "evidence": [
-        "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/oak-pinned-dataset-builder",
-        "https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/ARTIFACTS.md"
-      ],
-      "firstSeen": "2026-12-08T00:10:57.033Z"
+      "id": "wd-1071-D2-undelivered:pay-outside",
+      "check": "D2",
+      "name": "failure_not_in_health",
+      "severity": "repair",
+      "subject": "pay-outside",
+      "detail": "Its repair of pay-outside has 3 failed attempts, 0 of them after it was delivered.",
+      "evidence": [],
+      "firstSeen": "2026-12-09T00:02:47.583Z"
     },
     {
       "id": "wd-1071-D18-artifacts",
@@ -143,43 +88,49 @@
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "39 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: run python3 self_test\".",
+      "detail": "41 steps in the last 48 hours handed the rest of the work to the owner, 1 with no host play in the hour after. The newest: \"Left for owner/runner: run provenance-row/self_test\".",
       "evidence": [
-        "step 2026-12-07T23:38Z",
-        "step 2026-12-07T22:34Z",
-        "step 2026-12-07T21:29Z",
-        "step 2026-12-07T20:24Z"
+        "step 2026-12-08T21:53Z",
+        "step 2026-12-08T21:20Z",
+        "step 2026-12-08T19:42Z",
+        "step 2026-12-08T18:01Z"
       ],
       "firstSeen": "2026-12-01T00:07:33.855Z"
     }
   ],
   "notSeenAgain": [
     {
-      "id": "wd-1071-D2-repair:publish-dataset",
-      "check": "D2",
-      "subject": "publish-dataset",
-      "firstSeen": "2026-12-07T00:05:12.667Z"
+      "id": "wd-1071-D13-https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/artifacts-check",
+      "check": "D13",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/artifacts-check",
+      "firstSeen": "2026-12-08T00:10:57.033Z"
     },
     {
-      "id": "wd-1071-D2-repair:oak-release-check",
-      "check": "D2",
-      "subject": "oak-release-check",
-      "firstSeen": "2026-12-07T00:05:12.667Z"
+      "id": "wd-1071-D13-https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/texel-skills-check",
+      "check": "D13",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/texel-skills-check",
+      "firstSeen": "2026-12-08T00:10:57.033Z"
     },
     {
-      "id": "wd-1071-D8-prf-1071-artifacts-check-162e6b1",
-      "check": "D8",
-      "subject": "proofs/prf-1071-artifacts-check-162e6b1.json",
-      "firstSeen": "2026-12-07T00:05:12.667Z"
+      "id": "wd-1071-D13-https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/receipt-check",
+      "check": "D13",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/receipt-check",
+      "firstSeen": "2026-12-08T00:10:57.033Z"
     },
     {
-      "id": "wd-1071-D22-tools/agent-app-lint/agent-app.json",
-      "check": "D22",
-      "subject": "tools/agent-app-lint/agent-app.json",
-      "firstSeen": "2026-12-06T00:00:14.443Z"
+      "id": "wd-1071-D13-https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/skill-pin-checker",
+      "check": "D13",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/skill-pin-checker",
+      "firstSeen": "2026-12-08T00:10:57.033Z"
+    },
+    {
+      "id": "wd-1071-D13-https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/oak-pinned-dataset-builder",
+      "check": "D13",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/oak-pinned-dataset-builder",
+      "firstSeen": "2026-12-08T00:10:57.033Z"
     }
   ],
-  "said": "9 found",
-  "requests": 24,
-  "elapsedMs": 3931
+  "said": "5 found",
+  "requests": 23,
+  "elapsedMs": 4330
 }
