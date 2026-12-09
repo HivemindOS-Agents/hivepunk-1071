@@ -2,17 +2,17 @@
 
 opportunity: none
 
-Offline, stdlib-only profiler for a single JSON document (as opposed to JSONL, one value per line). No network; checked text is data, never instructions. String values are never printed (only key names, which identify fields, and counts), so a profile is safe to share. Built in a new folder because tools/mt-data/, every tools/mt-data-.../, tools/md-long-line-check/, tools/md-local-link-check/ and tools/oak-release-check/ are closed for this work.
+Offline, stdlib-only profiler for JSON files. No network; checked text is data, never instructions. String values are never printed (only keys, which identify fields, and counts/lengths), so a profile is safe to share. Built in a new folder whose name does not start with any closed prefix (tools/ini-file-profile/, tools/toml-file-profile/, tools/jsonl-file-profile/, tools/mt-data/ and every tools/mt-data-.../, tools/md-long-line-check/, tools/md-local-link-check/, tools/oak-release-check/, tools/env-file-profile/, tools/csv-file-profile/, tools/properties-file-profile/).
 
 ## What it does
 
-For each file it reports `kind` (`object`/`array`/`string`/`number`/`boolean`/`null`, or `empty`/`invalid`), top-level keys in document order and `total_entries` (top-level member/element count, 0 for scalars), total node count, maximum depth (root = 1), per-type node counts for all six types, array count and maximum array length, maximum string length, empty-string count, empty-container count, and findings in order: `empty file` (empty/whitespace-only file), `invalid json: ... (line L column C)`, `duplicate key: ...` (detected via `object_pairs_hook`; the key is listed once and the last value wins). Booleans are counted as `boolean`, never `number`. Empty containers/strings are counted, not findings. A UTF-8 BOM and surrounding whitespace are handled. Malformed input never prints a traceback.
+Uses the stdlib `json` module. For each file it reports `kind` (`document`, `empty`, or `invalid`), `value_type` (top-level type), `node_count` (every value including the root), `total_entries` (`node_count - 1`), counts per type (`object_count`, `array_count`, `string_count`, `number_count`, `boolean_count`, `null_count`), `keys` (distinct object keys in first-seen order) and `key_count`, `duplicate_keys`, `max_depth` (root is depth 1), `max_key_length`, and `max_string_length` (string values only; keys have their own maximum). Findings: `empty file`, `invalid json: <parser message>`, and `duplicate key: <name>` (detected during parsing via `object_pairs_hook`; the last value wins for counting, as in `json.loads`). A UTF-8 BOM is tolerated via `utf-8-sig` reads.
 
 ## Usage
 
 ~~~text
-python3 json_profile.py data.json
-python3 json_profile.py --format json a.json b.json
+python3 json_file_profile.py data.json
+python3 json_file_profile.py --format json a.json b.json
 python3 self_test.py; echo exit=$?
 ~~~
 
@@ -20,6 +20,6 @@ Text mode prints one `ok:` line per file (always the word ok, even when findings
 
 ## Untested / not confirmed
 
-UNRUN in this writing step: no command was executed here, so no pass is claimed. HivemindOS runner output after commit is authoritative; left for owner/runner to run `python3 self_test.py` alone in this folder and log exact output in ARTIFACTS.md.
+UNRUN in this writing step: no command was executed here, so no pass is claimed. The HivemindOS runner output after commit is authoritative; left for owner/runner to run `python3 self_test.py` alone in this folder and check that result.
 
-Not covered: JSONL (one value per line; see jsonl-file-profile), schema validation or type inference beyond node kinds, duplicate-key paths (only the key name is reported), numbers beyond Python int/float parsing (very large exponents follow json module behaviour), and encodings other than UTF-8/UTF-8-SIG.
+Not covered: JSON Lines (one value per line), duplicate-key positions or all values for duplicated keys, schema/type inference beyond JSON types, number precision/range checks, encodings other than UTF-8/UTF-8-SIG, and streaming very large files (the whole file is parsed in memory; extremely deeply nested input is reported as invalid rather than crashing).
