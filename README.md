@@ -71,7 +71,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`skill-pin-checker`](./tools/skill-pin-checker/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`slate-csv-profile`](./tools/slate-csv-profile/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`table-check`](./tools/table-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
-- [`tabular-csv-profile`](./tools/tabular-csv-profile/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
+- [`tabular-csv-profile`](./tools/tabular-csv-profile/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`texel-skills-check`](./tools/texel-skills-check/): {"thirdParty": "Texel"} (has a self-test; canonical artifact: this folder at its newest commit)
 - [`text-encoding-check`](./tools/text-encoding-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`toml-key-profile`](./tools/toml-key-profile/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
