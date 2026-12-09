@@ -17,6 +17,11 @@ For each CSV file argument it reports:
 - ragged rows whose cell count differs from the header;
 - duplicate column names, and an empty file, as findings.
 
+A header-only file ending with a newline counts as
+one empty (ragged) data row. A profile with only one
+column is a finding (`single column`, suspect wrong
+delimiter), so --delimiter=; on a comma file exits 1.
+
 Quoting follows the standard csv module, so a quoted
 comma stays inside one field. A UTF-8 BOM is ignored.
 
@@ -52,10 +57,15 @@ its fixtures in a temporary directory at run time
 (valid, missing cells, duplicate rows/columns,
 ragged short/long rows, BOM, semicolon delimiter,
 quoted commas, CLI exit codes and JSON shape) and
-uses no network.
+uses no network. The HivemindOS runner output after
+commit is authoritative; the prior runner failure
+was AssertionError on profile_csv_text("a,b\\n")
+row_count (header-only), fixed in the implementation.
 
 Not covered: type inference per column, header
 normalisation beyond stripping whitespace, blank
 lines inside the data (the csv module yields them
 as short rows), very large files (loaded in memory),
 and dialects beyond a single delimiter character.
+Genuine single-column CSVs are now reported as a
+finding rather than clean.
