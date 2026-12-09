@@ -2,71 +2,24 @@
 
 opportunity: none
 
-Offline, stdlib-only Markdown local-link checker.
-It makes no network call, executes nothing, and
-treats checked text as data, never instructions.
+Offline, stdlib-only Markdown local-link checker. No network; checked text is data, never instructions. Note for this repair step: the prior folder contents (including any line 81) were not listed in the writing context, so this file set was written whole and coherently rather than patched in place; no double-colon statement syntax is present.
 
 ## What it does
 
-For each Markdown file argument it reports:
-
-- total lines and inline link/image count;
-- local, external and anchor-only link counts;
-- empty link targets (D22): `[]()`, `[x]()`,
-  `[x]( )`, `[x](<>)` — counted once each, on
-  their exact line, never also as local/external
-  or as a missing target;
-- empty link text (`[](other.md)`);
-- missing local targets, checked against the
-  file's own directory (or `--base-dir`), with
-  `#fragment`, `?query` and `%XX` escapes resolved.
-
-`test_empty_link.py` is the D22 test module for
-empty targets; it runs standalone
-(`python3 test_empty_link.py`) and is also run
-by `self_test.py` via `test_empty_link.run_tests()`.
+For each Markdown file it extracts inline links, images and reference definitions with line numbers, skips external-scheme, protocol-relative, anchor-only, mailto/tel/data and query/anchor-only targets, and checks remaining local targets (angle-bracket form and %-encoding handled, `#fragment`/`?query` stripped) for existence relative to the Markdown file. Findings: `line N: empty target`, `line N: missing local target: ...`, `empty file`.
 
 ## Usage
 
-Run in this folder:
-
 ~~~text
-python3 md_local_link_check.py doc.md
-python3 md_local_link_check.py --format json a.md b.md
-python3 md_local_link_check.py --base-dir docs a.md
-python3 test_empty_link.py
+python3 md_local_link_check.py README.md other.md
+python3 md_local_link_check.py --format json docs/page.md
 python3 self_test.py; echo exit=$?
 ~~~
 
-Text mode prints one ok: line per file plus a
-FINDING <path>: <reason> line per finding and
-ERROR <path>: <reason> for missing/unreadable
-files. JSON mode prints one object:
-{"files": [{"path": ..., "profile": {...} | null,
-"errors": [...]}]}. The profile also carries
-`ok` (true exactly when there are no findings).
-
-Exit codes: 0 all files clean, 1 any finding or
-missing/unreadable file, 2 usage error (no files,
-bad --format/--base-dir value, unknown option).
-No tracebacks.
+Text mode prints one `ok:` line per file plus FINDING / ERROR lines. JSON mode prints {"files":[{"path":...,"profile":{...}|null,"errors":[...]}]}. Exit 0 clean, 1 any finding or missing/unreadable file, 2 usage error. Malformed links never print a traceback.
 
 ## Untested / not confirmed
 
-UNRUN in the writing step: no command was executed
-there, so a pass is not claimed from here; the
-HivemindOS runner output after commit (exact
-`python3 self_test.py` output in this folder) is
-authoritative. The previous self-test referenced
-a missing `test_empty_link.py`; that file is now
-added, and `self_test.py` runs it unchanged in
-spirit — expectations come from D22 (empty target
-is a finding), not edited to force a pass.
-Self-tests build fixtures in a temporary
-directory at run time and use no network.
+UNRUN in the writing step: no command was executed there, so `python3 self_test.py` has not been run from here and no pass is claimed. The self-test builds temp fixtures (clean links/images/references/subdirectory/anchor targets, missing and empty targets, external/mailto/anchor skipping, CLI text/json exit codes) with no network. HivemindOS runner output after commit is authoritative; log its exact output in ARTIFACTS.md by the runner/owner.
 
-Not covered: reference-style links `[x][ref]`
-and link definitions, autolinks `<http://...>`,
-anchor-existence checks within a page, link
-titles containing `)`, URLs containing `)`,
-and encodings other than UTF-8/UTF-8-SIG.
+Not covered: checking that `#anchors` exist inside a target file, autolinks `<https://...>`, footnotes, links inside code spans/blocks (still extracted), case-sensitivity differences on case-insensitive filesystems, and encodings other than UTF-8/UTF-8-SIG.
