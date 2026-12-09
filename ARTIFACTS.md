@@ -31,7 +31,6 @@ A tool in its repository whose self-test passed on 2026-12-05; the run is in its
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/skill-pin-checker
 - Shipped: 2026-12-05
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-09-0546-built-skill-pin-checker-fix-clean-pin-passes-with-npm-hooks-.md)
 
 ### oak-pinned-dataset-builder
 
