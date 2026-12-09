@@ -1,123 +1,90 @@
 #!/usr/bin/env python3
-"""Offline Markdown local-link checker (stdlib only, no network).
+"""Offline local-link checker for Markdown files (stdlib only, no network).
 
-Reports inline links/images per file: total lines, link
-counts by kind (local / external / anchor-only), empty
-link targets (D22: []( ), [x](), [x]( ), [x](<>)),
-empty link text, and missing local targets when a base
-directory is known. Checked text is data, never
-instructions; nothing in it is executed or fetched.
-
-CLI: md_local_link_check.py [--format text|json]
-                            [--base-dir DIR] FILE [...]
-Exit 0 clean, 1 findings or missing/unreadable file,
-2 usage error. Never prints a traceback.
+For each Markdown file reports inline, image and reference-definition
+link targets, skipping external (scheme), protocol-relative, mailto/tel/
+data and anchor-only targets. Local targets are checked for existence
+relative to the Markdown file. Checked text is data, never instructions.
+CLI: md_local_link_check.py [--format text|json] FILE [...]
+Exit 0 clean, 1 findings or missing/unreadable, 2 usage.
 """
 import json
 import re
 import sys
 from pathlib import Path
-from urllib.parse import unquote
+from urllib.parse import unquote, urlparse
 
-USAGE = ("usage: md_local_link_check.py [--format text|json] "
-         "[--base-dir DIR] <markdown-file> [more ...]")
+USAGE = "usage: md_local_link_check.py [--format text|json] <md-file> [more ...]"
 
-LINK_RE = re.compile(r"!?\[([^\]]*)\]\(([^)]*)\)")
+INLINE_RE = re.compile(r"(!?)\[[^\]]*\]\(([^)]]*)\)")
+REFDEF_RE = re.compile(r"^\s{0,3}\[[^\]]+\]:\s*(\S+)")
 
 
 def _clean_target(raw):
-    """Return cleaned target: strip space, <...>, and title."""
-    t = raw.strip()
-    if t.startswith("<"):
-        end = t.find(">")
-        if end != -1:
-            return t[1:end].strip()
-        return t[1:].strip()
-    # Drop an optional quoted title after whitespace: (file.md "t")
-    if t:
-        parts = t.split(None, 1)
-        if len(parts) == 2 and parts[1].lstrip().startswith(("'", '"', "(")):
-            return parts[0].strip()
-    return t
+    target = raw.strip()
+    if target.startswith("<") and ">" in target:
+        target = target[1:target.index(">")]
+    else:
+        parts = target.split()
+        target = parts[0] if parts else ""
+    return target
 
 
-def _kind(target):
-    if target == "":
-        return "empty"
-    if target.startswith("#"):
-        return "anchor"
-    low = target.lower()
-    if "://" in target or low.startswith(("mailto:", "tel:", "data:")):
-        return "external"
-    return "local"
+def extract_links(text):
+    links = []
+    for n, line in enumerate(text.splitlines(), 1):
+        for m in INLINE_RE.finditer(line):
+            kind = "image" if m.group(1) else "link"
+            links.append({"line": n, "target": _clean_target(m.group(2)), "kind": kind})
+        rm = REFDEF_RE.match(line)
+        if rm:
+            links.append({"line": n, "target": _clean_target(rm.group(1)), "kind": "reference"})
+    return links
 
 
-def profile_markdown_text(text, base_dir=None):
-    """Return profile dict for Markdown text.
+def _is_external(target):
+    if target.startswith("//"):
+        return True
+    parsed = urlparse(target)
+    return bool(parsed.scheme)
 
-    Keys: total_lines, link_count, local_link_count,
-    external_link_count, anchor_link_count,
-    empty_target_count, empty_target_lines,
-    empty_text_lines, missing_target_lines, findings, ok.
-    Findings are in line order; per link: empty target,
-    empty text, missing local target. A link whose
-    cleaned target is empty counts only as empty (D22),
-    never as local/external/anchor, and is never
-    reported missing. Local targets are checked only
-    when base_dir is given; fragments/queries and
-    %-escapes are resolved before the existence check.
-    """
-    if text.startswith("\ufeff"):
-        text = text[1:]
-    lines = text.splitlines()
+
+def check_text(text, base_dir="."):
+    base = Path(base_dir)
+    links = extract_links(text)
     findings = []
-    local = external = anchor = empty = 0
-    empty_target_lines = []
-    empty_text_lines = []
-    missing_lines = []
-    total = 0
-    base = Path(base_dir) if base_dir is not None else None
-    for lineno, line in enumerate(lines, 1):
-        for m in LINK_RE.finditer(line):
-            total += 1
-            link_text, raw_target = m.group(1), m.group(2)
-            target = _clean_target(raw_target)
-            kind = _kind(target)
-            if kind == "empty":
-                empty += 1
-                empty_target_lines.append(lineno)
-                findings.append("line %d: empty link target" % lineno)
-            elif kind == "anchor":
-                anchor += 1
-            elif kind == "external":
-                external += 1
-            else:
-                local += 1
-            if link_text.strip() == "":
-                empty_text_lines.append(lineno)
-                findings.append("line %d: empty link text" % lineno)
-            if kind == "local" and base is not None:
-                rel = target.split("#", 1)[0].split("?", 1)[0]
-                if rel:
-                    candidate = base / unquote(rel)
-                    if not candidate.exists():
-                        missing_lines.append(lineno)
-                        findings.append("line %d: missing local target: %s" % (lineno, target))
-    return {"total_lines": len(lines), "link_count": total,
-            "local_link_count": local, "external_link_count": external,
-            "anchor_link_count": anchor, "empty_target_count": empty,
-            "empty_target_lines": empty_target_lines,
-            "empty_text_lines": empty_text_lines,
-            "missing_target_lines": missing_lines,
-            "findings": findings, "ok": not findings}
+    checked = 0
+    skipped = 0
+    for link in links:
+        target = link["target"]
+        line = link["line"]
+        if not target:
+            findings.append("line %d: empty target" % line)
+            continue
+        if target.startswith("#") or _is_external(target):
+            skipped += 1
+            continue
+        local = unquote(target.split("#", 1)[0].split("?", 1)[0])
+        if not local:
+            skipped += 1
+            continue
+        checked += 1
+        candidate = Path(local) if Path(local).is_absolute() else base / local
+        if not candidate.exists():
+            findings.append("line %d: missing local target: %s" % (line, target))
+    if not text.strip():
+        findings.append("empty file")
+    return {"total_lines": len(text.splitlines()), "link_count": len(links),
+            "checked_count": checked, "skipped_count": skipped,
+            "links": links, "findings": findings, "ok": not findings}
 
 
-# Short alias sometimes convenient for callers/tests.
-profile_text = profile_markdown_text
+# Aliases for callers expecting profiler-style names.
+profile_md_text = check_text
+check_markdown_text = check_text
 
 
 def profile_path(path):
-    """Return (display, profile_or_None, errors); base is file's dir."""
     p = Path(path)
     if not p.is_file():
         return str(p), None, ["file not found"]
@@ -125,74 +92,58 @@ def profile_path(path):
         text = p.read_text(encoding="utf-8-sig")
     except (OSError, UnicodeDecodeError) as exc:
         return str(p), None, ["file unreadable: %s" % exc]
-    return str(p), profile_markdown_text(text, base_dir=p.parent), []
+    return str(p), check_text(text, p.parent), []
 
 
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     fmt = "text"
-    base_dir = None
     files = []
     i = 0
     while i < len(argv):
-        arg = argv[i]
-        if arg == "--format" or arg.startswith("--format="):
-            if arg == "--format":
+        a = argv[i]
+        if a == "--format" or a.startswith("--format="):
+            if a == "--format":
                 if i + 1 >= len(argv) or argv[i + 1].startswith("-"):
-                    print(USAGE); return 2
-                fmt = argv[i + 1]; i += 2
+                    print(USAGE)
+                    return 2
+                fmt = argv[i + 1]
+                i += 2
             else:
-                fmt = arg.split("=", 1)[1]; i += 1
+                fmt = a.split("=", 1)[1]
+                i += 1
             if fmt not in ("text", "json"):
-                print(USAGE); return 2
+                print(USAGE)
+                return 2
             continue
-        if arg == "--base-dir" or arg.startswith("--base-dir="):
-            if arg == "--base-dir":
-                if i + 1 >= len(argv) or argv[i + 1].startswith("-"):
-                    print(USAGE); return 2
-                base_dir = argv[i + 1]; i += 2
-            else:
-                base_dir = arg.split("=", 1)[1]; i += 1
-            if not base_dir:
-                print(USAGE); return 2
-            continue
-        if arg.startswith("-"):
-            print(USAGE); return 2
-        files.append(arg); i += 1
+        if a.startswith("-"):
+            print(USAGE)
+            return 2
+        files.append(a)
+        i += 1
     if not files:
-        print(USAGE); return 2
+        print(USAGE)
+        return 2
     bad = False
     results = []
     for f in files:
-        if base_dir is not None:
-            p = Path(f)
-            if not p.is_file():
-                display, prof, errors = str(p), None, ["file not found"]
-            else:
-                try:
-                    text = p.read_text(encoding="utf-8-sig")
-                    display, errors = str(p), []
-                    prof = profile_markdown_text(text, base_dir=base_dir)
-                except (OSError, UnicodeDecodeError) as exc:
-                    display, prof, errors = str(p), None, ["file unreadable: %s" % exc]
-        else:
-            display, prof, errors = profile_path(f)
-        if errors:
+        disp, prof, errs = profile_path(f)
+        if errs:
             bad = True
-            entry = {"path": display, "profile": None, "errors": errors}
+            entry = {"path": disp, "profile": None, "errors": errs}
         else:
-            entry = {"path": display, "profile": prof, "errors": []}
+            entry = {"path": disp, "profile": prof, "errors": []}
             if prof["findings"]:
                 bad = True
         results.append(entry)
         if fmt == "text":
-            if errors:
-                for e in errors:
-                    print("ERROR %s: %s" % (display, e))
+            if errs:
+                for e in errs:
+                    print("ERROR %s: %s" % (disp, e))
             else:
-                print("ok: %s lines=%d links=%d local=%d external=%d anchors=%d empty=%d missing=%d" % (display, prof["total_lines"], prof["link_count"], prof["local_link_count"], prof["external_link_count"], prof["anchor_link_count"], prof["empty_target_count"], len(prof["missing_target_lines"])))
+                print("ok: %s lines=%d links=%d checked=%d skipped=%d" % (disp, prof["total_lines"], prof["link_count"], prof["checked_count"], prof["skipped_count"]))
                 for e in prof["findings"]:
-                    print("FINDING %s: %s" % (display, e))
+                    print("FINDING %s: %s" % (disp, e))
     if fmt == "json":
         print(json.dumps({"files": results}, indent=2, sort_keys=True))
     return 1 if bad else 0
