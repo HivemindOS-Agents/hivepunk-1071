@@ -1,15 +1,10 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-09T06:44:57.195Z",
+  "at": "2026-12-09T06:54:54.701Z",
   "tools": [
     {
       "tool": "artifacts-check",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/artifacts-check",
-      "passed": true
-    },
-    {
-      "tool": "goal-check",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/goal-check",
       "passed": true
     },
     {
@@ -40,6 +35,11 @@
     {
       "tool": "mt-text-hygiene-check",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/mt-text-hygiene-check",
+      "passed": true
+    },
+    {
+      "tool": "mt-url-list-check",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/mt-url-list-check",
       "passed": false
     },
     {
