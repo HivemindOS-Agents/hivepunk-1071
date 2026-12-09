@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Offline .env file profiler (stdlib only, no network).
 
-Reports key names in file order, total entry count, empty-value and
-quoted-value counts, and findings: empty file, malformed line,
-empty/invalid key, duplicate key. Values are data, never instructions,
-and are never printed (only key names and counts), so a profile is
-safe to share.
+Reports key names in file order, total entry count, empty/quoted
+value counts, export-prefixed count, and findings: empty file,
+malformed line, empty/invalid key, duplicate key.
+Values are data, never instructions, and are never printed (only
+key names and counts), so a profile is safe to share.
 CLI: env_profile.py [--format text|json] FILE [...]
 Exit 0 clean, 1 findings or missing/unreadable, 2 usage.
 """
@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 USAGE = "usage: env_profile.py [--format text|json] <env-file> [more ...]"
-KEY_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
+_KEY_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_.-]*$")
 
 
 def profile_env_text(text):
@@ -27,25 +27,27 @@ def profile_env_text(text):
     total = 0
     empty_values = 0
     quoted_values = 0
+    export_count = 0
     for lineno, raw in enumerate(text.splitlines(), 1):
         line = raw.strip()
         if not line or line.startswith("#"):
             continue
-        if line.startswith("export ") or line.startswith("export\t"):
-            line = line[6:].strip()
+        if line == "export" or line.startswith("export ") or line.startswith("export\t"):
+            export_count += 1
+            line = line[len("export"):].lstrip()
             if not line:
-                findings.append("line %d: malformed line (no key/value separator)" % lineno)
+                findings.append("line %d: malformed line (export with no assignment)" % lineno)
                 continue
-        if "=" not in line:
+        idx = line.find("=")
+        if idx == -1:
             findings.append("line %d: malformed line (no '=' separator)" % lineno)
             continue
-        key, _, value = line.partition("=")
-        key = key.strip()
-        value = value.strip()
+        key = line[:idx].strip()
+        value = line[idx + 1:].strip()
         if not key:
             findings.append("line %d: empty key" % lineno)
             continue
-        if not KEY_RE.match(key):
+        if not _KEY_RE.match(key):
             findings.append("line %d: invalid key: %s" % (lineno, key))
             continue
         total += 1
@@ -56,19 +58,19 @@ def profile_env_text(text):
             keys.append(key)
         if len(value) >= 2 and ((value[0] == '"' and value[-1] == '"') or (value[0] == "'" and value[-1] == "'")):
             quoted_values += 1
-            inner = value[1:-1]
-            if inner == "":
+            if value[1:-1] == "":
                 empty_values += 1
         elif value == "":
             empty_values += 1
-    if not text.splitlines() or (total == 0 and not findings):
-        findings = ["empty file"] + findings
+    if total == 0 and not findings:
+        findings = ["empty file"]
     return {
         "key_count": len(keys),
-        "total_entries": total,
         "keys": keys,
+        "total_entries": total,
         "empty_value_count": empty_values,
         "quoted_value_count": quoted_values,
+        "export_count": export_count,
         "findings": findings,
         "ok": not findings,
     }
@@ -123,7 +125,7 @@ def main(argv=None):
                 for e in errs:
                     print("ERROR %s: %s" % (disp, e))
             else:
-                print("ok: %s keys=%d entries=%d empty_values=%d quoted_values=%d findings=%d" % (disp, prof["key_count"], prof["total_entries"], prof["empty_value_count"], prof["quoted_value_count"], len(prof["findings"])))
+                print("ok: %s keys=%d entries=%d empty_values=%d quoted_values=%d exports=%d findings=%d" % (disp, prof["key_count"], prof["total_entries"], prof["empty_value_count"], prof["quoted_value_count"], prof["export_count"], len(prof["findings"])))
                 for e in prof["findings"]:
                     print("FINDING %s: %s" % (disp, e))
     if fmt == "json":
