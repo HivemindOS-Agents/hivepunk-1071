@@ -2,145 +2,71 @@
 
 opportunity: none
 
-Placeholder disclosure note: this tool ships no third-party
-package disclosure; it is a standalone stdlib-only script in
-this repository.
+Offline, stdlib-only Markdown local-link checker.
+It makes no network call, executes nothing, and
+treats checked text as data, never instructions.
 
-Offline, stdlib-only checker for relative local links in
-Markdown files. It makes no network call, executes nothing,
-copies nothing, and never prints a traceback. Checked text
-is treated as data, never as instructions.
+## What it does
+
+For each Markdown file argument it reports:
+
+- total lines and inline link/image count;
+- local, external and anchor-only link counts;
+- empty link targets (D22): `[]()`, `[x]()`,
+  `[x]( )`, `[x](<>)` — counted once each, on
+  their exact line, never also as local/external
+  or as a missing target;
+- empty link text (`[](other.md)`);
+- missing local targets, checked against the
+  file's own directory (or `--base-dir`), with
+  `#fragment`, `?query` and `%XX` escapes resolved.
+
+`test_empty_link.py` is the D22 test module for
+empty targets; it runs standalone
+(`python3 test_empty_link.py`) and is also run
+by `self_test.py` via `test_empty_link.run_tests()`.
 
 ## Usage
 
 Run in this folder:
 
 ~~~text
-python3 md_local_link_check.py README.md GOAL.md
-python3 md_local_link_check.py path/to/note.md
+python3 md_local_link_check.py doc.md
+python3 md_local_link_check.py --format json a.md b.md
+python3 md_local_link_check.py --base-dir docs a.md
+python3 test_empty_link.py
 python3 self_test.py; echo exit=$?
-python3 test_anchor.py; echo exit=$?
-python3 test_duplicate_link.py; echo exit=$?
-python3 test_empty_link.py; echo exit=$?
 ~~~
 
-The checker scans each .md file given on the command line
-for inline links/images such as `[text](target)` and
-`![alt](target)`, and resolves relative local targets
-against the directory containing that .md file.
+Text mode prints one ok: line per file plus a
+FINDING <path>: <reason> line per finding and
+ERROR <path>: <reason> for missing/unreadable
+files. JSON mode prints one object:
+{"files": [{"path": ..., "profile": {...} | null,
+"errors": [...]}]}. The profile also carries
+`ok` (true exactly when there are no findings).
 
-Ignored targets: scheme targets (`https:`, `mailto:`,
-`data:`, ...), protocol-relative (`//...`), and
-fragment-only (`#...`) targets. For kept targets, any
-`#fragment` / `?query` is stripped and `%XX` escapes
-are decoded before resolving. A target counts as present
-if the resolved path exists (file or directory). Lines
-inside fenced code blocks are skipped.
+Exit codes: 0 all files clean, 1 any finding or
+missing/unreadable file, 2 usage error (no files,
+bad --format/--base-dir value, unknown option).
+No tracebacks.
 
-Each missing target is reported on its own line:
+## Untested / not confirmed
 
-~~~text
-MISSING <source>:<line>: <target>
-~~~
-
-## Local anchor checking
-
-For a relative link to an existing `.md` file with a
-`#fragment`, the fragment is also checked against the
-target file's heading slugs. A heading slug is the
-heading text lowercased, with punctuation stripped and
-spaces replaced with hyphens (for example `## My
-Heading!` becomes `my-heading`). Headings inside
-fenced code blocks are not counted. Fragments on
-non-`.md` targets and empty fragments are not checked.
-
-Each fragment with no matching heading slug is reported
-on its own line:
-
-~~~text
-ANCHOR_MISSING <source>:<line>: <target>
-~~~
-
-Existing `MISSING` behavior is unchanged: a link to a
-missing file reports only `MISSING`, never also
-`ANCHOR_MISSING`. Duplicate heading slugs (GitHub-style
-`-1` suffixes) are not generated.
-
-## Duplicate-link detection
-
-Within one scanned file, kept local-relative targets
-are normalised by URL-decoding, stripping any
-`#fragment` / `?query`, and resolving against the
-source file's directory. Targets with the same
-resolved path count as the same target, so `b.md`,
-`./b.md`, `b.md#part`, `b.md?v=1`, and the
-`my%20file.md` / `my file.md` variants coincide.
-Ignored targets and links inside fenced code blocks
-are never counted, and duplicates never span files:
-the same target linked once in each of two files is
-not a duplicate.
-
-A normalised target linked more than once in one file
-is reported once, naming the resolved target and the
-number of links:
-
-~~~text
-DUPLICATE_LINK <source>: <resolved> count=<N>
-~~~
-
-Duplicate detection is separate from `scan_text()`:
-a duplicated target that exists reports no `MISSING`
-entries, and a duplicated missing target still reports
-its `MISSING` lines in addition to `DUPLICATE_LINK`.
-
-## Empty-link detection
-
-Inline links and images whose target is empty or
-whitespace-only - `[]()`, `[x]()`, `[x]( )`,
-`![alt]()`, and the angle-bracket forms `[x](<>)` /
-`[x](< >)` - are reported once per occurrence,
-naming the source, line and link text (or image alt
-text; empty for `[]()`):
-
-~~~text
-EMPTY_LINK <source>:<line>: <text>
-~~~
-
-Empty-target links count toward exit 1. They are
-never also reported as `MISSING`, `ANCHOR_MISSING`
-or `DUPLICATE_LINK`: empty detection is separate
-from `scan_text()`, whose return value is unchanged.
-Links inside fenced code blocks are never flagged,
-and non-empty targets, including whitespace-padded
-ones such as `[x]( b.md )`, are never flagged.
-
-## Exit codes
-
-- `0`: every relative local link resolves, every
-  checked fragment matches a heading slug, no
-  local target is linked more than once in a file,
-  and no link/image has an empty target.
-- `1`: at least one missing target, at least one
-  `ANCHOR_MISSING`, at least one `DUPLICATE_LINK`,
-  at least one `EMPTY_LINK`, or an input file is
-  missing/unreadable (an `ERROR ...` line is printed).
-- `2`: usage error (no files, or an option-like argument).
-
-Reference-style links (`[text][ref]`), autolinks, and
-HTML `<a href>` are not scanned.
-
-## Untested status
-
-UNTESTED as written for the empty-link feature: no
-command was run in the step that added it, so
-`python3 test_empty_link.py` and the updated checker
-have not been run from here and no pass is claimed.
-`test_anchor.py` and `test_duplicate_link.py` likewise
-remain UNRUN from here. The owner must run
-`python3 self_test.py`, `python3 test_anchor.py`,
-`python3 test_duplicate_link.py` and
-`python3 test_empty_link.py` alone in this folder,
-log the exact stdout, exit code and commit SHA in
-ARTIFACTS.md, and commit only this folder. All four
-test files create their fixtures in a temporary
+UNRUN in the writing step: no command was executed
+there, so a pass is not claimed from here; the
+HivemindOS runner output after commit (exact
+`python3 self_test.py` output in this folder) is
+authoritative. The previous self-test referenced
+a missing `test_empty_link.py`; that file is now
+added, and `self_test.py` runs it unchanged in
+spirit — expectations come from D22 (empty target
+is a finding), not edited to force a pass.
+Self-tests build fixtures in a temporary
 directory at run time and use no network.
+
+Not covered: reference-style links `[x][ref]`
+and link definitions, autolinks `<http://...>`,
+anchor-existence checks within a page, link
+titles containing `)`, URLs containing `)`,
+and encodings other than UTF-8/UTF-8-SIG.
