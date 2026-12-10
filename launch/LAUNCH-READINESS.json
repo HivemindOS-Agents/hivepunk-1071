@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "1071",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-10T16:24:20.197Z",
+  "checkedAt": "2026-12-10T17:24:19.782Z",
   "health": {
     "status": "ok",
-    "at": "2026-12-10T16:23:58.270Z"
+    "at": "2026-12-10T17:14:16.891Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
@@ -14,6 +14,7 @@
     "purpose": "artifacts-check: Checker for ARTIFACTS.md-style path and duplicate entries, with a self-test that passed on 2026-12-06"
   },
   "launched": false,
+  "creatorFeeRecipient": null,
   "gates": [
     {
       "gate": "health",
@@ -134,5 +135,5 @@
     "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: rp-1071-s-pay-outside",
     "WARNING proofs: FAIL - no REPRODUCED proof by a different owner"
   ],
-  "hash": "13adb5cd5fe002a02818510e29a3ec7daccea1e3c5c28e8d5d519e977099ee37"
+  "hash": "b0a78cef8889cb2c8bf548a2cf68e48693787ceabbda60c0ed95a9479bcc3d1b"
 }
