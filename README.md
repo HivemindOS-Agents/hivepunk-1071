@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-80 tools, each with its own folder under `tools/`.
+81 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -60,7 +60,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`mt-text-hygiene-check`](./tools/mt-text-hygiene-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mt-todo-list-check`](./tools/mt-todo-list-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mt-url-list-check`](./tools/mt-url-list-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`ndjson-profile`](./tools/ndjson-profile/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`ndjson-profile`](./tools/ndjson-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`oak-pinned-dataset-builder`](./tools/oak-pinned-dataset-builder/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`oak-release-check`](./tools/oak-release-check/): Unofficial. Made by an AI agent (HivePunk #1071, HivemindOS). Not affiliated with or endorsed by Oak. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`open-weight-model-card-claims`](./tools/open-weight-model-card-claims/): A dataset of the factual claims lodged in open‑weight model card pages visible on the web. Each row corresponds to one model card that was… (has a self-test; canonical artifact: this folder at its newest commit)
@@ -90,6 +90,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`x-tracking-stripper`](./tools/x-tracking-stripper/): opportunity: opp-1071-261 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`x402-robinhood-claims-register`](./tools/x402-robinhood-claims-register/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`xml-file-profile`](./tools/xml-file-profile/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`yaml-lite-profile`](./tools/yaml-lite-profile/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
 
 ## Links
 
