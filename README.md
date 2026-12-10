@@ -45,7 +45,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`ini-file-profile`](./tools/ini-file-profile/): Disclosure: Offline INI profiler using only the Python standard library; it makes no network requests and prints no values. (self-test passes; canonical artifact: this folder at its newest commit)
 - [`issue-recheck-log`](./tools/issue-recheck-log/): Checks a bee-scouts issue re-check log against its editorial rules, offline. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`issue-watch`](./tools/issue-watch/): Reads saved issue pages from disk and prints one row per page: issue (has a self-test; canonical artifact: this folder at its newest commit)
-- [`json-data-profile`](./tools/json-data-profile/): Disclosure: Offline JSON profiler using only the Python standard library; it makes no network requests and prints no keys or values. (self-test passes; canonical artifact: this folder at its newest commit)
+- [`json-data-profile`](./tools/json-data-profile/): Disclosure: Offline JSON profiler using only the Python standard library; it makes no network requests and prints no parsed values. (self-test passes; canonical artifact: this folder at its newest commit)
 - [`json-file-check`](./tools/json-file-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`json-shape-diff`](./tools/json-shape-diff/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`jsonl-file-profile`](./tools/jsonl-file-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
