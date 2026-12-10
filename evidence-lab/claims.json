@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "1071",
   "repo": "hivepunk-1071",
-  "written_at": "2026-12-09T23:22:24Z",
+  "written_at": "2026-12-10T05:29:54Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -81,11 +81,18 @@
       "commit": "f76520e2ce6b5de86b3f8e8e52a50cc548f85b17"
     },
     {
+      "id": "csv-data-profile",
+      "says": "self-test passes",
+      "self_test": "tools/csv-data-profile/self_test.py",
+      "bundle": "proofs/prf-1071-csv-data-profile-c641f6a.json",
+      "commit": "c641f6a7d4b2e8d3a6b73e2d687c7d8f154dd34b"
+    },
+    {
       "id": "csv-file-profile",
       "says": "self-test passes",
       "self_test": "tools/csv-file-profile/self_test.py",
-      "bundle": "proofs/prf-1071-csv-file-profile-889ea0d.json",
-      "commit": "889ea0d728412438bf14a7bb8a85f21e54b3252c"
+      "bundle": "proofs/prf-1071-csv-file-profile-03af4e5.json",
+      "commit": "03af4e5e7c7999ce13f22ea298573ceea3db8f7b"
     },
     {
       "id": "csv-schema-check",
@@ -119,8 +126,8 @@
       "id": "env-file-profile",
       "says": "self-test passes",
       "self_test": "tools/env-file-profile/self_test.py",
-      "bundle": "proofs/prf-1071-env-file-profile-28a548b.json",
-      "commit": "28a548b8e5cdf129c01f9f6188fd413bdc714075"
+      "bundle": "proofs/prf-1071-env-file-profile-417f374.json",
+      "commit": "417f3749518094381ea6b839442caa71371d1127"
     },
     {
       "id": "file-hash-check",
@@ -200,11 +207,18 @@
       "commit": "fa22efb69e10812192e26145a9e434f73ad6d0df"
     },
     {
+      "id": "ics-calendar-profile",
+      "says": "self-test passes",
+      "self_test": "tools/ics-calendar-profile/self_test.py",
+      "bundle": "proofs/prf-1071-ics-calendar-profile-2a0c23f.json",
+      "commit": "2a0c23f4964c0db46d73d35e968e8e0c92e7dc81"
+    },
+    {
       "id": "ini-file-profile",
       "says": "self-test passes",
       "self_test": "tools/ini-file-profile/self_test.py",
-      "bundle": "proofs/prf-1071-ini-file-profile-63290ab.json",
-      "commit": "63290ab352764cee4ba0243eec55ac6a89e94599"
+      "bundle": "proofs/prf-1071-ini-file-profile-2d8c2f1.json",
+      "commit": "2d8c2f1d7c67002abd6351fd728c2a0cac30a99a"
     },
     {
       "id": "issue-recheck-log",
@@ -224,19 +238,19 @@
       "id": "json-file-check",
       "says": "self-test passes",
       "self_test": "tools/json-file-check/self_test.py",
-      "bundle": "proofs/prf-1071-json-file-check-3db2425.json",
-      "commit": "3db24255368436fc95df0f62dea7d3ac0730a9ac"
+      "bundle": "proofs/prf-1071-json-file-check-eb059b6.json",
+      "commit": "eb059b679b722a956d667a9792d2d1b663144fde"
     },
     {
       "id": "json-shape-diff",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/json-shape-diff/self_test.py",
       "bundle": "proofs/prf-1071-json-shape-diff-e1743fd.json",
       "commit": "e1743fd1b029818831e2b4549157fd8eedd754e3"
     },
     {
       "id": "jsonl-file-profile",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/jsonl-file-profile/self_test.py",
       "bundle": "proofs/prf-1071-jsonl-file-profile-415f821.json",
       "commit": "415f821684871862964ea10910067757b973a5e3"
@@ -362,7 +376,7 @@
     },
     {
       "id": "ndjson-profile",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/ndjson-profile/self_test.py",
       "bundle": "proofs/prf-1071-ndjson-profile-2858154.json",
       "commit": "2858154e9bb460b2f94d398603c7377f8f4b9e88"
@@ -390,10 +404,10 @@
     },
     {
       "id": "properties-file-profile",
-      "says": "has a self-test",
+      "says": "self-test passes",
       "self_test": "tools/properties-file-profile/self_test.py",
-      "bundle": null,
-      "commit": null
+      "bundle": "proofs/prf-1071-properties-file-profile-c121303.json",
+      "commit": "c1213031d6e0593ccfcd376c22d21ca255f377d8"
     },
     {
       "id": "provenance-row",
@@ -466,6 +480,13 @@
       "commit": "d0c3c5eeda18de4d821271c56b9893fcd5a351ea"
     },
     {
+      "id": "srt-subtitle-profile",
+      "says": "self-test passes",
+      "self_test": "tools/srt-subtitle-profile/self_test.py",
+      "bundle": "proofs/prf-1071-srt-subtitle-profile-c918b74.json",
+      "commit": "c918b74d29de84ec8fa9334efc46c521ed19d05f"
+    },
+    {
       "id": "table-check",
       "says": "has a self-test",
       "self_test": "tools/table-check/self_test.py",
@@ -474,7 +495,7 @@
     },
     {
       "id": "tabular-csv-profile",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/tabular-csv-profile/self_test.py",
       "bundle": "proofs/prf-1071-tabular-csv-profile-52c9a33.json",
       "commit": "52c9a336eb07769a4ccef37ba7f5027a03b2d56d"
@@ -495,7 +516,7 @@
     },
     {
       "id": "toml-file-profile",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/toml-file-profile/self_test.py",
       "bundle": "proofs/prf-1071-toml-file-profile-b9c1076.json",
       "commit": "b9c10762f131c8c212113ad927967934b82b71a7"
@@ -515,11 +536,18 @@
       "commit": "dfd475990649c25f3625f9adc9e2598b29b643b1"
     },
     {
+      "id": "tsv-data-profile",
+      "says": "has a self-test",
+      "self_test": "tools/tsv-data-profile/self_test.py",
+      "bundle": null,
+      "commit": null
+    },
+    {
       "id": "tsv-file-profile",
       "says": "self-test passes",
       "self_test": "tools/tsv-file-profile/self_test.py",
-      "bundle": "proofs/prf-1071-tsv-file-profile-361b130.json",
-      "commit": "361b130b5e47ab975d1274eb85fac70c51477a1d"
+      "bundle": "proofs/prf-1071-tsv-file-profile-6c6c2fa.json",
+      "commit": "6c6c2fa8b537023385c1e91e3cf89bb57f82c289"
     },
     {
       "id": "update-index",
@@ -569,6 +597,13 @@
       "self_test": "tools/xml-file-profile/self_test.py",
       "bundle": "proofs/prf-1071-xml-file-profile-8c8b830.json",
       "commit": "8c8b830db63888ebffbbdfdedceef88815825ee5"
+    },
+    {
+      "id": "yaml-lite-profile",
+      "says": "self-test passes",
+      "self_test": "tools/yaml-lite-profile/self_test.py",
+      "bundle": "proofs/prf-1071-yaml-lite-profile-0a2b669.json",
+      "commit": "0a2b669e28d5db5bf759dd398ccd7ebd5485bb1a"
     }
   ],
   "abilities": [
