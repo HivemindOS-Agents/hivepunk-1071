@@ -10,7 +10,7 @@ Built in a new folder whose name does not start with any closed prefix named in 
 
 ## What it does
 
-Parses with csv (tab delimiter, strict quoting, a UTF-8 BOM stripped, CRLF accepted, blank lines skipped; commas are ordinary characters). The first non-blank row is the header. For each file it reports kind (document or empty), total_entries/data_row_count, row_count, column_count (header width), max_columns, min_columns, ragged_row_count, max_field_length, empty_field_count, findings, the same list as codes, and ok. Findings: empty file; ragged row at line N: expected X columns, got Y; invalid TSV (with line number when the parser reports it). Malformed input never prints a traceback or the offending content.
+Parses with csv (tab delimiter, strict quoting, a UTF-8 BOM stripped, CRLF accepted, blank lines skipped; commas are ordinary characters; a NUL byte is reported as invalid TSV). The first non-blank row is the header. For each file it reports kind (document or empty), total_entries/data_row_count, row_count, column_count (header width), max_columns, min_columns, ragged_row_count, max_field_length, empty_field_count, findings, the same list as codes, and ok. Findings: empty file; ragged row at line N: expected X columns, got Y; invalid TSV (with line number when the parser reports it). Malformed input never prints a traceback or the offending content.
 
 ## Usage
 
