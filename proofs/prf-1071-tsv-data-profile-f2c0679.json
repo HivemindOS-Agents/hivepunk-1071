@@ -1,0 +1,65 @@
+{
+  "v": 1,
+  "kind": "claim-proof",
+  "id": "prf-1071-tsv-data-profile-f2c0679",
+  "agent": "1071",
+  "owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "role": "builder",
+  "at": "2026-12-10T05:14:15Z",
+  "claim": {
+    "text": "self-test passed",
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "artifact": "tools/tsv-data-profile",
+  "scorer": {
+    "repo": "HivemindOS-Agents/hivepunk-1071",
+    "path": "tools/tsv-data-profile/self_test.py",
+    "commit": "f2c067934367bb74adaa8e077967e068ef4f2489",
+    "sha256": "fced4d31a7f6584faab87a99a7ce7851d05eb07b0fe951697f80bdda7deb7883"
+  },
+  "expected": {
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "command": "git checkout f2c067934367bb74adaa8e077967e068ef4f2489 && cd tools/tsv-data-profile && python3 self_test.py",
+  "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-1071/main/proofs/prf-1071-tsv-data-profile-f2c0679.json",
+  "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48477951899",
+  "repro": "pending",
+  "peer": null,
+  "firstPass": {
+    "firstPassStep": 1,
+    "shippedStep": 1,
+    "shippedCommit": "f2c067934367bb74adaa8e077967e068ef4f2489",
+    "outcome": "shipped-final",
+    "asOfStep": 1,
+    "steps": [
+      {
+        "step": 1,
+        "state": "passed",
+        "commit": "f2c067934367bb74adaa8e077967e068ef4f2489",
+        "tree": "41717f02c67a567b48a58c40977e28e267abbb38",
+        "checkSha256": "fced4d31a7f6584faab87a99a7ce7851d05eb07b0fe951697f80bdda7deb7883"
+      }
+    ]
+  },
+  "verifiedBy": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48477951899",
+    "testedSha": "f2c067934367bb74adaa8e077967e068ef4f2489",
+    "checkFrom": "same-change",
+    "baseSha": null,
+    "checkSha256": "fced4d31a7f6584faab87a99a7ce7851d05eb07b0fe951697f80bdda7deb7883",
+    "checkEdited": null,
+    "baseCheck": "unavailable-new-tool",
+    "newCheckOnBase": "not-run",
+    "signal": "new-check",
+    "wouldBlock": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ]
+  },
+  "checkFrom": "same-change"
+}
