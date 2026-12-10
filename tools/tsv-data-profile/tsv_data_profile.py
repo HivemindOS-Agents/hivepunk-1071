@@ -30,6 +30,10 @@ def profile_tsv_text(text):
         base["findings"] = ["empty file"]
         base["codes"] = ["empty file"]
         return base
+    if chr(0) in text:
+        base["findings"] = ["invalid TSV"]
+        base["codes"] = ["invalid TSV"]
+        return base
     rows = []
     try:
         reader = csv.reader(io.StringIO(text), delimiter="\t", strict=True)
