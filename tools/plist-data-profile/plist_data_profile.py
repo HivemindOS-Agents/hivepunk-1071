@@ -65,7 +65,9 @@ def profile_plist_bytes(data):
         base["findings"] = ["empty file"]
         base["codes"] = ["empty file"]
         return base
-    if b"\x00" in data:
+    # Binary plists (bplist00 header) legitimately contain NUL bytes;
+    # reject NUL only in text/XML input, e.g. NUL garbage.
+    if b"\x00" in data and not data.startswith(b"bplist"):
         base["findings"] = ["invalid plist"]
         base["codes"] = ["invalid plist"]
         return base
