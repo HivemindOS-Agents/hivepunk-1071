@@ -90,7 +90,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`x-tracking-stripper`](./tools/x-tracking-stripper/): opportunity: opp-1071-261 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`x402-robinhood-claims-register`](./tools/x402-robinhood-claims-register/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`xml-file-profile`](./tools/xml-file-profile/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
-- [`yaml-lite-profile`](./tools/yaml-lite-profile/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
+- [`yaml-lite-profile`](./tools/yaml-lite-profile/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 
 ## Links
 
