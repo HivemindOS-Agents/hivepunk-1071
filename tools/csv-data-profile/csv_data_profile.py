@@ -13,6 +13,7 @@ import csv
 import io
 import json
 import sys
+from collections import Counter
 from pathlib import Path
 
 USAGE = "usage: csv_data_profile.py [--format text|json] <csv-file> [...]"
@@ -25,15 +26,23 @@ def profile_csv_text(text):
             "data_row_count": 0, "column_count": 0, "max_columns": 0,
             "min_columns": 0, "ragged_row_count": 0,
             "max_field_length": 0, "empty_field_count": 0,
+            "duplicate_header_count": 0, "empty_header_count": 0,
             "findings": [], "codes": [], "ok": False}
     if not text.strip():
         base["findings"] = ["empty file"]
         base["codes"] = ["empty file"]
         return base
+    if chr(0) in text:
+        base["findings"] = ["invalid CSV"]
+        base["codes"] = ["invalid CSV"]
+        return base
     rows = []
     try:
         reader = csv.reader(io.StringIO(text), strict=True)
-        for lineno, row in enumerate(reader, start=1):
+        prev_line = reader.line_num
+        for row in reader:
+            lineno = prev_line + 1
+            prev_line = reader.line_num
             if row == []:
                 continue
             rows.append((lineno, row))
@@ -50,22 +59,25 @@ def profile_csv_text(text):
         base["findings"] = ["empty file"]
         base["codes"] = ["empty file"]
         return base
-    header_len = len(rows[0][1])
+    header = rows[0][1]
+    header_len = len(header)
     findings = []
     max_field = 0
     empty_fields = 0
     max_cols = 0
     min_cols = None
-    for lineno, row in rows:
+    for idx, (lineno, row) in enumerate(rows):
         max_cols = max(max_cols, len(row))
         min_cols = len(row) if min_cols is None else min(min_cols, len(row))
         for field in row:
             max_field = max(max_field, len(field))
             if field == "":
                 empty_fields += 1
-        if lineno != rows[0][0] and len(row) != header_len:
-            findings.append("ragged row at line %d: expected %d columns, got %d"
-                            % (lineno, header_len, len(row)))
+        if idx != 0 and len(row) != header_len:
+            findings.append("ragged row at line %d: expected %d columns, got %d" % (lineno, header_len, len(row)))
+    counts = Counter(h for h in header if h != "")
+    duplicate_headers = sum(1 for name, n in counts.items() if n > 1)
+    empty_headers = sum(1 for h in header if h == "")
     data_rows = len(rows) - 1
     base.update({"kind": "document", "total_entries": data_rows,
                  "row_count": len(rows), "data_row_count": data_rows,
@@ -74,6 +86,8 @@ def profile_csv_text(text):
                  "ragged_row_count": len(findings),
                  "max_field_length": max_field,
                  "empty_field_count": empty_fields,
+                 "duplicate_header_count": duplicate_headers,
+                 "empty_header_count": empty_headers,
                  "findings": findings, "codes": list(findings),
                  "ok": not findings})
     return base
@@ -141,9 +155,7 @@ def main(argv=None):
                 for e in errs:
                     print("ERROR %s: %s" % (disp, e))
             else:
-                print("ok: %s kind=%s rows=%d columns=%d findings=%d"
-                      % (disp, prof["kind"], prof["data_row_count"],
-                         prof["column_count"], len(prof["findings"])))
+                print("ok: %s kind=%s rows=%d columns=%d findings=%d" % (disp, prof["kind"], prof["data_row_count"], prof["column_count"], len(prof["findings"])))
                 for e in prof["findings"]:
                     print("FINDING %s: %s" % (disp, e))
     if fmt == "json":
