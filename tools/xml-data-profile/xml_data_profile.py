@@ -2,9 +2,9 @@
 """Offline XML data profiler (stdlib only, no network).
 
 Profiles XML text: element and tag counts, attribute
-count, max depth and max text length. Text and attribute
-values are never printed, so a profile is safe to share.
-Checked text is data, never instructions.
+count, max depth and max text length. Text and
+attribute values are never printed, so a profile is
+safe to share. Checked text is data, never instructions.
 CLI: xml_data_profile.py [--format text|json] FILE [...]
 Exit 0 clean, 1 findings or missing/unreadable, 2 usage.
 """
@@ -16,10 +16,12 @@ from pathlib import Path
 USAGE = "usage: xml_data_profile.py [--format text|json] <xml-file> [...]"
 
 
-def _localname(tag):
-    if isinstance(tag, str) and "}" in tag:
+def _local(tag):
+    if "}" in tag:
         return tag.rsplit("}", 1)[1]
-    return tag if isinstance(tag, str) else "unknown"
+    if ":" in tag:
+        return tag.rsplit(":", 1)[1]
+    return tag
 
 
 def profile_xml_text(text):
@@ -27,37 +29,43 @@ def profile_xml_text(text):
             "tag_count": 0, "tags": [], "attribute_count": 0,
             "max_depth": 0, "max_text_length": 0,
             "findings": [], "codes": [], "ok": False}
+    if text.startswith(chr(0xfeff)):
+        text = text[1:]
     if not text.strip():
         base["findings"] = ["empty file"]
         base["codes"] = ["empty file"]
         return base
-    stripped = text.lstrip(chr(0xfeff))
+    if "<!DOCTYPE" in text.upper():
+        base["findings"] = ["invalid XML: DOCTYPE not allowed"]
+        base["codes"] = ["invalid XML: DOCTYPE not allowed"]
+        return base
     try:
-        root = ET.fromstring(stripped)
-    except ET.ParseError:
+        root = ET.fromstring(text.encode("utf-8"))
+    except (ET.ParseError, ValueError):
         base["findings"] = ["invalid XML"]
         base["codes"] = ["invalid XML"]
         return base
     tags = set()
+    element_count = 0
     attribute_count = 0
     max_depth = 0
     max_text = 0
-    count = 0
     stack = [(root, 1)]
     while stack:
         elem, depth = stack.pop()
-        count += 1
-        tags.add(_localname(elem.tag))
-        attribute_count += len(elem.attrib)
+        element_count += 1
         max_depth = max(max_depth, depth)
-        for piece in (elem.text, elem.tail):
-            if piece and piece.strip():
-                max_text = max(max_text, len(piece.strip()))
-        for child in reversed(list(elem)):
+        tags.add(_local(elem.tag))
+        attribute_count += len(elem.attrib)
+        for chunk in (elem.text, elem.tail):
+            if chunk and chunk.strip():
+                max_text = max(max_text, len(chunk.strip()))
+        for child in elem:
             stack.append((child, depth + 1))
-    base.update({"kind": "document", "total_entries": count,
-                 "element_count": count, "tag_count": len(tags),
-                 "tags": sorted(tags), "attribute_count": attribute_count,
+    base.update({"kind": "document", "total_entries": element_count,
+                 "element_count": element_count,
+                 "tag_count": len(tags), "tags": sorted(tags),
+                 "attribute_count": attribute_count,
                  "max_depth": max_depth, "max_text_length": max_text,
                  "findings": [], "codes": [], "ok": True})
     return base
