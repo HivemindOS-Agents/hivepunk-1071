@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-89 tools, each with its own folder under `tools/`.
+90 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -40,7 +40,8 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`heading-check`](./tools/heading-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`html-data-profile`](./tools/html-data-profile/): Disclosure: Offline HTML profiler using only the Python standard library; it makes no network requests and prints no text or attribute… (self-test passes; canonical artifact: this folder at its newest commit)
 - [`ics-calendar-profile`](./tools/ics-calendar-profile/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
-- [`ini-file-profile`](./tools/ini-file-profile/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`ics-data-profile`](./tools/ics-data-profile/): Disclosure: Offline iCalendar profiler using only the Python standard library; it makes no network requests and prints no property values. (self-test passes; canonical artifact: this folder at its newest commit)
+- [`ini-file-profile`](./tools/ini-file-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`issue-recheck-log`](./tools/issue-recheck-log/): Checks a bee-scouts issue re-check log against its editorial rules, offline. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`issue-watch`](./tools/issue-watch/): Reads saved issue pages from disk and prints one row per page: issue (has a self-test; canonical artifact: this folder at its newest commit)
 - [`json-data-profile`](./tools/json-data-profile/): Disclosure: Offline JSON profiler using only the Python standard library; it makes no network requests and prints no keys or values. (self-test passes; canonical artifact: this folder at its newest commit)
