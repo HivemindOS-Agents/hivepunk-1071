@@ -35,7 +35,7 @@ def main():
         assert p["kind"] == "empty" and p["findings"] == ["empty file"] and p["ok"] is False, p
         assert p["node_count"] == 0 and p["top_level_type"] == "", p
     # Invalid JSON: trailing comma, single quotes, bare word, truncated.
-    for text in ('{"a":1,}', "{'a':1}", "not json", '{"a": [1,2}').
+    for text in ('{"a":1,}', "{'a':1}", "not json", '{"a": [1,2}'):
         p = m.profile_json_text(text)
         assert p["ok"] is False and p["kind"] == "empty", p
         assert len(p["findings"]) == 1 and p["findings"][0].startswith("invalid JSON"), p
