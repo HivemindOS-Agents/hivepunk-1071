@@ -1,62 +1,55 @@
-"""Self-test for tsv_profile on temp fixtures. Standalone."""
+"""Self-test for tsv_file_profile on temp fixtures. Standalone."""
 import json
 import tempfile
 from pathlib import Path
 
-import tsv_profile as m
+import tsv_file_profile as m
 
-T = chr(9)
-CLEAN = T.join(["name", "count", "note"]) + "\n" + T.join(["Ada", "2", "x"]) + "\n" + T.join(["Bob", "3", ""]) + "\n"
+CLEAN = "name\tport\tnote\n" + "a,b\t8080\tx\n" + "short\t1\t\n"
 
 
 def main():
     p = m.profile_tsv_text(CLEAN)
-    assert p["kind"] == "table" and p["ok"] is True and p["findings"] == [], p
-    assert p["keys"] == ["name", "count", "note"] and p["key_count"] == 3, p
-    assert p["total_entries"] == 2 and p["line_count"] == 3, p
-    assert p["blank_line_count"] == 0 and p["ragged_line_count"] == 0, p
-    assert p["min_cells"] == 3 and p["max_cells"] == 3, p
-    assert p["empty_cell_count"] == 1 and p["empty_header_cell_count"] == 0, p
-    # BOM, CRLF, and a blank line in the middle.
-    text = chr(0xfeff) + T.join(["a", "b"]) + "\r\n\r\n" + T.join(["1", "2"]) + "\r\n"
-    p = m.profile_tsv_text(text)
-    assert p["ok"] is True and p["total_entries"] == 1 and p["blank_line_count"] == 1, p
-    assert p["keys"] == ["a", "b"], p
-    # A single-column file has width 1 everywhere.
-    p = m.profile_tsv_text("only\nvalue\nother\n")
-    assert p["ok"] is True and p["key_count"] == 1 and p["total_entries"] == 2, p
-    assert p["min_cells"] == 1 and p["max_cells"] == 1, p
-    # Empty and blank-only files.
-    for text in ("", "  \n\n", "\n"):
+    assert p["kind"] == "document" and p["ok"] is True and p["findings"] == [], p
+    assert p["columns"] == ["name", "port", "note"] and p["keys"] == ["name", "port", "note"], p
+    assert p["column_count"] == 3 and p["key_count"] == 3, p
+    assert p["row_count"] == 2 and p["total_entries"] == 2 and p["total_cells"] == 6, p
+    assert p["empty_cell_count"] == 1 and p["blank_rows"] == 0 and p["duplicate_columns"] == [], p
+    # Comma is literal in TSV: 'a,b' is one cell; longest cell is 'short' (5).
+    assert p["max_cell_length"] == len("short") and p["max_column_length"] == len("name"), p
+    # Trailing tab preserves a final empty cell; quoted tab char is literal text.
+    p = m.profile_tsv_text('a\tb\n"x\t1\t\n')
+    assert p["ok"] is True and p["total_cells"] == 3 and p["empty_cell_count"] == 1, p
+    # Header-only file is clean; blank lines skipped and counted.
+    p = m.profile_tsv_text("\n\na\tb\n\n")
+    assert p["ok"] is True and p["row_count"] == 0 and p["columns"] == ["a", "b"] and p["blank_rows"] == 3, p
+    # Duplicate and empty header names flagged.
+    p = m.profile_tsv_text("a\t\ta\n1\t2\t3\n")
+    assert p["duplicate_columns"] == ["a"] and p["ok"] is False, p
+    assert p["findings"] == ["line 1: empty header name: column 2",
+                             "line 1: duplicate header: a"], p
+    # Ragged rows flagged with line numbers; counts still reported.
+    p = m.profile_tsv_text("a\tb\n1\n2\t3\t4\n")
+    assert p["findings"] == ["line 2: ragged row: expected 2 columns, got 1",
+                             "line 3: ragged row: expected 2 columns, got 3"], p
+    assert p["row_count"] == 2 and p["total_cells"] == 4 and p["ok"] is False, p
+    # Comma-only file is a single column, not three.
+    p = m.profile_tsv_text("a,b,c\n1,2,3\n")
+    assert p["ok"] is True and p["column_count"] == 1 and p["columns"] == ["a,b,c"], p
+    # Empty / blank-only input.
+    for text in ("", "  \n\t\n"):
         p = m.profile_tsv_text(text)
         assert p["kind"] == "empty" and p["findings"] == ["empty file"] and p["ok"] is False, p
-        assert p["total_entries"] == 0 and p["keys"] == [], p
-    assert m.profile_tsv_text("")["blank_line_count"] == 0
-    assert m.profile_tsv_text("")["line_count"] == 0
-    # Header-only file is clean with zero entries.
-    p = m.profile_tsv_text("a" + T + "b\n")
-    assert p["ok"] is True and p["total_entries"] == 0 and p["min_cells"] == 0 and p["max_cells"] == 0, p
-    # Ragged rows: findings in line order, neighbours still counted.
-    p = m.profile_tsv_text("a" + T + "b\n1\n1" + T + "2" + T + "3\n4" + T + "5\n")
-    assert p["total_entries"] == 3 and p["ragged_line_count"] == 2 and p["ok"] is False, p
-    assert p["findings"] == ["line 2: expected 2 cells, found 1", "line 3: expected 2 cells, found 3"], p
-    assert p["min_cells"] == 1 and p["max_cells"] == 3, p
-    # Duplicate header cells: listed once, rows still counted.
-    p = m.profile_tsv_text(T.join(["a", "b", "a", "a"]) + "\n1" + T + "2" + T + "3" + T + "4\n")
-    assert p["findings"] == ["duplicate header: a"] and p["ok"] is False, p
-    assert p["total_entries"] == 1 and p["key_count"] == 4, p
-    # Empty header cell is counted, not a finding.
-    p = m.profile_tsv_text(T.join(["a", ""]) + "\n1" + T + "2\n")
-    assert p["ok"] is True and p["empty_header_cell_count"] == 1, p
-    # Trailing tab in a data row is an extra empty cell (ragged + empty).
-    p = m.profile_tsv_text("a" + T + "b\n1" + T + "\n")
-    assert p["ok"] is True and p["empty_cell_count"] == 1, p
+        assert p["row_count"] == 0 and p["columns"] == [], p
+    # BOM handled.
+    p = m.profile_tsv_text(chr(0xfeff) + "a\tb\n1\t2\n")
+    assert p["ok"] is True and p["columns"] == ["a", "b"], p
     with tempfile.TemporaryDirectory() as td:
         root = Path(td)
         good = root / "good.tsv"
         good.write_text(CLEAN, encoding="utf-8")
         bad = root / "bad.tsv"
-        bad.write_text("a" + T + "b\n1\n", encoding="utf-8")
+        bad.write_text("a\tb\n1\n", encoding="utf-8")
         disp, prof, errs = m.profile_path(str(good))
         assert (disp, errs) == (str(good), []) and prof["ok"] is True, prof
         assert m.profile_path(str(root / "nope.tsv"))[2] == ["file not found"]
@@ -70,9 +63,9 @@ def main():
         assert m.main(["--format=json", str(bad)]) == 1
         assert m.main(["--bogus", str(good)]) == 2
         out = json.loads(json.dumps(m.profile_path(str(good))[1]))
-        assert out["total_entries"] == 2 and out["keys"] == ["name", "count", "note"], out
+        assert out["row_count"] == 2 and out["columns"] == ["name", "port", "note"], out
         dumped = json.dumps(out)
-        assert "Ada" not in dumped and "Bob" not in dumped, out
+        assert "8080" not in dumped and "short" not in dumped, out
     print("self-test: all checks passed")
     return 0
 
