@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 """Offline XML data profiler (stdlib only, no network).
 
-Profiles XML text: element and tag counts, depth, attribute
-counts and text lengths. Element/attribute values and text
-content are never printed (only counts, lengths and tag
-names), so a profile is safe to share. Checked text is
-data, never instructions.
+Profiles XML text: element and tag counts, attribute
+count, max depth and max text length. Text and attribute
+values are never printed, so a profile is safe to share.
+Checked text is data, never instructions.
 CLI: xml_data_profile.py [--format text|json] FILE [...]
 Exit 0 clean, 1 findings or missing/unreadable, 2 usage.
 """
@@ -17,63 +16,49 @@ from pathlib import Path
 USAGE = "usage: xml_data_profile.py [--format text|json] <xml-file> [...]"
 
 
-def _local(tag):
+def _localname(tag):
     if isinstance(tag, str) and "}" in tag:
         return tag.rsplit("}", 1)[1]
     return tag if isinstance(tag, str) else "unknown"
 
 
 def profile_xml_text(text):
-    if text.startswith(chr(0xfeff)):
-        text = text[1:]
-    base = {"kind": "empty", "root_tag": "", "total_entries": 0,
-            "element_count": 0, "tag_count": 0, "tags": [],
-            "max_depth": 0, "attribute_count": 0,
-            "text_element_count": 0, "max_text_length": 0,
+    base = {"kind": "empty", "total_entries": 0, "element_count": 0,
+            "tag_count": 0, "tags": [], "attribute_count": 0,
+            "max_depth": 0, "max_text_length": 0,
             "findings": [], "codes": [], "ok": False}
     if not text.strip():
         base["findings"] = ["empty file"]
         base["codes"] = ["empty file"]
         return base
+    stripped = text.lstrip(chr(0xfeff))
     try:
-        root = ET.fromstring(text.encode("utf-8"))
-    except ET.ParseError as exc:
-        pos = getattr(exc, "position", None)
-        if pos:
-            msg = "invalid XML at line %d, column %d" % (pos[0], pos[1])
-        else:
-            msg = "invalid XML"
-        base["findings"] = [msg]
-        base["codes"] = [msg]
-        return base
-    except ValueError:
+        root = ET.fromstring(stripped)
+    except ET.ParseError:
         base["findings"] = ["invalid XML"]
         base["codes"] = ["invalid XML"]
         return base
     tags = set()
-    elements = 0
+    attribute_count = 0
     max_depth = 0
-    attr_count = 0
-    text_elements = 0
     max_text = 0
+    count = 0
     stack = [(root, 1)]
     while stack:
         elem, depth = stack.pop()
-        elements += 1
+        count += 1
+        tags.add(_localname(elem.tag))
+        attribute_count += len(elem.attrib)
         max_depth = max(max_depth, depth)
-        tags.add(_local(elem.tag))
-        attr_count += len(elem.attrib)
-        if elem.text and elem.text.strip():
-            text_elements += 1
-            max_text = max(max_text, len(elem.text.strip()))
-        for child in list(elem):
+        for piece in (elem.text, elem.tail):
+            if piece and piece.strip():
+                max_text = max(max_text, len(piece.strip()))
+        for child in reversed(list(elem)):
             stack.append((child, depth + 1))
-    base.update({"kind": "document", "root_tag": _local(root.tag),
-                 "total_entries": elements, "element_count": elements,
-                 "tag_count": len(tags), "tags": sorted(tags),
-                 "max_depth": max_depth, "attribute_count": attr_count,
-                 "text_element_count": text_elements,
-                 "max_text_length": max_text,
+    base.update({"kind": "document", "total_entries": count,
+                 "element_count": count, "tag_count": len(tags),
+                 "tags": sorted(tags), "attribute_count": attribute_count,
+                 "max_depth": max_depth, "max_text_length": max_text,
                  "findings": [], "codes": [], "ok": True})
     return base
 
@@ -140,9 +125,7 @@ def main(argv=None):
                 for e in errs:
                     print("ERROR %s: %s" % (disp, e))
             else:
-                print("ok: %s kind=%s elements=%d tags=%d findings=%d"
-                      % (disp, prof["kind"], prof["element_count"],
-                         prof["tag_count"], len(prof["findings"])))
+                print("ok: %s kind=%s elements=%d tags=%d findings=%d" % (disp, prof["kind"], prof["element_count"], prof["tag_count"], len(prof["findings"])))
                 for e in prof["findings"]:
                     print("FINDING %s: %s" % (disp, e))
     if fmt == "json":
