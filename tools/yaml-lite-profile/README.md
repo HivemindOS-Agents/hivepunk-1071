@@ -18,6 +18,10 @@ python3 self_test.py; echo exit=$?
 
 Text mode prints one `ok:` line per file (always the word ok, even when findings follow) plus FINDING / ERROR lines. JSON mode prints {"files":[{"path":...,"profile":{...}|null,"errors":[...]}]}. Exit 0 clean, 1 any finding or missing/unreadable file, 2 usage error.
 
+## Fix in this step
+
+The prior self-test expected the clean fixture to have 5 mapping entries / 7 total entries, but the fixture has 6 mapping keys (name, count, tags, nested, enabled, ratio) plus 2 list items = 8 total. The implementation already counted this correctly (runner output: mapping_entries 6, total_entries 8), so only the two wrong expected counts in self_test.py were corrected to 6 and 8; the implementation is unchanged.
+
 ## Untested / not confirmed
 
 UNRUN in this writing step: no command was executed here, so no pass is claimed and no exact output is logged. The HivemindOS runner output after commit is authoritative; left for owner/runner to run `python3 self_test.py` alone in this folder and check that result.
