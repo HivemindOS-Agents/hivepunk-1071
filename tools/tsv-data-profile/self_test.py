@@ -17,48 +17,37 @@ def main():
     assert p["max_columns"] == 3 and p["min_columns"] == 3, p
     assert p["ragged_row_count"] == 0 and p["empty_field_count"] == 1, p
     assert p["max_field_length"] == 5, p
-    # Unlike CSV, commas are ordinary characters in TSV.
     p = m.profile_tsv_text("a,b\tc\n1,2\t3\n")
     assert p["ok"] is True and p["column_count"] == 2, p
     assert p["data_row_count"] == 1 and p["max_field_length"] == 3, p
-    # Quoted field may contain a tab.
     p = m.profile_tsv_text('h1\th2\n"x\ty"\tz\n')
     assert p["ok"] is True and p["column_count"] == 2, p
     assert p["data_row_count"] == 1 and p["max_field_length"] == 3, p
-    # Header only: zero data rows, still a document.
     p = m.profile_tsv_text("a\tb\tc\n")
     assert p["ok"] is True and p["row_count"] == 1 and p["data_row_count"] == 0, p
     assert p["total_entries"] == 0 and p["column_count"] == 3, p
-    # Single column.
     p = m.profile_tsv_text("h\n1\n22\n")
     assert p["ok"] is True and p["column_count"] == 1, p
     assert p["data_row_count"] == 2 and p["max_field_length"] == 2, p
-    # CRLF line endings.
     p = m.profile_tsv_text("a\tb\r\n1\t2\r\n")
     assert p["ok"] is True and p["data_row_count"] == 1, p
-    # Blank lines are skipped, not counted as ragged rows.
     p = m.profile_tsv_text("a\tb\n\n1\t2\n\n")
     assert p["ok"] is True and p["data_row_count"] == 1 and p["row_count"] == 2, p
-    # Ragged rows reported with original line numbers.
     p = m.profile_tsv_text("a\tb\n1\n2\t3\t4\n5\t6\n")
     assert p["ok"] is False and p["ragged_row_count"] == 2, p
     assert p["findings"] == ["ragged row at line 2: expected 2 columns, got 1", "ragged row at line 3: expected 2 columns, got 3"], p
     assert p["codes"] == p["findings"], p
     assert p["max_columns"] == 3 and p["min_columns"] == 1, p
-    # Empty fields counted, including an all-empty row of tabs.
     p = m.profile_tsv_text("a\tb\n\t\n1\t2\n")
     assert p["ok"] is True and p["empty_field_count"] == 2, p
-    # Empty / blank-only input.
     for text in ("", "  \n\n", "\n\n\n"):
         p = m.profile_tsv_text(text)
         assert p["kind"] == "empty" and p["findings"] == ["empty file"], p
         assert p["ok"] is False and p["row_count"] == 0, p
-    # Invalid TSV: NUL byte rejected by strict csv parser.
     p = m.profile_tsv_text("a\tb\n1\x00\t2\n")
     assert p["ok"] is False and p["kind"] == "empty", p
     assert len(p["findings"]) == 1 and p["findings"][0].startswith("invalid TSV"), p
     assert p["codes"] == p["findings"], p
-    # BOM handled.
     p = m.profile_tsv_text(chr(0xfeff) + CLEAN)
     assert p["ok"] is True and p["data_row_count"] == 2, p
     with tempfile.TemporaryDirectory() as td:
