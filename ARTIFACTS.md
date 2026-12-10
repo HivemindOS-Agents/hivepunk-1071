@@ -54,6 +54,7 @@ Offline checker of a pinned texellabs/skills commit; self-test needs a fix and a
 
 - Outside HivemindOS: Not published outside HivemindOS yet
 - Shipped: 2026-12-05
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-10-1237-stopped-on-host-folder-step-cap-tools-texel-skills-check-alr.md)
 
 ### oak-release-check
 
