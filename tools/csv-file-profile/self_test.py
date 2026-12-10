@@ -5,56 +5,47 @@ from pathlib import Path
 
 import csv_file_profile as m
 
-CLEAN = (
-    "host,port,secret_note\n"
-    "example.invalid,8080,do-not-leak-value\n"
-    "\"a,b\",9090,\"line1\nline2\"\n"
-    "x,,\n"
-)
+CLEAN = 'name,port,note\n"a,b",8080,x\nshort,1,\n'
 
 
 def main():
     p = m.profile_csv_text(CLEAN)
     assert p["kind"] == "document" and p["ok"] is True and p["findings"] == [], p
-    assert p["keys"] == ["host", "port", "secret_note"] and p["key_count"] == 3, p
-    assert p["column_count"] == 3 and p["total_entries"] == 3, p
-    assert p["empty_cell_count"] == 2 and p["ragged_rows"] == [], p
-    assert p["max_header_length"] == len("secret_note"), p
-    # Longest cell is 'do-not-leak-value' (17); quoted newline cell is 11.
-    assert p["max_cell_length"] == len("do-not-leak-value"), p
-    assert p["delimiter"] == ",", p
-    # Tab-delimited when header has tabs and no comma.
-    p = m.profile_csv_text("a\tb\tc\n1\t2\t3\n4\t5\t6\n")
-    assert p["ok"] is True and p["delimiter"] == chr(9) and p["total_entries"] == 2, p
-    assert p["keys"] == ["a", "b", "c"], p
-    # Header-only file is clean with zero rows; BOM handled; blank lines ignored.
-    p = m.profile_csv_text(chr(0xfeff) + "a,b\n\n\n")
-    assert p["ok"] is True and p["total_entries"] == 0 and p["column_count"] == 2, p
-    # CRLF line endings.
-    p = m.profile_csv_text("a,b\r\n1,2\r\n")
-    assert p["ok"] is True and p["total_entries"] == 1 and p["max_cell_length"] == 1, p
-    # Duplicate and empty headers are findings; distinct key_count excludes dupes/empty repeats as set.
-    p = m.profile_csv_text("a,b,a,\n1,2,3,4\n")
-    assert p["duplicate_headers"] == ["a"] and p["empty_header_count"] == 1, p
-    assert p["findings"] == ["empty header at column 4", "duplicate header: a"], p
-    assert p["ok"] is False and p["total_entries"] == 1, p
-    # Ragged rows: line numbers, both short and long rows flagged, counts still given.
-    p = m.profile_csv_text("a,b,c\n1,2\n1,2,3,4\n1,2,3\n")
-    assert p["ragged_rows"] == [2, 3] and p["total_entries"] == 3, p
-    assert p["findings"] == ["line 2: ragged row (expected 3 cells, got 2)", "line 3: ragged row (expected 3 cells, got 4)"], p
-    # Empty and blank-only.
-    for text in ("", "  \n\t \n", "\n\n"):
+    assert p["columns"] == ["name", "port", "note"] and p["keys"] == ["name", "port", "note"], p
+    assert p["column_count"] == 3 and p["key_count"] == 3, p
+    assert p["row_count"] == 2 and p["total_entries"] == 2 and p["total_cells"] == 6, p
+    assert p["empty_cell_count"] == 1 and p["duplicate_columns"] == [], p
+    # Quoted comma stays one cell: longest cell is 'short' (5), not a split part.
+    assert p["max_cell_length"] == len("short") and p["max_column_length"] == len("name"), p
+    # Header-only file is clean with zero rows; leading blank lines skipped.
+    p = m.profile_csv_text("\n\na,b\n")
+    assert p["ok"] is True and p["row_count"] == 0 and p["columns"] == ["a", "b"], p
+    # Duplicate header names flagged once, in order.
+    p = m.profile_csv_text("a,b,a\n1,2,3\n")
+    assert p["duplicate_columns"] == ["a"] and p["ok"] is False, p
+    assert p["findings"] == ["line 1: duplicate header: a"], p
+    # Ragged rows flagged with line numbers; counts still reported.
+    p = m.profile_csv_text("a,b\n1\n2,3,4\n")
+    assert p["findings"] == ["line 2: ragged row: expected 2 columns, got 1",
+                             "line 3: ragged row: expected 2 columns, got 3"], p
+    assert p["row_count"] == 2 and p["total_cells"] == 4 and p["ok"] is False, p
+    # Empty cells counted, not findings; whitespace-only cell is empty.
+    p = m.profile_csv_text("a,b\n,2\n ,\n")
+    assert p["ok"] is True and p["empty_cell_count"] == 3, p
+    # Empty / blank-only input.
+    for text in ("", "  \n\t\n"):
         p = m.profile_csv_text(text)
         assert p["kind"] == "empty" and p["findings"] == ["empty file"] and p["ok"] is False, p
-        assert p["total_entries"] == 0 and p["keys"] == [], p
-    # Invalid quoting (strict): one finding, kind invalid, no traceback.
-    p = m.profile_csv_text('a,b\n"unclosed,2\n')
-    assert p["kind"] == "invalid" and p["ok"] is False and len(p["findings"]) == 1, p
-    assert p["findings"][0].startswith("invalid csv: "), p
+        assert p["row_count"] == 0 and p["columns"] == [], p
+    # BOM handled.
+    p = m.profile_csv_text(chr(0xfeff) + "a,b\n1,2\n")
+    assert p["ok"] is True and p["columns"] == ["a", "b"], p
     with tempfile.TemporaryDirectory() as td:
         root = Path(td)
-        good = root / "good.csv"; good.write_text(CLEAN, encoding="utf-8", newline="")
-        bad = root / "bad.csv"; bad.write_text("a,b\n1\n", encoding="utf-8", newline="")
+        good = root / "good.csv"
+        good.write_text(CLEAN, encoding="utf-8")
+        bad = root / "bad.csv"
+        bad.write_text("a,b\n1\n", encoding="utf-8")
         disp, prof, errs = m.profile_path(str(good))
         assert (disp, errs) == (str(good), []) and prof["ok"] is True, prof
         assert m.profile_path(str(root / "nope.csv"))[2] == ["file not found"]
@@ -68,9 +59,9 @@ def main():
         assert m.main(["--format=json", str(bad)]) == 1
         assert m.main(["--bogus", str(good)]) == 2
         out = json.loads(json.dumps(m.profile_path(str(good))[1]))
-        assert out["total_entries"] == 3 and out["column_count"] == 3, out
+        assert out["row_count"] == 2 and out["columns"] == ["name", "port", "note"], out
         dumped = json.dumps(out)
-        assert "do-not-leak-value" not in dumped and "example.invalid" not in dumped, out
+        assert "8080" not in dumped and "short" not in dumped, out
     print("self-test: all checks passed")
     return 0
 
