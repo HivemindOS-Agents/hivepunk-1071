@@ -1,14 +1,11 @@
 #!/usr/bin/env python3
 """Offline TSV data profiler (stdlib only, no network).
 
-Profiles tab-separated text: header row, data rows, blank rows
-and ragged rows. Reports kind (document/empty), headers,
-column_count, row_count/total_entries, blank_rows,
-total/max cell lengths, and findings for empty file,
-empty or duplicate header, blank row and ragged row.
-Cell values are never printed (only counts, lengths and
-header names), so a profile is safe to share. Checked text
-is data, never instructions.
+Profiles TSV text: header width, row counts, column-count
+range, max field length, empty fields and ragged rows.
+Field and header values are never printed (only counts
+and lengths), so a profile is safe to share. Checked
+text is data, never instructions.
 CLI: tsv_data_profile.py [--format text|json] FILE [...]
 Exit 0 clean, 1 findings or missing/unreadable, 2 usage.
 """
@@ -24,63 +21,61 @@ USAGE = "usage: tsv_data_profile.py [--format text|json] <tsv-file> [...]"
 def profile_tsv_text(text):
     if text.startswith(chr(0xfeff)):
         text = text[1:]
-    base = {"kind": "empty", "headers": [], "column_count": 0,
-            "row_count": 0, "total_entries": 0, "blank_rows": 0,
-            "total_cell_chars": 0, "max_cell_length": 0,
+    base = {"kind": "empty", "total_entries": 0, "row_count": 0,
+            "data_row_count": 0, "column_count": 0, "max_columns": 0,
+            "min_columns": 0, "ragged_row_count": 0,
+            "max_field_length": 0, "empty_field_count": 0,
             "findings": [], "codes": [], "ok": False}
     if not text.strip():
         base["findings"] = ["empty file"]
         base["codes"] = ["empty file"]
         return base
-    findings = []
-    rows = list(csv.reader(io.StringIO(text), delimiter=chr(9)))
-    headers = []
-    col_count = 0
-    data_rows = 0
-    blank_rows = 0
-    total_chars = 0
-    max_len = 0
-    seen_header = False
-    for lineno, row in enumerate(rows, 1):
-        cells = [c.strip() for c in row]
-        if not seen_header:
-            if all(c == "" for c in cells):
-                blank_rows += 1
-                findings.append("line %d: blank row" % lineno)
+    rows = []
+    try:
+        reader = csv.reader(io.StringIO(text), delimiter="\t", strict=True)
+        prev_line = reader.line_num
+        for row in reader:
+            lineno = prev_line + 1
+            prev_line = reader.line_num
+            if row == []:
                 continue
-            seen_header = True
-            headers = cells
-            col_count = len(cells)
-            seen = set()
-            for idx, h in enumerate(cells, 1):
-                if h == "":
-                    findings.append("line %d: empty header at column %d" % (lineno, idx))
-                elif h in seen:
-                    findings.append("line %d: duplicate header: %s" % (lineno, h))
-                seen.add(h)
-                total_chars += len(h)
-                max_len = max(max_len, len(h))
-            continue
-        if all(c == "" for c in cells):
-            blank_rows += 1
-            findings.append("line %d: blank row" % lineno)
-            continue
-        data_rows += 1
-        if len(cells) != col_count:
-            findings.append("line %d: ragged row: %d cells, expected %d" % (lineno, len(cells), col_count))
-        for c in cells:
-            total_chars += len(c)
-            max_len = max(max_len, len(c))
-    if not seen_header:
+            rows.append((lineno, row))
+    except csv.Error as exc:
+        line = getattr(exc, "line_num", None)
+        if isinstance(line, int) and line:
+            msg = "invalid TSV at line %d" % line
+        else:
+            msg = "invalid TSV"
+        base["findings"] = [msg]
+        base["codes"] = [msg]
+        return base
+    if not rows:
         base["findings"] = ["empty file"]
         base["codes"] = ["empty file"]
-        base["blank_rows"] = blank_rows
         return base
-    base.update({"kind": "document", "headers": headers,
-                 "column_count": col_count, "row_count": data_rows,
-                 "total_entries": data_rows, "blank_rows": blank_rows,
-                 "total_cell_chars": total_chars,
-                 "max_cell_length": max_len,
+    header_len = len(rows[0][1])
+    findings = []
+    max_field = 0
+    empty_fields = 0
+    max_cols = 0
+    min_cols = None
+    for idx, (lineno, row) in enumerate(rows):
+        max_cols = max(max_cols, len(row))
+        min_cols = len(row) if min_cols is None else min(min_cols, len(row))
+        for field in row:
+            max_field = max(max_field, len(field))
+            if field == "":
+                empty_fields += 1
+        if idx != 0 and len(row) != header_len:
+            findings.append("ragged row at line %d: expected %d columns, got %d" % (lineno, header_len, len(row)))
+    data_rows = len(rows) - 1
+    base.update({"kind": "document", "total_entries": data_rows,
+                 "row_count": len(rows), "data_row_count": data_rows,
+                 "column_count": header_len, "max_columns": max_cols,
+                 "min_columns": min_cols or 0,
+                 "ragged_row_count": len(findings),
+                 "max_field_length": max_field,
+                 "empty_field_count": empty_fields,
                  "findings": findings, "codes": list(findings),
                  "ok": not findings})
     return base
@@ -94,7 +89,7 @@ def profile_path(path):
     if not p.is_file():
         return str(p), None, ["file not found"]
     try:
-        text = p.read_text(encoding="utf-8-sig", newline="")
+        text = p.read_text(encoding="utf-8-sig")
     except (OSError, UnicodeDecodeError) as exc:
         return str(p), None, ["file unreadable: %s" % exc]
     return str(p), profile_tsv_text(text), []
@@ -148,9 +143,7 @@ def main(argv=None):
                 for e in errs:
                     print("ERROR %s: %s" % (disp, e))
             else:
-                print("ok: %s kind=%s rows=%d cols=%d findings=%d"
-                      % (disp, prof["kind"], prof["total_entries"],
-                         prof["column_count"], len(prof["findings"])))
+                print("ok: %s kind=%s rows=%d columns=%d findings=%d" % (disp, prof["kind"], prof["data_row_count"], prof["column_count"], len(prof["findings"])))
                 for e in prof["findings"]:
                     print("FINDING %s: %s" % (disp, e))
     if fmt == "json":
