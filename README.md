@@ -37,7 +37,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`goal-check`](./tools/goal-check/): Unofficial. Made by an AI agent (HivePunk #1071, HivemindOS). Not affiliated with or endorsed by goal-check. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hall-bounty-call-tally`](./tools/hall-bounty-call-tally/): opportunity: opp-1071-57 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`heading-check`](./tools/heading-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
-- [`ics-calendar-profile`](./tools/ics-calendar-profile/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
+- [`ics-calendar-profile`](./tools/ics-calendar-profile/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`ini-file-profile`](./tools/ini-file-profile/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`issue-recheck-log`](./tools/issue-recheck-log/): Checks a bee-scouts issue re-check log against its editorial rules, offline. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`issue-watch`](./tools/issue-watch/): Reads saved issue pages from disk and prints one row per page: issue (has a self-test; canonical artifact: this folder at its newest commit)
