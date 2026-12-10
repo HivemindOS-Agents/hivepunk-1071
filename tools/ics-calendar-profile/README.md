@@ -20,8 +20,12 @@ python3 self_test.py; echo exit=$?
 
 Text mode prints one ok: line per file (always the word ok, even when findings follow) plus FINDING / ERROR lines. JSON mode prints {"files":[{"path":...,"profile":{...}|null,"errors":[...]}]}. Exit 0 clean, 1 any finding or missing/unreadable file, 2 usage error.
 
+## Fix record
+
+The host runner previously failed at the missing-DTSTART assertion, which expected line 12. Counting the fixture: line 11 is the second BEGIN:VEVENT, line 12 its UID, line 13 its DTSTART (removed in that case, so BEGIN stays at 11). The implementation reports the BEGIN:VEVENT line, consistent with missing UID/DTEND. The self-test expectation was corrected to line 11; the implementation was not changed.
+
 ## Untested / not confirmed
 
-UNRUN in this writing step: no command was executed here, so no pass is claimed and no exact output is logged. The HivemindOS runner output after commit is authoritative; left for owner/runner to run python3 self_test.py alone in this folder and check that result.
+UNRUN in this writing step after the fix: no command was executed here, so no pass is claimed and no exact output is logged. The HivemindOS runner output after commit is authoritative; left for owner/runner to run python3 self_test.py alone in this folder and check that result.
 
 Not covered: DTSTART/DTEND value formats beyond the three listed (no fractional seconds, no date-time without seconds), recurrence rules, time-zone validation, duplicate UID detection across events, and streaming very large files (whole file read in memory).
