@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Offline CSV data profiler (stdlib only, no network).
 
-Profiles CSV text: header width, row counts, column-count
-range, max field length, empty fields and ragged rows.
-Field and header values are never printed (only counts
-and lengths), so a profile is safe to share. Checked
-text is data, never instructions.
+Profiles CSV text: row/column counts and column names.
+Row values are never printed, so a profile is safe
+to share. Checked text is data, never instructions.
+Comma delimiter only. Counting is from csv.reader
+rows, not raw lines, so quoted multiline fields
+count as one entry.
 CLI: csv_data_profile.py [--format text|json] FILE [...]
 Exit 0 clean, 1 findings or missing/unreadable, 2 usage.
 """
@@ -13,87 +14,79 @@ import csv
 import io
 import json
 import sys
-from collections import Counter
 from pathlib import Path
 
 USAGE = "usage: csv_data_profile.py [--format text|json] <csv-file> [...]"
 
 
+def _base():
+    return {"kind": "empty", "total_entries": 0, "row_count": 0,
+            "column_count": 0, "columns": [],
+            "findings": ["empty file"], "codes": ["empty file"],
+            "ok": False}
+
+
+def _invalid():
+    base = _base()
+    base["kind"] = "invalid"
+    base["findings"] = ["invalid CSV"]
+    base["codes"] = ["invalid CSV"]
+    return base
+
+
 def profile_csv_text(text):
+    if isinstance(text, (bytes, bytearray)):
+        try:
+            text = bytes(text).decode("utf-8-sig")
+        except UnicodeDecodeError:
+            return _invalid()
     if text.startswith(chr(0xfeff)):
         text = text[1:]
-    base = {"kind": "empty", "total_entries": 0, "row_count": 0,
-            "data_row_count": 0, "column_count": 0, "max_columns": 0,
-            "min_columns": 0, "ragged_row_count": 0,
-            "max_field_length": 0, "empty_field_count": 0,
-            "duplicate_header_count": 0, "empty_header_count": 0,
-            "findings": [], "codes": [], "ok": False}
     if not text.strip():
-        base["findings"] = ["empty file"]
-        base["codes"] = ["empty file"]
-        return base
+        return _base()
     if chr(0) in text:
-        base["findings"] = ["invalid CSV"]
-        base["codes"] = ["invalid CSV"]
-        return base
-    rows = []
+        return _invalid()
     try:
-        reader = csv.reader(io.StringIO(text), strict=True)
-        prev_line = reader.line_num
-        for row in reader:
-            lineno = prev_line + 1
-            prev_line = reader.line_num
-            if row == []:
-                continue
-            rows.append((lineno, row))
-    except csv.Error as exc:
-        line = getattr(exc, "line_num", None)
-        if isinstance(line, int) and line:
-            msg = "invalid CSV at line %d" % line
-        else:
-            msg = "invalid CSV"
-        base["findings"] = [msg]
-        base["codes"] = [msg]
-        return base
+        rows = [r for r in csv.reader(io.StringIO(text, newline=""), strict=True)]
+    except (csv.Error, ValueError):
+        return _invalid()
+    rows = [r for r in rows if r != [] and not (len(r) == 1 and r[0] == "")]
     if not rows:
-        base["findings"] = ["empty file"]
-        base["codes"] = ["empty file"]
-        return base
-    header = rows[0][1]
-    header_len = len(header)
+        return _base()
+    header = rows[0]
+    data = rows[1:]
     findings = []
-    max_field = 0
-    empty_fields = 0
-    max_cols = 0
-    min_cols = None
-    for idx, (lineno, row) in enumerate(rows):
-        max_cols = max(max_cols, len(row))
-        min_cols = len(row) if min_cols is None else min(min_cols, len(row))
-        for field in row:
-            max_field = max(max_field, len(field))
-            if field == "":
-                empty_fields += 1
-        if idx != 0 and len(row) != header_len:
-            findings.append("ragged row at line %d: expected %d columns, got %d" % (lineno, header_len, len(row)))
-    counts = Counter(h for h in header if h != "")
-    duplicate_headers = sum(1 for name, n in counts.items() if n > 1)
-    empty_headers = sum(1 for h in header if h == "")
-    data_rows = len(rows) - 1
-    base.update({"kind": "document", "total_entries": data_rows,
-                 "row_count": len(rows), "data_row_count": data_rows,
-                 "column_count": header_len, "max_columns": max_cols,
-                 "min_columns": min_cols or 0,
-                 "ragged_row_count": len(findings),
-                 "max_field_length": max_field,
-                 "empty_field_count": empty_fields,
-                 "duplicate_header_count": duplicate_headers,
-                 "empty_header_count": empty_headers,
-                 "findings": findings, "codes": list(findings),
-                 "ok": not findings})
+    seen = set()
+    for name in header:
+        if name == "":
+            if "empty column name" not in findings:
+                findings.append("empty column name")
+        elif name in seen:
+            msg = "duplicate column: " + name
+            if msg not in findings:
+                findings.append(msg)
+        else:
+            seen.add(name)
+    for row in data:
+        if len(row) != len(header):
+            if "inconsistent column count" not in findings:
+                findings.append("inconsistent column count")
+            break
+    ok = not findings
+    base = _base()
+    base.update({"kind": "document", "total_entries": len(data),
+                 "row_count": len(data), "column_count": len(header),
+                 "columns": list(header), "findings": findings,
+                 "codes": list(findings), "ok": ok})
+    if ok:
+        base["findings"] = []
+        base["codes"] = []
     return base
 
 
 profile_text = profile_csv_text
+profile_csv = profile_csv_text
+parse_csv_text = profile_csv_text
 
 
 def profile_path(path):
@@ -155,7 +148,7 @@ def main(argv=None):
                 for e in errs:
                     print("ERROR %s: %s" % (disp, e))
             else:
-                print("ok: %s kind=%s rows=%d columns=%d findings=%d" % (disp, prof["kind"], prof["data_row_count"], prof["column_count"], len(prof["findings"])))
+                print("ok: %s kind=%s entries=%d columns=%d findings=%d" % (disp, prof["kind"], prof["total_entries"], prof["column_count"], len(prof["findings"])))
                 for e in prof["findings"]:
                     print("FINDING %s: %s" % (disp, e))
     if fmt == "json":
