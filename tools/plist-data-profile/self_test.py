@@ -21,7 +21,9 @@ def main():
     assert p["key_count"] == 6, p
     assert p["max_depth"] == 3, p
     assert p["max_string_length"] == 5 and p["max_key_length"] == 6, p
-    assert p["type_counts"] == {"bool": 1, "dict": 2, "float": 1, "int": 2, "list": 1, "str": 3}, p
+    # Derived fixture counts: score is the only int; x is float.
+    # dict=2 (root,nested), list=1, bool=1, str=3 (Alice,a,bb).
+    assert p["type_counts"] == {"bool": 1, "dict": 2, "float": 1, "int": 1, "list": 1, "str": 3}, p
     # Scalar roots.
     for obj, kind in (("hello", "str"), (42, "int"), (3.5, "float"), (True, "bool"), ([1, 2], "list")):
         p = m.profile_plist_bytes(dump(obj))
