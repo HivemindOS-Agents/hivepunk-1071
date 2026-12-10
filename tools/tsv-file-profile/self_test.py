@@ -17,9 +17,11 @@ def main():
     assert p["empty_cell_count"] == 1 and p["blank_rows"] == 0 and p["duplicate_columns"] == [], p
     # Comma is literal in TSV: 'a,b' is one cell; longest cell is 'short' (5).
     assert p["max_cell_length"] == len("short") and p["max_column_length"] == len("name"), p
-    # Trailing tab preserves a final empty cell; quoted tab char is literal text.
+    # Trailing tab preserves a final empty cell; quoting is literal.
+    # Row '"x\t1\t' is 3 cells vs a 2-column header, so it is ragged.
     p = m.profile_tsv_text('a\tb\n"x\t1\t\n')
-    assert p["ok"] is True and p["total_cells"] == 3 and p["empty_cell_count"] == 1, p
+    assert p["ok"] is False and p["total_cells"] == 3 and p["empty_cell_count"] == 1, p
+    assert p["findings"] == ["line 2: ragged row: expected 2 columns, got 3"], p
     # Header-only file is clean; blank lines skipped and counted.
     p = m.profile_tsv_text("\n\na\tb\n\n")
     assert p["ok"] is True and p["row_count"] == 0 and p["columns"] == ["a", "b"] and p["blank_rows"] == 3, p
