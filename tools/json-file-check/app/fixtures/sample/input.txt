@@ -1,0 +1,1 @@
+{"host": "example.invalid", "port": 8080, "tags": ["a", "b"], "nested": {"secret_note": "do-not-leak-value", "enabled": true, "missing": null}, "ratio": 1.5}
