@@ -12,7 +12,8 @@ CLEAN = ("---\nname: sample\ncount: 3\ntags:\n  - alpha\n  - beta\n"
 def main():
     p = m.profile_yaml_text(CLEAN)
     assert p["kind"] == "document" and p["ok"] is True and p["findings"] == [], p
-    assert p["mapping_entries"] == 5 and p["list_items"] == 2 and p["total_entries"] == 7, p
+    # 6 mapping lines: name, count, tags, nested, enabled, ratio.
+    assert p["mapping_entries"] == 6 and p["list_items"] == 2 and p["total_entries"] == 8, p
     assert p["keys"] == ["name", "count", "tags", "nested", "enabled", "ratio"], p
     assert p["key_count"] == 6 and p["duplicate_keys"] == [], p
     assert p["document_markers"] == 1 and p["directives"] == 0, p
@@ -56,7 +57,7 @@ def main():
         assert m.main(["--format=json", str(bad)]) == 1
         assert m.main(["--bogus", str(good)]) == 2
         out = json.loads(json.dumps(m.profile_path(str(good))[1]))
-        assert out["total_entries"] == 7 and out["key_count"] == 6, out
+        assert out["mapping_entries"] == 6 and out["total_entries"] == 8 and out["key_count"] == 6, out
         dumped = json.dumps(out)
         assert "sample" not in dumped and "alpha" not in dumped, out
     print("self-test: all checks passed")
