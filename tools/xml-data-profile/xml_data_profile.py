@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Offline XML data profiler (stdlib only, no network).
 
-Profiles XML text: element and tag counts, attribute
-count, max depth and max text length. Text and
+Profiles XML text: element/attribute counts, depth,
+sorted element and attribute names. Element text and
 attribute values are never printed, so a profile is
 safe to share. Checked text is data, never instructions.
 CLI: xml_data_profile.py [--format text|json] FILE [...]
@@ -14,64 +14,92 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 USAGE = "usage: xml_data_profile.py [--format text|json] <xml-file> [...]"
+MAX_DEPTH = 100
 
 
-def _local(tag):
-    if "}" in tag:
-        return tag.rsplit("}", 1)[1]
-    if ":" in tag:
-        return tag.rsplit(":", 1)[1]
-    return tag
+def _local(name):
+    if "}" in name:
+        return name.rsplit("}", 1)[1]
+    return name
+
+
+def _base():
+    return {"kind": "empty", "total_entries": 0, "element_count": 0,
+            "attribute_count": 0, "max_depth": 0, "elements": [],
+            "attributes": [], "findings": ["empty file"],
+            "codes": ["empty file"], "ok": False}
+
+
+def _invalid(msg):
+    base = _base()
+    base["kind"] = "invalid"
+    base["findings"] = [msg]
+    base["codes"] = [msg]
+    return base
 
 
 def profile_xml_text(text):
-    base = {"kind": "empty", "total_entries": 0, "element_count": 0,
-            "tag_count": 0, "tags": [], "attribute_count": 0,
-            "max_depth": 0, "max_text_length": 0,
-            "findings": [], "codes": [], "ok": False}
+    if isinstance(text, (bytes, bytearray)):
+        raw = bytes(text)
+        try:
+            text = raw.decode("utf-8-sig")
+        except UnicodeDecodeError:
+            return _invalid("invalid XML")
+    else:
+        raw = text.encode("utf-8")
     if text.startswith(chr(0xfeff)):
         text = text[1:]
+        raw = text.encode("utf-8")
     if not text.strip():
-        base["findings"] = ["empty file"]
-        base["codes"] = ["empty file"]
-        return base
+        return _base()
+    if chr(0) in text:
+        return _invalid("invalid XML")
     if "<!DOCTYPE" in text.upper():
-        base["findings"] = ["invalid XML: DOCTYPE not allowed"]
-        base["codes"] = ["invalid XML: DOCTYPE not allowed"]
-        return base
+        return _invalid("doctype not allowed")
     try:
-        root = ET.fromstring(text.encode("utf-8"))
-    except (ET.ParseError, ValueError):
-        base["findings"] = ["invalid XML"]
-        base["codes"] = ["invalid XML"]
-        return base
-    tags = set()
-    element_count = 0
-    attribute_count = 0
-    max_depth = 0
-    max_text = 0
-    stack = [(root, 1)]
-    while stack:
-        elem, depth = stack.pop()
-        element_count += 1
-        max_depth = max(max_depth, depth)
-        tags.add(_local(elem.tag))
-        attribute_count += len(elem.attrib)
-        for chunk in (elem.text, elem.tail):
-            if chunk and chunk.strip():
-                max_text = max(max_text, len(chunk.strip()))
-        for child in elem:
-            stack.append((child, depth + 1))
-    base.update({"kind": "document", "total_entries": element_count,
-                 "element_count": element_count,
-                 "tag_count": len(tags), "tags": sorted(tags),
-                 "attribute_count": attribute_count,
-                 "max_depth": max_depth, "max_text_length": max_text,
-                 "findings": [], "codes": [], "ok": True})
+        root = ET.fromstring(raw)
+    except (ET.ParseError, ValueError, TypeError):
+        return _invalid("invalid XML")
+    findings = []
+    elements = set()
+    attributes = set()
+    state = {"count": 0, "attr_count": 0, "deepest": 0}
+
+    def walk(elem, depth):
+        state["count"] += 1
+        state["deepest"] = max(state["deepest"], depth)
+        if depth > MAX_DEPTH:
+            if "nesting too deep" not in findings:
+                findings.append("nesting too deep")
+            return
+        if not isinstance(elem.tag, str):
+            return
+        elements.add(_local(elem.tag))
+        for k in elem.attrib:
+            attributes.add(_local(k))
+            state["attr_count"] += 1
+        for child in list(elem):
+            walk(child, depth + 1)
+
+    walk(root, 1)
+    ok = not findings
+    base = _base()
+    base.update({"kind": "document", "total_entries": state["count"],
+                 "element_count": state["count"],
+                 "attribute_count": state["attr_count"],
+                 "max_depth": state["deepest"],
+                 "elements": sorted(elements),
+                 "attributes": sorted(attributes),
+                 "findings": findings, "codes": list(findings),
+                 "ok": ok})
+    if ok:
+        base["findings"] = []
+        base["codes"] = []
     return base
 
 
 profile_text = profile_xml_text
+parse_xml_text = profile_xml_text
 
 
 def profile_path(path):
@@ -133,7 +161,7 @@ def main(argv=None):
                 for e in errs:
                     print("ERROR %s: %s" % (disp, e))
             else:
-                print("ok: %s kind=%s elements=%d tags=%d findings=%d" % (disp, prof["kind"], prof["element_count"], prof["tag_count"], len(prof["findings"])))
+                print("ok: %s kind=%s entries=%d findings=%d" % (disp, prof["kind"], prof["total_entries"], len(prof["findings"])))
                 for e in prof["findings"]:
                     print("FINDING %s: %s" % (disp, e))
     if fmt == "json":
