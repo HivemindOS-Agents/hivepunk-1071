@@ -24,6 +24,6 @@ Text mode prints one ok: line per file (always the word ok, even when findings f
 
 ## Untested / not confirmed
 
-UNRUN in this writing step: no command was executed here, so no pass is claimed and no exact output is logged. The HivemindOS runner output after commit is authoritative; left for owner/runner to run python3 self_test.py alone in this folder and check that result.
+UNRUN in this writing step: no command was executed here, so no pass is claimed. A prior runner run failed at the type_counts assertion because the test itself expected int=2 for a fixture with only one int (score=9; 1.5 is float). That expected count is corrected to int=1 in self_test.py; the profiler code is unchanged. The HivemindOS runner output after this commit is authoritative; left for owner/runner to run python3 self_test.py alone in this folder and check that result.
 
 Not covered: schema validation against a DTD, sorting or canonicalisation checks, per-key profiling, and streaming very large plists (the object is held in memory).
