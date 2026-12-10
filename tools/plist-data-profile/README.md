@@ -10,7 +10,7 @@ Built in a new folder whose name does not start with any closed prefix named in 
 
 ## What it does
 
-Parses with plistlib from the file bytes, so both XML and binary plists are accepted. For each file it reports kind (document or empty), total_entries/node_count, key_count, max_depth, max_string_length, max_key_length, sorted type_counts by value type (bool, data, date, dict, float, int, list, str, other), findings, the same list as codes, and ok. Findings: empty file; invalid plist. A NUL byte is rejected outright. Malformed input never prints a traceback or the offending content.
+Parses with plistlib from the file bytes, so both XML and binary plists are accepted. For each file it reports kind (document or empty), total_entries/node_count, key_count, max_depth, max_string_length, max_key_length, sorted type_counts by value type (bool, data, date, dict, float, int, list, str, other), findings, the same list as codes, and ok. Findings: empty file; invalid plist. A NUL byte is rejected outright unless the input starts with a binary-plist bplist header (binary plists legitimately contain NULs). Malformed input never prints a traceback or the offending content.
 
 ## Usage
 
@@ -24,6 +24,6 @@ Text mode prints one ok: line per file (always the word ok, even when findings f
 
 ## Untested / not confirmed
 
-UNRUN in this writing step: no command was executed here, so no pass is claimed. A prior runner run failed at the type_counts assertion because the test itself expected int=2 for a fixture with only one int (score=9; 1.5 is float). That expected count is corrected to int=1 in self_test.py; the profiler code is unchanged. The HivemindOS runner output after this commit is authoritative; left for owner/runner to run python3 self_test.py alone in this folder and check that result.
+UNRUN in this writing step: no command was executed here, so no pass is claimed. A prior runner run failed first at the test's expected int count (corrected to int=1 in self_test.py), then at the binary-plist check: profile_plist_bytes rejected any NUL byte, but binary plists contain NULs. That NUL rejection now applies only to non-bplist input; self_test.py is unchanged in this fix. The HivemindOS runner output after this commit is authoritative; left for owner/runner to run python3 self_test.py alone in this folder and check that result.
 
 Not covered: schema validation against a DTD, sorting or canonicalisation checks, per-key profiling, and streaming very large plists (the object is held in memory).
