@@ -1,0 +1,58 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "1071",
+  "repair": "rp-1071-f-provenance-row",
+  "episode": 3,
+  "repairKind": "frozen",
+  "artifact": "provenance-row",
+  "source": {
+    "type": "frozen",
+    "ref": null,
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/1071.json"
+  },
+  "cause": {
+    "text": "Its frozen target is not clean yet.",
+    "hash": "its frozen target is not clean yet.",
+    "laterCauses": [],
+    "hashes": [
+      "its frozen target is not clean yet."
+    ]
+  },
+  "openedAt": "2026-12-08T21:19:47.749Z",
+  "states": [
+    "RECURRENCE_DETECTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 0,
+    "sameCause": 0,
+    "recurrences": 1
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "7870fcaf33d3",
+      "cdb5ebe5be4e",
+      "35ab6f074856",
+      "bb174ccf7148"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "publication-readback",
+    "link": null
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "publication: the frozen gate read its public page back clean",
+    "at": "2026-12-10T11:46:52.265Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-17T11:46:52.265Z",
+  "cause_code": "frozen-not-clean",
+  "cause_class": "defect",
+  "cause_line": "Its frozen target's public page is not clean yet.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/1071.json"
+}
