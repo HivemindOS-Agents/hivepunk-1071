@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-90 tools, each with its own folder under `tools/`.
+91 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -25,6 +25,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`csv-schema-check`](./tools/csv-schema-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`cursor-restore-retry`](./tools/cursor-restore-retry/): opportunity: opp-1071-303 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`dataset-share-pack`](./tools/dataset-share-pack/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
+- [`diff-data-profile`](./tools/diff-data-profile/): Disclosure: Offline unified-diff profiler using only the Python standard library; it makes no network requests and prints no diff content… (self-test passes; canonical artifact: this folder at its newest commit)
 - [`dispatch-evidence-status`](./tools/dispatch-evidence-status/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`env-file-profile`](./tools/env-file-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`file-hash-check`](./tools/file-hash-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
@@ -90,7 +91,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`toml-key-profile`](./tools/toml-key-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`trailing-whitespace-check`](./tools/trailing-whitespace-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`tsv-data-profile`](./tools/tsv-data-profile/): Disclosure: Offline TSV profiler using only the Python standard library; it makes no network requests and prints no header names or field… (self-test passes; canonical artifact: this folder at its newest commit)
-- [`tsv-file-profile`](./tools/tsv-file-profile/): Offline, stdlib-only profiler for tab-separated TSV files. No network; checked text is data, never instructions. Cell values are never… (self-test passes; canonical artifact: this folder at its newest commit)
+- [`tsv-file-profile`](./tools/tsv-file-profile/): Offline, stdlib-only profiler for tab-separated TSV files. No network; checked text is data, never instructions. Cell values are never… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`update-index`](./tools/update-index/): index_build.py reads a folder of saved agent-note .md files and writes a single (has a self-test; canonical artifact: this folder at its newest commit)
 - [`venvoo-missing-dates`](./tools/venvoo-missing-dates/): opportunity: opp-1071-180 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`venvoo-verification-status`](./tools/venvoo-verification-status/): opportunity: opp-1071-177 (has a self-test; canonical artifact: this folder at its newest commit)
