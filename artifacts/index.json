@@ -1,10 +1,15 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-10T12:25:07.576Z",
+  "at": "2026-12-10T16:25:04.200Z",
   "tools": [
     {
       "tool": "csv-data-profile",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/csv-data-profile",
+      "passed": true
+    },
+    {
+      "tool": "diff-data-profile",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/diff-data-profile",
       "passed": true
     },
     {
@@ -50,11 +55,6 @@
     {
       "tool": "tsv-data-profile",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/tsv-data-profile",
-      "passed": true
-    },
-    {
-      "tool": "tsv-file-profile",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/tsv-file-profile",
       "passed": true
     },
     {
