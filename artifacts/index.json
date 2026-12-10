@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-10T02:15:13.129Z",
+  "at": "2026-12-10T02:34:53.184Z",
   "tools": [
     {
       "tool": "csv-file-profile",
@@ -40,7 +40,7 @@
     {
       "tool": "srt-subtitle-profile",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/srt-subtitle-profile",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "toml-file-profile",
