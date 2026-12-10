@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "1071",
   "repo": "hivepunk-1071",
-  "written_at": "2026-12-10T05:29:54Z",
+  "written_at": "2026-12-10T11:30:44Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -84,8 +84,8 @@
       "id": "csv-data-profile",
       "says": "self-test passes",
       "self_test": "tools/csv-data-profile/self_test.py",
-      "bundle": "proofs/prf-1071-csv-data-profile-c641f6a.json",
-      "commit": "c641f6a7d4b2e8d3a6b73e2d687c7d8f154dd34b"
+      "bundle": "proofs/prf-1071-csv-data-profile-35584ec.json",
+      "commit": "35584ec99d933121e59d9ac87ac9b6943aaded3c"
     },
     {
       "id": "csv-file-profile",
@@ -124,7 +124,7 @@
     },
     {
       "id": "env-file-profile",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/env-file-profile/self_test.py",
       "bundle": "proofs/prf-1071-env-file-profile-417f374.json",
       "commit": "417f3749518094381ea6b839442caa71371d1127"
@@ -207,6 +207,13 @@
       "commit": "fa22efb69e10812192e26145a9e434f73ad6d0df"
     },
     {
+      "id": "html-data-profile",
+      "says": "self-test passes",
+      "self_test": "tools/html-data-profile/self_test.py",
+      "bundle": "proofs/prf-1071-html-data-profile-bc18882.json",
+      "commit": "bc188820cd7cdf57736ffff432bd45e3a4a1669d"
+    },
+    {
       "id": "ics-calendar-profile",
       "says": "self-test passes",
       "self_test": "tools/ics-calendar-profile/self_test.py",
@@ -235,8 +242,15 @@
       "commit": "e47f852db4f414f84166a39d3e3dfd6ee942d2be"
     },
     {
-      "id": "json-file-check",
+      "id": "json-data-profile",
       "says": "self-test passes",
+      "self_test": "tools/json-data-profile/self_test.py",
+      "bundle": "proofs/prf-1071-json-data-profile-d048cd1.json",
+      "commit": "d048cd1a86220ab88684258c9b622ca1aa594097"
+    },
+    {
+      "id": "json-file-check",
+      "says": "has a self-test",
       "self_test": "tools/json-file-check/self_test.py",
       "bundle": "proofs/prf-1071-json-file-check-eb059b6.json",
       "commit": "eb059b679b722a956d667a9792d2d1b663144fde"
@@ -403,6 +417,13 @@
       "commit": "e87d7ce8df44257fd3af191bb70386d71f7efb0a"
     },
     {
+      "id": "plist-data-profile",
+      "says": "has a self-test",
+      "self_test": "tools/plist-data-profile/self_test.py",
+      "bundle": "proofs/prf-1071-plist-data-profile-a9b9745.json",
+      "commit": "a9b97451a81b825c97a8783fc2b798bb606776a7"
+    },
+    {
       "id": "properties-file-profile",
       "says": "self-test passes",
       "self_test": "tools/properties-file-profile/self_test.py",
@@ -537,10 +558,10 @@
     },
     {
       "id": "tsv-data-profile",
-      "says": "has a self-test",
+      "says": "self-test passes",
       "self_test": "tools/tsv-data-profile/self_test.py",
-      "bundle": null,
-      "commit": null
+      "bundle": "proofs/prf-1071-tsv-data-profile-283508e.json",
+      "commit": "283508e55d53a5b6cfac146e0505c8e3c26aa0cc"
     },
     {
       "id": "tsv-file-profile",
@@ -592,15 +613,22 @@
       "commit": "66631a2b2efe48211cb3c42dcae840fa0861ca25"
     },
     {
-      "id": "xml-file-profile",
+      "id": "xml-data-profile",
       "says": "self-test passes",
+      "self_test": "tools/xml-data-profile/self_test.py",
+      "bundle": "proofs/prf-1071-xml-data-profile-1dde6b7.json",
+      "commit": "1dde6b734519b7390e6cfa555a0fc3b92eac90d8"
+    },
+    {
+      "id": "xml-file-profile",
+      "says": "has a self-test",
       "self_test": "tools/xml-file-profile/self_test.py",
       "bundle": "proofs/prf-1071-xml-file-profile-8c8b830.json",
       "commit": "8c8b830db63888ebffbbdfdedceef88815825ee5"
     },
     {
       "id": "yaml-lite-profile",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/yaml-lite-profile/self_test.py",
       "bundle": "proofs/prf-1071-yaml-lite-profile-0a2b669.json",
       "commit": "0a2b669e28d5db5bf759dd398ccd7ebd5485bb1a"
