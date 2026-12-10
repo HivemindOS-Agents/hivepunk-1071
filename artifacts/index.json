@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-10T12:05:15.628Z",
+  "at": "2026-12-10T12:25:07.576Z",
   "tools": [
     {
       "tool": "csv-data-profile",
@@ -25,7 +25,7 @@
     {
       "tool": "ini-file-profile",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/ini-file-profile",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "json-data-profile",
