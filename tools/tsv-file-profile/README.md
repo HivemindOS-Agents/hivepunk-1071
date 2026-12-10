@@ -20,6 +20,6 @@ Text mode prints one `ok:` line per file (always the word ok, even when findings
 
 ## Untested / not confirmed
 
-UNRUN in this writing step: no command was executed here, so no pass is claimed and no exact output is logged. The HivemindOS runner output after commit is authoritative; left for owner/runner to run `python3 self_test.py` alone in this folder and check that result.
+The previous runner run failed at the trailing-tab/quoted-cell assertion: that fixture row has 3 cells against a 2-column header, so it is ragged (ok=False), not clean. self_test.py was corrected to expect that finding; tsv_file_profile.py was unchanged. UNRUN in this writing step after the correction: no pass is claimed and no exact output is logged here. The HivemindOS runner output after commit is authoritative; left for owner/runner to run `python3 self_test.py` alone in this folder and check that result.
 
 Not covered: delimiters other than tab (a comma file parses as one column), CSV-style quoting/escaping, CRLF cells keep a trailing carriage return except where Python splitlines strips it, type/schema validation, and streaming very large files (whole file read in memory).
