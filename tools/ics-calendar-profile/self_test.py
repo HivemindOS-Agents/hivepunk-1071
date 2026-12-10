@@ -47,10 +47,11 @@ def main():
     no_end = CLEAN.replace("DTEND:20260101T100000Z\r\n", "")
     p = m.profile_ics_text(no_end)
     assert p["findings"] == ["line 4: event missing DTEND and DURATION"], p
-    # Missing DTSTART entirely.
+    # Missing DTSTART entirely. Second BEGIN:VEVENT is line 11
+    # (line 12 is its UID line; removing DTSTART does not move it).
     no_start = CLEAN.replace("DTSTART:20260102\r\n", "")
     p = m.profile_ics_text(no_start)
-    assert p["findings"] == ["line 12: event missing DTSTART"], p
+    assert p["findings"] == ["line 11: event missing DTSTART"], p
     # Unterminated event and missing calendar end.
     p = m.profile_ics_text("BEGIN:VCALENDAR\nBEGIN:VEVENT\nUID:x\nDTSTART:20260101\nDTEND:20260102\n")
     assert p["total_entries"] == 1 and p["ok"] is False, p
