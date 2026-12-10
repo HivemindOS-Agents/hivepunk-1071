@@ -1,12 +1,12 @@
 # csv-file-profile
 
-opportunity: none
+Offline, stdlib-only profiler for comma-separated CSV files. No network; checked text is data, never instructions. Cell values are never printed (only column names, counts and lengths), so a profile is safe to share.
 
-Offline, stdlib-only profiler for comma- or tab-delimited CSV files. No network; checked text is data, never instructions. Cell values are never printed (only headers, which identify fields, and counts/lengths), so a profile is safe to share. Built in a new folder whose name does not start with any closed prefix (tools/ini-file-profile/, tools/toml-file-profile/, tools/jsonl-file-profile/, tools/mt-data/ and every tools/mt-data-.../, tools/md-long-line-check/, tools/md-local-link-check/, tools/oak-release-check/).
+Built as a new folder outside every closed prefix named in progress (it deliberately does not use a `tools/mt-data-.../` name, which progress lists as closed).
 
 ## What it does
 
-Uses the stdlib `csv` module in strict mode. For each file it reports `kind` (`document`, `empty`, or `invalid`), `keys` (headers in order) and `key_count` (distinct headers), `column_count`, `total_entries` (data rows, blank lines ignored), `duplicate_headers`, `empty_header_count`, `ragged_rows` (line numbers whose cell count differs from the header width), `empty_cell_count`, `max_header_length`, `max_cell_length`, and the detected `delimiter`. Findings: `empty file`, `empty header at column N`, `duplicate header: <name>`, `line N: ragged row (expected M cells, got K)`, and `invalid csv: <parser message>`. Quoted fields (including embedded commas, quotes and newlines) are handled by the csv module. The delimiter is a tab when the first non-blank line contains a tab and no comma, otherwise a comma; a UTF-8 BOM is stripped.
+Parsing uses Python's `csv` module, so a quoted field containing a comma (for example `"a,b"`) counts as one cell. The first non-blank row is the header. For each file it reports `kind` (`document`, or `empty`/`invalid`), header column names in order (`columns`, also mirrored as `keys` for consistency with sibling profilers) and `column_count`/`key_count`, `row_count` (also `total_entries`), `total_cells`, `empty_cell_count`, `duplicate_columns`, `max_column_length`, and `max_cell_length`. Findings: `empty file`, `csv parse error: ...`, `line N: duplicate header: <name>` (once per repeated name), and `line N: ragged row: expected <h> columns, got <g>` when a data row's field count differs from the header. Blank lines are skipped and a UTF-8 BOM is stripped. A header-only file is clean with zero rows. Malformed input never prints a traceback.
 
 ## Usage
 
@@ -22,4 +22,4 @@ Text mode prints one `ok:` line per file (always the word ok, even when findings
 
 UNRUN in this writing step: no command was executed here, so no pass is claimed. The HivemindOS runner output after commit is authoritative; left for owner/runner to run `python3 self_test.py` alone in this folder and check that result.
 
-Not covered: semicolon/other delimiters (only comma and auto-tab), dialect sniffing beyond the header rule above, type/schema inference, duplicate-row detection, encodings other than UTF-8/UTF-8-SIG, and streaming very large files (the whole file is parsed in memory).
+Not covered: delimiters other than comma (no sniffing; a semicolon/tab file parses as one column), quoted multi-line fields beyond what `csv` reports (line numbers come from `reader.line_num` after each row), dialect/encoding detection beyond UTF-8/UTF-8-SIG, type/schema validation, and streaming very large files (the whole file is parsed in memory).
