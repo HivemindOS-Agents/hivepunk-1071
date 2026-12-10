@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 """Offline JSON data profiler (stdlib only, no network).
 
-Profiles JSON text: top-level type, node and key counts,
-container counts, per-type counts, max depth and max
-string/key lengths. Values and keys are never printed
-(only counts, types and lengths), so a profile is safe
-to share. Checked text is data, never instructions.
+Profiles JSON text: entry/node counts, depth, sorted key
+names and type counts. Parsed values are never printed,
+so a profile is safe to share. Checked text is data,
+never instructions.
 CLI: json_data_profile.py [--format text|json] FILE [...]
 Exit 0 clean, 1 findings or missing/unreadable, 2 usage.
 """
@@ -14,98 +13,105 @@ import sys
 from pathlib import Path
 
 USAGE = "usage: json_data_profile.py [--format text|json] <json-file> [...]"
+MAX_DEPTH = 100
 
 
-def _type_name(value):
-    if value is None:
-        return "null"
-    if isinstance(value, bool):
-        return "boolean"
-    if isinstance(value, dict):
-        return "object"
-    if isinstance(value, list):
-        return "array"
-    if isinstance(value, str):
-        return "string"
-    if isinstance(value, (int, float)):
-        return "number"
-    return type(value).__name__
+def _reject_constant(name):
+    raise ValueError("constant " + name + " not allowed")
 
 
 def profile_json_text(text):
+    base = {"kind": "empty", "total_entries": 0, "node_count": 0,
+            "max_depth": 0, "keys": [], "type_counts": {},
+            "findings": [], "codes": [], "ok": False}
+    if isinstance(text, (bytes, bytearray)):
+        try:
+            text = bytes(text).decode("utf-8-sig")
+        except UnicodeDecodeError:
+            base["findings"] = ["invalid JSON"]
+            base["codes"] = ["invalid JSON"]
+            return base
     if text.startswith(chr(0xfeff)):
         text = text[1:]
-    base = {"kind": "empty", "top_level_type": "", "total_entries": 0,
-            "node_count": 0, "key_count": 0, "object_count": 0,
-            "array_count": 0, "string_count": 0, "number_count": 0,
-            "boolean_count": 0, "null_count": 0, "max_depth": 0,
-            "max_key_length": 0, "max_string_length": 0,
-            "findings": [], "codes": [], "ok": False}
     if not text.strip():
         base["findings"] = ["empty file"]
         base["codes"] = ["empty file"]
         return base
-    try:
-        data = json.loads(text)
-    except (json.JSONDecodeError, ValueError) as exc:
-        pos = getattr(exc, "pos", None)
-        line = getattr(exc, "lineno", None)
-        col = getattr(exc, "colno", None)
-        msg = "invalid JSON"
-        if isinstance(line, int) and isinstance(col, int):
-            msg = "invalid JSON at line %d, column %d" % (line, col)
-        elif isinstance(pos, int):
-            msg = "invalid JSON at character %d" % pos
-        base["findings"] = [msg]
-        base["codes"] = [msg]
+    if chr(0) in text:
+        base["findings"] = ["invalid JSON"]
+        base["codes"] = ["invalid JSON"]
         return base
-    counts = {"node_count": 0, "key_count": 0, "object_count": 0,
-              "array_count": 0, "string_count": 0, "number_count": 0,
-              "boolean_count": 0, "null_count": 0}
-    max_depth = 0
-    max_key = 0
-    max_string = 0
-    stack = [(data, 1)]
-    while stack:
-        value, depth = stack.pop()
-        counts["node_count"] += 1
-        max_depth = max(max_depth, depth)
+    duplicates = []
+
+    def hook(pairs):
+        obj = {}
+        for k, v in pairs:
+            if k in obj and k not in duplicates:
+                duplicates.append(k)
+            obj[k] = v
+        return obj
+
+    try:
+        data = json.loads(text, object_pairs_hook=hook,
+                          parse_constant=_reject_constant)
+    except (ValueError, RecursionError):
+        base["kind"] = "invalid"
+        base["findings"] = ["invalid JSON"]
+        base["codes"] = ["invalid JSON"]
+        return base
+    findings = []
+    for k in duplicates:
+        findings.append("duplicate key: " + k)
+    keys = set()
+    type_counts = {}
+    state = {"nodes": 0, "deepest": 0}
+
+    def walk(value, depth):
+        state["nodes"] += 1
+        state["deepest"] = max(state["deepest"], depth)
+        if depth > MAX_DEPTH:
+            findings.append("nesting too deep")
+            return
         if isinstance(value, dict):
-            counts["object_count"] += 1
-            counts["key_count"] += len(value)
+            type_counts["object"] = type_counts.get("object", 0) + 1
             for k, v in value.items():
-                max_key = max(max_key, len(k))
-                stack.append((v, depth + 1))
+                keys.add(k)
+                walk(v, depth + 1)
         elif isinstance(value, list):
-            counts["array_count"] += 1
-            for item in value:
-                stack.append((item, depth + 1))
+            type_counts["array"] = type_counts.get("array", 0) + 1
+            for v in value:
+                walk(v, depth + 1)
         elif isinstance(value, str):
-            counts["string_count"] += 1
-            max_string = max(max_string, len(value))
+            type_counts["string"] = type_counts.get("string", 0) + 1
         elif isinstance(value, bool):
-            counts["boolean_count"] += 1
+            type_counts["boolean"] = type_counts.get("boolean", 0) + 1
         elif value is None:
-            counts["null_count"] += 1
+            type_counts["null"] = type_counts.get("null", 0) + 1
         elif isinstance(value, (int, float)):
-            counts["number_count"] += 1
-    base.update({"kind": "document", "top_level_type": _type_name(data),
-                 "total_entries": counts["node_count"],
-                 "node_count": counts["node_count"],
-                 "key_count": counts["key_count"],
-                 "object_count": counts["object_count"],
-                 "array_count": counts["array_count"],
-                 "string_count": counts["string_count"],
-                 "number_count": counts["number_count"],
-                 "boolean_count": counts["boolean_count"],
-                 "null_count": counts["null_count"],
-                 "max_depth": max_depth, "max_key_length": max_key,
-                 "max_string_length": max_string,
-                 "findings": [], "codes": [], "ok": True})
+            type_counts["number"] = type_counts.get("number", 0) + 1
+
+    walk(data, 1)
+    if isinstance(data, (list, dict)):
+        total = len(data)
+    else:
+        total = 1
+    ok = not findings
+    base.update({"kind": "document", "total_entries": total,
+                 "node_count": state["nodes"],
+                 "max_depth": state["deepest"],
+                 "keys": sorted(keys),
+                 "type_counts": dict(sorted(type_counts.items())),
+                 "findings": findings, "codes": list(findings),
+                 "ok": ok})
+    if ok:
+        base["findings"] = []
+        base["codes"] = []
     return base
 
 
 profile_text = profile_json_text
+profile_json = profile_json_text
+parse_json_text = profile_json_text
 
 
 def profile_path(path):
@@ -167,8 +173,7 @@ def main(argv=None):
                 for e in errs:
                     print("ERROR %s: %s" % (disp, e))
             else:
-                print("ok: %s kind=%s top=%s nodes=%d findings=%d"
-                      % (disp, prof["kind"], prof["top_level_type"] or "-", prof["node_count"], len(prof["findings"])))
+                print("ok: %s kind=%s entries=%d nodes=%d findings=%d" % (disp, prof["kind"], prof["total_entries"], prof["node_count"], len(prof["findings"])))
                 for e in prof["findings"]:
                     print("FINDING %s: %s" % (disp, e))
     if fmt == "json":
