@@ -20,9 +20,16 @@ def main():
     assert "SecretValue123" not in dumped and "hello secret" not in dumped, p
     p = m.profile_html_text(CLEAN.encode("utf-8"))
     assert p["ok"] is True and p["total_entries"] == 3 and p["codes"] == [], p
+    # br is a void child of p, so its tree depth is 2; hr after </p> is depth 1.
     p = m.profile_html_text("<p>a<br>b</p><hr>")
-    assert p["ok"] is True and p["total_entries"] == 3 and p["max_depth"] == 1, p
+    assert p["ok"] is True and p["total_entries"] == 3 and p["max_depth"] == 2, p
     assert p["tags"] == ["br", "hr", "p"], p
+    # Void elements never nest: top-level voids stay at depth 1.
+    p = m.profile_html_text("<hr>")
+    assert p["ok"] is True and p["total_entries"] == 1 and p["max_depth"] == 1, p
+    p = m.profile_html_text("<br><hr>")
+    assert p["ok"] is True and p["total_entries"] == 2 and p["max_depth"] == 1, p
+    assert p["codes"] == [], p
     p = m.profile_html_text("<div><span/></div>")
     assert p["ok"] is True and p["total_entries"] == 2 and p["max_depth"] == 2, p
     p = m.profile_html_text("<!DOCTYPE html>\n" + CLEAN)
