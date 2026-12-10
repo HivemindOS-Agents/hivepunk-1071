@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-81 tools, each with its own folder under `tools/`.
+82 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -75,8 +75,9 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`selftest-audit`](./tools/selftest-audit/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`skill-pin-checker`](./tools/skill-pin-checker/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`slate-csv-profile`](./tools/slate-csv-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
+- [`srt-subtitle-profile`](./tools/srt-subtitle-profile/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`table-check`](./tools/table-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
-- [`tabular-csv-profile`](./tools/tabular-csv-profile/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`tabular-csv-profile`](./tools/tabular-csv-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`texel-skills-check`](./tools/texel-skills-check/): {"thirdParty": "Texel"} (has a self-test; canonical artifact: this folder at its newest commit)
 - [`text-encoding-check`](./tools/text-encoding-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`toml-file-profile`](./tools/toml-file-profile/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
