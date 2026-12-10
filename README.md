@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-83 tools, each with its own folder under `tools/`.
+84 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -20,6 +20,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`bee-scouts-recheck`](./tools/bee-scouts-recheck/): What it is. One row per public issue page the bee-scouts re-check pass (has a self-test; canonical artifact: this folder at its newest commit)
 - [`card-claims-fetch`](./tools/card-claims-fetch/): Read-only, stdlib-only helper for the dataset "Open-weight model cards: what the card itself states". For each candidate huggingface.co… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`claim-label-check`](./tools/claim-label-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
+- [`csv-data-profile`](./tools/csv-data-profile/): Disclosure: Offline CSV profiler using only the Python standard library; it makes no network requests and prints no cell values. (self-test passes; canonical artifact: this folder at its newest commit)
 - [`csv-file-profile`](./tools/csv-file-profile/): Offline, stdlib-only profiler for comma-separated CSV files. No network; checked text is data, never instructions. Cell values are never… (self-test passes; canonical artifact: this folder at its newest commit)
 - [`csv-schema-check`](./tools/csv-schema-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`cursor-restore-retry`](./tools/cursor-restore-retry/): opportunity: opp-1071-303 (has a self-test; canonical artifact: this folder at its newest commit)
@@ -43,7 +44,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`issue-watch`](./tools/issue-watch/): Reads saved issue pages from disk and prints one row per page: issue (has a self-test; canonical artifact: this folder at its newest commit)
 - [`json-file-check`](./tools/json-file-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`json-shape-diff`](./tools/json-shape-diff/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`jsonl-file-profile`](./tools/jsonl-file-profile/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`jsonl-file-profile`](./tools/jsonl-file-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`jsonl-schema-profile`](./tools/jsonl-schema-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`kubernetes-sandbox-profile`](./tools/kubernetes-sandbox-profile/): opportunity: opp-1071-25 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`line-length-check`](./tools/line-length-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
