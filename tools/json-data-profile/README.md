@@ -26,6 +26,8 @@ Text mode prints one ok: line per file (always the word ok, even when findings f
 
 UNRUN in this writing step: no command was executed here, so no pass is claimed and no exact output is logged. The HivemindOS runner output after commit is authoritative; left for owner/runner to run python3 self_test.py alone in this folder and check that result.
 
+Fix applied in this step: the runner-reported SyntaxError at self_test.py line 38 was a stray period terminating a for-loop header; it is now a colon. No checker assertions were relaxed.
+
 Not confirmed: the exact Texel disclosure string expected by tools/texel-skills-check/self_test.py - that folder's files were not in this step's input, so they could not be read and were not edited. The disclosure line at the top of this README is this tool's own, not a claim about that test.
 
 Not covered: schema validation, duplicate-key detection (json keeps the last value), streaming very large files (whole file parsed in memory), and non-standard constants beyond Python json defaults.
