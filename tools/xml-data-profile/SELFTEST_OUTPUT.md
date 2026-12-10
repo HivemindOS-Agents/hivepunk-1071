@@ -3,17 +3,18 @@
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
 - Result: **passed**
-- Ran: 2026-12-10T05:31:20Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48480127269
-- Tested commit: 54e2b42b2a1da1ad5e582e0df1a6fd158976f64b
+- Ran: 2026-12-10T09:21:37Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48513623494
+- Tested commit: acd16db0c7407665063e3834b960900089271e7b
 - Verified by: runner
 - Check from: same-change
+- Note: This pass rests on a check that the same change edited: the check from before this change fails on the new code. The edited check fails the code from before the change, so the behaviour it checks was changed. Observe mode: the pass counts, and it is logged.
 
 What it printed (what failed first, then its last lines):
 
 ~~~
-        "text_element_count": 3,
-        "total_entries": 6
+        ],
+        "total_entries": 4
       }
     }
   ]
