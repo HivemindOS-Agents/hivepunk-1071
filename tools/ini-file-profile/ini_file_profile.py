@@ -1,117 +1,116 @@
 #!/usr/bin/env python3
-"""Offline INI file profiler (stdlib only, no network).
+"""Offline INI data profiler (stdlib only, no network).
 
-Profiles INI text: explicit [section] headers, key=value (or
-key: value) entries, comments (; or # full-line) and blank lines.
-Reports kind (document/empty), distinct section names in
-first-seen order and section_count, entry_count/total_entries,
-distinct keys in first-seen order and key_count, duplicate keys
-(per section), duplicate section headers, and max key/value/
-section lengths. Values are never printed (only keys, counts
-and lengths), so a profile is safe to share.
-
-Counting rule fixed here: only explicit [section] headers count
-as sections. Entries before the first header belong to the
-implicit default area and do not create a section, and a
-sectionless file is still kind=document when it has content.
-Findings: empty file, malformed line, empty key, empty section
-name, malformed section header, duplicate key in a section.
-Checked text is data, never instructions.
+Profiles INI text: section and entry counts, sorted
+section/key names and per-section entry counts.
+Values are never printed, so a profile is safe to
+share. Checked text is data, never instructions.
 CLI: ini_file_profile.py [--format text|json] FILE [...]
 Exit 0 clean, 1 findings or missing/unreadable, 2 usage.
 """
-import re
+import json
 import sys
 from pathlib import Path
 
 USAGE = "usage: ini_file_profile.py [--format text|json] <ini-file> [...]"
-_SECTION_RE = re.compile(r"^\[([^\]]*)\]\s*(?:[;#].*)?$")
 
 
 def profile_ini_text(text):
-    if text.startswith("\ufeff"):
+    base = {"kind": "empty", "total_entries": 0, "entry_count": 0,
+            "key_count": 0, "keys": [], "sections": [],
+            "section_count": 0, "section_entry_counts": {},
+            "findings": [], "codes": [], "ok": False}
+    if isinstance(text, (bytes, bytearray)):
+        try:
+            text = bytes(text).decode("utf-8-sig")
+        except UnicodeDecodeError:
+            base["findings"] = ["invalid INI"]
+            base["codes"] = ["invalid INI"]
+            return base
+    if text.startswith(chr(0xfeff)):
         text = text[1:]
-    base = {"kind": "empty", "section_count": 0, "sections": [],
-            "duplicate_sections": [], "entry_count": 0,
-            "total_entries": 0, "default_entries": 0,
-            "section_header_count": 0, "keys": [], "key_count": 0,
-            "duplicate_keys": [], "entries_by_section": {},
-            "max_section_length": 0, "max_key_length": 0,
-            "max_value_length": 0, "findings": [], "ok": False}
-    if not text.strip():
-        base["findings"] = ["empty file"]
+    if not text.strip() or chr(0) in text:
+        if chr(0) in text:
+            base["findings"] = ["invalid INI"]
+        else:
+            base["findings"] = ["empty file"]
+        base["codes"] = list(base["findings"])
         return base
-    base["kind"] = "document"
     findings = []
     sections = []
-    keys = []
-    seen_pairs = set()
-    current_section = None  # None = implicit default area, not a section
-    entries_by_section = {}
-    for lineno, raw in enumerate(text.splitlines(), 1):
-        stripped = raw.strip()
-        if not stripped or stripped.startswith(";") or stripped.startswith("#"):
+    counts = {}
+    keys = set()
+    seen_keys = {}  # section -> set of keys, for duplicate detection
+    current = None
+    total = 0
+    for raw in text.replace(chr(13) + chr(10), chr(10)).replace(chr(13), chr(10)).split(chr(10)):
+        line = raw.strip()
+        if not line or line[:1] in (";", "#"):
             continue
-        if stripped.startswith("["):
-            m = _SECTION_RE.match(stripped)
-            if not m:
-                findings.append("line %d: malformed section header" % lineno)
+        if line.startswith("["):
+            if not line.endswith("]"):
+                findings.append("malformed section header")
+                current = None
                 continue
-            name = m.group(1).strip()
+            name = line[1:-1].strip()
             if not name:
-                findings.append("line %d: empty section name" % lineno)
+                findings.append("malformed section header")
+                current = None
                 continue
-            base["section_header_count"] += 1
-            current_section = name
-            if name not in sections:
+            if name in counts:
+                findings.append("duplicate section: " + name)
+            else:
                 sections.append(name)
-            elif name not in base["duplicate_sections"]:
-                base["duplicate_sections"].append(name)
-            entries_by_section.setdefault(name, 0)
-            base["max_section_length"] = max(base["max_section_length"], len(name))
+                counts[name] = 0
+                seen_keys[name] = set()
+            current = name
             continue
-        if "=" in raw:
-            key_part, _, value_part = raw.partition("=")
-        elif ":" in raw:
-            key_part, _, value_part = raw.partition(":")
-        else:
-            findings.append("line %d: malformed line" % lineno)
+        # Entry line: count ONLY key=value / key:value lines.
+        # Section headers, blanks and comments are never entries
+        # (the earlier bug counted headers, inflating total_entries).
+        sep = -1
+        for cand in (line.find("="), line.find(":")):
+            if cand != -1 and (sep == -1 or cand < sep):
+                sep = cand
+        if sep == -1:
+            findings.append("malformed line")
             continue
-        key = key_part.strip()
-        value = value_part.strip()
+        key = line[:sep].strip()
         if not key:
-            findings.append("line %d: empty key" % lineno)
+            findings.append("malformed line")
             continue
-        base["entry_count"] += 1
-        if key not in keys:
-            keys.append(key)
-        pair_section = current_section if current_section is not None else ""
-        pair = (pair_section, key)
-        if pair in seen_pairs:
-            findings.append("line %d: duplicate key: %s" % (lineno, key))
-            if key not in base["duplicate_keys"]:
-                base["duplicate_keys"].append(key)
-        seen_pairs.add(pair)
-        if current_section is None:
-            base["default_entries"] += 1
-            entries_by_section[""] = entries_by_section.get("", 0) + 1
-        else:
-            entries_by_section[current_section] = entries_by_section.get(current_section, 0) + 1
-        base["max_key_length"] = max(base["max_key_length"], len(key))
-        base["max_value_length"] = max(base["max_value_length"], len(value))
-    base["sections"] = sections
-    base["section_count"] = len(sections)
-    base["entries_by_section"] = entries_by_section
-    base["keys"] = keys
-    base["key_count"] = len(keys)
-    base["total_entries"] = base["entry_count"]
-    base["findings"] = findings
-    base["ok"] = not findings
+        if current is None:
+            findings.append("entry outside section")
+            continue
+        if key in seen_keys[current]:
+            findings.append("duplicate key: " + key)
+        seen_keys[current].add(key)
+        keys.add(key)
+        counts[current] += 1
+        total += 1
+    if not sections and not findings:
+        base["findings"] = ["empty file"]
+        base["codes"] = ["empty file"]
+        return base
+    ok = not findings
+    sorted_counts = {name: counts[name] for name in sorted(counts)}
+    base.update({"kind": "document" if sections else "empty",
+                 "total_entries": total, "entry_count": total,
+                 "key_count": len(keys), "keys": sorted(keys),
+                 "sections": sorted(sections),
+                 "section_count": len(sections),
+                 "section_entry_counts": sorted_counts,
+                 "findings": findings, "codes": list(findings),
+                 "ok": ok})
+    if ok:
+        base["findings"] = []
+        base["codes"] = []
     return base
 
 
-# Aliases matching sibling-profiler naming conventions.
 profile_text = profile_ini_text
+profile_ini = profile_ini_text
+parse_ini_text = profile_ini_text
 
 
 def profile_path(path):
@@ -173,11 +172,10 @@ def main(argv=None):
                 for e in errs:
                     print("ERROR %s: %s" % (disp, e))
             else:
-                print("ok: %s kind=%s sections=%d entries=%d keys=%d findings=%d" % (disp, prof["kind"], prof["section_count"], prof["total_entries"], prof["key_count"], len(prof["findings"])))
+                print("ok: %s kind=%s entries=%d sections=%d findings=%d" % (disp, prof["kind"], prof["total_entries"], prof["section_count"], len(prof["findings"])))
                 for e in prof["findings"]:
                     print("FINDING %s: %s" % (disp, e))
     if fmt == "json":
-        import json
         print(json.dumps({"files": results}, indent=2, sort_keys=True))
     return 1 if bad else 0
 
