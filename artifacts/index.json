@@ -1,11 +1,11 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-10T06:44:57.062Z",
+  "at": "2026-12-10T06:55:05.220Z",
   "tools": [
     {
       "tool": "csv-data-profile",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/csv-data-profile",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "csv-file-profile",
