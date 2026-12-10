@@ -5,56 +5,58 @@ from pathlib import Path
 
 import xml_data_profile as m
 
-CLEAN = (
-    '<root source="internal">'
-    '<record id="1"><name>Alice</name><score>9</score></record>'
-    '<record id="2"><name>Bob</name></record>'
-    '</root>\n'
-)
+CLEAN = '<root lang="en"><item id="x">Title</item><item>Hi<br/>there</item></root>\n'
 
 
 def main():
     p = m.profile_xml_text(CLEAN)
     assert p["kind"] == "document" and p["ok"] is True, p
     assert p["findings"] == [] and p["codes"] == [], p
-    assert p["root_tag"] == "root", p
-    assert p["element_count"] == 6 and p["total_entries"] == 6, p
-    assert p["tags"] == ["name", "record", "root", "score"] and p["tag_count"] == 4, p
+    assert p["element_count"] == 4 and p["total_entries"] == 4, p
+    assert p["tags"] == ["br", "item", "root"] and p["tag_count"] == 3, p
     assert p["max_depth"] == 3, p
-    assert p["attribute_count"] == 3, p
-    assert p["text_element_count"] == 3, p
-    assert p["max_text_length"] == len("Alice"), p
-    # XML declaration and a namespaced root local-name.
-    p = m.profile_xml_text('<?xml version="1.0" encoding="UTF-8"?>\n' + CLEAN)
-    assert p["ok"] is True and p["element_count"] == 6, p
-    p = m.profile_xml_text('<x:root xmlns:x="urn:example"><x:item>hi</x:item></x:root>')
-    assert p["ok"] is True and p["root_tag"] == "root", p
-    assert p["tags"] == ["item", "root"] and p["max_text_length"] == 2, p
-    # Whitespace-only text does not count as a text element.
-    p = m.profile_xml_text('<root>\n  <a>  </a>\n</root>')
-    assert p["ok"] is True and p["text_element_count"] == 0 and p["max_text_length"] == 0, p
+    assert p["attribute_count"] == 2, p
+    assert p["max_text_length"] == 5, p
+    # Namespace prefixes are stripped to local names.
+    p = m.profile_xml_text('<x:root xmlns:x="urn:t"><x:a>1</x:a></x:root>')
+    assert p["ok"] is True and p["tags"] == ["a", "root"], p
+    assert p["element_count"] == 2 and p["max_depth"] == 2, p
+    # Declaration and comments do not add elements.
+    p = m.profile_xml_text('<?xml version="1.0"?><!-- c --><r><a/></r>')
+    assert p["ok"] is True and p["element_count"] == 2, p
+    # CDATA text counts by stripped length.
+    p = m.profile_xml_text('<r><![CDATA[hello world]]></r>')
+    assert p["ok"] is True and p["max_text_length"] == 11, p
+    # Whitespace-only text does not count.
+    p = m.profile_xml_text('<r>\n  <a>  </a>\n</r>')
+    assert p["ok"] is True and p["max_text_length"] == 0, p
+    # Single element, no attributes.
+    p = m.profile_xml_text('<only/>')
+    assert p["ok"] is True and p["element_count"] == 1 and p["max_depth"] == 1, p
+    assert p["attribute_count"] == 0 and p["max_text_length"] == 0, p
     # Empty / blank-only input.
     for text in ("", "  \n\n"):
         p = m.profile_xml_text(text)
-        assert p["kind"] == "empty" and p["findings"] == ["empty file"] and p["ok"] is False, p
-        assert p["total_entries"] == 0 and p["root_tag"] == "", p
-    # Invalid XML: mismatched tags, no root, plain non-XML text.
-    for text in ("<root><open></root>", "<unclosed>", "not xml at all"):
+        assert p["kind"] == "empty" and p["findings"] == ["empty file"], p
+        assert p["ok"] is False and p["element_count"] == 0, p
+        assert p["codes"] == p["findings"], p
+    # Invalid XML: unclosed, mismatched, bare text, junk after root.
+    for text in ('<root><a>', '<root></wrong>', 'not xml', '<a/><b/>', '<root a=1/>'):
         p = m.profile_xml_text(text)
         assert p["ok"] is False and p["kind"] == "empty", p
-        assert len(p["findings"]) == 1 and p["findings"][0].startswith("invalid XML"), p
+        assert p["findings"] == ["invalid XML"], p
         assert p["codes"] == p["findings"], p
     # BOM handled.
     p = m.profile_xml_text(chr(0xfeff) + CLEAN)
-    assert p["ok"] is True and p["root_tag"] == "root", p
+    assert p["ok"] is True and p["element_count"] == 4, p
     with tempfile.TemporaryDirectory() as td:
         root = Path(td)
         good = root / "good.xml"
         good.write_text(CLEAN, encoding="utf-8")
         secret = root / "secret.xml"
-        secret.write_text('<root token="SecretAttrValue"><name>SecretTextValue</name></root>', encoding="utf-8")
+        secret.write_text('<p token="SecretAttrValue">SecretTextValue</p>', encoding="utf-8")
         bad = root / "bad.xml"
-        bad.write_text("<root><open></root>", encoding="utf-8")
+        bad.write_text('<root><a>', encoding="utf-8")
         disp, prof, errs = m.profile_path(str(good))
         assert (disp, errs) == (str(good), []) and prof["ok"] is True, prof
         assert m.profile_path(str(root / "nope.xml"))[2] == ["file not found"]
@@ -68,11 +70,11 @@ def main():
         assert m.main(["--format=json", str(good)]) == 0
         assert m.main(["--bogus", str(good)]) == 2
         out = json.loads(json.dumps(m.profile_path(str(good))[1]))
-        assert out["total_entries"] == 6 and out["codes"] == [], out
+        assert out["total_entries"] == 4 and out["codes"] == [], out
         dumped = json.dumps(m.profile_path(str(secret))[1])
         assert "SecretAttrValue" not in dumped, dumped
         assert "SecretTextValue" not in dumped, dumped
-        assert "Alice" not in json.dumps(out), out
+        assert "Title" not in json.dumps(out), out
     print("self-test: all checks passed")
     return 0
 
