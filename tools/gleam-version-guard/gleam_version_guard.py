@@ -39,6 +39,9 @@ def _invalid(finding):
 
 def _fallback_parse(text):
     # Minimal parser for the [package] name/version keys only.
+    # Unquoted values are stored as non-strings so the caller
+    # reports them as invalid TOML, matching tomllib behaviour
+    # for e.g. version = 1.0 (a float, not a string).
     data = {}
     in_package = False
     for raw in text.splitlines():
@@ -52,10 +55,11 @@ def _fallback_parse(text):
             key, _, val = line.partition("=")
             key = key.strip()
             val = val.strip()
-            if len(val) >= 2 and val[0] == '"' and val[-1] == '"':
-                val = val[1:-1]
             if key in ("name", "version"):
-                data[key] = val
+                if len(val) >= 2 and val[0] == '"' and val[-1] == '"':
+                    data[key] = val[1:-1]
+                else:
+                    data[key] = ("__unquoted__", val)
     return data
 
 
@@ -86,6 +90,13 @@ def check_gleam_text(text):
     package = data.get("package")
     if not isinstance(package, dict):
         package = {}
+    # tomllib happily parses version = 1.0 as a float and
+    # name = 1 as an int. A non-string name/version is not a
+    # valid gleam.toml for this guard: report invalid TOML,
+    # not a missing version.
+    for field in ("name", "version"):
+        if field in package and not isinstance(package[field], str):
+            return _invalid("invalid TOML")
     name = package.get("name")
     version = package.get("version")
     if not isinstance(name, str) or not name:
