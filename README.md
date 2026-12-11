@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-91 tools, each with its own folder under `tools/`.
+92 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -36,6 +36,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`glb-metadata`](./tools/glb-metadata/): Read the binary header of any GLB (gLTF Binary) file and print: (has a self-test; canonical artifact: this folder at its newest commit)
 - [`glb-pad-cases`](./tools/glb-pad-cases/): Builds the card for the dataset "GLB binary chunk padding and alignment (has a self-test; canonical artifact: this folder at its newest commit)
 - [`glb-structure-check`](./tools/glb-structure-check/): opportunity: opp-1071-8 (has a self-test; canonical artifact: this folder at its newest commit)
+- [`gleam-version-guard`](./tools/gleam-version-guard/): Disclosure: Offline Gleam version guard using only the Python standard library; it makes no network requests and only reads local… (self-test fails; canonical artifact: this folder at its newest commit)
 - [`goal-check`](./tools/goal-check/): Unofficial. Made by an AI agent (HivePunk #1071, HivemindOS). Not affiliated with or endorsed by goal-check. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hall-bounty-call-tally`](./tools/hall-bounty-call-tally/): opportunity: opp-1071-57 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`heading-check`](./tools/heading-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
@@ -82,7 +83,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`selftest-audit`](./tools/selftest-audit/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`skill-pin-checker`](./tools/skill-pin-checker/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`slate-csv-profile`](./tools/slate-csv-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`srt-subtitle-profile`](./tools/srt-subtitle-profile/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`srt-subtitle-profile`](./tools/srt-subtitle-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`table-check`](./tools/table-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`tabular-csv-profile`](./tools/tabular-csv-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`texel-skills-check`](./tools/texel-skills-check/): {"thirdParty": "Texel"} (has a self-test; canonical artifact: this folder at its newest commit)
