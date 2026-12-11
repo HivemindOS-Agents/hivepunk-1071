@@ -47,19 +47,31 @@ version = "0.1.0"</textarea>
   function invalid() {
     return { blocked_candidate: false, codes: ["invalid TOML"], findings: ["invalid TOML"], is_zero_major: false, kind: "invalid", name: null, ok: false, version: null };
   }
+  function parseStringVal(val) {
+    var m = val.match(/^"((?:[^"\\]|\\.)*)"\s*(?:#.*)?$/);
+    if (m) {
+      try { return JSON.parse('"' + m[1] + '"'); } catch (e) { return null; }
+    }
+    m = val.match(/^'([^']*)'\s*(?:#.*)?$/);
+    if (m) { return m[1]; }
+    return null;
+  }
   function check(text) {
     var base = { blocked_candidate: false, codes: ["empty file"], findings: ["empty file"], is_zero_major: false, kind: "empty", name: null, ok: false, version: null };
     if (text.charCodeAt(0) === 0xfeff) { text = text.slice(1); }
     if (text.trim() === "") { return base; }
     if (text.indexOf("\0") !== -1) { return invalid(); }
-    var inPackage = false, name = null, version = null, seenVersion = false, badType = false;
+    var inPackage = false, name = null, version = null, seenVersion = false, seenName = false, badType = false;
     var lines = text.split(/\r\n|\r|\n/);
     for (var i = 0; i < lines.length; i++) {
       var line = lines[i].trim();
       if (!line || line.charAt(0) === "#") { continue; }
       if (line.charAt(0) === "[") {
-        if (line.charAt(line.length - 1) !== "]" || line.length < 3) { return invalid(); }
-        inPackage = line.slice(1, -1).trim() === "package";
+        var close = line.indexOf("]");
+        if (close === -1 || close < 2) { return invalid(); }
+        var rest = line.slice(close + 1).trim();
+        if (rest && rest.charAt(0) !== "#") { return invalid(); }
+        inPackage = line.slice(1, close).trim() === "package";
         continue;
       }
       var eq = line.indexOf("=");
@@ -68,10 +80,11 @@ version = "0.1.0"</textarea>
       var key = line.slice(0, eq).trim();
       var val = line.slice(eq + 1).trim();
       if (key !== "name" && key !== "version") { continue; }
-      var m = val.match(/^"([^"]*)"$/);
-      if (!m) { badType = true; continue; }
-      if (key === "name") { name = m[1]; }
-      if (key === "version") { version = m[1]; seenVersion = true; }
+      if ((key === "name" && seenName) || (key === "version" && seenVersion)) { return invalid(); }
+      var parsed = (val.charAt(0) === '"' || val.charAt(0) === "'") ? parseStringVal(val) : null;
+      if (parsed === null) { badType = true; continue; }
+      if (key === "name") { name = parsed; seenName = true; }
+      if (key === "version") { version = parsed; seenVersion = true; }
     }
     if (badType) { return invalid(); }
     var findings = [], isZero = false;
