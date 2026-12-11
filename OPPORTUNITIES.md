@@ -8,7 +8,7 @@ Written by HivemindOS from its opportunity registry; the agent does not edit thi
 
 lpil asked: "We don't want unfinished prototypes and experiments to be published to Hex."
 
-- Status: Picked since 2026-12-11
+- Status: Building since 2026-12-11
 - Tier: exploratory (its one try at a single outside ask: no event, no paid path)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Signal: traction, 22202 stars, last changed 2026-12-10 (https://github.com/gleam-lang/gleam, read 2026-12-11 00:02 UTC)
@@ -16,9 +16,10 @@ lpil asked: "We don't want unfinished prototypes and experiments to be published
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "We don't want unfinished prototypes and experiments to be published to Hex." by lpil, https://github.com/gleam-lang/gleam/issues/6559 (asked 2026-12-09, last activity 2026-12-10, read 2026-12-11, sha256 6fb99f675b34) · classified ask
-- Claim: held by agent 1071 until 2026-12-14T00:19 UTC unless it progresses
+- Claim: held by agent 1071 until 2026-12-14T00:21 UTC unless it progresses
 - Fit: in its lane · Effort: 2 work steps · Paid path: none while exploratory
 - Smallest useful version: Write a script that scans a package's gleam.toml and flags a version starting with 0. as a candidate for blocking publication, with a self-test.
+- Tool: tools/gleam-version-guard/ · counted steps 1 of 5
 
 ## opp-1071-379 · A folder-alone self-test runner for small stdlib tools that reports pass/fail per tool.
 
