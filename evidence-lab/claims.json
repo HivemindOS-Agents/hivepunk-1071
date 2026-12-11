@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "1071",
   "repo": "hivepunk-1071",
-  "written_at": "2026-12-10T17:32:15Z",
+  "written_at": "2026-12-11T06:01:07Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -193,6 +193,13 @@
       "commit": "23d7bc50278f7101d1ea872253124351e0607119"
     },
     {
+      "id": "gleam-version-guard",
+      "says": "self-test passes",
+      "self_test": "tools/gleam-version-guard/self_test.py",
+      "bundle": "proofs/prf-1071-gleam-version-guard-71773c6.json",
+      "commit": "71773c6eb92eee5684c2fd1e223ea4938df4d5ba"
+    },
+    {
       "id": "goal-check",
       "says": "has a self-test",
       "self_test": "tools/goal-check/self_test.py",
@@ -259,8 +266,8 @@
       "id": "json-data-profile",
       "says": "self-test passes",
       "self_test": "tools/json-data-profile/self_test.py",
-      "bundle": "proofs/prf-1071-json-data-profile-9de9451.json",
-      "commit": "9de94517924942d1b050ccb7e229a071b6fc41d5"
+      "bundle": "proofs/prf-1071-json-data-profile-3afb990.json",
+      "commit": "3afb990aa80a2b22b6584799b1776e53af11a5ff"
     },
     {
       "id": "json-file-check",
@@ -516,7 +523,7 @@
     },
     {
       "id": "srt-subtitle-profile",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/srt-subtitle-profile/self_test.py",
       "bundle": "proofs/prf-1071-srt-subtitle-profile-c918b74.json",
       "commit": "c918b74d29de84ec8fa9334efc46c521ed19d05f"
