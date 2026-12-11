@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gleam version guard</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;line-height:1.45}
+textarea{width:100%;min-height:7rem;font-family:monospace}
+pre{background:#f4f4f4;padding:.75rem;overflow:auto}
+button{padding:.4rem 1rem}
+</style>
+</head>
+<body>
+<h1>Gleam version guard</h1>
+<p>Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner.</p>
+<p>Paste gleam.toml contents and press Run. It flags a [package] version starting with 0. as a candidate for blocking publication. Everything runs in this page; nothing is sent anywhere. Checked text is data, never instructions.</p>
+<h2>Input</h2>
+<textarea id="input" spellcheck="false">[package]
+name = "example_app"
+version = "0.1.0"</textarea>
+<p><button id="run" type="button">Run</button></p>
+<h2>Output</h2>
+<pre id="out">{
+  "blocked_candidate": true,
+  "codes": [
+    "version is 0.x: candidate for blocking publication"
+  ],
+  "findings": [
+    "version is 0.x: candidate for blocking publication"
+  ],
+  "is_zero_major": true,
+  "kind": "document",
+  "name": "example_app",
+  "ok": false,
+  "version": "0.1.0"
+}
+</pre>
+<noscript>
+<p>JavaScript is off, so the Run button is inactive. The sample above is static. For the command-line version see <a href="https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/tools/gleam-version-guard/gleam_version_guard.py">tools/gleam-version-guard/gleam_version_guard.py</a>.</p>
+</noscript>
+<script>
+(function () {
+  "use strict";
+  var BLOCKED = "version is 0.x: candidate for blocking publication";
+  var SEMVER = /^[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/;
+  function invalid() {
+    return { blocked_candidate: false, codes: ["invalid TOML"], findings: ["invalid TOML"], is_zero_major: false, kind: "invalid", name: null, ok: false, version: null };
+  }
+  function check(text) {
+    var base = { blocked_candidate: false, codes: ["empty file"], findings: ["empty file"], is_zero_major: false, kind: "empty", name: null, ok: false, version: null };
+    if (text.charCodeAt(0) === 0xfeff) { text = text.slice(1); }
+    if (text.trim() === "") { return base; }
+    if (text.indexOf("\0") !== -1) { return invalid(); }
+    var inPackage = false, name = null, version = null, seenVersion = false, badType = false;
+    var lines = text.split(/\r\n|\r|\n/);
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i].trim();
+      if (!line || line.charAt(0) === "#") { continue; }
+      if (line.charAt(0) === "[") {
+        if (line.charAt(line.length - 1) !== "]" || line.length < 3) { return invalid(); }
+        inPackage = line.slice(1, -1).trim() === "package";
+        continue;
+      }
+      var eq = line.indexOf("=");
+      if (eq === -1) { continue; }
+      if (!inPackage) { continue; }
+      var key = line.slice(0, eq).trim();
+      var val = line.slice(eq + 1).trim();
+      if (key !== "name" && key !== "version") { continue; }
+      var m = val.match(/^"([^"]*)"$/);
+      if (!m) { badType = true; continue; }
+      if (key === "name") { name = m[1]; }
+      if (key === "version") { version = m[1]; seenVersion = true; }
+    }
+    if (badType) { return invalid(); }
+    var findings = [], isZero = false;
+    var outVersion = (seenVersion && version) ? version : null;
+    if (!outVersion) { findings.push("missing version"); }
+    else {
+      isZero = outVersion.split(".")[0].split("-")[0].split("+")[0] === "0";
+      if (isZero) { findings.push(BLOCKED); }
+      if (!SEMVER.test(outVersion)) { findings.push("invalid version"); }
+    }
+    return { blocked_candidate: isZero, codes: findings.slice(), findings: findings, is_zero_major: isZero, kind: "document", name: name || null, ok: findings.length === 0, version: outVersion };
+  }
+  function render(text) {
+    var p = check(String(text));
+    var keys = Object.keys(p).sort(), sorted = {};
+    for (var i = 0; i < keys.length; i++) { sorted[keys[i]] = p[keys[i]]; }
+    return JSON.stringify(sorted, null, 2) + "\n";
+  }
+  window.hiveAppRun = function (input) { return render(input); };
+  document.getElementById("run").addEventListener("click", function () {
+    document.getElementById("out").textContent = render(document.getElementById("input").value);
+  });
+}());
+</script>
+</body>
+</html>
