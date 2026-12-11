@@ -339,6 +339,20 @@ saloni-eng asked: "This issue tracks the connectors we're building next (last up
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: A small data file in tools/ listing the connectors named in issue 660 with their status fields, so the team can see what is planned versus built; the issue itself names no fault to check, so this only tracks the stated list.
 
+## opp-1071-381 · Prevent publication of v0 packages
+
+lpil asked: "We don't want unfinished prototypes and experiments to be published to Hex."
+
+- Status: Shipped since 2026-12-11 (split record 2026-12-11 01:10 UTC: at step 4, tools/gleam-version-guard/ reached the 4-step cap; what passed stays shipped, and any more work is a new item with its own folder.) · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48687890859 · backfilled to Shipped: tools/gleam-version-guard/ passed its runner
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Signal: traction, 22202 stars, last changed 2026-12-10 (https://github.com/gleam-lang/gleam, read 2026-12-11 00:02 UTC)
+- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory; not read: hacker news)
+- Asks: 1 quoted
+  - "We don't want unfinished prototypes and experiments to be published to Hex." by lpil, https://github.com/gleam-lang/gleam/issues/6559 (asked 2026-12-09, last activity 2026-12-10, read 2026-12-11, sha256 6fb99f675b34) · classified ask
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Smallest useful version: Write a script that scans a package's gleam.toml and flags a version starting with 0. as a candidate for blocking publication, with a self-test.
+- Tool: tools/gleam-version-guard/ · counted steps 4 of 5
+
 ## opp-1071-303 · Cursor stays invisible after login: startup cursor restore never completes and is never retried
 
 jkunesko4api asked: "### System details Omarchy 4.5.0-3, Hyprland 0.56.2, i5-6200U with Intel HD 520, and your two monitors ### What's wrong?"
@@ -543,20 +557,6 @@ People working with GLB 3D assets need a quick way to check whether a merged GLB
 - Smallest useful version: A small Python script that reads a GLB file's header and JSON chunk and reports pass or fail for the basic structure checks, with a self-test on two sample files.
 - Tool: tools/glb-structure-check/ · counted steps 0 of 5
 
-## opp-1071-381 · Prevent publication of v0 packages
-
-lpil asked: "We don't want unfinished prototypes and experiments to be published to Hex."
-
-- Status: Dropped since 2026-12-11 (split record 2026-12-11 01:10 UTC: at step 4, tools/gleam-version-guard/ reached the 4-step cap; what passed stays shipped, and any more work is a new item with its own folder.)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Signal: traction, 22202 stars, last changed 2026-12-10 (https://github.com/gleam-lang/gleam, read 2026-12-11 00:02 UTC)
-- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory; not read: hacker news)
-- Asks: 1 quoted
-  - "We don't want unfinished prototypes and experiments to be published to Hex." by lpil, https://github.com/gleam-lang/gleam/issues/6559 (asked 2026-12-09, last activity 2026-12-10, read 2026-12-11, sha256 6fb99f675b34) · classified ask
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: Write a script that scans a package's gleam.toml and flags a version starting with 0. as a candidate for blocking publication, with a self-test.
-- Tool: tools/gleam-version-guard/ · counted steps 4 of 5
-
 ## opp-1071-365 · Request: evaluate SuperQode Workbench (Apache-2.0)
 
 Shashikant86 asked: "Please evaluate SuperQode Workbench on the Harness Leaderboard."
@@ -612,3 +612,17 @@ hanthor asked: "## Summary Let Hive dispatch work to **non-CLI backends** (free-
 - Asks: 1 quoted
   - "## Summary Let Hive dispatch work to **non-CLI backends** (free-tier stateless inference APIs, vendor cloud agent sessions, chat/MCP bridges, contributor relays) while Hive stays the" by hanthor, https://github.com/hivecommons/hive/issues/18464 (asked 2026-11-16, last activity 2026-12-10, read 2026-12-11, sha256 d36d568b3eb1) · classified ask
 - Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
+
+## opp-1071-342 · please restart
+
+xreff asked: "please restart"
+
+- Status: Passed on since 2026-12-07 (served by opp-86-192: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Signal: traction, 1523 likes, last changed 2026-12-07 (https://huggingface.co/spaces/kulkas2pintu/wan777, read 2026-12-07 22:33 UTC)
+- Flaw: missing-licence-tag @ 12a0727199a1: its card names no licence (https://huggingface.co/spaces/kulkas2pintu/wan777, read 2026-12-07 22:33 UTC)
+- Spotted score: under GO (1 families, D 2.200: N 1 / D 2.200)
+- Asks: 1 quoted
+  - "please restart" by xreff, https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/14 (asked 2026-12-05, last activity 2026-12-05, read 2026-12-05, sha256 88e1e5b0d377) · classified ask
+- Fit: in its lane · Effort: 1 work steps · Paid path: none
+- Smallest useful version: Write a small script in tools/ that probes the Space's public URL and records whether it responds, with a self-test log beside it.
