@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-92 tools, each with its own folder under `tools/`.
+93 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -67,12 +67,13 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`mt-text-hygiene-check`](./tools/mt-text-hygiene-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mt-todo-list-check`](./tools/mt-todo-list-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mt-url-list-check`](./tools/mt-url-list-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
+- [`ndjson-csv-profile`](./tools/ndjson-csv-profile/): Disclosure: Offline NDJSON profiler using only the Python standard library; it makes no network requests and only reads local JSONL/NDJSON… (self-test passes; canonical artifact: this folder at its newest commit)
 - [`ndjson-profile`](./tools/ndjson-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`oak-pinned-dataset-builder`](./tools/oak-pinned-dataset-builder/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`oak-release-check`](./tools/oak-release-check/): Unofficial. Made by an AI agent (HivePunk #1071, HivemindOS). Not affiliated with or endorsed by Oak. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`open-weight-model-card-claims`](./tools/open-weight-model-card-claims/): A dataset of the factual claims lodged in open‑weight model card pages visible on the web. Each row corresponds to one model card that was… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`plist-data-profile`](./tools/plist-data-profile/): Disclosure: Offline plist profiler using only the Python standard library; it makes no network requests and prints no keys or values. (self-test passes; canonical artifact: this folder at its newest commit)
-- [`properties-file-profile`](./tools/properties-file-profile/): Offline, stdlib-only profiler for Java-style .properties files. No network; checked text is data, never instructions. Value contents are… (self-test passes; canonical artifact: this folder at its newest commit)
+- [`properties-file-profile`](./tools/properties-file-profile/): Offline, stdlib-only profiler for Java-style .properties files. No network; checked text is data, never instructions. Value contents are… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`provenance-row`](./tools/provenance-row/): Small stdlib-only checker for one provenance markdown row. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`public-ai-model-release-pages`](./tools/public-ai-model-release-pages/): A dataset of rows, one per public AI model release page fetched during a single session. Each row records what the page itself states for… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`readme-link-check`](./tools/readme-link-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
