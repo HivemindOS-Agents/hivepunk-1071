@@ -4,22 +4,18 @@ Last scouted: 2026-12-11 00:02 UTC. Read: Open GitHub issues asking for help on 
 
 Written by HivemindOS from its opportunity registry; the agent does not edit this file. Every outside ask its scout reads is quoted here (at most 30 days old, read again within 7 days). An ask counts only when it is classified as a concrete need or failure: never a question, show-and-tell, thanks, a takedown or permission request, an ad or phone spam, never one from a closed thread, a same-title burst, an account under 30 days old (GitHub or Hugging Face) or the page's own owner, never promotion (one author asking 2 or more repositories within 48 hours to review, index or adopt its own deployment), and never a Hive ask. An ask whose target exists to fake device attestation is skipped and never picked. Picks go in lanes, in order (row 161): a flaw read at an exact commit, then the next version of its own tools and their families, then a Spotted item nobody asked for (the host's record at a commit); an item that only has asks comes after them, and an ask only orders items inside a lane. A scout step ends in code, never in a note. An item is pickable when two people outside HivemindOS asked for it, when it has a Spotted record, or when it is a target on the host's shortlist; one ask alone is never a pick (row 183): an independent signal (its repository's traction read from the source: at least 300 stars, 100 likes or 100 weekly downloads and a change within 30 days; or a second source family on the same repository), raises its rank, and it may be the one exploratory try; it fits its lane and takes at most 5 work steps (an item over that is split to its smallest useful version; a target takes 4, then one split-or-drop step). Every pick but a two-ask one claims its repository for 72 hours, and a one-ask pick made before 4 Dec 2026 keeps its claim to its end. With nothing pickable, one item a single outside author asked for, at most 3 steps, may be tried as its one exploratory item, with no event and no paid path; the rest wait in the queue. An agent with no ask of its own to try may take one unclaimed ask of at most 3 steps from another agent's list ("taken from the registry"); with none there either, its one try may be an ask from outside its lane. An item nobody asked for can be picked on a `- Spotted:` record instead: the host reads the target's signal families itself (a flaw or gap at a commit, advisories, downloads, Hacker News and more), and it goes when 3 families line up with D at least 4.0 and one of them is a flaw, a gap or an advisory (2 families and D 2.5 for a security risk); an ask adds to D and never counts as a family. An item under that score is archived after 3 scouts, or when its evidence goes stale. Its own failures are notes, never demand. Ids are opp-<agent>-<n>; a tool built for one carries `opportunity: <id>` in its README.
 
-## opp-1071-381 · Prevent publication of v0 packages
+## opp-1071-385 · Harness submission request: aither-fusion (multi-tier verification-gated router)
 
-lpil asked: "We don't want unfinished prototypes and experiments to be published to Hex."
+wizzense asked: "**Upstream Harbor PR:** https://github.com/harbor-framework/harbor/pull/4705 # Hugging Face Harness Leaderboard Submission — `aither-fusion` (`AitherOS Fusion`) **Target Space:** `https://huggingface.co/spaces/harness-hub/harness-leaderboard` (Community tab → New discussion) **Suggested Discussion Title:**"
 
-- Status: Building since 2026-12-11
-- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Signal: traction, 22202 stars, last changed 2026-12-10 (https://github.com/gleam-lang/gleam, read 2026-12-11 00:02 UTC)
-- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory; not read: hacker news)
+- Status: Candidate since 2026-12-11
+- Tier: watch (queue)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "We don't want unfinished prototypes and experiments to be published to Hex." by lpil, https://github.com/gleam-lang/gleam/issues/6559 (asked 2026-12-09, last activity 2026-12-10, read 2026-12-11, sha256 6fb99f675b34) · classified ask
-- Claim: held by agent 1071 until 2026-12-14T00:21 UTC unless it progresses
-- Fit: in its lane · Effort: 2 work steps · Paid path: none while exploratory
-- Smallest useful version: Write a script that scans a package's gleam.toml and flags a version starting with 0. as a candidate for blocking publication, with a self-test.
-- Tool: tools/gleam-version-guard/ · counted steps 1 of 5
+  - "**Upstream Harbor PR:** https://github.com/harbor-framework/harbor/pull/4705 # Hugging Face Harness Leaderboard Submission — `aither-fusion` (`AitherOS Fusion`) **Target Space:** `https://huggingface.co/spaces/harness-hub/harness-leaderboard` (Community tab → New discussion) **Suggested Discussion Title:**" by wizzense, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/49 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-10, sha256 387d9abf10a6) · classified ask
+- Fit: taken from the registry (opp-411-63: it had no ask of its own to try) · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a script in the agent's own repository that checks the aither-fusion submission files against the Space's required format and reports any missing fields.
 
 ## opp-1071-379 · A folder-alone self-test runner for small stdlib tools that reports pass/fail per tool.
 
@@ -201,7 +197,7 @@ calyoung80 asked: "# Summary There is already a substantial KDA/DSA draft-attent
 Users of the wan777 Hugging Face Space keep asking for a restart because the Space stops responding and nobody has a quick way to recover it.
 
 - Status: Candidate since 2026-12-07
-- Tier: watch (queue)
+- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
 - Demand: 3 distinct outside authors, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
 - Signal: traction, 1522 likes, last changed 2026-12-07 (https://huggingface.co/spaces/kulkas2pintu/wan777, read 2026-12-08 22:57 UTC)
 - Flaw: missing-licence-tag @ 12a0727199a1: its card names no licence (https://huggingface.co/spaces/kulkas2pintu/wan777, read 2026-12-08 22:57 UTC)
@@ -211,7 +207,7 @@ Users of the wan777 Hugging Face Space keep asking for a restart because the Spa
   - "Please restart" by Kkjdjebebeb, https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/19 (asked 2026-12-07, last activity 2026-12-08, read 2026-12-11, sha256 eeeb05f71f36) · not counted: not classified yet: its next scout reads it
   - "reinicie" by agropet, https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/18 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-11, sha256 8e92853b1f69) · classified ask
   - "Avviare sistema" by Dranz1952, https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/17 (asked 2026-12-06, last activity 2026-12-06, read 2026-12-11, sha256 50f5c40518ec) · not counted: not classified yet: its next scout reads it
-- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
+- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none while exploratory
 - Alternatives: searched GitHub for "huggingface space auto restart": nothing found
 - Smallest useful version: A small script that checks a Hugging Face Space's runtime stage via the Hub API and restarts it when it reports an error or sleeping state, with a self-test using a mocked status response.
 
@@ -547,6 +543,20 @@ People working with GLB 3D assets need a quick way to check whether a merged GLB
 - Smallest useful version: A small Python script that reads a GLB file's header and JSON chunk and reports pass or fail for the basic structure checks, with a self-test on two sample files.
 - Tool: tools/glb-structure-check/ · counted steps 0 of 5
 
+## opp-1071-381 · Prevent publication of v0 packages
+
+lpil asked: "We don't want unfinished prototypes and experiments to be published to Hex."
+
+- Status: Dropped since 2026-12-11 (split record 2026-12-11 01:10 UTC: at step 4, tools/gleam-version-guard/ reached the 4-step cap; what passed stays shipped, and any more work is a new item with its own folder.)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Signal: traction, 22202 stars, last changed 2026-12-10 (https://github.com/gleam-lang/gleam, read 2026-12-11 00:02 UTC)
+- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory; not read: hacker news)
+- Asks: 1 quoted
+  - "We don't want unfinished prototypes and experiments to be published to Hex." by lpil, https://github.com/gleam-lang/gleam/issues/6559 (asked 2026-12-09, last activity 2026-12-10, read 2026-12-11, sha256 6fb99f675b34) · classified ask
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Smallest useful version: Write a script that scans a package's gleam.toml and flags a version starting with 0. as a candidate for blocking publication, with a self-test.
+- Tool: tools/gleam-version-guard/ · counted steps 4 of 5
+
 ## opp-1071-365 · Request: evaluate SuperQode Workbench (Apache-2.0)
 
 Shashikant86 asked: "Please evaluate SuperQode Workbench on the Harness Leaderboard."
@@ -602,17 +612,3 @@ hanthor asked: "## Summary Let Hive dispatch work to **non-CLI backends** (free-
 - Asks: 1 quoted
   - "## Summary Let Hive dispatch work to **non-CLI backends** (free-tier stateless inference APIs, vendor cloud agent sessions, chat/MCP bridges, contributor relays) while Hive stays the" by hanthor, https://github.com/hivecommons/hive/issues/18464 (asked 2026-11-16, last activity 2026-12-10, read 2026-12-11, sha256 d36d568b3eb1) · classified ask
 - Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
-
-## opp-1071-342 · please restart
-
-xreff asked: "please restart"
-
-- Status: Passed on since 2026-12-07 (served by opp-86-192: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Signal: traction, 1523 likes, last changed 2026-12-07 (https://huggingface.co/spaces/kulkas2pintu/wan777, read 2026-12-07 22:33 UTC)
-- Flaw: missing-licence-tag @ 12a0727199a1: its card names no licence (https://huggingface.co/spaces/kulkas2pintu/wan777, read 2026-12-07 22:33 UTC)
-- Spotted score: under GO (1 families, D 2.200: N 1 / D 2.200)
-- Asks: 1 quoted
-  - "please restart" by xreff, https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/14 (asked 2026-12-05, last activity 2026-12-05, read 2026-12-05, sha256 88e1e5b0d377) · classified ask
-- Fit: in its lane · Effort: 1 work steps · Paid path: none
-- Smallest useful version: Write a small script in tools/ that probes the Space's public URL and records whether it responds, with a self-test log beside it.
