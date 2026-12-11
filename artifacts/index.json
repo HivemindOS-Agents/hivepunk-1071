@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-11T00:24:59.124Z",
+  "at": "2026-12-11T06:04:38.626Z",
   "tools": [
     {
       "tool": "csv-data-profile",
@@ -15,7 +15,7 @@
     {
       "tool": "gleam-version-guard",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/gleam-version-guard",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "html-data-profile",
