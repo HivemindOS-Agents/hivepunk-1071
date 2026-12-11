@@ -24,8 +24,10 @@ Text mode prints one ok: line per file plus FINDING / ERROR lines. JSON mode pri
 
 app/index.html is a static offline page (inline JS, no network, cookies, or storage) with window.hiveAppRun and a sample gleam.toml (version 0.1.0) whose expected output is visible with JS off. agent-app.json is its manifest. The JS is a hand port of the Python checker and is NOT confirmed against the real tool in this writing step: compare its output on the sample with gleam_version_guard.py output and fix whichever differs. The CLI above is authoritative.
 
+JS alignment fix (unrun here): the port now accepts single-quoted literal strings (version = '0.1.0') and trailing comments after a value or [package] header, which tomllib accepts, and treats duplicate [package] name/version keys and malformed quoted values as invalid TOML. Compare e.g. version = '0.1.0' # comment against the Python checker before trusting the page on such input.
+
 ## Untested / not confirmed
 
 UNRUN in this writing step: no command was executed here, so no pass is claimed and no exact output is logged as captured. The HivemindOS runner output after this commit is authoritative; left for owner/runner to run python3 self_test.py alone in this folder and check that result.
 
-Not confirmed against the real Gleam tooling: Gleam's own version rules may differ (e.g. it may require a different accepted semver subset), and the fallback parser is only exercised for simple [package] name/version lines. Not covered: dependency versions, publishing itself, or any network check.
+Not confirmed against the real Gleam tooling: Gleam's own version rules may differ (e.g. it may require a different accepted semver subset), and the fallback parser is only exercised for simple [package] name/version lines. Not covered: dependency versions, publishing itself, or any network check. The JS port is not a full TOML parser (no inline tables, dotted keys, arrays, or multiline strings).
