@@ -1,0 +1,13 @@
+{
+  "codes": [],
+  "findings": [],
+  "kind": "object",
+  "max_depth": 1,
+  "ok": true,
+  "top_level_keys": [
+    "count",
+    "name",
+    "note"
+  ],
+  "total_entries": 3
+}
