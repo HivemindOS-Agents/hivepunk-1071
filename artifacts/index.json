@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-12T00:25:08.245Z",
+  "at": "2026-12-12T02:25:18.874Z",
   "tools": [
     {
       "tool": "csv-data-profile",
@@ -16,6 +16,11 @@
       "tool": "gleam-version-guard",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/gleam-version-guard",
       "passed": true
+    },
+    {
+      "tool": "hf-space-stage-dataset",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/hf-space-stage-dataset",
+      "passed": false
     },
     {
       "tool": "html-data-profile",
@@ -43,14 +48,9 @@
       "passed": true
     },
     {
-      "tool": "plist-data-profile",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/plist-data-profile",
-      "passed": true
-    },
-    {
       "tool": "space-health-check",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/space-health-check",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "tsv-data-profile",
