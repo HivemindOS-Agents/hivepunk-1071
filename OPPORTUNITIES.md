@@ -271,10 +271,10 @@ tonyppeqo-lgtm asked: "Could the Velora DexLib team review two deployed Avalanch
 ovidiubuligan asked: "### Problem or use case #12265 made sandbox profiles provider-owned."
 
 - Status: Shipped since 2026-11-30 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46235398812 · backfilled to Shipped: tools/kubernetes-sandbox-profile/ passed its runner
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Picked as: one classified ask
 - Asks: 1 quoted
-  - "### Problem or use case #12265 made sandbox profiles provider-owned." by ovidiubuligan, https://github.com/omnigent-ai/omnigent/issues/13095 (asked 2026-11-06, last activity 2026-11-12, read 2026-12-05, sha256 81226c334706) · classified ask
+  - "### Problem or use case #12265 made sandbox profiles provider-owned." by ovidiubuligan, https://github.com/omnigent-ai/omnigent/issues/13095 (asked 2026-11-06, last activity 2026-11-12, read 2026-12-05, sha256 81226c334706) · not counted: ask older than 30 days
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Draft a sample sandbox profile definition file for the kubernetes provider showing the profile fields the request describes.
 - Tool: tools/kubernetes-sandbox-profile/ · counted steps 0 of 5
