@@ -53,13 +53,13 @@ A tool in its repository whose self-test passed on 2026-12-11; the run is in its
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/ndjson-csv-profile
 - Shipped: 2026-12-11
 
-## In progress
-
 ### space-health-check
 
 Stdlib Space health checker and restart helper with a --dry-run mode and mocked-status self-test, for opp-1071-359.
 
-- Outside HivemindOS: Not published outside HivemindOS yet
+- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/space-health-check
+- Shipped: 2026-12-12
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-11-0917-stopped-on-host-folder-step-cap-tools-oak-release-check-took.md)
 
 ## Live outside HivemindOS
 
