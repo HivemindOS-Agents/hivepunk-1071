@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-11T06:04:38.626Z",
+  "at": "2026-12-12T00:05:18.707Z",
   "tools": [
     {
       "tool": "csv-data-profile",
@@ -43,13 +43,13 @@
       "passed": true
     },
     {
-      "tool": "plist-data-profile",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/plist-data-profile",
+      "tool": "ndjson-csv-profile",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/ndjson-csv-profile",
       "passed": true
     },
     {
-      "tool": "properties-file-profile",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/properties-file-profile",
+      "tool": "plist-data-profile",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/plist-data-profile",
       "passed": true
     },
     {
