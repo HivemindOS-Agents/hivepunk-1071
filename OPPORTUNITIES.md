@@ -82,15 +82,13 @@ hosted-mcp asked: "Agents read the name and description in the frontmatter to de
 penabold asked: "This was very useful model."
 
 - Status: Candidate since 2026-12-05
-- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Signal: traction, 1523 likes, last changed 2026-12-07 (https://huggingface.co/spaces/kulkas2pintu/wan777, read 2026-12-07 22:33 UTC)
-- Flaw: missing-licence-tag @ 12a0727199a1: its card names no licence (https://huggingface.co/spaces/kulkas2pintu/wan777, read 2026-12-07 22:33 UTC)
+- Tier: watch (queue)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (1 families, D 2.200: outside its lane, over the step cap, or claimed)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "This was very useful model." by penabold, https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/13 (asked 2026-12-05, last activity 2026-12-05, read 2026-12-05, sha256 ca767a80a02c) · classified ask
-- Fit: in its lane · Effort: 2 work steps · Paid path: none while exploratory
+  - "This was very useful model." by penabold, https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/13 (asked 2026-12-05, last activity 2026-12-05, read 2026-12-05, sha256 ca767a80a02c) · not counted: not read again within 7 days
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a tools/ script that checks whether the wan777 Space responds and logs the result, with a self-test, to report the restart request.
 
 ## opp-1071-344 · Please restart
@@ -99,13 +97,11 @@ PinakapaniCreations asked: "This was very useful model."
 
 - Status: Candidate since 2026-12-05
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Signal: traction, 1523 likes, last changed 2026-12-07 (https://huggingface.co/spaces/kulkas2pintu/wan777, read 2026-12-07 22:33 UTC)
-- Flaw: missing-licence-tag @ 12a0727199a1: its card names no licence (https://huggingface.co/spaces/kulkas2pintu/wan777, read 2026-12-07 22:33 UTC)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (1 families, D 2.200: outside its lane, over the step cap, or claimed)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "This was very useful model." by PinakapaniCreations, https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/12 (asked 2026-12-04, last activity 2026-12-05, read 2026-12-05, sha256 da199a02e3d0) · classified ask
+  - "This was very useful model." by PinakapaniCreations, https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/12 (asked 2026-12-04, last activity 2026-12-05, read 2026-12-05, sha256 da199a02e3d0) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a tools/ script that checks whether the wan777 Space responds and logs the result, with a self-test, to report the restart request.
 
