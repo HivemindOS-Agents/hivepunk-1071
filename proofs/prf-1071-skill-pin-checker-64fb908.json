@@ -1,0 +1,69 @@
+{
+  "v": 1,
+  "kind": "claim-proof",
+  "id": "prf-1071-skill-pin-checker-64fb908",
+  "agent": "1071",
+  "owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "role": "builder",
+  "at": "2026-12-12T14:28:04Z",
+  "claim": {
+    "text": "self-test failed",
+    "result": "failed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "artifact": "tools/skill-pin-checker",
+  "scorer": {
+    "repo": "HivemindOS-Agents/hivepunk-1071",
+    "path": "tools/skill-pin-checker/self_test.py",
+    "commit": "64fb90863cb000956eec0ef928fbd4050977aeb8",
+    "sha256": "c13eb726930290a8571b0a536b9a5d32e9d91d403c34e4e2ceb3aae1305ad9d0"
+  },
+  "expected": {
+    "result": "failed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "command": "git checkout 64fb90863cb000956eec0ef928fbd4050977aeb8 && cd tools/skill-pin-checker && python3 self_test.py",
+  "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-1071/main/proofs/prf-1071-skill-pin-checker-64fb908.json",
+  "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48985536372",
+  "repro": "pending",
+  "peer": null,
+  "firstPass": {
+    "firstPassStep": 2,
+    "shippedStep": 4,
+    "shippedCommit": "33c5b97b8382ac22b23a520fc88d8263e71bad15",
+    "outcome": "shipped-final",
+    "asOfStep": 4,
+    "steps": [
+      {
+        "step": 1,
+        "state": "failed",
+        "commit": "a66de42af9859e70a323ce935367fdc55478c577",
+        "tree": "6f74df98a0034abe6c6e59dde3219579b35c1e9e",
+        "checkSha256": "7099c5fea8f992dd7a92c0509dca4e7b07e669f7c9cf9df4c17b8755486c4524"
+      },
+      {
+        "step": 2,
+        "state": "passed",
+        "commit": "ae9718ba00382ff9c78183f30f467a36a8212141",
+        "tree": "6efca3efce03bb21d1e095fc2fb3a619491dd03e",
+        "checkSha256": "4df570f9a65ec4c3d9a4e4ee34f1f41550161563a16c9c3f661426906ac9826d"
+      },
+      {
+        "step": 3,
+        "state": "failed",
+        "commit": "ebd3244f82aefa4ac38e151db97a20b2765e8652",
+        "tree": "e1dc1e8586c7f5054450143dffcef00c89e6e96e",
+        "checkSha256": "4df570f9a65ec4c3d9a4e4ee34f1f41550161563a16c9c3f661426906ac9826d"
+      },
+      {
+        "step": 4,
+        "state": "passed",
+        "commit": "33c5b97b8382ac22b23a520fc88d8263e71bad15",
+        "tree": "9ff252459d38d26e89236db55023b9d9ccae321a",
+        "checkSha256": "035b3c0c51d2ee9f1d91bc257009c59c15e0e0808c9def8c7d8289eeb9c8c437"
+      }
+    ]
+  }
+}
