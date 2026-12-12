@@ -1,73 +1,103 @@
-"""Self-test for skill_pin_checker on temp fixtures. Standalone."""
+#!/usr/bin/env python3
+"""Self-test for skill_pin_checker.py. Run alone, no arguments, no network.
+
+Creates throwaway temp folders at run time only (no secrets, no fixtures
+checked in). Exits 0 only when every check passes. Does not read or
+modify any other file. The tool must not be cut down to pass this test.
+"""
+
+import json
+import os
+import subprocess
+import sys
 import tempfile
-from pathlib import Path
 
-import skill_pin_checker as s
+import skill_pin_checker as spc
 
-CLEAN = "requests==2.32.3\nflask==3.0.3\n# comment\n\n"
+HERE = os.path.dirname(os.path.abspath(__file__))
+TOOL = os.path.join(HERE, "skill_pin_checker.py")
 
-
-def main():
-    # Regression case: clean pin, no npm config -> ok True,
-    # npm_hooks UNKNOWN reported but not a failure.
-    r = s.check_pin_text(CLEAN, npm_hooks_present=False)
-    assert r["ok"] is True, r
-    assert r["checks"]["npm_hooks"]["status"] == "UNKNOWN", r
-    assert "UNKNOWN" in r["checks"]["npm_hooks"]["findings"][0], r
-    assert r["findings"] == [], r
-    assert r["checks"]["pin_format"]["status"] == "PASS", r
-    assert r["checks"]["unpinned"]["status"] == "PASS", r
-    assert r["checks"]["duplicate"]["status"] == "PASS", r
-    # With npm config present, npm_hooks is PASS (still ok).
-    r = s.check_pin_text(CLEAN, npm_hooks_present=True)
-    assert r["ok"] is True and r["checks"]["npm_hooks"]["status"] == "PASS", r
-    # @-style pins are accepted.
-    assert s.check_pin_text("left-pad@1.3.0\n")["ok"] is True
-    # Unpinned / range / latest fail.
-    for bad in ("requests\n", "requests>=2\n", "requests==latest\n",
-                "requests==*\n", "requests==2.*\n"):
-        r = s.check_pin_text(bad)
-        assert r["ok"] is False and r["checks"]["unpinned"]["status"] == "FAIL", (bad, r)
-    # Malformed lines fail pin_format.
-    for bad in ("==1.0\n", "bad name==1.0\n", "requests==\n", "requests==1 2\n"):
-        r = s.check_pin_text(bad)
-        assert r["ok"] is False and r["checks"]["pin_format"]["status"] == "FAIL", (bad, r)
-    # Duplicate names (case-insensitive) fail.
-    r = s.check_pin_text("Requests==2.32.3\nrequests==2.32.4\n")
-    assert r["ok"] is False and r["checks"]["duplicate"]["status"] == "FAIL", r
-    # Empty/comment-only text is not a finding (vacuously pinned).
-    assert s.check_pin_text("# nothing\n\n")["ok"] is True
-
-    with tempfile.TemporaryDirectory() as td:
-        root = Path(td)
-        clean_dir = root / "clean"; clean_dir.mkdir()
-        (clean_dir / "pins.txt").write_text(CLEAN, encoding="utf-8")
-        disp, res, errs = s.check_path(str(clean_dir))
-        assert errs == [] and res["ok"] is True, (disp, res, errs)
-        assert res["checks"]["npm_hooks"]["status"] == "UNKNOWN", res
-        # Adding package.json flips npm_hooks to PASS.
-        (clean_dir / "package.json").write_text("{}", encoding="utf-8")
-        assert s.check_path(str(clean_dir))[1]["checks"]["npm_hooks"]["status"] == "PASS"
-        dirty = root / "dirty"; dirty.mkdir()
-        (dirty / "pins.txt").write_text("requests>=2\n", encoding="utf-8")
-        assert s.check_path(str(dirty))[1]["ok"] is False
-        assert s.check_path(str(root / "nope"))[2] == ["file not found"]
-        empty_dir = root / "empty"; empty_dir.mkdir()
-        assert s.check_path(str(empty_dir))[2] == ["file not found"]
-        # CLI: clean (UNKNOWN allowed) -> 0; dirty -> 1; missing -> 1; usage -> 2.
-        assert s.main([str(clean_dir)]) == 0
-        assert s.main([str(dirty)]) == 1
-        assert s.main([str(root / "nope")]) == 1
-        assert s.main([]) == 2
-        assert s.main(["--bogus", str(clean_dir)]) == 2
-        assert s.main(["--pins"]) == 2
-        # Direct file argument and --pins rename.
-        f = root / "mypins.txt"; f.write_text(CLEAN, encoding="utf-8")
-        assert s.main([str(f)]) == 0
-        assert s.main(["--pins", "mypins.txt", str(root)]) == 0
-    print("self-test: all checks passed")
-    return 0
+checks = []
 
 
-if __name__ == "__main__":
-    raise SystemExit(main())
+def check(name, got, want):
+    checks.append((name, got, want))
+
+
+def write(path, text):
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(text)
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    def mk(name):
+        d = os.path.join(tmp, name)
+        os.makedirs(d, exist_ok=True)
+        return d
+
+    clean = mk("clean-pin-folder")
+    no_scripts = mk("no-scripts")
+    write(os.path.join(no_scripts, "package.json"),
+          json.dumps({"name": "a"}))
+    other_scripts = mk("other-scripts")
+    write(os.path.join(other_scripts, "package.json"),
+          json.dumps({"name": "a", "scripts": {"test": "true"}}))
+    hooks = mk("with-hooks")
+    write(os.path.join(hooks, "package.json"),
+          json.dumps({"name": "a", "scripts": {"preinstall": "echo hi"}}))
+    bad_json = mk("bad-json")
+    write(os.path.join(bad_json, "package.json"), "{ not json")
+    not_obj = mk("not-object")
+    write(os.path.join(not_obj, "package.json"), json.dumps([1, 2, 3]))
+    str_scripts = mk("string-scripts")
+    write(os.path.join(str_scripts, "package.json"),
+          json.dumps({"name": "a", "scripts": "nope"}))
+    dir_pkg = mk("dir-package-json")
+    os.makedirs(os.path.join(dir_pkg, "package.json"), exist_ok=True)
+
+    check("no package.json -> none", spc.npm_hooks_status(clean), "none")
+    check("ok for clean folder", spc.check_folder(clean)["ok"], True)
+    check("no scripts -> none", spc.npm_hooks_status(no_scripts), "none")
+    check("non-hook scripts -> none", spc.npm_hooks_status(other_scripts), "none")
+    check("hook script -> present", spc.npm_hooks_status(hooks), "present")
+    check("bad json -> UNKNOWN", spc.npm_hooks_status(bad_json), "UNKNOWN")
+    check("non-object json -> UNKNOWN", spc.npm_hooks_status(not_obj), "UNKNOWN")
+    check("scripts not object -> UNKNOWN", spc.npm_hooks_status(str_scripts), "UNKNOWN")
+    check("package.json as dir -> UNKNOWN", spc.npm_hooks_status(dir_pkg), "UNKNOWN")
+    check("has_package_json false for clean",
+          spc.check_folder(clean)["has_package_json"], False)
+    check("report keys",
+          sorted(spc.check_folder(clean).keys()),
+          ["folder", "has_package_json", "npm_hooks", "ok", "reason"])
+
+    p = subprocess.run([sys.executable, TOOL, clean], capture_output=True, text=True)
+    check("cli exit 0 for clean", p.returncode, 0)
+    check("cli reports none", "npm_hooks=none" in p.stdout, True)
+
+    p = subprocess.run([sys.executable, TOOL, bad_json], capture_output=True, text=True)
+    check("cli exit 1 for bad json", p.returncode, 1)
+    check("cli reports UNKNOWN", "npm_hooks=UNKNOWN" in p.stdout, True)
+
+    p = subprocess.run([sys.executable, TOOL, "--json", clean], capture_output=True, text=True)
+    check("cli json exit 0", p.returncode, 0)
+    try:
+        parsed = json.loads(p.stdout)
+        check("cli json shape", parsed[0]["npm_hooks"], "none")
+    except ValueError:
+        check("cli json parses", False, True)
+
+    p = subprocess.run([sys.executable, TOOL], capture_output=True, text=True)
+    check("cli exit 2 on no args", p.returncode, 2)
+
+    p = subprocess.run([sys.executable, TOOL, "--sample"], capture_output=True, text=True)
+    check("cli sample exit 1 (has bad json)", p.returncode, 1)
+    check("cli sample mentions clean pin", "clean-pin-folder" in p.stdout, True)
+
+failures = [(n, g, w) for n, g, w in checks if g != w]
+for name, got, want in failures:
+    print("FAIL: %s: got %r want %r" % (name, got, want))
+if failures:
+    print("self-test: %d of %d checks failed" % (len(failures), len(checks)))
+    sys.exit(1)
+print("self-test: all checks passed (%d checks)" % len(checks))
+sys.exit(0)
