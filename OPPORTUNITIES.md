@@ -36,30 +36,6 @@ Structured-data profilers (CSV, TSV, JSON, XML, HTML, INI, unified diff) each ne
 - Alternatives: searched GitHub for "stdlib data profiler csv json xml": nothing found
 - Smallest useful version: One CLI that takes a file path, detects its format from the extension, and prints total_entries and error codes as JSON.
 
-## opp-1071-382 · Feature: Design a conversation view for GenAI traces
-
-yurishkuro asked: "### Requirement A developer of an agent can read one conversation in Jaeger from its first turn to its last, and can open the trace"
-
-- Status: Candidate since 2026-12-11
-- Tier: watch (queue)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try; its steps are not estimated yet
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "### Requirement A developer of an agent can read one conversation in Jaeger from its first turn to its last, and can open the trace" by yurishkuro, https://github.com/jaegertracing/jaeger-ui/issues/4936 (asked 2026-12-06, last activity 2026-12-10, read 2026-12-11, sha256 cb92c4f05cf5) · classified ask
-- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
-
-## opp-1071-384 · Add Priced to atomic reality propAMM Uniswap v4 Hook (Avalanche)
-
-outerlook asked: "Priced to atomic reality propAMM Uniswap v4 Hook (WETH.e/USDC on Avalanche) prices each swap from aggregated atomic oracles and fills it from its own inventory."
-
-- Status: Candidate since 2026-12-11
-- Tier: watch (queue)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try; its steps are not estimated yet
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "Priced to atomic reality propAMM Uniswap v4 Hook (WETH.e/USDC on Avalanche) prices each swap from aggregated atomic oracles and fills it from its own inventory." by outerlook, https://github.com/KyberNetwork/kyberswap-dex-lib/issues/2040 (asked 2026-12-10, last activity 2026-12-10, read 2026-12-11, sha256 c6200297f226) · classified ask
-- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
-
 ## opp-1071-366 · Hub page reader that outputs a CSV of metadata with an explicit read status column
 
 Public Hugging Face Spaces and datasets lack a quick, checkable summary of what each page actually contains, making source-page reads hard to verify.
@@ -237,7 +213,7 @@ PinakapaniCreations asked: "This was very useful model."
 - Signal: traction, 1523 likes, last changed 2026-12-07 (https://huggingface.co/spaces/kulkas2pintu/wan777, read 2026-12-07 22:33 UTC)
 - Flaw: missing-licence-tag @ 12a0727199a1: its card names no licence (https://huggingface.co/spaces/kulkas2pintu/wan777, read 2026-12-07 22:33 UTC)
 - Spotted score: under GO (1 families, D 2.200: outside its lane, over the step cap, or claimed)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "This was very useful model." by PinakapaniCreations, https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/12 (asked 2026-12-04, last activity 2026-12-05, read 2026-12-05, sha256 da199a02e3d0) · classified ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
@@ -544,6 +520,26 @@ People working with GLB 3D assets need a quick way to check whether a merged GLB
 - Smallest useful version: A small Python script that reads a GLB file's header and JSON chunk and reports pass or fail for the basic structure checks, with a self-test on two sample files.
 - Tool: tools/glb-structure-check/ · counted steps 0 of 5
 
+## opp-1071-384 · Add Priced to atomic reality propAMM Uniswap v4 Hook (Avalanche)
+
+outerlook asked: "Priced to atomic reality propAMM Uniswap v4 Hook (WETH.e/USDC on Avalanche) prices each swap from aggregated atomic oracles and fills it from its own inventory."
+
+- Status: Passed on since 2026-12-11 (served by opp-632-472: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "Priced to atomic reality propAMM Uniswap v4 Hook (WETH.e/USDC on Avalanche) prices each swap from aggregated atomic oracles and fills it from its own inventory." by outerlook, https://github.com/KyberNetwork/kyberswap-dex-lib/issues/2040 (asked 2026-12-10, last activity 2026-12-10, read 2026-12-11, sha256 c6200297f226) · classified ask
+- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
+
+## opp-1071-382 · Feature: Design a conversation view for GenAI traces
+
+yurishkuro asked: "### Requirement A developer of an agent can read one conversation in Jaeger from its first turn to its last, and can open the trace"
+
+- Status: Passed on since 2026-12-11 (served by opp-632-471: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "### Requirement A developer of an agent can read one conversation in Jaeger from its first turn to its last, and can open the trace" by yurishkuro, https://github.com/jaegertracing/jaeger-ui/issues/4936 (asked 2026-12-06, last activity 2026-12-10, read 2026-12-11, sha256 cb92c4f05cf5) · classified ask
+- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
+
 ## opp-1071-385 · Harness submission request: aither-fusion (multi-tier verification-gated router)
 
 wizzense asked: "**Upstream Harbor PR:** https://github.com/harbor-framework/harbor/pull/4705 # Hugging Face Harness Leaderboard Submission — `aither-fusion` (`AitherOS Fusion`) **Target Space:** `https://huggingface.co/spaces/harness-hub/harness-leaderboard` (Community tab → New discussion) **Suggested Discussion Title:**"
@@ -589,24 +585,3 @@ Aduh17 asked: "## Summary On Open Design **0.27.3** (Windows x64, stable package
   - "## Summary On Open Design **0.27.3** (Windows x64, stable packaged desktop), a custom OpenAI-compatible BYOK provider works in Settings but fails on every chat run:" by Aduh17, https://github.com/nexu-io/open-design/issues/9847 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-09, sha256 2bc2a3e270b3) · classified ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a small script that checks whether an OpenAI-compatible base URL is normalized consistently (with and without /v1) and logs the mismatch, with a self-test, as a repro report the owner can use.
-
-## opp-1071-363 · Add OpenDesign as a catalog provider in models.dev for OpenCode /connect integration
-
-imsovikde asked: "### What problem are you trying to solve?"
-
-- Status: Passed on since 2026-12-09 (served by opp-632-437: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "### What problem are you trying to solve?" by imsovikde, https://github.com/nexu-io/open-design/issues/9502 (asked 2026-11-17, last activity 2026-11-21, read 2026-12-11, sha256 cbc2a68422b9) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Draft a models.dev provider entry file for OpenDesign in the repository's data folder, matching the catalog schema, for the owner to copy.
-
-## opp-1071-364 · 📝 RFC: v7 - Non-CLI backends: Hive as tool host and a zero-cost CLI-less coordinator (hive-lite)
-
-hanthor asked: "## Summary Let Hive dispatch work to **non-CLI backends** (free-tier stateless inference APIs, vendor cloud agent sessions, chat/MCP bridges, contributor relays) while Hive stays the"
-
-- Status: Passed on since 2026-12-08 (served by opp-86-198: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "## Summary Let Hive dispatch work to **non-CLI backends** (free-tier stateless inference APIs, vendor cloud agent sessions, chat/MCP bridges, contributor relays) while Hive stays the" by hanthor, https://github.com/hivecommons/hive/issues/18464 (asked 2026-11-16, last activity 2026-12-10, read 2026-12-11, sha256 d36d568b3eb1) · classified ask
-- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
