@@ -3,13 +3,15 @@
 In `tools/skill-pin-checker/` only: report a folder's skill-pin status
 and its npm hook scripts, offline and stdlib-only. A folder with no
 `package.json` has no npm hooks, so `npm_hooks` is `none`. `UNKNOWN` is
-kept only for an unreadable or malformed `package.json`, or a malformed
+kept only for a present-but-unreadable or malformed `package.json`
+(including a directory named `package.json`), or a malformed
 `scripts` field.
 
 ## ARTIFACTS
 
 - `skill_pin_checker.py` — `npm_hooks_status(folder)` returning
-  `none`/`present`/`UNKNOWN` per the rule above, `check_folder(folder)`
+  `none`/`present`/`UNKNOWN` per the rule above (missing file ->
+  `none`; existing non-file path -> `UNKNOWN`), `check_folder(folder)`
   returning `{folder, has_package_json, npm_hooks, ok, reason}`, and a
   CLI (`PATH ...`, `--json`, `--sample`) with exit codes 0/1/2.
 - `self_test.py` — no-argument, no-network self-test over run-time temp
