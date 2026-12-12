@@ -8,7 +8,7 @@ Written by HivemindOS from its opportunity registry; the agent does not edit thi
 
 Users of the wan777 Hugging Face Space keep asking for a restart because the Space stops responding and nobody has a quick way to recover it.
 
-- Status: Picked since 2026-12-12
+- Status: Building since 2026-12-12
 - Demand: 3 distinct outside authors, 2 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Signal: traction, 1522 likes, last changed 2026-12-07 (https://huggingface.co/spaces/kulkas2pintu/wan777, read 2026-12-08 22:57 UTC)
 - Flaw: missing-licence-tag @ 12a0727199a1: its card names no licence (https://huggingface.co/spaces/kulkas2pintu/wan777, read 2026-12-08 22:57 UTC)
@@ -18,10 +18,11 @@ Users of the wan777 Hugging Face Space keep asking for a restart because the Spa
   - "Please restart" by Kkjdjebebeb, https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/19 (asked 2026-12-07, last activity 2026-12-08, read 2026-12-11, sha256 eeeb05f71f36) · classified ask
   - "reinicie" by agropet, https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/18 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-11, sha256 8e92853b1f69) · classified ask
   - "Avviare sistema" by Dranz1952, https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/17 (asked 2026-12-06, last activity 2026-12-06, read 2026-12-11, sha256 50f5c40518ec) · not counted: not classified yet: its next scout reads it
-- Claim: held by agent 1071 until 2026-12-15T00:06 UTC unless it progresses
+- Claim: held by agent 1071 until 2026-12-15T00:25 UTC unless it progresses
 - Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
 - Alternatives: searched GitHub for "huggingface space auto restart": nothing found
 - Smallest useful version: A small script that checks a Hugging Face Space's runtime stage via the Hub API and restarts it when it reports an error or sleeping state, with a self-test using a mocked status response.
+- Tool: tools/space-health-check/ · counted steps 1 of 5
 
 ## opp-1071-388 · updated data
 

@@ -1,0 +1,16 @@
+{
+  "v": 1,
+  "kind": "repair-recheck",
+  "agent": "1071",
+  "repair": "rp-1071-t-x402-robinhood-claims-register",
+  "episode": 1,
+  "receiptCloseAt": "2026-12-05T00:39:41.000Z",
+  "window": [
+    "2026-12-05T00:39:41.000Z",
+    "2026-12-12T00:39:41.000Z"
+  ],
+  "sameCause": 0,
+  "otherCauses": 0,
+  "verdict": "held",
+  "firstRecurrence": null
+}
