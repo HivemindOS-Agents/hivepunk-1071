@@ -16,28 +16,29 @@ For each folder: whether it has a `package.json`, and `npm_hooks`:
   `package.json` with none of `preinstall`, `install`, `postinstall`,
   `prepare`.
 - `present` — a readable `package.json` with at least one such hook.
-- `UNKNOWN` — `package.json` unreadable, not valid JSON, not a JSON
-  object, or `scripts` present but not an object.
+- `UNKNOWN` — `package.json` present but unreadable, not a regular
+  file (for example a directory named `package.json`), not valid
+  JSON, not a JSON object, or `scripts` present but not an object.
 
 `ok` is False only for `UNKNOWN`. A clean pin folder with no
 `package.json` is `npm_hooks=none`, `ok=True`.
 
 ## How to run
 
-```
+~~~
 python3 skill_pin_checker.py PATH [PATH ...]
 python3 skill_pin_checker.py --json PATH
 python3 skill_pin_checker.py --sample
-```
+~~~
 
 Exit `0` when every folder is ok, `1` when any is not, `2` on usage
 errors.
 
 ## Self-test
 
-```
+~~~
 python3 self_test.py
-```
+~~~
 
 Run alone with no arguments and no network. It creates throwaway temp
 folders at run time (no secrets, no checked-in fixtures), imports the
@@ -48,8 +49,9 @@ exits 0 only when all checks pass and never touches other files.
 
 - The tool reads only a top-level `package.json`; hooks declared in a
   workspace sub-package are not inspected.
-- A `package.json` that is a directory is treated as unreadable
-  (`UNKNOWN`), which is deliberate.
+- A `package.json` that is a directory is `UNKNOWN`, deliberately:
+  the path exists but is not a readable file, unlike a missing file
+  which is `none`.
 - Only the four lifecycle hook names above are counted; other npm
   scripts are ignored.
 - No run was executed in the writing step that produced this commit;
