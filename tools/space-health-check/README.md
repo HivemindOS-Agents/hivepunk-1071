@@ -32,6 +32,8 @@ python3 space_health_check.py --format json --dry-run alice/my-space
 python3 self_test.py; echo exit=$?
 ~~~
 
+CLI flags in code (main): `--dry-run`, `--format text|json` (also `--format=json`), `--api-base URL` (also `--api-base=URL`), then one or more `<owner>/<space>` ids. The examples above use only those flags.
+
 One example (dry-run, sleeping Space, text output):
 
 ~~~text
@@ -44,6 +46,6 @@ A healthy Space prints `ok: alice/my-space stage=RUNNING healthy` and exits 0. A
 
 ## Untested / not confirmed
 
-UNRUN in this writing step: no command was executed here, so no pass is claimed and no exact output is logged as captured. The HivemindOS runner output after this commit (`python3 self_test.py` alone in this folder, mocked transport, no network) is authoritative.
+UNRUN in this writing step: no command was executed here, so no pass is claimed and no exact output is logged as captured. The HivemindOS runner output after this commit (`python3 self_test.py` alone in this folder, mocked transport, no network) is authoritative. See ARTIFACTS.md for the runner output already recorded for this tool.
 
 Not confirmed against the live Hub API: the exact current set of `stage` values (an unlisted stage is treated as unknown and never restarted), the restart endpoint's success status codes for every account type, rate limits, and whether a restarted Space actually reaches `RUNNING`. The self-test mocks all HTTP responses, so request shape is verified but live behaviour is not. A POST is a real restart of someone's Space when not in `--dry-run`; check ownership/permission before running it without `--dry-run`.
