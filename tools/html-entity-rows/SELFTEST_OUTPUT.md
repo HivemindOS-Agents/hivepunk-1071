@@ -2,17 +2,16 @@
 
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
-- Result: **failed**
-- Ran: 2026-12-12T22:34:48Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49035091426
-- Tested commit: f72d8be4cc78c520ba9dc3b8e6eb378f182d9e94
-- Verified by: none
-- Check from: none
+- Result: **passed**
+- Ran: 2026-12-12T22:51:09Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49036646839
+- Tested commit: 4c3f0795ad2155e8362bbe5792bb23cc97a377e9
+- Verified by: runner
+- Check from: same-change
+- Note: This pass rests on a check that the same change edited: the check from before this change fails on the new code. The edited check also passes the code from before the change, so it may have been loosened. Observe mode: the pass counts, and it is logged.
 
 What it printed (what failed first, then its last lines):
 
 ~~~
-FAIL: html5 astral single char: got {'name': 'Aopf;', 'codepoint': 120120, 'character': '𝔸', 'is_ascii': False, 'hex': '1D538'} want {'name': 'Aopf;', 'codepoint': 12024, 'character': '𝔸', 'is_ascii':
-FAIL: prefix a: got ['alpha', 'amp'] want ['amp', 'alpha']
-self-test: 2 of 80 checks failed
+self-test: all checks passed (80 checks)
 ~~~
