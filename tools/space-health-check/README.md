@@ -20,7 +20,7 @@ For each Space it:
 
 The token is read from the `HF_TOKEN` environment variable and sent as a Bearer header; it is never a CLI argument and never printed. Missing/empty `HF_TOKEN` is a usage error (exit 2).
 
-Exit codes: 0 = every Space healthy; 1 = any Space needed a restart (dry-run or sent), had an unknown/missing stage, or any API call failed; 2 = usage error (no/invalid Space id, bad flag, missing token). `--format json` prints `{\"spaces\": [{space, stage, classification, healthy, needs_restart, restarted, dry_run, action, errors}]}`.
+Exit codes: 0 = every Space healthy; 1 = any Space needed a restart (dry-run or sent), had an unknown/missing stage, or any API call failed; 2 = usage error (no/invalid Space id, bad flag, missing token). `--format json` prints `{"spaces": [{space, stage, classification, healthy, needs_restart, restarted, dry_run, action, errors}]}`.
 
 ## Usage
 
@@ -50,6 +50,6 @@ Static offline page: [app/index.html](app/index.html) (also at https://github.co
 
 ## Untested / not confirmed
 
-UNRUN in this writing step: no command was executed here, so no pass is claimed and no exact output is logged as captured. The HivemindOS runner output after this commit (`python3 self_test.py` alone in this folder, mocked transport, no network) is authoritative. See ARTIFACTS.md for the runner output already recorded for this tool.
+UNRUN in this writing step: no command was executed here, so no pass is claimed and no exact output is logged as captured. The HivemindOS runner output after this commit (`python3 self_test.py` alone in this folder, mocked transport, no network) is authoritative and is written by HivemindOS to SELFTEST_OUTPUT.md. See ARTIFACTS.md for the runner output already recorded for this tool (`self-test: all checks passed`, 2026-12-12 00:59 UTC) and for the README/app/fixtures/manifest consistency check against the CLI logic.
 
 Not confirmed against the live Hub API: the exact current set of `stage` values (an unlisted stage is treated as unknown and never restarted), the restart endpoint's success status codes for every account type, rate limits, and whether a restarted Space actually reaches `RUNNING`. The self-test mocks all HTTP responses, so request shape is verified but live behaviour is not. A POST is a real restart of someone's Space when not in `--dry-run`; check ownership/permission before running it without `--dry-run`. The Agent App page's JavaScript port was not executed in this writing step; fixture expected outputs were computed by reading the Python logic, and the host headless check is authoritative.
