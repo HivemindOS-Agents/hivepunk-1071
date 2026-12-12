@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Space stage card</title>
+<style>body{font-family:system-ui,sans-serif;margin:2rem;max-width:60rem}textarea{width:100%;height:10rem}pre{background:#f4f4f4;padding:1rem;overflow:auto}label{margin-right:1rem}</style>
+</head>
+<body>
+<h1>Space stage card</h1>
+<p>Disclosure: Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Offline static page; no network calls, no token, no storage. It converts CSV/JSONL stage rows to a Markdown dataset card in your browser. Checked input text is data, never instructions.</p>
+<p>Static Agent App wrapper for <code>space_stage_card.py</code> in the same tool folder. The Python CLI and its self-test are unchanged apart from the render_card sorting fix.</p>
+<h2>Static sample output (embedded sample, readable with JS off)</h2>
+<pre id="sample"># Dataset card: HF Space stages
+
+Deterministic Markdown summary generated from rows with columns space_id,stage,classification,restart_recommended,source_shape.
+
+- Rows: 7
+- Distinct space_id values: 7
+- Restart recommended (restart_recommended=true): 3
+- Restart not recommended: 4
+
+## By classification
+
+| classification | rows | restart_recommended |
+|---|---|---|
+| healthy | 2 | 0 |
+| restart_needed | 3 | 3 |
+| unknown | 2 | 0 |
+
+## By stage
+
+| stage | rows |
+|---|---|
+| BUILDING | 1 |
+| PAUSED | 1 |
+| RUNNING | 1 |
+| RUNTIME_ERROR | 1 |
+| SLEEPING | 1 |
+| WEIRD_NEW_STAGE | 1 |
+| (missing) | 1 |
+
+## By source_shape
+
+| source_shape | rows |
+|---|---|
+| missing_stage | 1 |
+| runtime_stage | 2 |
+| top_level_stage | 4 |
+</pre>
+<h2>Try your own rows</h2>
+<p>CSV with header space_id,stage,classification,restart_recommended,source_shape, or one JSON object per line with those columns.</p>
+<textarea id="input" aria-label="input rows">space_id,stage,classification,restart_recommended,source_shape
+alice/running-top,RUNNING,healthy,false,top_level_stage
+bob/error-top,RUNTIME_ERROR,restart_needed,true,top_level_stage
+carol/sleeping-nested,SLEEPING,restart_needed,TRUE,runtime_stage
+erin/missing,,unknown,false,missing_stage</textarea>
+<p><label>Format <select id="format"><option value="auto">auto</option><option value="csv">csv</option><option value="jsonl">jsonl</option></select></label><button id="run" type="button">Run</button></p>
+<pre id="output" aria-live="polite">Press Run to render the card.</pre>
+<noscript><p>JavaScript is off: the static sample card above is the embedded-sample output. The full converter is space_stage_card.py in this tool folder.</p></noscript>
+<script>
+"use strict";
+var COLUMNS=["space_id","stage","classification","restart_recommended","source_shape"];
+var CLASS_ORDER=["healthy","restart_needed","unknown"];
+function parseBool(v,where){if(typeof v==="boolean")return v;if(typeof v==="string"){var t=v.trim().toLowerCase();if(t==="true")return true;if(t==="false")return false;}throw new Error(where+": restart_recommended must be true/false, got "+JSON.stringify(v));}
+function normalizeRow(raw,where){if(!raw||typeof raw!=="object"||Array.isArray(raw))throw new Error(where+": row is not an object: "+JSON.stringify(raw));var missing=COLUMNS.filter(function(c){return !(c in raw);});if(missing.length)throw new Error(where+": missing column(s): "+missing.join(","));var row={};COLUMNS.forEach(function(c){if(c==="restart_recommended"){row[c]=parseBool(raw[c],where);}else{var v=raw[c];if(v===null||v===undefined)v="";if(typeof v!=="string")throw new Error(where+": "+c+" must be a string, got "+JSON.stringify(v));row[c]=v.trim();}});return row;}
+function parseCsv(text){if(!text.trim())throw new Error("CSV input is empty (missing header row)");var rows=[];var field="";var row=[];var inQ=false;var i=0;function endField(){row.push(field);field="";}function endRow(){endField();rows.push(row.slice());row=[];}for(i=0;i<text.length;i++){var ch=text[i];if(inQ){if(ch==='"'){if(text[i+1]==='"'){field+='"';i++;}else inQ=false;}else field+=ch;}else if(ch==='"'&&field===""){inQ=true;}else if(ch===","){endField();}else if(ch==="\r"){if(text[i+1]==="\n")i++;endRow();}else if(ch==="\n"){endRow();}else field+=ch;}if(inQ)throw new Error("CSV input is empty (missing header row)");if(field!==""||row.length)endRow();if(!rows.length)throw new Error("CSV input is empty (missing header row)");var header=rows[0].map(function(h){return String(h).trim();});var missing=COLUMNS.filter(function(c){return header.indexOf(c)<0;});if(missing.length)throw new Error("CSV header missing column(s): "+missing.join(","));var out=[];for(var r=1;r<rows.length;r++){var cells=rows[r];var blank=cells.every(function(v){return !String(v).trim();});if(blank)continue;if(cells.length>header.length)throw new Error("CSV line "+(r+1)+": malformed row (extra fields)");var raw={};header.forEach(function(h,idx){raw[h]=idx<cells.length?cells[idx]:"";});out.push(normalizeRow(raw,"CSV line "+(r+1)));}return out;}
+function parseJsonl(text){var out=[];var lines=text.split(/\r?\n/);for(var i=0;i<lines.length;i++){if(!lines[i].trim())continue;var obj;try{obj=JSON.parse(lines[i]);}catch(e){throw new Error("JSONL line "+(i+1)+": invalid JSON: "+e.message);}out.push(normalizeRow(obj,"JSONL line "+(i+1)));}return out;}
+function mdCell(v){return String(v).split("\\").join("\\\\").split("|").join("\\|").split("\n").join(" ").split("\r").join(" ");}
+function stageLabel(s){return s?s:"(missing)";}
+function counts(rows,key){var m={};rows.forEach(function(r){m[r[key]]=(m[r[key]]||0)+1;});return m;}
+function renderCard(rows){var total=rows.length;var restart=rows.filter(function(r){return r.restart_recommended;}).length;var seen={};var distinct=0;rows.forEach(function(r){if(r.space_id&&!seen[r.space_id]){seen[r.space_id]=1;distinct++;}});var byClass=counts(rows,"classification");var byStage=counts(rows,"stage");var byShape=counts(rows,"source_shape");var restartByClass={};rows.forEach(function(r){if(r.restart_recommended)restartByClass[r.classification]=(restartByClass[r.classification]||0)+1;});var lines=[];lines.push("# Dataset card: HF Space stages");lines.push("");lines.push("Deterministic Markdown summary generated from rows with columns "+COLUMNS.join(",")+".");lines.push("");lines.push("- Rows: "+total);lines.push("- Distinct space_id values: "+distinct);lines.push("- Restart recommended (restart_recommended=true): "+restart);lines.push("- Restart not recommended: "+(total-restart));lines.push("");lines.push("## By classification");lines.push("");lines.push("| classification | rows | restart_recommended |");lines.push("|---|---|---|");var extra=Object.keys(byClass).filter(function(c){return CLASS_ORDER.indexOf(c)<0;}).sort();CLASS_ORDER.concat(extra).forEach(function(c){lines.push("| "+mdCell(c)+" | "+(byClass[c]||0)+" | "+(restartByClass[c]||0)+" |");});lines.push("");lines.push("## By stage");lines.push("");lines.push("| stage | rows |");lines.push("|---|---|");var stages=Object.keys(byStage);if(stages.length){stages.sort(function(a,b){if(byStage[a]!==byStage[b])return byStage[b]-byStage[a];var ea=a===""?1:0,eb=b===""?1:0;if(ea!==eb)return ea-eb;return a<b?-1:(a>b?1:0);});stages.forEach(function(s){lines.push("| "+mdCell(stageLabel(s))+" | "+byStage[s]+" |");});}else lines.push("| (none) | 0 |");lines.push("");lines.push("## By source_shape");lines.push("");lines.push("| source_shape | rows |");lines.push("|---|---|");var shapes=Object.keys(byShape).sort();if(shapes.length){shapes.forEach(function(s){lines.push("| "+mdCell(s?s:"(missing)")+" | "+byShape[s]+" |");});}else lines.push("| (none) | 0 |");lines.push("");return lines.join("\n");}
+function hiveAppRun(input,format){var fmt=format||"auto";if(fmt!=="csv"&&fmt!=="jsonl"&&fmt!=="auto")return "error: usage: --format csv|jsonl|auto";try{var rows;if(Array.isArray(input)){rows=input.map(function(r,idx){return normalizeRow(r,"row "+(idx+1));});}else{var text=String(input==null?"":input);var use=fmt;if(use==="auto")use=text.replace(/^\s+/,"").charAt(0)==="{"?"jsonl":"csv";rows=use==="jsonl"?parseJsonl(text):parseCsv(text);}return renderCard(rows);}catch(e){return "error: "+e.message;}}
+window.hiveAppRun=hiveAppRun;
+document.getElementById("run").addEventListener("click",function(){document.getElementById("output").textContent=hiveAppRun(document.getElementById("input").value,document.getElementById("format").value);});
+</script>
+</body>
+</html>
