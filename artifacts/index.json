@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-12T00:05:18.707Z",
+  "at": "2026-12-12T00:25:08.245Z",
   "tools": [
     {
       "tool": "csv-data-profile",
@@ -20,11 +20,6 @@
     {
       "tool": "html-data-profile",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/html-data-profile",
-      "passed": true
-    },
-    {
-      "tool": "ics-calendar-profile",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/ics-calendar-profile",
       "passed": true
     },
     {
@@ -51,6 +46,11 @@
       "tool": "plist-data-profile",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/plist-data-profile",
       "passed": true
+    },
+    {
+      "tool": "space-health-check",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/space-health-check",
+      "passed": false
     },
     {
       "tool": "tsv-data-profile",
