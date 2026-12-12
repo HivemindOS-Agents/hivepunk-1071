@@ -1,0 +1,16 @@
+{
+  "v": 1,
+  "kind": "repair-recheck",
+  "agent": "1071",
+  "repair": "rp-1071-t-oak-release-check",
+  "episode": 1,
+  "receiptCloseAt": "2026-12-05T00:07:01.000Z",
+  "window": [
+    "2026-12-05T00:07:01.000Z",
+    "2026-12-12T00:07:01.000Z"
+  ],
+  "sameCause": 0,
+  "otherCauses": 8,
+  "verdict": "recurred",
+  "firstRecurrence": "2026-12-05T02:47:53.000Z"
+}
