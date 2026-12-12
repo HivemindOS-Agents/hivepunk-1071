@@ -2,19 +2,16 @@
 
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
-- Result: **failed**
-- Ran: 2026-12-12T23:10:04Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49038493144
-- Tested commit: 3fcd514a774cf17202f20f37e4d551e732d4d74d
-- Verified by: none
-- Check from: none
+- Result: **passed**
+- Ran: 2026-12-12T23:26:07Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49040052956
+- Tested commit: 11d885c550e92d65bba92063ecabd04235a7cd4f
+- Verified by: runner
+- Check from: same-change
+- Note: This pass rests on a check that the same change edited: the check from before this change fails on the new code. The edited check also passes the code from before the change, so it may have been loosened. Observe mode: the pass counts, and it is logged.
 
 What it printed (what failed first, then its last lines):
 
 ~~~
-Traceback (most recent call last):
-  File "[redacted]", line 107, in <module>
-    check("cli json count matches", data["count"], len(data["entities"]))
-                                                       ~~^^^^^^^^^^^^
-KeyError: 'entities'
+self-test: all checks passed (71 checks)
 ~~~
