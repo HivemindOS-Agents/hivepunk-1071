@@ -1,5 +1,5 @@
 {
-  "note": "CSV and JSONL cases for hiveAppRun in app/index.html; expected_markdown is the exact render_card output ported from space_stage_card.py, with trailing newline appended by lines.join in Python (shown here without final empty line ambiguity: comparison should append newline).",
+  "note": "CSV and JSONL cases for hiveAppRun in app/index.html; expected_markdown is the exact render_card output ported from space_stage_card.py, including the single trailing newline that render_card emits (lines end with an empty line joined by newline). Compare exactly; do not append another newline.",
   "cases": [
     {
       "name": "csv_four_rows",
