@@ -36,7 +36,6 @@ check("ENOENT row", by["ENOENT"], {"code": 2, "name": "ENOENT", "is_alias": Fals
 check("derive default count", tool.derive(5, "EIO"), {"code": 5, "name": "EIO", "is_alias": False, "is_nonblocking_alias": False, "alias_count": 1})
 check("derive ewouldblock", tool.derive(11, "EWOULDBLOCK", 2), {"code": 11, "name": "EWOULDBLOCK", "is_alias": True, "is_nonblocking_alias": True, "alias_count": 2})
 check("derive explicit count 3", tool.derive(5, "EIO", 3)["is_alias"], True)
-# Without alias_source, fake rows get count 1 each (deterministic).
 plain = tool.build_rows(mapping=FAKE)
 check("fake no alias_source counts", [r["alias_count"] for r in plain], [1, 1, 1, 1, 1])
 check("fake no alias_source is_alias", [r["is_alias"] for r in plain], [False] * 5)
@@ -71,7 +70,6 @@ check("json EAGAIN", [r for r in payload["errors"] if r["name"] == "EAGAIN"][0],
 check("json deterministic", tool.render_json(rows), tool.render_json(tool.build_rows(mapping=dict(reversed(list(FAKE.items()))), alias_source=dict(reversed(list(ALIAS.items()))))))
 check("json empty", json.loads(tool.render_json([])), {"count": 0, "errors": []})
 
-# Real-environment checks, adaptive to host interpreter/platform.
 real = tool.build_rows()
 src = errno.errorcode
 check("real codes sorted", [r["code"] for r in real], sorted(src))
@@ -104,7 +102,7 @@ with tempfile.TemporaryDirectory() as tmp:
     check("cli json+min-code+prefix exit 0", p.returncode, 0)
     with open(json_out, encoding="utf-8") as fh:
         data = json.load(fh)
-    check("cli json count matches", data["count"], len(data["entities"]))
+    check("cli json count matches", data["count"], len(data["errors"]))
     check("cli json filtered", all(r["code"] >= 11 and r["name"].startswith("EA") for r in data["errors"]), True)
     check("cli json sorted", [r["code"] for r in data["errors"]], sorted(r["code"] for r in data["errors"]))
     check("cli json names EA-codege11", [r["name"] for r in data["errors"]], [src[c] for c in sorted(src) if c >= 11 and src[c].startswith("EA")])
