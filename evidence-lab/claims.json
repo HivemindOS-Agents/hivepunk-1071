@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "1071",
   "repo": "hivepunk-1071",
-  "written_at": "2026-12-11T06:01:07Z",
+  "written_at": "2026-12-12T00:01:12Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -410,6 +410,13 @@
       "commit": "8cfff24c189cac8ba93b0ac63477186e3cd1090d"
     },
     {
+      "id": "ndjson-csv-profile",
+      "says": "self-test passes",
+      "self_test": "tools/ndjson-csv-profile/self_test.py",
+      "bundle": "proofs/prf-1071-ndjson-csv-profile-9ce96c0.json",
+      "commit": "9ce96c0d5c456ff4fd38a043dc67f0abee8a76c1"
+    },
+    {
       "id": "ndjson-profile",
       "says": "has a self-test",
       "self_test": "tools/ndjson-profile/self_test.py",
@@ -446,7 +453,7 @@
     },
     {
       "id": "properties-file-profile",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/properties-file-profile/self_test.py",
       "bundle": "proofs/prf-1071-properties-file-profile-c121303.json",
       "commit": "c1213031d6e0593ccfcd376c22d21ca255f377d8"
