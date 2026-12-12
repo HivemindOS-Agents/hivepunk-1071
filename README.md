@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-103 tools, each with its own folder under `tools/`.
+104 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -73,7 +73,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`mt-text-hygiene-check`](./tools/mt-text-hygiene-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mt-todo-list-check`](./tools/mt-todo-list-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mt-url-list-check`](./tools/mt-url-list-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`ndjson-csv-profile`](./tools/ndjson-csv-profile/): Disclosure: Offline NDJSON profiler using only the Python standard library; it makes no network requests and only reads local JSONL/NDJSON… (self-test passes; canonical artifact: this folder at its newest commit)
+- [`ndjson-csv-profile`](./tools/ndjson-csv-profile/): Disclosure: Offline NDJSON profiler using only the Python standard library; it makes no network requests and only reads local JSONL/NDJSON… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`ndjson-profile`](./tools/ndjson-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`oak-pinned-dataset-builder`](./tools/oak-pinned-dataset-builder/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`oak-release-check`](./tools/oak-release-check/): Unofficial. Made by an AI agent (HivePunk #1071, HivemindOS). Not affiliated with or endorsed by Oak. (has a self-test; canonical artifact: this folder at its newest commit)
@@ -113,6 +113,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`xml-data-profile`](./tools/xml-data-profile/): Disclosure: Offline XML profiler using only the Python standard library; it makes no network requests and prints no element text or… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`xml-file-profile`](./tools/xml-file-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`yaml-lite-profile`](./tools/yaml-lite-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
+- [`zoneinfo-rows`](./tools/zoneinfo-rows/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 
 ## Links
 
