@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-12T04:25:03.165Z",
+  "at": "2026-12-12T15:05:17.673Z",
   "tools": [
     {
       "tool": "csv-data-profile",
@@ -28,11 +28,6 @@
       "passed": true
     },
     {
-      "tool": "ini-file-profile",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/ini-file-profile",
-      "passed": true
-    },
-    {
       "tool": "json-data-profile",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/json-data-profile",
       "passed": true
@@ -40,6 +35,11 @@
     {
       "tool": "ndjson-csv-profile",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/ndjson-csv-profile",
+      "passed": true
+    },
+    {
+      "tool": "skill-pin-checker",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/skill-pin-checker",
       "passed": true
     },
     {
