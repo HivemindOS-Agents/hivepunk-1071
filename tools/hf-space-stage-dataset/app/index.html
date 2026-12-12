@@ -43,7 +43,9 @@ function parseInput(input){if(Array.isArray(input))return input;if(input&&typeof
 function convertPayloads(payloads){var rows=payloads.map(payloadToRow);rows.sort(function(a,b){var ka=[a.space_id,a.stage,a.source_shape,a.classification];var kb=[b.space_id,b.stage,b.source_shape,b.classification];for(var i=0;i<4;i++){if(ka[i]<kb[i])return -1;if(ka[i]>kb[i])return 1;}return 0;});return rows;}
 function csvEscape(v){var s=String(v);return /[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
 function renderCsv(rows){var lines=[COLUMNS.join(",")];rows.forEach(function(r){lines.push([r.space_id,r.stage,r.classification,r.restart_recommended?"true":"false",r.source_shape].map(csvEscape).join(","));});return lines.join("\n")+"\n";}
-function renderJsonl(rows){if(!rows.length)return "";return rows.map(function(r){var o={};COLUMNS.forEach(function(c){o[c]=r[c];});return JSON.stringify(o);}).join("\n")+"\n";}
+function pyString(v){var s=JSON.stringify(String(v));return s.replace(/[\u0080-\uffff]/g,function(ch){var h=ch.charCodeAt(0).toString(16);return "\\u"+("0000"+h).slice(-4);});}
+function pyValue(v){if(typeof v==="boolean")return v?"true":"false";return pyString(v);}
+function renderJsonl(rows){if(!rows.length)return "";return rows.map(function(r){return "{"+COLUMNS.map(function(c){return pyString(c)+": "+pyValue(r[c]);}).join(", ")+"}";}).join("\n")+"\n";}
 function hiveAppRun(input,format){var fmt=format||"csv";if(fmt!=="csv"&&fmt!=="jsonl")return "error: usage: --format csv|jsonl";try{var payloads=(typeof input==="string"&&!input.trim())?SAMPLE:parseInput(input);var rows=convertPayloads(payloads);return fmt==="csv"?renderCsv(rows):renderJsonl(rows);}catch(e){return "error: "+e.message;}}
 window.hiveAppRun=hiveAppRun;
 document.getElementById("run").addEventListener("click",function(){document.getElementById("output").textContent=hiveAppRun(document.getElementById("input").value,document.getElementById("format").value);});
