@@ -84,7 +84,6 @@ def parse_csv_text(text):
             raise ValueError("CSV line %d: malformed row (extra fields)" % lineno)
         if is_blank_row(raw):
             continue
-        # Short rows produce None values for missing trailing fields.
         raw = {k: ("" if v is None else v) for k, v in raw.items() if k is not None}
         rows.append(normalize_row(raw, "CSV line %d" % lineno))
     return rows
@@ -156,7 +155,7 @@ def render_card(rows):
     lines.append("| stage | rows |")
     lines.append("|---|---|")
     if by_stage:
-        for stage in sorted(by_stage, key=lambda s: (-by_stage[s], stage)):
+        for stage in sorted(by_stage, key=lambda s: (-by_stage[s], s == "", s)):
             lines.append("| %s | %d |" % (md_cell(stage_label(stage)), by_stage[stage]))
     else:
         lines.append("| (none) | 0 |")
