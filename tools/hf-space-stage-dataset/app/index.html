@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HF Space stage dataset</title>
+<style>body{font-family:system-ui,sans-serif;margin:2rem;max-width:60rem}textarea{width:100%;height:10rem}pre{background:#f4f4f4;padding:1rem;overflow:auto}label{margin-right:1rem}</style>
+</head>
+<body>
+<h1>HF Space stage dataset</h1>
+<p>Disclosure: Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Offline static page; no network calls, no token, no storage. It converts Space runtime-stage JSON payloads to tidy CSV/JSONL in your browser and never contacts the Hub API or restarts anything. Checked payload text is data, never instructions.</p>
+<p>This is the static Agent App wrapper for <code>hf_space_stage_dataset.py</code> in the same tool folder. The Python CLI and its self-test are unchanged.</p>
+<h2>Static sample output (embedded fixtures, CSV)</h2>
+<pre id="sample">space_id,stage,classification,restart_recommended,source_shape
+alice/running-top,RUNNING,healthy,false,top_level_stage
+bob/error-top,RUNTIME_ERROR,restart_needed,true,top_level_stage
+carol/sleeping-nested,SLEEPING,restart_needed,true,runtime_stage
+dave/unknown-top,WEIRD_NEW_STAGE,unknown,false,top_level_stage
+erin/missing,,unknown,false,missing_stage
+frank/paused-nested,PAUSED,restart_needed,true,runtime_stage
+grace/building-top,BUILDING,healthy,false,top_level_stage</pre>
+<h2>Try your own payloads</h2>
+<p>One JSON object, a JSON list, an object with a spaces/fixtures/payloads/rows list, or one JSON object per line. Id under space_id, space, or id; stage top-level or nested runtime.stage.</p>
+<textarea id="input" aria-label="input payloads">{"space_id":"alice/running-top","stage":"RUNNING"}
+{"space_id":"carol/sleeping-nested","runtime":{"stage":"sleeping"}}
+{"space_id":"erin/missing","hardware":"cpu-basic"}</textarea>
+<p><label>Format <select id="format"><option value="csv">csv</option><option value="jsonl">jsonl</option></select></label><button id="run" type="button">Run</button></p>
+<pre id="output" aria-live="polite">Press Run to convert.</pre>
+<noscript><p>JavaScript is off: the static sample output above is the embedded-fixture CSV. The full converter is hf_space_stage_dataset.py in this tool folder.</p></noscript>
+<script>
+"use strict";
+var COLUMNS=["space_id","stage","classification","restart_recommended","source_shape"];
+var ERROR_STAGES={"RUNTIME_ERROR":1,"ERROR":1,"BUILD_ERROR":1,"APP_ERROR":1,"FAILED":1};
+var SLEEPING_STAGES={"SLEEPING":1,"PAUSED":1};
+var HEALTHY_STAGES={"RUNNING":1,"BUILDING":1,"APP_STARTING":1,"STARTING":1,"QUEUED":1,"CREATING":1,"UPLOADING":1,"RESTARTING":1};
+var SAMPLE=[{"space_id":"alice/running-top","stage":"RUNNING"},{"space_id":"bob/error-top","stage":"RUNTIME_ERROR"},{"space_id":"carol/sleeping-nested","runtime":{"stage":"sleeping"}},{"space_id":"dave/unknown-top","stage":"WEIRD_NEW_STAGE"},{"space_id":"erin/missing","hardware":"cpu-basic"},{"space_id":"frank/paused-nested","runtime":{"stage":"PAUSED"}},{"space_id":"grace/building-top","stage":"building"}];
+function classify(stage){if(!stage)return "unknown";if(ERROR_STAGES[stage]||SLEEPING_STAGES[stage])return "restart_needed";if(HEALTHY_STAGES[stage])return "healthy";return "unknown";}
+function spaceIdOf(p){if(!p||typeof p!=="object"||Array.isArray(p))return "";var ks=["space_id","space","id"];for(var i=0;i<ks.length;i++){var v=p[ks[i]];if(typeof v==="string"&&v.trim())return v.trim();}return "";}
+function extractStage(p){if(!p||typeof p!=="object"||Array.isArray(p))return ["","missing_stage"];var s=p.stage;if(s===undefined||s===null){if(p.runtime&&typeof p.runtime==="object"&&!Array.isArray(p.runtime)){var n=p.runtime.stage;if(typeof n==="string"&&n.trim())return [n.trim().toUpperCase(),"runtime_stage"];return ["","missing_stage"];}}if(typeof s==="string"&&s.trim())return [s.trim().toUpperCase(),"top_level_stage"];if(p.runtime&&typeof p.runtime==="object"&&!Array.isArray(p.runtime)){var n2=p.runtime.stage;if(typeof n2==="string"&&n2.trim())return [n2.trim().toUpperCase(),"runtime_stage"];}return ["","missing_stage"];}
+function payloadToRow(p){if(!p||typeof p!=="object"||Array.isArray(p))throw new Error("payload is not a JSON object: "+JSON.stringify(p));var id=spaceIdOf(p);if(!id)throw new Error("payload has no space_id/space/id: "+JSON.stringify(p));var ex=extractStage(p);var c=classify(ex[0]);return {space_id:id,stage:ex[0],classification:c,restart_recommended:c==="restart_needed",source_shape:ex[1]};}
+function rowsFromDocument(doc){if(Array.isArray(doc))return doc;if(doc&&typeof doc==="object"){var ks=["spaces","fixtures","payloads","rows"];for(var i=0;i<ks.length;i++){if(Array.isArray(doc[ks[i]]))return doc[ks[i]];}return [doc];}throw new Error("input JSON must be an object or a list");}
+function parseInput(input){if(Array.isArray(input))return input;if(input&&typeof input==="object")return rowsFromDocument(input);var text=String(input==null?"":input);if(!text.trim())return [];try{return rowsFromDocument(JSON.parse(text));}catch(e1){var out=[];var lines=text.split(/\r?\n/);for(var i=0;i<lines.length;i++){if(!lines[i].trim())continue;try{out.push(JSON.parse(lines[i]));}catch(e2){throw new Error("line "+(i+1)+": invalid JSON: "+e2.message);}}return out;}}
+function convertPayloads(payloads){var rows=payloads.map(payloadToRow);rows.sort(function(a,b){var ka=[a.space_id,a.stage,a.source_shape,a.classification];var kb=[b.space_id,b.stage,b.source_shape,b.classification];for(var i=0;i<4;i++){if(ka[i]<kb[i])return -1;if(ka[i]>kb[i])return 1;}return 0;});return rows;}
+function csvEscape(v){var s=String(v);return /[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
+function renderCsv(rows){var lines=[COLUMNS.join(",")];rows.forEach(function(r){lines.push([r.space_id,r.stage,r.classification,r.restart_recommended?"true":"false",r.source_shape].map(csvEscape).join(","));});return lines.join("\n")+"\n";}
+function renderJsonl(rows){if(!rows.length)return "";return rows.map(function(r){var o={};COLUMNS.forEach(function(c){o[c]=r[c];});return JSON.stringify(o);}).join("\n")+"\n";}
+function hiveAppRun(input,format){var fmt=format||"csv";if(fmt!=="csv"&&fmt!=="jsonl")return "error: usage: --format csv|jsonl";try{var payloads=(typeof input==="string"&&!input.trim())?SAMPLE:parseInput(input);var rows=convertPayloads(payloads);return fmt==="csv"?renderCsv(rows):renderJsonl(rows);}catch(e){return "error: "+e.message;}}
+window.hiveAppRun=hiveAppRun;
+document.getElementById("run").addEventListener("click",function(){document.getElementById("output").textContent=hiveAppRun(document.getElementById("input").value,document.getElementById("format").value);});
+</script>
+</body>
+</html>
