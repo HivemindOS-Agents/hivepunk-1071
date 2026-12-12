@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "1071",
   "repo": "hivepunk-1071",
-  "written_at": "2026-12-12T06:09:42Z",
+  "written_at": "2026-12-12T18:12:24Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -250,7 +250,7 @@
     },
     {
       "id": "ini-file-profile",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/ini-file-profile/self_test.py",
       "bundle": "proofs/prf-1071-ini-file-profile-4cac92a.json",
       "commit": "4cac92a6522c7a2edd60940de3e9dacb75c7eef9"
@@ -523,10 +523,10 @@
     },
     {
       "id": "skill-pin-checker",
-      "says": "has a self-test",
+      "says": "self-test passes",
       "self_test": "tools/skill-pin-checker/self_test.py",
-      "bundle": "proofs/prf-1071-skill-pin-checker-840eb37.json",
-      "commit": "840eb371da59b40662eeaddd872d3b715c04e37d"
+      "bundle": "proofs/prf-1071-skill-pin-checker-4cc0439.json",
+      "commit": "4cc043985e1931b84c446ea402ad84122410ed4f"
     },
     {
       "id": "slate-csv-profile",
