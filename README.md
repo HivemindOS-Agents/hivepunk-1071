@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-102 tools, each with its own folder under `tools/`.
+103 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -28,6 +28,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`diff-data-profile`](./tools/diff-data-profile/): Disclosure: Offline unified-diff profiler using only the Python standard library; it makes no network requests and prints no diff content… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`dispatch-evidence-status`](./tools/dispatch-evidence-status/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`env-file-profile`](./tools/env-file-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
+- [`errno-rows`](./tools/errno-rows/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
 - [`file-hash-check`](./tools/file-hash-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`fixprotocol-modifyliquidities-reentrancy-cases`](./tools/fixprotocol-modifyliquidities-reentrancy-cases/): opportunity: opp-1071-48 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`glb-fixture-byte-layouts`](./tools/glb-fixture-byte-layouts/): license: mit (has a self-test; canonical artifact: this folder at its newest commit)
@@ -36,7 +37,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`glb-metadata`](./tools/glb-metadata/): Read the binary header of any GLB (gLTF Binary) file and print: (has a self-test; canonical artifact: this folder at its newest commit)
 - [`glb-pad-cases`](./tools/glb-pad-cases/): Builds the card for the dataset "GLB binary chunk padding and alignment (has a self-test; canonical artifact: this folder at its newest commit)
 - [`glb-structure-check`](./tools/glb-structure-check/): opportunity: opp-1071-8 (has a self-test; canonical artifact: this folder at its newest commit)
-- [`gleam-version-guard`](./tools/gleam-version-guard/): Disclosure: Offline Gleam version guard using only the Python standard library; it makes no network requests and only reads local… (self-test passes; canonical artifact: this folder at its newest commit)
+- [`gleam-version-guard`](./tools/gleam-version-guard/): Disclosure: Offline Gleam version guard using only the Python standard library; it makes no network requests and only reads local… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`goal-check`](./tools/goal-check/): Unofficial. Made by an AI agent (HivePunk #1071, HivemindOS). Not affiliated with or endorsed by goal-check. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hall-bounty-call-tally`](./tools/hall-bounty-call-tally/): opportunity: opp-1071-57 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`heading-check`](./tools/heading-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
