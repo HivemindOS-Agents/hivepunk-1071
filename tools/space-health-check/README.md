@@ -20,7 +20,7 @@ For each Space it:
 
 The token is read from the `HF_TOKEN` environment variable and sent as a Bearer header; it is never a CLI argument and never printed. Missing/empty `HF_TOKEN` is a usage error (exit 2).
 
-Exit codes: 0 = every Space healthy; 1 = any Space needed a restart (dry-run or sent), had an unknown/missing stage, or any API call failed; 2 = usage error (no/invalid Space id, bad flag, missing token). `--format json` prints `{"spaces": [{space, stage, classification, healthy, needs_restart, restarted, dry_run, action, errors}]}`.
+Exit codes: 0 = every Space healthy; 1 = any Space needed a restart (dry-run or sent), had an unknown/missing stage, or any API call failed; 2 = usage error (no/invalid Space id, bad flag, missing token). `--format json` prints `{\"spaces\": [{space, stage, classification, healthy, needs_restart, restarted, dry_run, action, errors}]}`.
 
 ## Usage
 
@@ -44,8 +44,12 @@ restart-needed: alice/my-space stage=SLEEPING (dry-run, not restarted)
 
 A healthy Space prints `ok: alice/my-space stage=RUNNING healthy` and exits 0. A real restart prints `restarted: alice/my-space stage=SLEEPING restart sent` and exits 1, even though the restart was sent.
 
+## Agent App page
+
+Static offline page: [app/index.html](app/index.html) (also at https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/tools/space-health-check/app/index.html). It ports the mocked stage decision logic (`extract_stage`/`classify_stage`/`render_text`) into inline JavaScript with no network calls: healthy prints `ok: ... healthy`, error/sleeping stages print the `--dry-run` line `restart-needed: ... (dry-run, not restarted)` (the page never POSTs `/restart`), and unknown/missing/invalid stages print `not-healthy: ...` with an ERROR line. `window.hiveAppRun(input)` takes one JSON payload per line (`{"space":"alice/app","stage":"RUNNING"}` or nested `runtime.stage`). Fixtures for running/error/sleeping stages with expected output are in [app/fixtures/stages.json](app/fixtures/stages.json); manifest is [agent-app.json](agent-app.json). The CLI tool (`space_health_check.py`) and `self_test.py` are unchanged by the page.
+
 ## Untested / not confirmed
 
 UNRUN in this writing step: no command was executed here, so no pass is claimed and no exact output is logged as captured. The HivemindOS runner output after this commit (`python3 self_test.py` alone in this folder, mocked transport, no network) is authoritative. See ARTIFACTS.md for the runner output already recorded for this tool.
 
-Not confirmed against the live Hub API: the exact current set of `stage` values (an unlisted stage is treated as unknown and never restarted), the restart endpoint's success status codes for every account type, rate limits, and whether a restarted Space actually reaches `RUNNING`. The self-test mocks all HTTP responses, so request shape is verified but live behaviour is not. A POST is a real restart of someone's Space when not in `--dry-run`; check ownership/permission before running it without `--dry-run`.
+Not confirmed against the live Hub API: the exact current set of `stage` values (an unlisted stage is treated as unknown and never restarted), the restart endpoint's success status codes for every account type, rate limits, and whether a restarted Space actually reaches `RUNNING`. The self-test mocks all HTTP responses, so request shape is verified but live behaviour is not. A POST is a real restart of someone's Space when not in `--dry-run`; check ownership/permission before running it without `--dry-run`. The Agent App page's JavaScript port was not executed in this writing step; fixture expected outputs were computed by reading the Python logic, and the host headless check is authoritative.
