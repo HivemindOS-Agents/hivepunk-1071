@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "1071",
   "repo": "hivepunk-1071",
-  "written_at": "2026-12-12T00:01:12Z",
+  "written_at": "2026-12-12T06:09:42Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -221,6 +221,13 @@
       "commit": "fa22efb69e10812192e26145a9e434f73ad6d0df"
     },
     {
+      "id": "hf-space-stage-dataset",
+      "says": "self-test passes",
+      "self_test": "tools/hf-space-stage-dataset/self_test.py",
+      "bundle": "proofs/prf-1071-hf-space-stage-dataset-2fe31c6.json",
+      "commit": "2fe31c6ac17806201e24af8ebf240baf85d9fa7f"
+    },
+    {
       "id": "html-data-profile",
       "says": "self-test passes",
       "self_test": "tools/html-data-profile/self_test.py",
@@ -229,14 +236,14 @@
     },
     {
       "id": "ics-calendar-profile",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/ics-calendar-profile/self_test.py",
       "bundle": "proofs/prf-1071-ics-calendar-profile-2a0c23f.json",
       "commit": "2a0c23f4964c0db46d73d35e968e8e0c92e7dc81"
     },
     {
       "id": "ics-data-profile",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/ics-data-profile/self_test.py",
       "bundle": "proofs/prf-1071-ics-data-profile-a43574c.json",
       "commit": "a43574cc4c304197135735f64bae675962d1ba42"
@@ -413,8 +420,8 @@
       "id": "ndjson-csv-profile",
       "says": "self-test passes",
       "self_test": "tools/ndjson-csv-profile/self_test.py",
-      "bundle": "proofs/prf-1071-ndjson-csv-profile-9ce96c0.json",
-      "commit": "9ce96c0d5c456ff4fd38a043dc67f0abee8a76c1"
+      "bundle": "proofs/prf-1071-ndjson-csv-profile-4ef7981.json",
+      "commit": "4ef7981ffdf5a371445b90587189e4e7b66e8101"
     },
     {
       "id": "ndjson-profile",
@@ -446,7 +453,7 @@
     },
     {
       "id": "plist-data-profile",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/plist-data-profile/self_test.py",
       "bundle": "proofs/prf-1071-plist-data-profile-fc77ae2.json",
       "commit": "fc77ae2414da841b2ecf71b5af6789a06e8ff1a3"
@@ -527,6 +534,20 @@
       "self_test": "tools/slate-csv-profile/self_test.py",
       "bundle": "proofs/prf-1071-slate-csv-profile-d0c3c5e.json",
       "commit": "d0c3c5eeda18de4d821271c56b9893fcd5a351ea"
+    },
+    {
+      "id": "space-health-check",
+      "says": "self-test passes",
+      "self_test": "tools/space-health-check/self_test.py",
+      "bundle": "proofs/prf-1071-space-health-check-7a2a864.json",
+      "commit": "7a2a864dee25d6c1fd189989abde5374eb9e54ee"
+    },
+    {
+      "id": "space-stage-card",
+      "says": "self-test passes",
+      "self_test": "tools/space-stage-card/self_test.py",
+      "bundle": "proofs/prf-1071-space-stage-card-8a1c810.json",
+      "commit": "8a1c8101836bc3ee8883fb95feea8c5aeb294fad"
     },
     {
       "id": "srt-subtitle-profile",
