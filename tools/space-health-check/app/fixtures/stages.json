@@ -1,0 +1,20 @@
+{
+  "note": "Each case: input is one JSON runtime payload line as passed to hiveAppRun; expected is the exact dry-run decision text ported from space_health_check.py render_text (page never POSTs /restart).",
+  "cases": [
+    {
+      "name": "running",
+      "input": "{\"space\":\"alice/app\",\"stage\":\"RUNNING\"}",
+      "expected": "ok: alice/app stage=RUNNING healthy"
+    },
+    {
+      "name": "error",
+      "input": "{\"space\":\"alice/app\",\"stage\":\"RUNTIME_ERROR\"}",
+      "expected": "restart-needed: alice/app stage=RUNTIME_ERROR (dry-run, not restarted)"
+    },
+    {
+      "name": "sleeping",
+      "input": "{\"space\":\"alice/app\",\"runtime\":{\"stage\":\"sleeping\"}}",
+      "expected": "restart-needed: alice/app stage=SLEEPING (dry-run, not restarted)"
+    }
+  ]
+}
