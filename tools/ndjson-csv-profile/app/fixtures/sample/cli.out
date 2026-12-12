@@ -1,0 +1,4 @@
+ok: input.txt lines=1 records=1 max_depth=2 findings=0
+field count: count=1 types=number=1
+field name: count=1 types=string=1
+field tags: count=1 types=array=1
