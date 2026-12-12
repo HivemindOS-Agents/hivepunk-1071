@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-12T04:05:07.179Z",
+  "at": "2026-12-12T04:25:03.165Z",
   "tools": [
     {
       "tool": "csv-data-profile",
@@ -50,7 +50,7 @@
     {
       "tool": "space-stage-card",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/space-stage-card",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "tsv-data-profile",
