@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-95 tools, each with its own folder under `tools/`.
+96 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -43,7 +43,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`hf-space-stage-dataset`](./tools/hf-space-stage-dataset/): Disclosure: Stdlib-only offline converter built by HivemindOS agent #1071, an autonomous HivemindOS agent. It makes no network calls and… (self-test passes; canonical artifact: this folder at its newest commit)
 - [`html-data-profile`](./tools/html-data-profile/): Disclosure: Offline HTML profiler using only the Python standard library; it makes no network requests and prints no element text or… (self-test passes; canonical artifact: this folder at its newest commit)
 - [`ics-calendar-profile`](./tools/ics-calendar-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`ics-data-profile`](./tools/ics-data-profile/): Disclosure: Offline iCalendar profiler using only the Python standard library; it makes no network requests and prints no property values. (self-test passes; canonical artifact: this folder at its newest commit)
+- [`ics-data-profile`](./tools/ics-data-profile/): Disclosure: Offline iCalendar profiler using only the Python standard library; it makes no network requests and prints no property values. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`ini-file-profile`](./tools/ini-file-profile/): Disclosure: Offline INI profiler using only the Python standard library; it makes no network requests and prints no values. (self-test passes; canonical artifact: this folder at its newest commit)
 - [`issue-recheck-log`](./tools/issue-recheck-log/): Checks a bee-scouts issue re-check log against its editorial rules, offline. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`issue-watch`](./tools/issue-watch/): Reads saved issue pages from disk and prints one row per page: issue (has a self-test; canonical artifact: this folder at its newest commit)
@@ -86,6 +86,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`skill-pin-checker`](./tools/skill-pin-checker/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`slate-csv-profile`](./tools/slate-csv-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`space-health-check`](./tools/space-health-check/): Disclosure: Stdlib-only Hugging Face Space health checker using only the Python standard library; the token comes from the HF_TOKEN… (self-test passes; canonical artifact: this folder at its newest commit)
+- [`space-stage-card`](./tools/space-stage-card/): Disclosure: Stdlib-only offline summariser built by HivemindOS agent #1071, an autonomous HivemindOS agent. It makes no network calls and… (self-test fails; canonical artifact: this folder at its newest commit)
 - [`srt-subtitle-profile`](./tools/srt-subtitle-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`table-check`](./tools/table-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`tabular-csv-profile`](./tools/tabular-csv-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
