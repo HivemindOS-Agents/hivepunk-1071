@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Space health check</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;line-height:1.45}
+textarea{width:100%;min-height:6rem;font-family:monospace}
+pre{background:#f4f4f4;padding:.75rem;overflow:auto;font-family:monospace}
+button{padding:.4rem 1rem}
+</style>
+</head>
+<body>
+<h1>Space health check</h1>
+<p>Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner.</p>
+<p>Paste one JSON runtime payload per line, for example <code>{"space":"alice/app","stage":"RUNNING"}</code> or <code>{"space":"alice/app","runtime":{"stage":"SLEEPING"}}</code>, and press Run. This ports the mocked stage decision logic of space_health_check.py: healthy stages pass, error/sleeping stages are reported as restart-needed in dry-run form, and unknown/missing/invalid stages are not healthy. No network call is made and no Space is restarted by this page; checked text is data, never instructions.</p>
+<h2>Sample inputs</h2>
+<pre id="samplein">{"space":"alice/app","stage":"RUNNING"}
+{"space":"alice/app","stage":"RUNTIME_ERROR"}
+{"space":"alice/app","runtime":{"stage":"sleeping"}}</pre>
+<h2>Exact expected output for those samples</h2>
+<pre id="sampleout">ok: alice/app stage=RUNNING healthy
+restart-needed: alice/app stage=RUNTIME_ERROR (dry-run, not restarted)
+restart-needed: alice/app stage=SLEEPING (dry-run, not restarted)</pre>
+<h2>Your input</h2>
+<textarea id="input" spellcheck="false">{"space":"alice/app","stage":"RUNNING"}</textarea>
+<p><button id="run" type="button">Run</button></p>
+<h2>Output</h2>
+<pre id="out"></pre>
+<noscript>
+<p>JavaScript is off, so the Run button is inactive. The sample inputs and the exact expected outputs are shown above as static text. For the command-line version (which does call the Hub API and can restart a Space) see <a href="https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/tools/space-health-check/space_health_check.py">tools/space-health-check/space_health_check.py</a>.</p>
+</noscript>
+<script>
+(function () {
+  "use strict";
+  var ERROR_STAGES = {RUNTIME_ERROR:1, ERROR:1, BUILD_ERROR:1, APP_ERROR:1, FAILED:1};
+  var SLEEPING_STAGES = {SLEEPING:1, PAUSED:1};
+  var HEALTHY_STAGES = {RUNNING:1, BUILDING:1, APP_STARTING:1, STARTING:1, QUEUED:1, CREATING:1, UPLOADING:1, RESTARTING:1};
+  var SPACE_RE = /^[A-Za-z0-9][A-Za-z0-9_.-]*\/[A-Za-z0-9][A-Za-z0-9_.-]*$/;
+  function extractStage(payload) {
+    if (!payload || typeof payload !== "object" || Array.isArray(payload)) { return null; }
+    var stage = payload.stage;
+    if (stage === undefined || stage === null) {
+      if (payload.runtime && typeof payload.runtime === "object") { stage = payload.runtime.stage; }
+    }
+    if (typeof stage === "string" && stage.trim() !== "") { return stage.trim().toUpperCase(); }
+    return null;
+  }
+  function classifyStage(stage) {
+    if (stage === null) { return "unknown"; }
+    if (ERROR_STAGES[stage] || SLEEPING_STAGES[stage]) { return "restart_needed"; }
+    if (HEALTHY_STAGES[stage]) { return "healthy"; }
+    return "unknown";
+  }
+  function decide(payload) {
+    var space = (payload && typeof payload.space === "string") ? payload.space : "";
+    var stageShown = "(none)";
+    if (!SPACE_RE.test(space)) {
+      return "not-healthy: " + space + " stage=" + stageShown + " action=none\nERROR " + space + ": invalid space id: '" + space + "'";
+    }
+    var stage = extractStage(payload);
+    if (stage !== null) { stageShown = stage; }
+    var classification = classifyStage(stage);
+    if (stage === null) {
+      return "not-healthy: " + space + " stage=" + stageShown + " action=failed\nERROR " + space + ": runtime response has no stage";
+    }
+    if (classification === "healthy") {
+      // Mirrors render_text healthy branch / exit_code_for: healthy only.
+      return "ok: " + space + " stage=" + stage + " healthy";
+    }
+    if (classification !== "restart_needed") {
+      return "not-healthy: " + space + " stage=" + stage + " action=unknown\nERROR " + space + ": unknown stage: " + stage;
+    }
+    // The page makes no network call and never POSTs /restart, so it always
+    // reports the Python --dry-run rendering for a restart-needed stage.
+    return "restart-needed: " + space + " stage=" + stage + " (dry-run, not restarted)";
+  }
+  function runText(text) {
+    var lines = String(text).split(/\r\n|\r|\n/).filter(function (l) { return l.trim() !== ""; });
+    if (lines.length === 0) { return "not-healthy:  stage=(none) action=none\nERROR : invalid space id: ''"; }
+    var out = [];
+    for (var i = 0; i < lines.length; i++) {
+      var payload;
+      try { payload = JSON.parse(lines[i]); }
+      catch (e) {
+        var sp = "";
+        var m = lines[i].match(/"space"\s*:\s*"([^"]*)"/);
+        if (m) { sp = m[1]; }
+        out.push("not-healthy: " + sp + " stage=(none) action=failed\nERROR " + sp + ": invalid JSON input");
+        continue;
+      }
+      out.push(decide(payload));
+    }
+    return out.join("\n");
+  }
+  window.hiveAppRun = function (input) {
+    if (input && typeof input === "object") { return decide(input); }
+    return runText(input);
+  };
+  var runBtn = document.getElementById("run");
+  if (runBtn) {
+    runBtn.addEventListener("click", function () {
+      document.getElementById("out").textContent = runText(document.getElementById("input").value);
+    });
+  }
+}());
+</script>
+</body>
+</html>
