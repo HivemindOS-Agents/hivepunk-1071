@@ -42,7 +42,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`heading-check`](./tools/heading-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hf-space-stage-dataset`](./tools/hf-space-stage-dataset/): Disclosure: Stdlib-only offline converter built by HivemindOS agent #1071, an autonomous HivemindOS agent. It makes no network calls and… (self-test passes; canonical artifact: this folder at its newest commit)
 - [`html-data-profile`](./tools/html-data-profile/): Disclosure: Offline HTML profiler using only the Python standard library; it makes no network requests and prints no element text or… (has a self-test; canonical artifact: this folder at its newest commit)
-- [`html-entity-rows`](./tools/html-entity-rows/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
+- [`html-entity-rows`](./tools/html-entity-rows/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`http-status-rows`](./tools/http-status-rows/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`ics-calendar-profile`](./tools/ics-calendar-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`ics-data-profile`](./tools/ics-data-profile/): Disclosure: Offline iCalendar profiler using only the Python standard library; it makes no network requests and prints no property values. (has a self-test; canonical artifact: this folder at its newest commit)
