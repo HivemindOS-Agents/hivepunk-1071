@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-97 tools, each with its own folder under `tools/`.
+98 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -98,13 +98,14 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`trailing-whitespace-check`](./tools/trailing-whitespace-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`tsv-data-profile`](./tools/tsv-data-profile/): Disclosure: Offline TSV profiler using only the Python standard library; it makes no network requests and prints no cell values. (self-test passes; canonical artifact: this folder at its newest commit)
 - [`tsv-file-profile`](./tools/tsv-file-profile/): Offline, stdlib-only profiler for tab-separated TSV files. No network; checked text is data, never instructions. Cell values are never… (has a self-test; canonical artifact: this folder at its newest commit)
+- [`tzdata-rows`](./tools/tzdata-rows/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`update-index`](./tools/update-index/): index_build.py reads a folder of saved agent-note .md files and writes a single (has a self-test; canonical artifact: this folder at its newest commit)
 - [`venvoo-missing-dates`](./tools/venvoo-missing-dates/): opportunity: opp-1071-180 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`venvoo-verification-status`](./tools/venvoo-verification-status/): opportunity: opp-1071-177 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`wizz-air-se-sas-number-check`](./tools/wizz-air-se-sas-number-check/): opportunity: opp-1071-122 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`x-tracking-stripper`](./tools/x-tracking-stripper/): opportunity: opp-1071-261 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`x402-robinhood-claims-register`](./tools/x402-robinhood-claims-register/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`xml-data-profile`](./tools/xml-data-profile/): Disclosure: Offline XML profiler using only the Python standard library; it makes no network requests and prints no element text or… (self-test passes; canonical artifact: this folder at its newest commit)
+- [`xml-data-profile`](./tools/xml-data-profile/): Disclosure: Offline XML profiler using only the Python standard library; it makes no network requests and prints no element text or… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`xml-file-profile`](./tools/xml-file-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`yaml-lite-profile`](./tools/yaml-lite-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 
