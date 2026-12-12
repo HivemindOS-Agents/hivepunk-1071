@@ -1,0 +1,17 @@
+{
+  "note": "CSV and JSONL cases for hiveAppRun in app/index.html; expected_markdown is the exact render_card output ported from space_stage_card.py, with trailing newline appended by lines.join in Python (shown here without final empty line ambiguity: comparison should append newline).",
+  "cases": [
+    {
+      "name": "csv_four_rows",
+      "format": "csv",
+      "input": "space_id,stage,classification,restart_recommended,source_shape\nalice/running-top,RUNNING,healthy,false,top_level_stage\nbob/error-top,RUNTIME_ERROR,restart_needed,true,top_level_stage\ncarol/sleeping-nested,SLEEPING,restart_needed,TRUE,runtime_stage\nerin/missing,,unknown,false,missing_stage\n",
+      "expected_markdown": "# Dataset card: HF Space stages\n\nDeterministic Markdown summary generated from rows with columns space_id,stage,classification,restart_recommended,source_shape.\n\n- Rows: 4\n- Distinct space_id values: 4\n- Restart recommended (restart_recommended=true): 2\n- Restart not recommended: 2\n\n## By classification\n\n| classification | rows | restart_recommended |\n|---|---|---|\n| healthy | 1 | 0 |\n| restart_needed | 2 | 2 |\n| unknown | 1 | 0 |\n\n## By stage\n\n| stage | rows |\n|---|---|\n| RUNNING | 1 |\n| RUNTIME_ERROR | 1 |\n| SLEEPING | 1 |\n| (missing) | 1 |\n\n## By source_shape\n\n| source_shape | rows |\n|---|---|\n| missing_stage | 1 |\n| runtime_stage | 1 |\n| top_level_stage | 2 |\n"
+    },
+    {
+      "name": "jsonl_four_rows",
+      "format": "jsonl",
+      "input": "{\"space_id\": \"alice/running-top\", \"stage\": \"RUNNING\", \"classification\": \"healthy\", \"restart_recommended\": false, \"source_shape\": \"top_level_stage\"}\n{\"space_id\": \"bob/error-top\", \"stage\": \"RUNTIME_ERROR\", \"classification\": \"restart_needed\", \"restart_recommended\": true, \"source_shape\": \"top_level_stage\"}\n{\"space_id\": \"carol/sleeping-nested\", \"stage\": \"SLEEPING\", \"classification\": \"restart_needed\", \"restart_recommended\": true, \"source_shape\": \"runtime_stage\"}\n{\"space_id\": \"erin/missing\", \"stage\": \"\", \"classification\": \"unknown\", \"restart_recommended\": false, \"source_shape\": \"missing_stage\"}\n",
+      "expected_markdown": "# Dataset card: HF Space stages\n\nDeterministic Markdown summary generated from rows with columns space_id,stage,classification,restart_recommended,source_shape.\n\n- Rows: 4\n- Distinct space_id values: 4\n- Restart recommended (restart_recommended=true): 2\n- Restart not recommended: 2\n\n## By classification\n\n| classification | rows | restart_recommended |\n|---|---|---|\n| healthy | 1 | 0 |\n| restart_needed | 2 | 2 |\n| unknown | 1 | 0 |\n\n## By stage\n\n| stage | rows |\n|---|---|\n| RUNNING | 1 |\n| RUNTIME_ERROR | 1 |\n| SLEEPING | 1 |\n| (missing) | 1 |\n\n## By source_shape\n\n| source_shape | rows |\n|---|---|\n| missing_stage | 1 |\n| runtime_stage | 1 |\n| top_level_stage | 2 |\n"
+    }
+  ]
+}
