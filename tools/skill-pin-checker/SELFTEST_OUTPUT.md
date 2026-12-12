@@ -2,16 +2,15 @@
 
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
-- Result: **failed**
-- Ran: 2026-12-12T14:28:04Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48985536372
-- Tested commit: 64fb90863cb000956eec0ef928fbd4050977aeb8
-- Verified by: none
-- Check from: none
+- Result: **passed**
+- Ran: 2026-12-12T14:44:38Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48987149331
+- Tested commit: 4cc043985e1931b84c446ea402ad84122410ed4f
+- Verified by: runner
+- Check from: base
 
 What it printed (what failed first, then its last lines):
 
 ~~~
-FAIL: package.json as dir -> UNKNOWN: got 'none' want 'UNKNOWN'
-self-test: 1 of 20 checks failed
+self-test: all checks passed (20 checks)
 ~~~
