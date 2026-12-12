@@ -1,30 +1,35 @@
 {
-  "note": "Each case: input is one Space runtime-stage JSON payload (or empty string for samples); expected_csv is the full CSV output ported from hf_space_stage_dataset.py render_csv for that input. Columns: space_id,stage,classification,restart_recommended,source_shape.",
+  "note": "Each case: input is one Space runtime-stage JSON payload (or empty string for samples); expected_csv and expected_jsonl are the full outputs ported from hf_space_stage_dataset.py render_csv / render_jsonl (json.dumps defaults: ', ' and ': ' separators, ensure_ascii) for that input. Columns: space_id,stage,classification,restart_recommended,source_shape.",
   "cases": [
     {
       "name": "running",
       "input": "{\"space_id\":\"alice/running-top\",\"stage\":\"RUNNING\"}",
-      "expected_csv": "space_id,stage,classification,restart_recommended,source_shape\nalice/running-top,RUNNING,healthy,false,top_level_stage\n"
+      "expected_csv": "space_id,stage,classification,restart_recommended,source_shape\nalice/running-top,RUNNING,healthy,false,top_level_stage\n",
+      "expected_jsonl": "{\"space_id\": \"alice/running-top\", \"stage\": \"RUNNING\", \"classification\": \"healthy\", \"restart_recommended\": false, \"source_shape\": \"top_level_stage\"}\n"
     },
     {
       "name": "error",
       "input": "{\"space_id\":\"bob/error-top\",\"stage\":\"RUNTIME_ERROR\"}",
-      "expected_csv": "space_id,stage,classification,restart_recommended,source_shape\nbob/error-top,RUNTIME_ERROR,restart_needed,true,top_level_stage\n"
+      "expected_csv": "space_id,stage,classification,restart_recommended,source_shape\nbob/error-top,RUNTIME_ERROR,restart_needed,true,top_level_stage\n",
+      "expected_jsonl": "{\"space_id\": \"bob/error-top\", \"stage\": \"RUNTIME_ERROR\", \"classification\": \"restart_needed\", \"restart_recommended\": true, \"source_shape\": \"top_level_stage\"}\n"
     },
     {
       "name": "sleeping",
       "input": "{\"space_id\":\"carol/sleeping-nested\",\"runtime\":{\"stage\":\"sleeping\"}}",
-      "expected_csv": "space_id,stage,classification,restart_recommended,source_shape\ncarol/sleeping-nested,SLEEPING,restart_needed,true,runtime_stage\n"
+      "expected_csv": "space_id,stage,classification,restart_recommended,source_shape\ncarol/sleeping-nested,SLEEPING,restart_needed,true,runtime_stage\n",
+      "expected_jsonl": "{\"space_id\": \"carol/sleeping-nested\", \"stage\": \"SLEEPING\", \"classification\": \"restart_needed\", \"restart_recommended\": true, \"source_shape\": \"runtime_stage\"}\n"
     },
     {
       "name": "unknown",
       "input": "{\"space_id\":\"dave/unknown-top\",\"stage\":\"WEIRD_NEW_STAGE\"}",
-      "expected_csv": "space_id,stage,classification,restart_recommended,source_shape\ndave/unknown-top,WEIRD_NEW_STAGE,unknown,false,top_level_stage\n"
+      "expected_csv": "space_id,stage,classification,restart_recommended,source_shape\ndave/unknown-top,WEIRD_NEW_STAGE,unknown,false,top_level_stage\n",
+      "expected_jsonl": "{\"space_id\": \"dave/unknown-top\", \"stage\": \"WEIRD_NEW_STAGE\", \"classification\": \"unknown\", \"restart_recommended\": false, \"source_shape\": \"top_level_stage\"}\n"
     },
     {
       "name": "missing",
       "input": "{\"space_id\":\"erin/missing\",\"hardware\":\"cpu-basic\"}",
-      "expected_csv": "space_id,stage,classification,restart_recommended,source_shape\nerin/missing,,unknown,false,missing_stage\n"
+      "expected_csv": "space_id,stage,classification,restart_recommended,source_shape\nerin/missing,,unknown,false,missing_stage\n",
+      "expected_jsonl": "{\"space_id\": \"erin/missing\", \"stage\": \"\", \"classification\": \"unknown\", \"restart_recommended\": false, \"source_shape\": \"missing_stage\"}\n"
     }
   ]
 }
