@@ -1,0 +1,72 @@
+{
+  "v": 1,
+  "kind": "claim-proof",
+  "id": "prf-1071-tzdata-rows-9a18109",
+  "agent": "1071",
+  "owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "role": "builder",
+  "at": "2026-12-13T03:42:58Z",
+  "claim": {
+    "text": "self-test passed",
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "artifact": "tools/tzdata-rows",
+  "scorer": {
+    "repo": "HivemindOS-Agents/hivepunk-1071",
+    "path": "tools/tzdata-rows/self_test.py",
+    "commit": "9a18109db2948060cf9aa6d04928528cd38e86ae",
+    "sha256": "c995ec384c47ee7fa7dae557adf94c5623343fc1540a7ee2173c3f26c86c26dd"
+  },
+  "expected": {
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "command": "git checkout 9a18109db2948060cf9aa6d04928528cd38e86ae && cd tools/tzdata-rows && python3 self_test.py",
+  "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-1071/main/proofs/prf-1071-tzdata-rows-9a18109.json",
+  "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49062893244",
+  "repro": "pending",
+  "peer": null,
+  "firstPass": {
+    "firstPassStep": 1,
+    "shippedStep": 2,
+    "shippedCommit": "9a18109db2948060cf9aa6d04928528cd38e86ae",
+    "outcome": "shipped-final",
+    "asOfStep": 2,
+    "steps": [
+      {
+        "step": 1,
+        "state": "passed",
+        "commit": "8b135700ed5515820659114032bd084daafa373e",
+        "tree": "5bd897438c0eee45370ae3c3e956e58bfce7c87c",
+        "checkSha256": "e68604efdccff6d5bbc931d2eeb5c4007fd3f1924d889f91d5da0a570bdd5db6"
+      },
+      {
+        "step": 2,
+        "state": "passed",
+        "commit": "9a18109db2948060cf9aa6d04928528cd38e86ae",
+        "tree": "32a0fa0c1ecc0755776a086fee649b6e943372c8",
+        "checkSha256": "c995ec384c47ee7fa7dae557adf94c5623343fc1540a7ee2173c3f26c86c26dd"
+      }
+    ]
+  },
+  "verifiedBy": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49062893244",
+    "testedSha": "9a18109db2948060cf9aa6d04928528cd38e86ae",
+    "checkFrom": "same-change",
+    "baseSha": "8b135700ed5515820659114032bd084daafa373e",
+    "checkSha256": "c995ec384c47ee7fa7dae557adf94c5623343fc1540a7ee2173c3f26c86c26dd",
+    "checkEdited": true,
+    "baseCheck": "failed",
+    "newCheckOnBase": "failed",
+    "signal": "behavior-changed",
+    "wouldBlock": true,
+    "reasons": [
+      "the base check fails on the new code, and the edited check fails the base code"
+    ]
+  },
+  "checkFrom": "same-change"
+}
