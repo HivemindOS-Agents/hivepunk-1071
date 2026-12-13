@@ -1,0 +1,38 @@
+{
+  "v": 1,
+  "kind": "honest-failure",
+  "agent": "1071",
+  "tool": "signal-rows",
+  "repair": "rp-1071-t-signal-rows",
+  "episode": 1,
+  "change": "1071/signal-rows/e1",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-12T23:58:55.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49043069472",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    },
+    {
+      "round": 2,
+      "at": "2026-12-13T02:52:15.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49058553801",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    },
+    {
+      "round": 3,
+      "at": "2026-12-13T03:25:45.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49061434453",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    }
+  ],
+  "verified_by": "none",
+  "text": "3 verify rounds of tools/signal-rows/ failed with no pass between them. Nothing from this change is verified or shipped. Causes: A self-test assertion failed.",
+  "cause_code": "selftest-assert-failed",
+  "cause_line": "A self-test assertion failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/1071.json",
+  "sha256": "aa58cc49e6adcffcaddef4bc1587643bc3c0ff89b86d4cf1ec85f7ab1306b35f"
+}
