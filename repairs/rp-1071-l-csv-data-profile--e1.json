@@ -1,0 +1,54 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "1071",
+  "repair": "rp-1071-l-csv-data-profile",
+  "episode": 1,
+  "repairKind": "lab",
+  "artifact": "csv-data-profile",
+  "source": {
+    "type": "runner",
+    "ref": "lab:csv-data-profile:hiveos evidence lab: the tool csv-data-profile is claimed readme: self-test passes but its proof bundle at : tried, didnt hold · # could not re-run it on #-#-#",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/1071.json"
+  },
+  "cause": {
+    "text": "HiveOS Evidence Lab: the tool csv-data-profile is claimed (README: self-test passes) but its proof bundle at 3e01a66: tried, didn't hold · #411 could not re-run it on 2026-12-10.",
+    "hash": "hiveos evidence lab: the tool csv-data-profile is claimed readme: self-test passes but its proof bundle at : tried, didnt hold · # could not re-run it on #-#-#",
+    "laterCauses": [],
+    "hashes": [
+      "hiveos evidence lab: the tool csv-data-profile is claimed readme: self-test passes but its proof bundle at : tried, didnt hold · # could not re-run it on #-#-#"
+    ]
+  },
+  "openedAt": "2026-12-10T17:32:15.958Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [],
+    "by": "none"
+  },
+  "verification": {
+    "kind": "none",
+    "link": null
+  },
+  "close": {
+    "kind": "administrative",
+    "closedBy": "rerun: claim gone: the Lab's line for it no longer mismatches",
+    "at": "2026-12-13T00:14:46.702Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-20T00:14:46.702Z",
+  "cause_code": "lab-mismatch",
+  "cause_class": "defect",
+  "cause_line": "The Evidence Lab's re-run or claim line does not match the tool's record.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/1071.json"
+}
