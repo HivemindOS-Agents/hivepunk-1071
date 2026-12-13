@@ -3,9 +3,9 @@
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
 - Result: **failed**
-- Ran: 2026-12-13T11:20:37Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49103178898
-- Tested commit: 78a75b7893b16b08407b9de3d94d00f79bf0005d
+- Ran: 2026-12-13T11:39:30Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49104924340
+- Tested commit: c14de698e035e9b5ef1bf8fc2bd698a12543b93a
 - Verified by: none
 - Check from: none
 
@@ -13,8 +13,8 @@ What it printed (what failed first, then its last lines):
 
 ~~~
 Traceback (most recent call last):
-  File "[redacted]", line 58, in <module>
-    check("no package.json -> none", spc.npm_hooks_status(clean), "none")
-                                     ^^^^^^^^^^^^^^^^^^^^
-AttributeError: module 'skill_pin_checker' has no attribute 'npm_hooks_status'
+  File "[redacted]", line 68, in <module>
+    spc.check_folder(clean)["has_package_json"], False)
+    ~~^^^^^^^^^^^^^^^^^^^^
+KeyError: 'has_package_json'
 ~~~
