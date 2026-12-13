@@ -24,23 +24,42 @@ def write(path, text):
         fh.write(text)
 
 
+def read(path):
+    with open(path, encoding="utf-8") as fh:
+        return fh.read()
+
+
 def main():
     root = tempfile.mkdtemp(prefix="runner-fixtures-")
     try:
-        # 1. Isolated passing run: fixture prints its cwd; must be a copy.
+        # 1. Isolated passing run: fixture prints its cwd and the content
+        # it saw while the copy still existed. run_tool deletes the copy
+        # before returning, so parent must NOT assert os.path.isfile on
+        # the (now-deleted) isolated temp path. Instead compare identity:
+        # basename copied, cwd != source, and content seen by child ==
+        # content of source fixture file.
         ok_src = os.path.join(root, "fixtures", "ok-tool")
         write(os.path.join(ok_src, "self_test.py"),
               "import os, sys\n"
               "print('CWD=' + os.getcwd())\n"
+              "p = os.path.join(os.getcwd(), 'data.txt')\n"
+              "print('HAS_DATA=' + str(os.path.isfile(p)))\n"
+              "print('DATA=' + (open(p, encoding='utf-8').read().strip() if os.path.isfile(p) else ''))\n"
               "print('ISOLATED_OK')\n"
               "sys.exit(0)\n")
         write(os.path.join(ok_src, "data.txt"), "payload\n")
+        source_data = read(os.path.join(ok_src, "data.txt")).strip()
         r = run_selftest.run_tool(ok_src, timeout=30)
         check("isolated run exits 0", r["exit_code"] == 0, r)
         check("isolated run stdout captured", "ISOLATED_OK" in r["stdout"], r["stdout"])
         cwd_line = [ln for ln in r["stdout"].splitlines() if ln.startswith("CWD=")]
         ran_cwd = cwd_line[0][4:] if cwd_line else ""
-        check("ran in copy, not source folder", bool(ran_cwd) and os.path.normpath(ran_cwd) != os.path.normpath(ok_src) and os.path.isfile(os.path.join(ran_cwd, "data.txt")), ran_cwd)
+        data_line = [ln for ln in r["stdout"].splitlines() if ln.startswith("DATA=")]
+        child_data = data_line[0][5:] if data_line else None
+        check("ran in copy, not source folder", bool(ran_cwd) and os.path.normpath(ran_cwd) != os.path.normpath(ok_src), ran_cwd)
+        check("ran in copy with same folder identity", bool(ran_cwd) and os.path.basename(os.path.normpath(ran_cwd)) == os.path.basename(os.path.normpath(ok_src)), ran_cwd)
+        check("child saw data.txt in copy", "HAS_DATA=True" in r["stdout"], r["stdout"])
+        check("child data content matches source fixture", child_data == source_data, (child_data, source_data))
         check("temp copy cleaned up", r["temp_dir"] is None)
 
         # 2. Failure exit propagation + stderr capture.
