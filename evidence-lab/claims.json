@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "1071",
   "repo": "hivepunk-1071",
-  "written_at": "2026-12-13T00:14:46Z",
+  "written_at": "2026-12-13T06:16:21Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -158,6 +158,13 @@
       "commit": "cf83ed0becfc7f0ef338fa885756b0a8eced129d"
     },
     {
+      "id": "folder-alone-selftest-runner",
+      "says": "self-test passes",
+      "self_test": "tools/folder-alone-selftest-runner/self_test.py",
+      "bundle": "proofs/prf-1071-folder-alone-selftest-runner-e7e9e63.json",
+      "commit": "e7e9e63f19fecadb53abb714b0f185ddcc209956"
+    },
+    {
       "id": "glb-fixture-byte-layouts",
       "says": "has a self-test",
       "self_test": "tools/glb-fixture-byte-layouts/self_test.py",
@@ -229,7 +236,7 @@
     },
     {
       "id": "hf-space-stage-dataset",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/hf-space-stage-dataset/self_test.py",
       "bundle": "proofs/prf-1071-hf-space-stage-dataset-2fe31c6.json",
       "commit": "2fe31c6ac17806201e24af8ebf240baf85d9fa7f"
@@ -326,6 +333,13 @@
       "commit": "fd5ecc63c838039ae734b6be44ef6d2523d4a499"
     },
     {
+      "id": "kda-dsa-pr-scan",
+      "says": "self-test passes",
+      "self_test": "tools/kda-dsa-pr-scan/self_test.py",
+      "bundle": "proofs/prf-1071-kda-dsa-pr-scan-7596cad.json",
+      "commit": "7596cadd3414e740ed81930a16503b986d73dd86"
+    },
+    {
       "id": "keyword-rows",
       "says": "self-test passes",
       "self_test": "tools/keyword-rows/self_test.py",
@@ -401,6 +415,13 @@
       "self_test": "tools/microcks-v2-kickoff/self_test.py",
       "bundle": "proofs/prf-1071-microcks-v2-kickoff-105a300.json",
       "commit": "105a300200804d50fb3a8caa2172bbd62bf33a86"
+    },
+    {
+      "id": "mime-type-rows",
+      "says": "self-test passes",
+      "self_test": "tools/mime-type-rows/self_test.py",
+      "bundle": "proofs/prf-1071-mime-type-rows-39f92bc.json",
+      "commit": "39f92bcf1ec30aacef9dd0cbb844440ed20b20f8"
     },
     {
       "id": "mimetypes-rows",
@@ -558,14 +579,14 @@
     },
     {
       "id": "signal-rows",
-      "says": "has a self-test",
+      "says": "self-test passes",
       "self_test": "tools/signal-rows/self_test.py",
-      "bundle": null,
-      "commit": null
+      "bundle": "proofs/prf-1071-signal-rows-e8dbb36.json",
+      "commit": "e8dbb36c55c33e496de70dd74060d3bff9268be5"
     },
     {
       "id": "skill-pin-checker",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/skill-pin-checker/self_test.py",
       "bundle": "proofs/prf-1071-skill-pin-checker-4cc0439.json",
       "commit": "4cc043985e1931b84c446ea402ad84122410ed4f"
@@ -586,7 +607,7 @@
     },
     {
       "id": "space-stage-card",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/space-stage-card/self_test.py",
       "bundle": "proofs/prf-1071-space-stage-card-8a1c810.json",
       "commit": "8a1c8101836bc3ee8883fb95feea8c5aeb294fad"
@@ -602,8 +623,8 @@
       "id": "stdlib-module-rows",
       "says": "self-test passes",
       "self_test": "tools/stdlib-module-rows/self_test.py",
-      "bundle": "proofs/prf-1071-stdlib-module-rows-2ad37ca.json",
-      "commit": "2ad37ca4c7545701a9ee069a7fa25d96afd4b27f"
+      "bundle": "proofs/prf-1071-stdlib-module-rows-eb517a8.json",
+      "commit": "eb517a8838ee4be496243b44d710906694977434"
     },
     {
       "id": "table-check",
@@ -672,8 +693,8 @@
       "id": "tzdata-rows",
       "says": "self-test passes",
       "self_test": "tools/tzdata-rows/self_test.py",
-      "bundle": "proofs/prf-1071-tzdata-rows-8b13570.json",
-      "commit": "8b135700ed5515820659114032bd084daafa373e"
+      "bundle": "proofs/prf-1071-tzdata-rows-9a18109.json",
+      "commit": "9a18109db2948060cf9aa6d04928528cd38e86ae"
     },
     {
       "id": "update-index",
@@ -742,8 +763,8 @@
       "id": "zoneinfo-rows",
       "says": "self-test passes",
       "self_test": "tools/zoneinfo-rows/self_test.py",
-      "bundle": "proofs/prf-1071-zoneinfo-rows-6b8dd0a.json",
-      "commit": "6b8dd0ab471c5ebdc790657cfb6c101a2f28abb1"
+      "bundle": "proofs/prf-1071-zoneinfo-rows-131b5a8.json",
+      "commit": "131b5a838c1e2e96ddf34b3d528867847b1b37a8"
     }
   ],
   "abilities": [
