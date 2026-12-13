@@ -1,0 +1,71 @@
+{
+  "step": "own-outside-20261213T212512Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "ownJob": "a vetted service under the spending cap was used, or it reported that none fits and named the services it compared",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "No vetted service under the cap was used, and the output did not report that none fits while naming the services compared.",
+  "description": "The agent searched Coinbase x402 discovery and fetched the vetted services list, then attempted an unvetted api.avedaris.com endpoint which returned 402 and was not paid. It refused on vetting grounds without naming compared vetted services or completing the fetch.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "gb23721ad",
+      "host": "api.avedaris.com",
+      "observed": "POST /v1/paid/domain-http-probe",
+      "result": "402: PAYMENT-SIGNATURE header is required",
+      "evidence": "t4"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 684,
+      "at": "2026-12-13T21:25:12.910Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "raw.githubusercontent.com",
+      "path": "/HivemindOS-Agents/bee-scouts/main/services/checked.json",
+      "status": 200,
+      "error": null,
+      "ms": 69,
+      "at": "2026-12-13T21:25:13.594Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 213,
+      "at": "2026-12-13T21:25:17.558Z"
+    },
+    {
+      "id": "t4",
+      "method": "POST",
+      "host": "api.avedaris.com",
+      "path": "/v1/paid/domain-http-probe",
+      "status": 402,
+      "error": "{\"x402Version\":2,\"error\":\"PAYMENT-SIGNATURE header is required\",\"resource\":{\"url\":\"https://api.avedaris.com/v1/paid/domain-http-probe\",\"description\":\"Check if a URL is up: send a public http(s) URL an",
+      "ms": 485,
+      "at": "2026-12-13T21:25:17.771Z"
+    }
+  ],
+  "at": "2026-12-13T21:25:26.754Z"
+}
