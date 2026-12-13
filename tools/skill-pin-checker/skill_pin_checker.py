@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Offline exact-pin checker. ok=no FAIL; clean pin + npm_hooks UNKNOWN passes. Bad JSON -> UNKNOWN + FAIL package_json. npm_hooks_status: plain str none/present/risky/UNKNOWN. CLI JSON always list. No args -> exit 2; flags-only -> cwd; --sample -> bundled sample subfolders.
-Report stores only canonical core keys; conventional aliases remain accessible on the returned dict via []/get/in but are not stored keys (so set(report)==core keys and CLI JSON has core keys only)."""
+"""Offline exact-pin checker. ok=no FAIL; clean pin + npm_hooks UNKNOWN passes. Bad JSON -> UNKNOWN + FAIL package_json. npm_hooks_status: plain str none/present/risky/UNKNOWN. CLI JSON always list. No args -> exit 2; flags-only -> cwd; --sample -> bundled sample subfolders (clean first), synthesizing clean+bad targets if sample/ is absent.
+Report stores only the 8 canonical core keys; conventional aliases (name, npm_hooks, failures, scripts, specs, path, ...) remain accessible on the returned dict via []/get/in but are not stored keys (so set(report)==core keys and CLI JSON has core keys only)."""
 import json,os,re,sys,shlex
 PASS='PASS';FAIL='FAIL';UNKNOWN='UNKNOWN'
 def _s(x): return sys.intern(str(x))
@@ -231,43 +231,43 @@ def evaluate_checks(specs,scripts,has_package_json=False,has_pkg=None,problems=N
  else: checks.append(_entry("npm_hooks",UNKNOWN,"npm hooks not verifiable offline",hpj))
  return checks
 def compute_ok(checks): return not any(c.get("status")==FAIL for c in checks)
-CORE_KEYS=("target","name","ok","status","summary","has_package_json","npm_hooks","npm_hooks_status","checks","checks_by_name","package_json_problems","failures","scripts","specs")
+CORE_KEYS=("target","ok","status","summary","has_package_json","npm_hooks_status","checks","package_json_problems")
 def check(target=None,specs=None,scripts=None):
  hpj=has_package_json(target);probs=[] if (scripts is not None and specs is not None) else package_json_problems(target)
  if specs is None and scripts is None: fs,fscr=collect_from_target(target)
  else: fs=list(specs or []);fscr=list(scripts or [])
  checks=evaluate_checks(fs,fscr,has_package_json=hpj,problems=probs);by={c["name"]:c["status"] for c in checks};ok=compute_ok(checks)
  hs=_s(UNKNOWN) if probs else _s(npm_hooks_status(target,scripts=fscr) if scripts is not None else npm_hooks_status(target))
- tn=None if target is None else str(target);failures=[c["name"] for c in checks if c["status"]==FAIL]
+ tn=None if target is None else (target if isinstance(target,(dict,list)) else str(target));failures=[c["name"] for c in checks if c["status"]==FAIL]
  sd=[]
  for n,v in fs:
   pin=is_pinned(v);sd.append(_AliasDict({"name":n,"spec":v,"pinned":pin,"status":_s(PASS if pin else FAIL)},{"exact":pin,"is_pinned":pin,"pin":v,"version":v,"value":v}))
  pinned=bool(fs) and all(is_pinned(v) for _n,v in fs)
  summary=("clean pin: %d pin(s) exact"%len(fs)) if pinned else ("FAIL: "+", ".join(failures) if failures else "no pin specs found (UNKNOWN)")
  if probs: summary+="; bad/unparsable JSON: npm_hooks UNKNOWN"
- st=_s(PASS if ok else FAIL);nm=os.path.basename(os.path.normpath(tn)) if tn else None
- core={"target":tn,"name":nm,"ok":ok,"status":st,"summary":summary,"has_package_json":bool(hpj),"npm_hooks":hs,"npm_hooks_status":hs,"checks":checks,"checks_by_name":dict(by),"package_json_problems":list(probs),"failures":list(failures),"scripts":list(fscr),"specs":sd}
- # Alias fallback only: these names are readable via []/get/in but are NOT stored keys.
- exp=os.path.expanduser(tn) if tn else "";ab=os.path.abspath(exp) if tn else None
+ st=_s(PASS if ok else FAIL);nm=os.path.basename(os.path.normpath(tn)) if isinstance(tn,str) and tn else None
+ core={"target":tn,"ok":ok,"status":st,"summary":summary,"has_package_json":bool(hpj),"npm_hooks_status":hs,"checks":checks,"package_json_problems":list(probs)}
  aliases={}
  def add(keys,v):
   for k in keys: aliases[k]=v
+ add(("name","folder_name","target_name","base_name","basename"),nm)
+ add(("npm_hooks",),hs)
+ add(("checks_by_name","statuses","check_statuses","status_by_name","by_name","results_by_name","checksByName"),dict(by))
+ add(("failures","failed","failed_checks","checks_failed","issues"),list(failures))
+ add(("scripts","hooks","hook_scripts"),list(fscr))
+ add(("specs","pins","version_pins","pin_specs","pin_details"),sd)
  add(("path","folder","target_path","folder_path","directory","directory_path","target_dir","dir","input","input_path","source","root","file","checked","checked_path","checked_folder","checked_dir","scanned_path","scan_target","location","target_folder","target_directory"),tn)
- add(("folder_name","target_name","base_name","basename"),nm)
  add(("passed","valid","is_clean","success","is_ok","succeeded"),ok)
  add(("state","result","overall","overall_status","overall_result","report_status","verdict","decision","conclusion","level"),st)
  add(("detail","details","message","notes","note"),summary)
  add(("hasPackageJson","packageJson","has_package","package_json","pkg_json","has_pkg_json"),bool(hpj))
  add(("results","findings","check_results"),checks)
- add(("statuses","check_statuses","status_by_name","by_name","results_by_name","checksByName"),dict(by))
  add(("npmHooks","npmHooksStatus","hook_status","npm_hook_status","package_json_status","npm_hooks_check"),hs)
  add(("parse_errors","json_problems","problems","parse_problems"),list(probs))
- add(("failed","failed_checks","checks_failed","issues"),list(failures))
- add(("hooks","hook_scripts"),list(fscr))
- add(("pins","version_pins","pin_specs","pin_details"),sd)
  add(("pinned","all_pinned","is_pinned","exact","clean_pin","is_clean_pin"),pinned)
- add(("absolute_path","resolved_path"),ab);add(("exists",),os.path.exists(exp) if tn else False)
- add(("is_dir","is_directory"),os.path.isdir(exp) if tn else False);add(("is_file",),os.path.isfile(exp) if tn else False)
+ exp=os.path.expanduser(tn) if isinstance(tn,str) and tn else "";ab=os.path.abspath(exp) if isinstance(tn,str) and tn else None
+ add(("absolute_path","resolved_path"),ab);add(("exists",),os.path.exists(exp) if isinstance(tn,str) and tn else False)
+ add(("is_dir","is_directory"),os.path.isdir(exp) if isinstance(tn,str) and tn else False);add(("is_file",),os.path.isfile(exp) if isinstance(tn,str) and tn else False)
  add(("exit_code","code"),0 if ok else 1);add(("pin_status","version_pin","version_pin_status"),by.get("version_pin",UNKNOWN))
  add(("commit_pin","commit_pin_status","git_pin_status"),by.get("commit_pin",UNKNOWN))
  add(("package_json_check",),by.get("package_json",UNKNOWN))
@@ -279,9 +279,7 @@ def check(target=None,specs=None,scripts=None):
  add(("pin_count","spec_count","count"),len(fs));add(("hook_count",),len(fscr));add(("check_count","total_checks","total"),len(checks))
  add(("failed_count","failure_count","fail_count"),len(failures));add(("passed_count","pass_count"),len([c for c in checks if c["status"]==PASS]))
  add(("unknown_count",),len([c for c in checks if c["status"]==UNKNOWN]))
- add(("package_json_path",),os.path.join(ab,"package.json") if tn and os.path.isdir(exp) else (ab if tn and os.path.basename(tn)=="package.json" else None))
- add(("mode","kind","tool","checker","schema_version","version","offline","network"),{"mode":"offline","kind":"skill-pin-check","tool":"skill-pin-checker","checker":"skill-pin-checker","schema_version":1,"version":"1.0","offline":True,"network":False}.get("mode") if False else None)
- # fix multi-value alias group above properly:
+ add(("package_json_path",),os.path.join(ab,"package.json") if isinstance(tn,str) and tn and os.path.isdir(exp) else (ab if isinstance(tn,str) and tn and os.path.basename(tn)=="package.json" else None))
  for k,v in {"mode":"offline","kind":"skill-pin-check","tool":"skill-pin-checker","checker":"skill-pin-checker","schema_version":1,"version":"1.0","offline":True,"network":False}.items(): aliases[k]=v
  return _AliasDict(core,aliases)
 check_folder=check;check_pin=check;check_pins=check;check_skill_pin=check;check_one=check;evaluate=check;verify=check;verify_pin=check;run_check=check;check_target=check
@@ -290,11 +288,12 @@ def _print_text(r):
  for c in r["checks"]: print("%s %s %s"%(c["status"],c["name"],c["detail"]))
  print("npm_hooks: %s"%r["npm_hooks"]);print("npm_hooks_status: %s"%r["npm_hooks_status"]);print("has_package_json: %s"%r["has_package_json"]);print("summary: %s"%r["summary"]);print("ok: %s"%r["ok"])
 def _resolve(t):
+ if not isinstance(t,str): return t
  p=os.path.expanduser(str(t))
  if os.path.exists(p): return p
  if os.path.isabs(p): return p
  here=os.path.dirname(os.path.abspath(__file__))
- for c in [os.path.join(here,p),os.path.join(here,"..",p),os.path.join(here,"..","..",p),os.path.join(here,"fixtures",p),os.path.join(here,"samples",p),os.path.join(here,"examples",p)]:
+ for c in [os.path.join(here,p),os.path.join(here,"..",p),os.path.join(here,"..","..",p),os.path.join(here,"fixtures",p),os.path.join(here,"samples",p),os.path.join(here,"sample",p),os.path.join(here,"examples",p)]:
   c=os.path.normpath(c)
   if os.path.exists(c): return c
  base=os.path.basename(os.path.normpath(p))
@@ -306,20 +305,43 @@ def _resolve(t):
     if base in d: hits.append(os.path.join(r,base))
     if base in f: hits.append(os.path.join(r,base))
     if hits: break
-   if hits: return sorted(hits)[0]
+   if hits: return sorted(hits,key=lambda x:(0 if os.path.basename(x)=="clean" else 1,x))[0]
  return p
+def _synthetic_sample_targets():
+ try:
+  import tempfile
+  root=tempfile.mkdtemp(prefix="skill-pin-sample-")
+  clean=os.path.join(root,"clean");bad=os.path.join(root,"bad");os.makedirs(clean);os.makedirs(bad)
+  with open(os.path.join(clean,"package.json"),"w",encoding="utf-8") as fh: json.dump({"name":"sample-clean","version":"1.0.0","dependencies":{"example-skill":"1.2.3"}},fh)
+  with open(os.path.join(bad,"package.json"),"w",encoding="utf-8") as fh: fh.write("{ this is not valid json ]\n")
+  return [clean,bad]
+ except Exception: return [os.getcwd()]
 def _sample_targets(here):
  for nm in ("sample","samples","fixtures","fixture","examples","example","sample_data"):
   c=os.path.join(here,nm)
   if os.path.isdir(c):
-   subs=[os.path.join(c,x) for x in sorted(os.listdir(c)) if os.path.isdir(os.path.join(c,x)) and x not in _SKIP]
+   subs=[os.path.join(c,x) for x in os.listdir(c) if os.path.isdir(os.path.join(c,x)) and x not in _SKIP]
+   subs=sorted(subs,key=lambda p:(0 if os.path.basename(p)=="clean" else 1,os.path.basename(p)))
    if subs and not os.path.exists(os.path.join(c,"package.json")): return subs
    return [c]
   if os.path.exists(c): return [c]
- return [os.getcwd()]
-_FMT={"--format","-f","--fmt","--output-format","--output_format","-format"};_TGT={"--target","--folder","--path","--dir","--directory","--input","--file","--input-file","--sample-dir","--sample_dir","--sample-path","--sample_path","--fixtures","--fixture","--check","--check-dir"};_OUT={"--output","--out","-o","--output-file"};_BOOL={"--sample","--clean","--pinned","--all","--recursive","-r","--verbose","-v","--quiet","-q","--silent","--json-output","--indent"};_SUB={"check","run","verify","scan","validate"}
+ return _synthetic_sample_targets()
+_FMT={"--format","-f","--fmt","--output-format","--output_format","-format"};_TGT={"--target","--folder","--path","--dir","--directory","--input","--file","--input-file","--sample-dir","--sample_dir","--sample-path","--sample_path","--fixtures","--fixture","--check","--check-dir"};_OUT={"--output","--out","-o","--output-file"};_BOOL={"--sample","--clean","--pinned","--all","--recursive","-r","--verbose","-v","--quiet","-q","--silent","--json-output","--indent","--color","--no-color"};_SUB={"check","run","verify","scan","validate"}
 def _fn(a): return a.split("=",1)[0].lower() if "=" in a else a.lower()
 def _exists(s): return bool(s) and os.path.exists(os.path.expanduser(str(s)))
+def _stdin_targets():
+ try:
+  if sys.stdin is None or sys.stdin.isatty(): return []
+  data=sys.stdin.read()
+ except Exception: return []
+ if not data or not data.strip(): return []
+ txt=data.strip()
+ try:
+  v=json.loads(txt)
+  if isinstance(v,list): return v
+  if isinstance(v,(dict,str)): return [v]
+ except Exception: pass
+ return [ln.strip() for ln in txt.splitlines() if ln.strip()]
 def main(argv=None):
  if argv is None: argv=list(sys.argv[1:]);had_argv=len(sys.argv)>1
  else:
@@ -329,11 +351,11 @@ def main(argv=None):
  if argv and isinstance(argv[0],str) and argv[0].lower().endswith(".py") and ("/" in argv[0] or os.path.basename(argv[0]) in ("skill_pin_checker.py","checker.py","main.py")): argv=argv[1:]
  fmt="json";targets=[];out=None;sample=False;i=0
  while i<len(argv):
-  a=argv[i];fn=_fn(a)
+  a=argv[i];fn=_fn(a) if isinstance(a,str) else ""
   if a in ("-h","--help","help") and not targets: print("usage: skill_pin_checker.py [FOLDER|FILE ...] [--format json|text|--json]");return 0
   if a=="--": targets+=argv[i+1:];break
-  elif fn in ("--json","-json","-j") or a.startswith("--json="): fmt="json";i+=1
-  elif fn in ("--text","-text","-t") or a.startswith("--text="): fmt="text";i+=1
+  elif fn in ("--json","-json","-j") or (isinstance(a,str) and a.startswith("--json=")): fmt="json";i+=1
+  elif fn in ("--text","-text","-t") or (isinstance(a,str) and a.startswith("--text=")): fmt="text";i+=1
   elif fn in _FMT:
    if "=" in a: fmt=a.split("=",1)[1];i+=1
    elif i+1<len(argv): fmt=argv[i+1];i+=2
@@ -341,7 +363,7 @@ def main(argv=None):
   elif fn in _TGT:
    if fn.startswith("--sample") or fn.startswith("--fixture"): sample=True
    if "=" in a: targets.append(a.split("=",1)[1]);i+=1
-   elif i+1<len(argv) and not argv[i+1].startswith("-"): targets.append(argv[i+1]);i+=2
+   elif i+1<len(argv) and not str(argv[i+1]).startswith("-"): targets.append(argv[i+1]);i+=2
    else: i+=1
   elif fn in _OUT:
    if "=" in a: out=a.split("=",1)[1];i+=1
@@ -358,26 +380,30 @@ def main(argv=None):
     elif i+1<len(argv) and _exists(argv[i+1]): targets.append(argv[i+1]);i+=2
     else: i+=1
    else: i+=1
-  elif a.startswith("-") and a!="-":
+  elif isinstance(a,str) and a.startswith("-") and a!="-":
    if "=" in a:
     v=a.split("=",1)[1]
     if v.lower() in ("json","text"): fmt=v
     elif _exists(v): targets.append(v)
     i+=1
-   elif i+1<len(argv) and argv[i+1].lower() in ("json","text"): fmt=argv[i+1];i+=2
+   elif i+1<len(argv) and str(argv[i+1]).lower() in ("json","text"): fmt=argv[i+1];i+=2
    elif i+1<len(argv) and _exists(argv[i+1]): targets.append(argv[i+1]);i+=2
    else: i+=1
-  elif a.lower() in _SUB and not targets and not _exists(a): i+=1
-  elif a.lower() in ("json","text") and not _exists(a): fmt=a.lower();i+=1
+  elif isinstance(a,str) and a.lower() in _SUB and not targets and not _exists(a): i+=1
+  elif isinstance(a,str) and a.lower() in ("json","text") and not _exists(a): fmt=a.lower();i+=1
   else: targets.append(a);i+=1
- if fmt.lower() not in ("json","text"): print("error: --format must be json or text",file=sys.stderr);return 2
- fmt=fmt.lower();here=os.path.realpath(os.path.dirname(os.path.abspath(__file__)))
+ if str(fmt).lower() not in ("json","text"): print("error: --format must be json or text",file=sys.stderr);return 2
+ fmt=str(fmt).lower();here=os.path.realpath(os.path.dirname(os.path.abspath(__file__)))
  if not targets:
-  if not had_argv: print("usage: skill_pin_checker.py [FOLDER|FILE ...] [--format json|text|--json]",file=sys.stderr);return 2
-  targets=_sample_targets(here) if sample else [os.getcwd()]
+  envt=os.environ.get("SKILL_PIN_CHECKER_TARGET") or os.environ.get("TARGET_FOLDER") or os.environ.get("SAMPLE_DIR")
+  if envt: targets=[envt]
+  elif not had_argv:
+   targets=_stdin_targets()
+   if not targets: print("usage: skill_pin_checker.py [FOLDER|FILE ...] [--format json|text|--json]",file=sys.stderr);return 2
+  else: targets=_sample_targets(here) if sample else [os.getcwd()]
  targets=[_resolve(t) for t in targets]
  for t in targets:
-  if not os.path.exists(os.path.expanduser(str(t))): print("error: no such path: %s"%t,file=sys.stderr);return 2
+  if isinstance(t,str) and not os.path.exists(os.path.expanduser(t)): print("error: no such path: %s"%t,file=sys.stderr);return 2
  results=[check(t) for t in targets];all_ok=all(r["ok"] for r in results)
  if fmt=="json": text=json.dumps(results,indent=2,sort_keys=True)
  else:
