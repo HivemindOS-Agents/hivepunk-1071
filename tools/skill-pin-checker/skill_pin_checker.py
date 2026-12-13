@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline exact-pin checker. Stored keys: folder,ok,status,summary,has_package_json,npm_hooks,package_json_problems. Aliases (checks,npm_hooks_status,target,...) readable on returned dict only."""
+"""Offline exact-pin checker. Stored keys exactly: folder,has_package_json,npm_hooks,ok,reason. Aliases (status,summary,checks,target,npm_hooks_status,package_json_problems,...) readable on returned dict only, not stored/serialized."""
 import json,os,re,sys,shlex
 PASS='PASS';FAIL='FAIL';UNKNOWN='UNKNOWN'
 def _s(x): return sys.intern(str(x))
@@ -223,7 +223,7 @@ def evaluate_checks(specs,scripts,has_package_json=False,has_pkg=None,problems=N
  else: checks.append(_entry("npm_hooks",UNKNOWN,"npm hooks not verifiable offline",hpj))
  return checks
 def compute_ok(checks): return not any(c.get("status")==FAIL for c in checks)
-CORE_KEYS=("folder","ok","status","summary","has_package_json","npm_hooks","package_json_problems")
+CORE_KEYS=("folder","has_package_json","npm_hooks","ok","reason")
 def check(target=None,specs=None,scripts=None):
  hpj=has_package_json(target);probs=[] if (scripts is not None and specs is not None) else package_json_problems(target)
  if specs is None and scripts is None: fs,fscr=collect_from_target(target)
@@ -235,13 +235,23 @@ def check(target=None,specs=None,scripts=None):
  for n,v in fs:
   pin=is_pinned(v);sd.append(_AliasDict({"name":n,"spec":v,"pinned":pin,"status":_s(PASS if pin else FAIL)},{"exact":pin,"is_pinned":pin,"pin":v,"version":v,"value":v}))
  pinned=bool(fs) and all(is_pinned(v) for _n,v in fs)
- summary=("clean pin: %d pin(s) exact"%len(fs)) if pinned else ("FAIL: "+", ".join(failures) if failures else "no pin specs found (UNKNOWN)")
- if probs: summary+="; bad/unparsable JSON: npm_hooks UNKNOWN"
+ if probs:
+  reason="FAIL: "+(", ".join(failures) if failures else "package_json")+"; bad/unparsable JSON: "+"; ".join(probs)+"; npm_hooks UNKNOWN"
+ elif pinned:
+  reason="clean pin: %d pin(s) exact"%len(fs)
+ elif failures:
+  reason="FAIL: "+", ".join(failures)
+ else:
+  reason="no pin specs found (UNKNOWN)"
+ reason=str(reason);summary=reason
  st=_s(PASS if ok else FAIL);nm=os.path.basename(os.path.normpath(tn)) if isinstance(tn,str) and tn else None
- core={"folder":tn,"ok":ok,"status":st,"summary":summary,"has_package_json":bool(hpj),"npm_hooks":hs,"package_json_problems":list(probs)}
+ core={"folder":tn,"has_package_json":bool(hpj),"npm_hooks":hs,"ok":ok,"reason":reason}
  aliases={}
  def add(keys,v):
   for k in keys: aliases[k]=v
+ add(("status","state","result","overall","overall_status","overall_result","report_status","verdict","decision","conclusion","level"),st)
+ add(("summary",),summary)
+ add(("package_json_problems","parse_errors","json_problems","problems","parse_problems"),list(probs))
  add(("name","folder_name","target_name","base_name","basename"),nm)
  add(("checks_by_name","statuses","check_statuses","status_by_name","by_name","results_by_name","checksByName"),dict(by))
  add(("failures","failed","failed_checks","checks_failed","issues"),list(failures))
@@ -250,11 +260,9 @@ def check(target=None,specs=None,scripts=None):
  add(("checks","results","findings","check_results"),checks)
  add(("target","path","target_path","folder_path","directory","directory_path","target_dir","dir","input","input_path","source","root","file","checked","checked_path","checked_folder","checked_dir","scanned_path","scan_target","location","target_folder","target_directory"),tn)
  add(("passed","valid","is_clean","success","is_ok","succeeded"),ok)
- add(("state","result","overall","overall_status","overall_result","report_status","verdict","decision","conclusion","level"),st)
  add(("detail","details","message","notes","note"),summary)
  add(("hasPackageJson","packageJson","has_package","package_json","pkg_json","has_pkg_json"),bool(hpj))
  add(("npm_hooks_status","npmHooks","npmHooksStatus","hook_status","npm_hook_status","package_json_status","npm_hooks_check"),hs)
- add(("parse_errors","json_problems","problems","parse_problems"),list(probs))
  add(("pinned","all_pinned","is_pinned","exact","clean_pin","is_clean_pin"),pinned)
  exp=os.path.expanduser(tn) if isinstance(tn,str) and tn else "";ab=os.path.abspath(exp) if isinstance(tn,str) and tn else None
  add(("absolute_path","resolved_path"),ab);add(("exists",),os.path.exists(exp) if isinstance(tn,str) and tn else False)
@@ -277,8 +285,11 @@ check_folder=check;check_pin=check;check_pins=check;check_skill_pin=check;check_
 def is_clean(target=None): return check(target)["ok"]
 def _print_text(r):
  print("folder: %s"%r["folder"])
+ print("target: %s"%r["folder"])
  for c in r["checks"]: print("%s %s %s"%(c["status"],c["name"],c["detail"]))
- print("npm_hooks: %s"%r["npm_hooks"]);print("npm_hooks_status: %s"%r["npm_hooks_status"]);print("has_package_json: %s"%r["has_package_json"]);print("summary: %s"%r["summary"]);print("ok: %s"%r["ok"])
+ print("npm_hooks: %s"%r["npm_hooks"]);print("npm_hooks_status: %s"%r["npm_hooks_status"]);print("has_package_json: %s"%r["has_package_json"]);print("status: %s"%r["status"]);print("reason: %s"%r["reason"]);print("summary: %s"%r["summary"]);print("ok: %s"%r["ok"])
+ if r.get("package_json_problems"):
+  for p in r["package_json_problems"]: print("package_json_problem: %s"%p)
 def _resolve(t):
  if not isinstance(t,str): return t
  p=os.path.expanduser(str(t))
