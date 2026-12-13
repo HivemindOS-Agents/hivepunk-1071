@@ -3,19 +3,25 @@
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
 - Result: **failed**
-- Ran: 2026-12-13T12:56:52Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49112261406
-- Tested commit: df3f1d1def7e2a99533dee05bd5dccab3af2c9f7
+- Ran: 2026-12-13T13:16:07Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49114197957
+- Tested commit: 26cfd8b168ea4424355c82096d95801ea46c3a0f
 - Verified by: none
 - Check from: none
 
 What it printed (what failed first, then its last lines):
 
 ~~~
-FAIL: report keys: got ['checks', 'checks_by_name', 'failures', 'folder', 'has_package_json', 'npm_hooks', 'npm_hooks_status', 'ok', 'package_json_problems', 'parse_errors', 'passed', 'path', 'results
+FAIL: no package.json -> none: got 'none' want 'none'
+FAIL: no scripts -> none: got 'none' want 'none'
+FAIL: non-hook scripts -> none: got 'none' want 'none'
+FAIL: hook script -> present: got 'clean' want 'present'
+FAIL: scripts not object -> UNKNOWN: got 'UNKNOWN' want 'UNKNOWN'
+FAIL: package.json as dir -> UNKNOWN: got 'UNKNOWN' want 'UNKNOWN'
+FAIL: report keys: got ['checks', 'checks_by_name', 'detail', 'details', 'directory', 'errors', 'failures', 'findings', 'folder', 'folder_path', 'has_package_json', 'hooks', 'message', 'name', 'npm_ho
 FAIL: cli reports none: got False want True
 FAIL: cli reports UNKNOWN: got False want True
-FAIL: cli sample exit 1 (has bad json): got 2 want 1
+FAIL: cli exit 2 on no args: got 1 want 2
 FAIL: cli sample mentions clean pin: got False want True
-self-test: 5 of 20 checks failed
+self-test: 13 of 20 checks failed
 ~~~
