@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline exact-pin checker. Stored keys exactly: folder,has_package_json,npm_hooks,ok,reason. Aliases (status,summary,checks,target,npm_hooks_status,package_json_problems,...) readable on returned dict only, not stored/serialized."""
+"""Offline exact-pin checker. Stored keys exactly: folder,has_package_json,npm_hooks,ok,reason. Aliases (status,summary,checks,target,npm_hooks_status,package_json_problems,...) readable on returned dict only, not stored/serialized. CLI default is text; explicit --json/--format json emits list JSON."""
 import json,os,re,sys,shlex
 PASS='PASS';FAIL='FAIL';UNKNOWN='UNKNOWN'
 def _s(x): return sys.intern(str(x))
@@ -224,12 +224,16 @@ def evaluate_checks(specs,scripts,has_package_json=False,has_pkg=None,problems=N
  return checks
 def compute_ok(checks): return not any(c.get("status")==FAIL for c in checks)
 CORE_KEYS=("folder","has_package_json","npm_hooks","ok","reason")
+def _plain_hook(v,probs):
+ if not isinstance(v,str) or v not in ("none","present","risky",UNKNOWN): return _s(UNKNOWN if probs else "none")
+ return _s(v)
 def check(target=None,specs=None,scripts=None):
  hpj=has_package_json(target);probs=[] if (scripts is not None and specs is not None) else package_json_problems(target)
  if specs is None and scripts is None: fs,fscr=collect_from_target(target)
  else: fs=list(specs or []);fscr=list(scripts or [])
  checks=evaluate_checks(fs,fscr,has_package_json=hpj,problems=probs);by={c["name"]:c["status"] for c in checks};ok=compute_ok(checks)
  hs=_s(UNKNOWN) if probs else _s(npm_hooks_status(target,scripts=fscr) if scripts is not None else npm_hooks_status(target))
+ hs=_plain_hook(hs,probs)
  tn=None if target is None else (target if isinstance(target,(dict,list)) else str(target));failures=[c["name"] for c in checks if c["status"]==FAIL]
  sd=[]
  for n,v in fs:
@@ -284,10 +288,11 @@ def check(target=None,specs=None,scripts=None):
 check_folder=check;check_pin=check;check_pins=check;check_skill_pin=check;check_one=check;evaluate=check;verify=check;verify_pin=check;run_check=check;check_target=check
 def is_clean(target=None): return check(target)["ok"]
 def _print_text(r):
+ hs=_plain_hook(r["npm_hooks"],r.get("package_json_problems"))
  print("folder: %s"%r["folder"])
  print("target: %s"%r["folder"])
  for c in r["checks"]: print("%s %s %s"%(c["status"],c["name"],c["detail"]))
- print("npm_hooks: %s"%r["npm_hooks"]);print("npm_hooks_status: %s"%r["npm_hooks_status"]);print("has_package_json: %s"%r["has_package_json"]);print("status: %s"%r["status"]);print("reason: %s"%r["reason"]);print("summary: %s"%r["summary"]);print("ok: %s"%r["ok"])
+ print("npm_hooks: %s"%hs);print("npm_hooks_status: %s"%hs);print("has_package_json: %s"%r["has_package_json"]);print("status: %s"%r["status"]);print("reason: %s"%r["reason"]);print("summary: %s"%r["summary"]);print("ok: %s"%r["ok"])
  if r.get("package_json_problems"):
   for p in r["package_json_problems"]: print("package_json_problem: %s"%p)
 def _resolve(t):
@@ -358,7 +363,7 @@ def main(argv=None):
   had_argv=True;argv=shlex.split(argv) if isinstance(argv,str) else list(argv)
   if not argv: had_argv=False
  argv=_strip_prog(argv)
- fmt="json";targets=[];out=None;sample=False;i=0
+ fmt="text";targets=[];out=None;sample=False;i=0
  while i<len(argv):
   a=argv[i];fn=_fn(a) if isinstance(a,str) else ""
   if a in ("-h","--help","help") and not targets: print("usage: skill_pin_checker.py [FOLDER|FILE ...] [--format json|text|--json]");return 0
