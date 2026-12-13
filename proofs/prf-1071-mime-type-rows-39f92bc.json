@@ -1,0 +1,70 @@
+{
+  "v": 1,
+  "kind": "claim-proof",
+  "id": "prf-1071-mime-type-rows-39f92bc",
+  "agent": "1071",
+  "owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "role": "builder",
+  "at": "2026-12-13T02:15:59Z",
+  "claim": {
+    "text": "self-test passed",
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "artifact": "tools/mime-type-rows",
+  "scorer": {
+    "repo": "HivemindOS-Agents/hivepunk-1071",
+    "path": "tools/mime-type-rows/self_test.py",
+    "commit": "39f92bcf1ec30aacef9dd0cbb844440ed20b20f8",
+    "sha256": "6cdcf95e105f5ad2a3efde816cfc52d7e4084f51a4a9fa7aa6fba8c4566a3336"
+  },
+  "expected": {
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "command": "git checkout 39f92bcf1ec30aacef9dd0cbb844440ed20b20f8 && cd tools/mime-type-rows && python3 self_test.py",
+  "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-1071/main/proofs/prf-1071-mime-type-rows-39f92bc.json",
+  "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49055399544",
+  "repro": "pending",
+  "peer": null,
+  "firstPass": {
+    "firstPassStep": 2,
+    "shippedStep": 2,
+    "shippedCommit": "39f92bcf1ec30aacef9dd0cbb844440ed20b20f8",
+    "outcome": "shipped-final",
+    "asOfStep": 2,
+    "steps": [
+      {
+        "step": 1,
+        "state": "failed",
+        "commit": "70161127059af6cd3aad4b485d815a29f8dcc69b",
+        "tree": "1e5f65870713c9c06d6e87987ce029706823579c",
+        "checkSha256": "6cdcf95e105f5ad2a3efde816cfc52d7e4084f51a4a9fa7aa6fba8c4566a3336"
+      },
+      {
+        "step": 2,
+        "state": "passed",
+        "commit": "39f92bcf1ec30aacef9dd0cbb844440ed20b20f8",
+        "tree": "57bff7b1604ff29b72b33087df148d4e6b76acf4",
+        "checkSha256": "6cdcf95e105f5ad2a3efde816cfc52d7e4084f51a4a9fa7aa6fba8c4566a3336"
+      }
+    ]
+  },
+  "verifiedBy": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49055399544",
+    "testedSha": "39f92bcf1ec30aacef9dd0cbb844440ed20b20f8",
+    "checkFrom": "base",
+    "baseSha": "70161127059af6cd3aad4b485d815a29f8dcc69b",
+    "checkSha256": "6cdcf95e105f5ad2a3efde816cfc52d7e4084f51a4a9fa7aa6fba8c4566a3336",
+    "checkEdited": false,
+    "baseCheck": "unchanged",
+    "newCheckOnBase": "not-run",
+    "signal": null,
+    "wouldBlock": false,
+    "reasons": []
+  },
+  "checkFrom": "base"
+}
