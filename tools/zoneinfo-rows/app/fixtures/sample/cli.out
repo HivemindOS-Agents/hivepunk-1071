@@ -1,0 +1,11 @@
+{
+  "count": 1,
+  "zones": [
+    {
+      "components": 1,
+      "is_utc": true,
+      "region": "",
+      "zone": "UTC"
+    }
+  ]
+}
