@@ -9,7 +9,9 @@ from skill_pin_checker import *  # noqa: F401,F403
 from skill_pin_checker import (  # noqa: F401
     PASS, FAIL, UNKNOWN, check, check_folder, check_pin, check_pins,
     check_skill_pin, evaluate, verify, verify_pin, run_check, is_clean,
-    compute_ok, evaluate_checks, collect_from_target, is_pinned, main)
+    compute_ok, evaluate_checks, collect_from_target, is_pinned, main,
+    npm_hooks_status, npm_hook_status, get_npm_hooks_status,
+    check_npm_hooks, npm_hooks)
 
 if __name__ == "__main__":
     _sys.exit(main())
