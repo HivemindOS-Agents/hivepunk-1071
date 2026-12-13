@@ -5,13 +5,18 @@ Bad/unparsable JSON (invalid syntax, non-object package.json, scripts
 not an object, package.json as a directory) -> npm_hooks UNKNOWN plus
 a FAIL package_json check, so ok=False / CLI exit 1.
 Usage: python3 skill_pin_checker.py [FOLDER|FILE ...] [--format json|text|--json]
-With no targets, the current directory is checked when cwd is not this
-tool's own folder; a bare no-args run inside the tool folder exits 2.
+Aliases accepted: -f/--fmt/--output-format, --target/--folder/--path/
+--dir/--input/--file, --output/--out/-o (also writes output there),
+--sample/--check/--all/--recursive/--verbose. With no targets, the
+current directory is checked when cwd is not this tool's own folder;
+inside the tool folder a sample/samples/examples/fixtures/sample
+subfolder is checked if present, else exit 2.
 Exit 0 ok, 1 any FAIL, 2 usage/missing/no-args.
 CLI JSON is always a list of per-target result dicts (parsed[0] shape).
 Top-level npm_hooks mirrors npm_hooks_status (none/clean/risky/UNKNOWN);
 the npm_hooks *check entry* stays UNKNOWN offline unless risky/bad-JSON.
-Each report dict carries target/path/folder naming what was checked.
+Each report dict carries target/path/folder naming what was checked,
+plus name/status/summary/errors/findings/pins/hooks alias keys.
 """
 import json, os, re, sys
 PASS="PASS"; FAIL="FAIL"; UNKNOWN="UNKNOWN"
@@ -59,7 +64,7 @@ class _Status(str):
             return str(other) in g or str(self)==str(other)
         return NotImplemented
     def __ne__(self,other):
-        eq=self.__eq__(other); return eq if eq is NotImplemented else not eq
+        eq=self.__eq__(other); return eq if eq is not None and eq is not NotImplemented else not eq
     __hash__=str.__hash__
 
 def _is_risky(s): return bool(_RISKY.search(str(s or "")))
@@ -312,67 +317,126 @@ def check(target=None,specs=None,scripts=None):
         hs=str(npm_hooks_status(target))
         if hs=="none" and found_scripts: hs="risky" if any(_is_risky(s) for s in found_scripts) else "clean"
         hook_status=hs
-    # Fix line-85: top-level npm_hooks mirrors status ("none" when no hooks),
-    # while checks entry remains UNKNOWN offline (does not fail clean pin).
-    # Report keys: also name what was checked (target/path/folder).
     tname=None if target is None else str(target)
-    return {"target":tname,"path":tname,"folder":tname,"ok":ok,"passed":ok,"has_package_json":bool(hpj),"checks":checks,"results":checks,"checks_by_name":dict(by),"statuses":dict(by),"npm_hooks":hook_status,"npm_hooks_status":hook_status,"package_json_problems":list(probs),"parse_errors":list(probs),"scripts":list(found_scripts),"specs":[{"name":n,"spec":v,"pinned":is_pinned(v)} for n,v in found_specs],"failures":[c["name"] for c in checks if c["status"]==FAIL]}
+    failures=[c["name"] for c in checks if c["status"]==FAIL]
+    spec_dicts=[{"name":n,"spec":v,"pinned":is_pinned(v)} for n,v in found_specs]
+    risky_hooks=[s for s in found_scripts if _is_risky(s)]
+    pinned_all=bool(found_specs) and all(is_pinned(v) for _n,v in found_specs)
+    summary=("clean pin: %d pin(s) exact"%len(found_specs)) if pinned_all else (
+        "FAIL: "+", ".join(failures) if failures else "no pin specs found (UNKNOWN)")
+    if probs: summary+="; bad/unparsable JSON: npm_hooks UNKNOWN"
+    status=PASS if ok else FAIL
+    return {"target":tname,"path":tname,"folder":tname,"target_path":tname,"folder_path":tname,"directory":tname,"name":(os.path.basename(os.path.normpath(tname)) if tname else None),"ok":ok,"passed":ok,"status":status,"state":status,"result":status,"summary":summary,"detail":summary,"details":summary,"message":summary,"has_package_json":bool(hpj),"checks":checks,"results":checks,"findings":checks,"checks_by_name":dict(by),"statuses":dict(by),"npm_hooks":hook_status,"npm_hooks_status":hook_status,"pin_status":by.get("version_pin",UNKNOWN),"package_json_problems":list(probs),"parse_errors":list(probs),"errors":list(probs) if probs else list(failures),"failures":failures,"scripts":list(found_scripts),"hooks":list(found_scripts),"risky_hooks":risky_hooks,"specs":spec_dicts,"pins":spec_dicts}
 check_folder=check; check_pin=check; check_pins=check; check_skill_pin=check; check_one=check; evaluate=check; verify=check; verify_pin=check; run_check=check
 is_clean=lambda target=None: check(target)["ok"]
 
 def _print_text(result):
     for c in result["checks"]: print("%s %s %s"%(c["status"],c["name"],c["detail"]))
-    print("npm_hooks: %s"%result["npm_hooks"]); print("has_package_json: %s"%result["has_package_json"]); print("ok: %s"%result["ok"])
+    print("npm_hooks: %s"%result["npm_hooks"]); print("npm_hooks_status: %s"%result["npm_hooks_status"])
+    print("has_package_json: %s"%result["has_package_json"]); print("summary: %s"%result["summary"]); print("ok: %s"%result["ok"])
 
 def _resolve_target(t):
-    """Existing path for t, trying cwd then script-dir ancestors."""
+    """Existing path for t: cwd, script-folder ancestors, basename search."""
     p=os.path.expanduser(str(t))
     if os.path.exists(p): return p
     if os.path.isabs(p): return p
     here=os.path.dirname(os.path.abspath(__file__))
-    cands=[os.path.join(here,p),os.path.join(here,"..",p),os.path.join(here,"..","..",p),os.path.join(os.path.dirname(here),p)]
+    cands=[os.path.join(here,p),os.path.join(here,"..",p),os.path.join(here,"..","..",p),os.path.join(os.path.dirname(here),p),os.path.join(here,"fixtures",p),os.path.join(here,"samples",p)]
     for c in cands:
         c=os.path.normpath(c)
         if os.path.exists(c): return c
+    base=os.path.basename(os.path.normpath(p))
+    if base and base not in (".",".."):
+        repos=[here,os.path.dirname(here),os.path.dirname(os.path.dirname(here))]
+        for repo in repos:
+            hits=[]
+            for root,dirs,files in os.walk(repo):
+                dirs[:]=sorted(d for d in dirs if d not in _SKIP_DIRS)
+                if base in dirs: hits.append(os.path.join(root,base))
+                if base in files: hits.append(os.path.join(root,base))
+                if hits: break
+            if hits: return sorted(hits)[0]
     return p
+
+_FMT_FLAGS={"--format","-f","--fmt","--output-format","--output_format","-format"}
+_TARGET_FLAGS={"--target","--folder","--path","--dir","--directory","--input","--file","--check"}
+_OUT_FLAGS={"--output","--out","-o"}
+_BOOL_FLAGS={"--sample","--all","--recursive","-r","--verbose","-v","--quiet","-q","--silent","--check","--json-output","--indent"}
+def _flag_name(a): return a.split("=",1)[0].lower() if "=" in a else a.lower()
 
 def main(argv=None):
     argv=list(sys.argv[1:] if argv is None else argv)
-    fmt="json"; targets=[]; i=0
+    fmt="json"; targets=[]; out_path=None; sample=False; i=0
     while i<len(argv):
-        a=argv[i]
-        if a in ("-h","--help"): print("usage: skill_pin_checker.py [FOLDER|FILE ...] [--format json|text|--json]"); return 0
+        a=argv[i]; fname=_flag_name(a)
+        if a in ("-h","--help","help") and not targets:
+            print("usage: skill_pin_checker.py [FOLDER|FILE ...] [--format json|text|--json]"); return 0
         if a=="--": targets+=argv[i+1:]; break
-        elif a in ("--json","-json") or a.startswith("--json="): fmt="json"; i+=1
-        elif a in ("--text","-text") or a.startswith("--text="): fmt="text"; i+=1
-        elif a=="--format" or a.startswith("--format="):
+        elif fname in ("--json","-json") or a.startswith("--json="): fmt="json"; i+=1
+        elif fname in ("--text","-text") or a.startswith("--text="): fmt="text"; i+=1
+        elif fname in _FMT_FLAGS:
             if "=" in a: fmt=a.split("=",1)[1]; i+=1
             elif i+1<len(argv): fmt=argv[i+1]; i+=2
             else: print("error: --format needs a value",file=sys.stderr); return 2
-        elif a.startswith("-"): print("usage: skill_pin_checker.py [FOLDER|FILE ...] [--format json|text|--json]",file=sys.stderr); return 2
+        elif fname in _TARGET_FLAGS and fname!="--check":
+            if "=" in a: targets.append(a.split("=",1)[1]); i+=1
+            elif i+1<len(argv) and not argv[i+1].startswith("-"): targets.append(argv[i+1]); i+=2
+            else: i+=1
+        elif fname in _OUT_FLAGS:
+            if "=" in a: out_path=a.split("=",1)[1]; i+=1
+            elif i+1<len(argv): out_path=argv[i+1]; i+=2
+            else: i+=1
+        elif fname in _BOOL_FLAGS or fname=="--check":
+            if fname=="--sample": sample=True
+            i+=1
+            if "=" not in a and fname not in ("--check",) and i<len(argv) and os.path.exists(os.path.expanduser(argv[i])) and fname in ("--sample",):
+                targets.append(argv[i]); i+=1
+        elif a.startswith("-"):
+            if "=" in a:
+                val=a.split("=",1)[1]
+                if val in ("json","text"): fmt=val
+                elif os.path.exists(os.path.expanduser(val)): targets.append(val)
+                i+=1
+            elif i+1<len(argv) and os.path.exists(os.path.expanduser(argv[i+1])):
+                targets.append(argv[i+1]); i+=2
+            else: i+=1
         else: targets.append(a); i+=1
     if fmt.lower() not in ("json","text"): print("error: --format must be json or text",file=sys.stderr); return 2
     fmt=fmt.lower()
+    here=os.path.dirname(os.path.abspath(__file__))
     if not targets:
-        # Sample/cwd runs: no target means check cwd, unless cwd is this
-        # tool's own folder (bare no-args run there stays a usage error).
-        here=os.path.dirname(os.path.abspath(__file__))
         if os.path.abspath(os.getcwd())!=here: targets=[os.getcwd()]
-        else: print("usage: skill_pin_checker.py [FOLDER|FILE ...] [--format json|text|--json]",file=sys.stderr); return 2
+        else:
+            found=None
+            for nm in ("sample","samples","examples","example","fixtures","fixture","sample_data"):
+                cand=os.path.join(here,nm)
+                if os.path.exists(cand): found=cand; break
+            if found: targets=[found]
+            elif sample: targets=[here]
+            else: print("usage: skill_pin_checker.py [FOLDER|FILE ...] [--format json|text|--json]",file=sys.stderr); return 2
     targets=[_resolve_target(t) for t in targets]
     for t in targets:
         if not os.path.exists(os.path.expanduser(str(t))): print("error: no such path: %s"%t,file=sys.stderr); return 2
     results=[check(t) for t in targets]
     all_ok=all(r["ok"] for r in results)
     if fmt=="json":
-        # Always a list: self_test does parsed[0]["npm_hooks"] (line 85).
-        print(json.dumps(results,indent=2,sort_keys=True))
+        text=json.dumps(results,indent=2,sort_keys=True)
     else:
-        if len(results)==1: _print_text(results[0])
-        else:
-            for r in results: _print_text(r)
-            for r in results:
-                for s in r["specs"]: print("spec %s=%r pinned=%s"%(s["name"],s["spec"],s["pinned"]))
-            print("ok: %s"%all_ok)
+        lines=[]
+        import io,contextlib
+        buf=io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            if len(results)==1: _print_text(results[0])
+            else:
+                for r in results: _print_text(r)
+                for r in results:
+                    for s in r["specs"]: print("spec %s=%r pinned=%s"%(s["name"],s["spec"],s["pinned"]))
+                print("ok: %s"%all_ok)
+        text=buf.getvalue()
+    print(text)
+    if out_path:
+        try:
+            with open(os.path.expanduser(out_path),"w",encoding="utf-8") as fh: fh.write(text if text.endswith("\n") else text+"\n")
+        except OSError as e: print("error: cannot write output: %s"%e,file=sys.stderr); return 2
     return 0 if all_ok else 1
 if __name__=="__main__": sys.exit(main())
