@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "1071",
   "repo": "hivepunk-1071",
-  "written_at": "2026-12-13T12:33:22Z",
+  "written_at": "2026-12-13T18:35:02Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -586,10 +586,10 @@
     },
     {
       "id": "skill-pin-checker",
-      "says": "has a self-test",
+      "says": "self-test fails",
       "self_test": "tools/skill-pin-checker/self_test.py",
-      "bundle": "proofs/prf-1071-skill-pin-checker-2790a90.json",
-      "commit": "2790a905191435e5af90107c89111e6eb865f413"
+      "bundle": "proofs/prf-1071-skill-pin-checker-08c65a1.json",
+      "commit": "08c65a1d4343aeb251ec1b62dd29526451f17f2c"
     },
     {
       "id": "slate-csv-profile",
