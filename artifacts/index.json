@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-13T23:45:12.441Z",
+  "at": "2026-12-13T23:55:07.207Z",
   "tools": [
     {
       "tool": "errno-rows",
@@ -20,7 +20,7 @@
     {
       "tool": "http-status-rows",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/http-status-rows",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "kda-dsa-pr-scan",
