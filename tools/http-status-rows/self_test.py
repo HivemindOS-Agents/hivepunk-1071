@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""Self-test for http_status_rows.py. Run alone, no args, no network.
-
-Uses temp dirs for CLI output files. Exits 0 only when all checks pass.
-"""
+"""Self-tests for http_status_rows.py. No network. Exits 0 only if all pass."""
 import csv
 import io
 import json
@@ -10,123 +7,101 @@ import os
 import subprocess
 import sys
 import tempfile
-
-import http_status_rows as tool
+from http import HTTPStatus
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-TOOL = os.path.join(HERE, "http_status_rows.py")
-checks = []
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+import http_status_rows as m  # noqa: E402
+
+CHECKS = []
 
 
-def check(name, got, want):
-    checks.append((name, got, want))
+def check(name, cond, detail=""):
+    CHECKS.append((name, bool(cond)))
+    print("%s: %s%s" % ("PASS" if cond else "FAIL", name, (" -- " + str(detail)) if detail and not cond else ""))
+    return bool(cond)
 
 
-FAKE = {404: "Not Found", 200: "OK", 100: "Continue", 301: "Moved Permanently", 500: "Internal Server Error", 418: "I'm a teapot"}
-rows = tool.build_rows(mapping=FAKE)
-check("rows sorted numerically", [r["code"] for r in rows], [100, 200, 301, 404, 418, 500])
-by = {r["code"]: r for r in rows}
-check("100 row", by[100], {"code": 100, "name": "Continue", "category": "1xx", "is_error": False})
-check("200 row", by[200], {"code": 200, "name": "OK", "category": "2xx", "is_error": False})
-check("301 category", by[301]["category"], "3xx")
-check("301 not error", by[301]["is_error"], False)
-check("404 row", by[404], {"code": 404, "name": "Not Found", "category": "4xx", "is_error": True})
-check("418 is_error", by[418]["is_error"], True)
-check("500 category/is_error", (by[500]["category"], by[500]["is_error"]), ("5xx", True))
-check("unknown category below 100", tool.derive(99, "Fake")["category"], "unknown")
-check("unknown not error below 100", tool.derive(99, "Fake")["is_error"], False)
-check("unknown category above 599", tool.derive(600, "Fake")["category"], "unknown")
-check("600 not is_error", tool.derive(600, "Fake")["is_error"], False)
+def main():
+    rows = m.get_rows()
+    expected = list(HTTPStatus)
 
-check("prefix 4", [r["code"] for r in tool.build_rows(mapping=FAKE, prefix="4")], [404, 418])
-check("prefix 41", [r["code"] for r in tool.build_rows(mapping=FAKE, prefix="41")], [418])
-check("prefix empty no filter", [r["code"] for r in tool.build_rows(mapping=FAKE, prefix="")], [100, 200, 301, 404, 418, 500])
-check("min_code 400", [r["code"] for r in tool.build_rows(mapping=FAKE, min_code=400)], [404, 418, 500])
-check("min_code 404 inclusive", [r["code"] for r in tool.build_rows(mapping=FAKE, min_code=404)], [404, 418, 500])
-check("min_code none", tool.build_rows(mapping=FAKE, min_code=999), [])
-check("prefix+min_code", [r["code"] for r in tool.build_rows(mapping=FAKE, prefix="4", min_code=418)], [418])
+    # Row count: one per member, from the live interpreter.
+    check("row count equals HTTPStatus member count", len(rows) == len(expected), (len(rows), len(expected)))
+    check("non-empty", len(rows) > 0)
 
-csv_text = tool.render_csv(rows)
-parsed = list(csv.reader(io.StringIO(csv_text)))
-check("csv header", parsed[0], ["code", "name", "category", "is_error"])
-check("csv 200 row", [r for r in parsed[1:] if r[0] == "200"][0], ["200", "OK", "2xx", "false"])
-check("csv 404 row", [r for r in parsed[1:] if r[0] == "404"][0], ["404", "Not Found", "4xx", "true"])
-check("csv 500 row", [r for r in parsed[1:] if r[0] == "500"][0], ["500", "Internal Server Error", "5xx", "true"])
-check("csv row count", len(parsed) - 1, len(FAKE))
+    # Unique codes.
+    codes = [r["code"] for r in rows]
+    check("codes unique", len(set(codes)) == len(codes), codes)
+    check("names unique", len(set(r["name"] for r in rows)) == len(rows))
+    check("codes match member values set", set(codes) == set(int(x.value) for x in expected))
+    check("names match member names set", set(r["name"] for r in rows) == set(x.name for x in expected))
 
-payload = json.loads(tool.render_json(rows))
-check("json count", payload["count"], len(FAKE))
-check("json top keys", sorted(payload.keys()), ["count", "statuses"])
-check("json keys", sorted(payload["statuses"][0].keys()), ["category", "code", "is_error", "name"])
-check("json 200", payload["statuses"][1], {"category": "2xx", "code": 200, "is_error": False, "name": "OK"})
-check("json deterministic", tool.render_json(rows), tool.render_json(tool.build_rows(mapping=dict(reversed(list(FAKE.items()))))))
-check("json empty", json.loads(tool.render_json([])), {"count": 0, "statuses": []})
-check("csv empty header only", list(csv.reader(io.StringIO(tool.render_csv([])))), [["code", "name", "category", "is_error"]])
+    # Sorted output by (code, name), and deterministic on regeneration.
+    keys = [(r["code"], r["name"]) for r in rows]
+    check("sorted by (code, name)", keys == sorted(keys), keys[:5])
+    check("regeneration identical", m.get_rows() == rows)
+    check("csv deterministic", m.rows_to_csv() == m.rows_to_csv(rows))
+    check("jsonl deterministic", m.rows_to_jsonl() == m.rows_to_jsonl(rows))
 
-# Real-environment checks, adaptive to the host http.client table.
-real = tool.build_rows()
-real_codes = [r["code"] for r in real]
-check("real codes sorted", real_codes, sorted(real_codes))
-check("real codes unique", len(set(real_codes)) == len(real_codes), True)
-check("real non-empty", len(real_codes) > 0, True)
-check("real derivation consistent", all(r["category"] == ("%dxx" % (r["code"] // 100) if 100 <= r["code"] <= 599 else "unknown") and r["is_error"] == (400 <= r["code"] <= 599) for r in real), True)
-if 200 in real_codes:
-    r = {x["code"]: x for x in real}[200]
-    check("real 200", (r["name"], r["category"], r["is_error"]), ("OK", "2xx", False))
-if 404 in real_codes:
-    r = {x["code"]: x for x in real}[404]
-    check("real 404", (r["name"], r["category"], r["is_error"]), ("Not Found", "4xx", True))
+    # Class derivation.
+    for code, want in [(100, "1xx"), (200, "2xx"), (301, "3xx"), (404, "4xx"), (500, "5xx"), (599, "5xx")]:
+        check("klass_for(%d) == %s" % (code, want), m.klass_for(code) == want, m.klass_for(code))
+    check("every row klass matches klass_for(code)", all(r["klass"] == m.klass_for(r["code"]) for r in rows))
+    check("every klass in 1xx-5xx", all(r["klass"] in {"1xx", "2xx", "3xx", "4xx", "5xx"} for r in rows), set(r["klass"] for r in rows))
+    check("every code 100-599", all(100 <= r["code"] <= 599 for r in rows))
+    check("every row has all fields, non-empty phrase/name", all(set(r) == set(m.FIELDNAMES) and r["name"] and r["phrase"] for r in rows))
 
-with tempfile.TemporaryDirectory() as tmp:
-    csv_out = os.path.join(tmp, "status.csv")
-    p = subprocess.run([sys.executable, TOOL, "--format", "csv", "--output", csv_out], capture_output=True, text=True)
-    check("cli csv exit 0", p.returncode, 0)
-    with open(csv_out, encoding="utf-8") as fh:
-        cli_rows = list(csv.reader(io.StringIO(fh.read())))
-    check("cli csv header", cli_rows[0], ["code", "name", "category", "is_error"])
-    check("cli csv sorted", [int(r[0]) for r in cli_rows[1:]], sorted(int(r[0]) for r in cli_rows[1:]))
+    # Known rows.
+    by_code = {r["code"]: r for r in rows}
+    check("200 OK / 2xx present", 200 in by_code and by_code[200]["name"] == "OK" and by_code[200]["klass"] == "2xx", by_code.get(200))
+    check("404 Not Found / 4xx present", 404 in by_code and by_code[404]["name"] == "NOT_FOUND" and by_code[404]["klass"] == "4xx", by_code.get(404))
+    check("404 phrase mentions Not Found", 404 in by_code and "Not Found" in by_code[404]["phrase"], by_code.get(404))
 
-    json_out = os.path.join(tmp, "status.json")
-    p = subprocess.run([sys.executable, TOOL, "--format=json", "--output=" + json_out], capture_output=True, text=True)
-    check("cli json exit 0", p.returncode, 0)
-    with open(json_out, encoding="utf-8") as fh:
-        data = json.load(fh)
-    check("cli json count matches", data["count"], len(data["statuses"]))
-    check("cli json sorted", [m["code"] for m in data["statuses"]], sorted(m["code"] for m in data["statuses"]))
-    check("cli json matches csv count", data["count"], len(cli_rows) - 1)
+    # CSV round-trip.
+    csv_text = m.rows_to_csv(rows)
+    parsed = list(csv.DictReader(io.StringIO(csv_text)))
+    check("csv header", csv_text.splitlines()[0] == "code,name,phrase,klass", csv_text.splitlines()[:1])
+    check("csv row count", len(parsed) == len(rows), len(parsed))
+    check("csv round-trip equals rows", parsed == [{k: str(r[k]) for k in m.FIELDNAMES} for r in rows])
+    check("csv lines sorted by code", [int(p["code"]) for p in parsed] == sorted(int(p["code"]) for p in parsed))
 
-    p = subprocess.run([sys.executable, TOOL, "--prefix", "5"], capture_output=True, text=True)
-    check("cli prefix exit 0", p.returncode, 0)
-    check("cli prefix only 5xx codes", all(r.split(",")[0].startswith("5") for r in p.stdout.strip().splitlines()[1:]), True)
+    # JSONL round-trip.
+    jsonl_text = m.rows_to_jsonl(rows)
+    jrows = [json.loads(ln) for ln in jsonl_text.splitlines() if ln.strip()]
+    check("jsonl row count", len(jrows) == len(rows), len(jrows))
+    check("jsonl round-trip equals rows", jrows == rows)
+    check("jsonl key order", all(list(j.keys()) == m.FIELDNAMES for j in jrows))
+    check("jsonl ends with newline", jsonl_text.endswith("\n"))
 
-    p = subprocess.run([sys.executable, TOOL, "--min-code", "400"], capture_output=True, text=True)
-    check("cli min-code exit 0", p.returncode, 0)
-    check("cli min-code all >=400", all(int(r.split(",")[0]) >= 400 for r in p.stdout.strip().splitlines()[1:]), True)
+    # CLI: --out-dir writes both files matching the generators.
+    with tempfile.TemporaryDirectory() as tmp:
+        proc = subprocess.run([sys.executable, os.path.join(HERE, "http_status_rows.py"), "--out-dir", tmp], capture_output=True, text=True, timeout=30)
+        check("cli --out-dir exit 0", proc.returncode == 0, proc.stderr)
+        csv_path = os.path.join(tmp, "http_status.csv")
+        jsonl_path = os.path.join(tmp, "http_status.jsonl")
+        check("cli wrote csv file", os.path.isfile(csv_path))
+        check("cli wrote jsonl file", os.path.isfile(jsonl_path))
+        if os.path.isfile(csv_path):
+            with open(csv_path, encoding="utf-8") as fh:
+                check("cli csv content matches rows_to_csv", fh.read() == csv_text)
+        if os.path.isfile(jsonl_path):
+            with open(jsonl_path, encoding="utf-8") as fh:
+                check("cli jsonl content matches rows_to_jsonl", fh.read() == jsonl_text)
+        # CLI stdout default is CSV.
+        proc2 = subprocess.run([sys.executable, os.path.join(HERE, "http_status_rows.py")], capture_output=True, text=True, timeout=30)
+        check("cli stdout csv by default", proc2.returncode == 0 and proc2.stdout == csv_text, proc2.stderr[:200])
+        proc3 = subprocess.run([sys.executable, os.path.join(HERE, "http_status_rows.py"), "--format", "jsonl"], capture_output=True, text=True, timeout=30)
+        check("cli stdout jsonl with --format", proc3.returncode == 0 and proc3.stdout == jsonl_text, proc3.stderr[:200])
 
-    p = subprocess.run([sys.executable, TOOL, "--prefix=4", "--min-code=418"], capture_output=True, text=True)
-    check("cli prefix+min-code exit 0", p.returncode, 0)
-    check("cli prefix+min-code values", all(r.split(",")[0].startswith("4") and int(r.split(",")[0]) >= 418 for r in p.stdout.strip().splitlines()[1:]), True)
+    failed = [n for n, ok in CHECKS if not ok]
+    if failed:
+        print("self-test: %d of %d checks failed: %s" % (len(failed), len(CHECKS), ", ".join(failed)))
+        return 1
+    print("self-test: all checks passed (%d checks)" % len(CHECKS))
+    return 0
 
-    for args, label in [
-        (["--format", "yaml"], "bad format"),
-        (["--nope"], "unknown flag"),
-        (["positional"], "positional"),
-        (["--min-code", "abc"], "bad min-code"),
-        (["--min-code"], "missing min-code value"),
-        (["--prefix", "x"], "non-numeric prefix"),
-        (["--prefix"], "missing prefix value"),
-        (["--format"], "missing format value"),
-    ]:
-        p = subprocess.run([sys.executable, TOOL] + args, capture_output=True, text=True)
-        check("cli %s exit 2" % label, p.returncode, 2)
-    p = subprocess.run([sys.executable, TOOL, "--output", tmp], capture_output=True, text=True)
-    check("cli unwritable output exit 2", p.returncode, 2)
 
-failures = [(n, g, w) for n, g, w in checks if g != w]
-for name, got, want in failures:
-    print("FAIL: %s: got %r want %r" % (name, got, want))
-if failures:
-    print("self-test: %d of %d checks failed" % (len(failures), len(checks)))
-    sys.exit(1)
-print("self-test: all checks passed (%d checks)" % len(checks))
-sys.exit(0)
+if __name__ == "__main__":
+    sys.exit(main())
