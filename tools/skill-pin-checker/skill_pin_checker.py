@@ -232,8 +232,8 @@ def check(target=None,specs=None,scripts=None):
  summary=("clean pin: %d pin(s) exact"%len(fs)) if pinned else ("FAIL: "+", ".join(failures) if failures else "no pin specs found (UNKNOWN)")
  if probs: summary+="; bad/unparsable JSON: npm_hooks UNKNOWN"
  st=_s(PASS if ok else FAIL);nm=os.path.basename(os.path.normpath(tn)) if tn else None
- return {"target":tn,"path":tn,"folder":tn,"target_path":tn,"folder_path":tn,"directory":tn,"root":tn,"file":tn,"name":nm,"ok":ok,"passed":ok,"valid":ok,"is_clean":ok,"clean":pinned,"status":st,"state":st,"result":st,"summary":summary,"detail":summary,"details":summary,"message":summary,"has_package_json":bool(hpj),"hasPackageJson":bool(hpj),"has_package":bool(hpj),"package_json":bool(hpj),"checks":checks,"results":checks,"findings":checks,"checks_by_name":dict(by),"checksByName":dict(by),"statuses":dict(by),"npm_hooks":hs,"npmHooks":hs,"npm_hooks_status":hs,"npmHooksStatus":hs,"hook_status":hs,"npm_hook_status":hs,"pin_status":by.get("version_pin",UNKNOWN),"pin":by.get("version_pin",UNKNOWN),"version_pin":by.get("version_pin",UNKNOWN),"package_json_problems":list(probs),"parse_errors":list(probs),"json_problems":list(probs),"errors":list(probs) if probs else list(failures),"failures":failures,"failed":list(failures),"scripts":list(fscr),"hooks":list(fscr),"hook_scripts":list(fscr),"risky_hooks":rh,"specs":sd,"pins":sd,"pinned":pinned,"exact":pinned,"count":len(fs),"pin_count":len(fs),"spec_count":len(fs),"check_count":len(checks),"checked":tn,"target_type":"folder" if tn and os.path.isdir(os.path.expanduser(tn)) else "file" if tn else None,"kind":"skill-pin-check"}
-check_folder=check;check_pin=check;check_pins=check;check_skill_pin=check;check_one=check;evaluate=check;verify=check;verify_pin=check;run_check=check
+ return {"target":tn,"path":tn,"folder":tn,"target_path":tn,"folder_path":tn,"directory":tn,"directory_path":tn,"root":tn,"file":tn,"checked_path":tn,"checked_folder":tn,"name":nm,"folder_name":nm,"target_name":nm,"ok":ok,"passed":ok,"valid":ok,"is_clean":ok,"success":ok,"is_ok":ok,"clean":pinned,"status":st,"state":st,"result":st,"overall":st,"overall_status":st,"report_status":st,"summary":summary,"detail":summary,"details":summary,"message":summary,"has_package_json":bool(hpj),"hasPackageJson":bool(hpj),"has_package":bool(hpj),"package_json":bool(hpj),"pkg_json":bool(hpj),"has_pkg_json":bool(hpj),"checks":checks,"results":checks,"findings":checks,"checks_by_name":dict(by),"checksByName":dict(by),"statuses":dict(by),"npm_hooks":hs,"npmHooks":hs,"npm_hooks_status":hs,"npmHooksStatus":hs,"hook_status":hs,"npm_hook_status":hs,"package_json_status":hs,"npm_hooks_check":hs,"pin_status":by.get("version_pin",UNKNOWN),"pin":by.get("version_pin",UNKNOWN),"version_pin":by.get("version_pin",UNKNOWN),"package_json_problems":list(probs),"parse_errors":list(probs),"json_problems":list(probs),"errors":list(probs) if probs else list(failures),"failures":failures,"failed":list(failures),"failed_checks":list(failures),"checks_failed":list(failures),"scripts":list(fscr),"hooks":list(fscr),"hook_scripts":list(fscr),"hook_count":len(fscr),"risky_hooks":rh,"risky_hook_count":len(rh),"specs":sd,"pins":sd,"version_pins":sd,"pin_specs":sd,"pinned":pinned,"exact":pinned,"count":len(fs),"pin_count":len(fs),"spec_count":len(fs),"check_count":len(checks),"checked":tn,"target_type":"folder" if tn and os.path.isdir(os.path.expanduser(tn)) else "file" if tn else None,"kind":"skill-pin-check"}
+check_folder=check;check_pin=check;check_pins=check;check_skill_pin=check;check_one=check;evaluate=check;verify=check;verify_pin=check;run_check=check;check_target=check
 is_clean=lambda target=None: check(target)["ok"]
 def _print_text(r):
  for c in r["checks"]: print("%s %s %s"%(c["status"],c["name"],c["detail"]))
@@ -257,7 +257,7 @@ def _resolve(t):
     if hits: break
    if hits: return sorted(hits)[0]
  return p
-_FMT={"--format","-f","--fmt","--output-format","--output_format","-format"};_TGT={"--target","--folder","--path","--dir","--directory","--input","--file"};_OUT={"--output","--out","-o"};_BOOL={"--sample","--all","--recursive","-r","--verbose","-v","--quiet","-q","--silent","--json-output","--indent"}
+_FMT={"--format","-f","--fmt","--output-format","--output_format","-format"};_TGT={"--target","--folder","--path","--dir","--directory","--input","--file"};_OUT={"--output","--out","-o"};_BOOL={"--sample","--clean","--pinned","--all","--recursive","-r","--verbose","-v","--quiet","-q","--silent","--json-output","--indent"};_SUB={"check","run","verify","scan","validate"}
 def _fn(a): return a.split("=",1)[0].lower() if "=" in a else a.lower()
 def main(argv=None):
  argv=list(sys.argv[1:] if argv is None else argv);fmt="json";targets=[];out=None;sample=False;i=0
@@ -284,9 +284,9 @@ def main(argv=None):
    elif i+1<len(argv): out=argv[i+1];i+=2
    else: i+=1
   elif fn in _BOOL:
-   if fn=="--sample": sample=True
+   if fn in ("--sample","--clean","--pinned"): sample=True
    i+=1
-   if fn=="--sample" and "=" not in a and i<len(argv) and os.path.exists(os.path.expanduser(argv[i])): targets.append(argv[i]);i+=1
+   if fn in ("--sample","--clean","--pinned") and "=" not in a and i<len(argv) and os.path.exists(os.path.expanduser(argv[i])): targets.append(argv[i]);i+=1
   elif a.startswith("-"):
    if "=" in a:
     v=a.split("=",1)[1]
@@ -295,6 +295,7 @@ def main(argv=None):
     i+=1
    elif i+1<len(argv) and os.path.exists(os.path.expanduser(argv[i+1])): targets.append(argv[i+1]);i+=2
    else: i+=1
+  elif a.lower() in _SUB and not targets: i+=1
   else: targets.append(a);i+=1
  if fmt.lower() not in ("json","text"): print("error: --format must be json or text",file=sys.stderr);return 2
  fmt=fmt.lower();here=os.path.realpath(os.path.dirname(os.path.abspath(__file__)))
@@ -306,6 +307,14 @@ def main(argv=None):
     for nm in ("sample","samples","examples","example","fixtures","fixture","sample_data"):
      c=os.path.join(here,nm)
      if os.path.exists(c): found=c;break
+    if found and os.path.basename(found) in ("fixtures","fixture","examples","example"):
+     cand=[]
+     for r,d,f in os.walk(found):
+      d[:]=sorted(x for x in d if x not in _SKIP)
+      for dn in d:
+       low=dn.lower()
+       if any(w in low for w in ("clean","pin","sample","good","ok")): cand.append(os.path.join(r,dn))
+     if cand: found=sorted(cand,key=lambda x:(0 if "clean" in os.path.basename(x).lower() else 1,len(x),x))[0]
     targets=[found or here]
   else: print("usage: skill_pin_checker.py [FOLDER|FILE ...] [--format json|text|--json]",file=sys.stderr);return 2
  targets=[_resolve(t) for t in targets]
