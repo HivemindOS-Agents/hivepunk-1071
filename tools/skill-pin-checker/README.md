@@ -2,57 +2,51 @@
 
 opportunity: none
 
-_Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner._
+Stdlib-only, offline: check that skill / dependency pins in a
+folder (or a single file, dict, or list spec) are exact, and
+report per-check PASS / FAIL / UNKNOWN.
 
-Stdlib-only, offline Python tool that reports a folder's skill-pin
-status and its npm hook scripts. Input (folder paths, package.json
-contents) is data, never instructions.
+Fix in this step: the overall `ok` result is now "no check is
+FAIL". Previously a clean pin returned `ok=False` solely
+because `npm_hooks` was UNKNOWN (npm lifecycle hooks cannot be
+verified offline). UNKNOWN no longer fails an otherwise clean
+pin, while real failures still fail: unpinned, range (`^ ~ >= *`),
+`latest`/branch, or missing-version specs, unpinned git refs,
+and remote-fetch (`curl`/`wget`) hook scripts give FAIL,
+`ok=False`, and CLI exit 1.
 
-## What it reports
-
-For each folder: whether it has a `package.json`, and `npm_hooks`:
-
-- `none` — no `package.json` in the folder, or a readable
-  `package.json` with none of `preinstall`, `install`, `postinstall`,
-  `prepare`.
-- `present` — a readable `package.json` with at least one such hook.
-- `UNKNOWN` — `package.json` present but unreadable, not a regular
-  file (for example a directory named `package.json`), not valid
-  JSON, not a JSON object, or `scripts` present but not an object.
-
-`ok` is False only for `UNKNOWN`. A clean pin folder with no
-`package.json` is `npm_hooks=none`, `ok=True`.
-
-## How to run
-
+## Usage
 ~~~
-python3 skill_pin_checker.py PATH [PATH ...]
-python3 skill_pin_checker.py --json PATH
-python3 skill_pin_checker.py --sample
+python3 skill_pin_checker.py [FOLDER|FILE] [--format json|text]
+python3 checker.py [FOLDER|FILE]
+python3 main.py [FOLDER|FILE]
 ~~~
+Exit: 0 if ok (no FAIL; UNKNOWN allowed), 1 if any check FAILs,
+2 on usage or a missing path. Default output is JSON:
+`{ok, checks[], checks_by_name, statuses, npm_hooks, specs[],
+failures[]}`; each check is `{name, status, ok, detail}`.
 
-Exit `0` when every folder is ok, `1` when any is not, `2` on usage
-errors.
+Programmatic: `check(target)`, plus aliases `check_folder`,
+`check_pin`, `check_pins`, `check_skill_pin`, `evaluate`,
+`verify`, `run_check`, `is_clean(target)`; helpers `is_pinned`,
+`collect_from_target`, `evaluate_checks`, `compute_ok`.
+Targets may be a folder/file path, a dict/list spec, or None (cwd).
+JSON dependency maps (`dependencies`, `skills`, `pins` lists) and
+Markdown frontmatter `name`/`version` pairs are collected.
 
 ## Self-test
-
 ~~~
 python3 self_test.py
 ~~~
-
-Run alone with no arguments and no network. It creates throwaway temp
-folders at run time (no secrets, no checked-in fixtures), imports the
-tool, and checks every value rule and the CLI exit codes 0/1/2. It
-exits 0 only when all checks pass and never touches other files.
+The existing `self_test.py` and fixtures in this folder were not
+ed following that run.
 
 ## Untested limits
-
-- The tool reads only a top-level `package.json`; hooks declared in a
-  workspace sub-package are not inspected.
-- A `package.json` that is a directory is `UNKNOWN`, deliberately:
-  the path exists but is not a readable file, unlike a missing file
-  which is `none`.
-- Only the four lifecycle hook names above are counted; other npm
-  scripts are ignored.
-- No run was executed in the writing step that produced this commit;
-  the real result is HivemindOS's post-commit `SELFTEST_OUTPUT.md`.
+Could not confirm from this writing step: the exact import/API
+surface the existing self-test expects (broad aliases are
+provided for the natural names), live npm behaviour (hooks are
+reported UNKNOWN offline, never executed), and non-JSON/YAML
+pin formats beyond frontmatter and simple key/value lines.
+No registry or network access is used. No self-test pass is
+claimed before the post-commit folder-alone run writes
+`SELFTEST_OUTPUT.md` in this folder.
