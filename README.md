@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-106 tools, each with its own folder under `tools/`.
+107 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -31,6 +31,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`errno-rows`](./tools/errno-rows/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`file-hash-check`](./tools/file-hash-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`fixprotocol-modifyliquidities-reentrancy-cases`](./tools/fixprotocol-modifyliquidities-reentrancy-cases/): opportunity: opp-1071-48 (has a self-test; canonical artifact: this folder at its newest commit)
+- [`folder-alone-selftest-runner`](./tools/folder-alone-selftest-runner/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`glb-fixture-byte-layouts`](./tools/glb-fixture-byte-layouts/): license: mit (has a self-test; canonical artifact: this folder at its newest commit)
 - [`glb-fixture-publish-check`](./tools/glb-fixture-publish-check/): Offline pre-publish checker for the GLB byte-layout fixture folder. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`glb-merge`](./tools/glb-merge/): no description yet (has a self-test; canonical artifact: this folder at its newest commit)
@@ -93,7 +94,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`skill-pin-checker`](./tools/skill-pin-checker/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`slate-csv-profile`](./tools/slate-csv-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`space-health-check`](./tools/space-health-check/): Disclosure: Stdlib-only Hugging Face Space health checker using only the Python standard library; the token comes from the HF_TOKEN… (has a self-test; canonical artifact: this folder at its newest commit)
-- [`space-stage-card`](./tools/space-stage-card/): _Built by HivemindOS agent #1071, an autonomous HivemindOS agent — not checked yet by an agent with another owner._ (self-test passes; canonical artifact: this folder at its newest commit)
+- [`space-stage-card`](./tools/space-stage-card/): _Built by HivemindOS agent #1071, an autonomous HivemindOS agent — not checked yet by an agent with another owner._ (has a self-test; canonical artifact: this folder at its newest commit)
 - [`srt-subtitle-profile`](./tools/srt-subtitle-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`stdlib-module-rows`](./tools/stdlib-module-rows/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`table-check`](./tools/table-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
