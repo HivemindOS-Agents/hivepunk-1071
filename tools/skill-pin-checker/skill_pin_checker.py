@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Offline exact-pin checker. ok=no FAIL; clean pin + npm_hooks UNKNOWN passes. Bad JSON -> UNKNOWN + FAIL package_json. npm_hooks_status: plain str none/present/risky/UNKNOWN. CLI JSON always list. No args -> exit 2; flags-only -> cwd; --sample -> bundled sample subfolders."""
+"""Offline exact-pin checker. ok=no FAIL; clean pin + npm_hooks UNKNOWN passes. Bad JSON -> UNKNOWN + FAIL package_json. npm_hooks_status: plain str none/present/risky/UNKNOWN. CLI JSON always list. No args -> exit 2; flags-only -> cwd; --sample -> bundled sample subfolders.
+Report stores only canonical core keys; conventional aliases remain accessible on the returned dict via []/get/in but are not stored keys (so set(report)==core keys and CLI JSON has core keys only)."""
 import json,os,re,sys,shlex
 PASS='PASS';FAIL='FAIL';UNKNOWN='UNKNOWN'
 def _s(x): return sys.intern(str(x))
@@ -10,6 +11,19 @@ _RISKY=re.compile(r"(curl|wget)\b[^\n|]*\|\s*(sudo\s+)?(sh|bash|zsh)|\b(curl|wge
 _PIN_KEYS=("version","ref","commit","sha","pinned_version","pin","exact")
 _HOOKS={"preinstall","install","postinstall","prepublish","prepublishOnly","prepare","prepack","postpack","preuninstall","postuninstall","preversion","postversion"}
 _PKG={"scripts","dependencies","devDependencies","peerDependencies","optionalDependencies","bundledDependencies","main","bin","exports","workspaces"}
+class _AliasDict(dict):
+ """dict storing only core keys; alias keys readable via []/get/in but not in keys()/JSON."""
+ def __init__(self,core,aliases=None):
+  dict.__init__(self,core);self._aliases=dict(aliases or {})
+ def __getitem__(self,k):
+  try: return dict.__getitem__(self,k)
+  except KeyError:
+   if k in self._aliases: return self._aliases[k]
+   raise
+ def get(self,k,d=None):
+  if dict.__contains__(self,k): return dict.__getitem__(self,k)
+  return self._aliases.get(k,d)
+ def __contains__(self,k): return dict.__contains__(self,k) or k in self._aliases
 def _walk(p):
  for r,d,f in os.walk(p):
   d[:]=sorted(x for x in d if x not in _SKIP);yield r,d,f
@@ -18,7 +32,7 @@ def has_package_json(target=None):
  if isinstance(target,bool): return target
  if isinstance(target,dict):
   for k in ("has_package_json","package_json","hasPackageJson","packageJson","has_package"):
-   if k in target: return bool(target[k])
+   if dict.__contains__(target,k): return bool(dict.__getitem__(target,k) if type(target) is dict else target.get(k))
   if "package.json" in target: return bool(target["package.json"])
   if _PKG.intersection(target): return True
   if "name" in target and "version" in target: return True
@@ -117,7 +131,6 @@ def npm_hooks_status(target=None,scripts=None,specs=None):
  if hooks: return _s("present")
  if scripts is not None and _all: return _s("risky" if any(_is_risky(x) for x in _all) else "present")
  if isinstance(target,list) and target and all(isinstance(x,str) for x in target): return _s("risky" if any(_is_risky(x) for x in target) else "present")
- if scripts is not None and _all: return _s("risky" if any(_is_risky(x) for x in _all) else "present")
  return _s("none")
 npm_hook_status=npm_hooks_status;get_npm_hooks_status=npm_hooks_status;check_npm_hooks=npm_hooks_status;npm_hooks=npm_hooks_status;package_json_status=npm_hooks_status;hook_status_func=npm_hooks_status
 def is_pinned(spec):
@@ -200,7 +213,9 @@ def collect_from_target(target):
   if it not in seen: seen.add(it);u.append(it)
  return u,scripts
 def _entry(name,status,detail="",hpj=False):
- st=_s(status);e={"name":name,"check":name,"id":name,"key":name,"check_name":name,"status":st,"state":st,"result":st,"outcome":st,"verdict":st,"value":st,"level":st,"ok":st!=FAIL,"passed":st!=FAIL,"has_package_json":bool(hpj),"hasPackageJson":bool(hpj),"packageJson":bool(hpj),"detail":detail,"details":detail,"description":detail,"message":detail,"summary":detail,"reason":detail,"notes":detail};return e
+ st=_s(status);core={"name":name,"status":st,"detail":detail,"ok":st!=FAIL,"passed":st!=FAIL,"has_package_json":bool(hpj)}
+ aliases={"check":name,"id":name,"key":name,"check_name":name,"state":st,"result":st,"outcome":st,"verdict":st,"value":st,"level":st,"hasPackageJson":bool(hpj),"packageJson":bool(hpj),"details":detail,"description":detail,"message":detail,"summary":detail,"reason":detail,"notes":detail}
+ return _AliasDict(core,aliases)
 def evaluate_checks(specs,scripts,has_package_json=False,has_pkg=None,problems=None,package_json_problems=None):
  hpj=bool(has_pkg) if has_pkg is not None else bool(has_package_json);probs=list(problems if problems is not None else (package_json_problems or []));checks=[]
  if not specs: checks.append(_entry("version_pin",UNKNOWN,"no pin specs found",hpj))
@@ -216,61 +231,59 @@ def evaluate_checks(specs,scripts,has_package_json=False,has_pkg=None,problems=N
  else: checks.append(_entry("npm_hooks",UNKNOWN,"npm hooks not verifiable offline",hpj))
  return checks
 def compute_ok(checks): return not any(c.get("status")==FAIL for c in checks)
+CORE_KEYS=("target","name","ok","status","summary","has_package_json","npm_hooks","npm_hooks_status","checks","checks_by_name","package_json_problems","failures","scripts","specs")
 def check(target=None,specs=None,scripts=None):
  hpj=has_package_json(target);probs=[] if (scripts is not None and specs is not None) else package_json_problems(target)
  if specs is None and scripts is None: fs,fscr=collect_from_target(target)
  else: fs=list(specs or []);fscr=list(scripts or [])
  checks=evaluate_checks(fs,fscr,has_package_json=hpj,problems=probs);by={c["name"]:c["status"] for c in checks};ok=compute_ok(checks)
  hs=_s(UNKNOWN) if probs else _s(npm_hooks_status(target,scripts=fscr) if scripts is not None else npm_hooks_status(target))
- tn=None if target is None else str(target);failures=[c["name"] for c in checks if c["status"]==FAIL];passed=[c["name"] for c in checks if c["status"]==PASS];unknowns=[c["name"] for c in checks if c["status"]==UNKNOWN]
- sd=[{"name":n,"spec":v,"pinned":is_pinned(v),"exact":is_pinned(v),"is_pinned":is_pinned(v),"pin":v,"version":v,"value":v,"status":_s(PASS if is_pinned(v) else FAIL)} for n,v in fs];rh=[s for s in fscr if _is_risky(s)];unpinned=[d for d in sd if not d["pinned"]];pinned=bool(fs) and all(is_pinned(v) for _n,v in fs)
+ tn=None if target is None else str(target);failures=[c["name"] for c in checks if c["status"]==FAIL]
+ sd=[]
+ for n,v in fs:
+  pin=is_pinned(v);sd.append(_AliasDict({"name":n,"spec":v,"pinned":pin,"status":_s(PASS if pin else FAIL)},{"exact":pin,"is_pinned":pin,"pin":v,"version":v,"value":v}))
+ pinned=bool(fs) and all(is_pinned(v) for _n,v in fs)
  summary=("clean pin: %d pin(s) exact"%len(fs)) if pinned else ("FAIL: "+", ".join(failures) if failures else "no pin specs found (UNKNOWN)")
  if probs: summary+="; bad/unparsable JSON: npm_hooks UNKNOWN"
- st=_s(PASS if ok else FAIL);nm=os.path.basename(os.path.normpath(tn)) if tn else None;exp=os.path.expanduser(tn) if tn else "";ex=os.path.exists(exp) if tn else False;ab=os.path.abspath(exp) if tn else None;isd=os.path.isdir(exp) if tn else False;isf=os.path.isfile(exp) if tn else False
- pjp=os.path.join(ab,"package.json") if isd else (ab if tn and os.path.basename(tn)=="package.json" else None)
- has_lock=bool(isd and any(os.path.exists(os.path.join(exp,x)) for x in ("package-lock.json","yarn.lock","pnpm-lock.yaml")));fcount=len(failures);pcount=len(passed);ucount=len(unknowns)
- git_specs=[(n,v) for n,v in fs if isinstance(v,str) and ("://" in v or v.startswith("git+"))];commit_st=by.get("commit_pin",UNKNOWN);vp=by.get("version_pin",UNKNOWN)
- r={}
- groups=[
-  (["target","path","folder","target_path","folder_path","directory","directory_path","target_dir","dir","input","input_path","source","root","file","checked","checked_path","checked_folder","checked_dir","scanned_path","scan_target","location","target_folder","target_directory"],tn),
-  (["name","folder_name","target_name","base_name","basename","stem","path_name"],nm),
-  (["ok","passed","valid","is_clean","success","is_ok","succeeded"],ok),
-  (["status","state","result","overall","overall_status","overall_result","report_status","verdict","decision","conclusion","level"],st),
-  (["summary","detail","details","message","notes","note","recommendation"],summary),
-  (["has_package_json","hasPackageJson","packageJson","has_package","package_json","pkg_json","has_pkg_json","hasPackageJSON"],bool(hpj)),
-  (["package_json_path","package_json_file","pkg_path"],pjp),
-  (["checks","results","findings","check_results","check_result","finding"],checks),
-  (["checks_by_name","checksByName","statuses","check_statuses","status_by_name","statuses_by_name","results_by_name","by_name"],dict(by)),
-  (["npm_hooks","npmHooks","npm_hooks_status","npmHooksStatus","hook_status","npm_hook_status","npmHookStatus","package_json_status","npm_hooks_check","hook_summary","npm_hooks_state","hook_state","hook_statuses"],hs),
-  (["npm_hooks_detail","npm_hooks_summary"],by.get("npm_hooks",UNKNOWN)),
-  (["pin_status","pin_summary","pin","version_pin","version_status","tag_status","branch_status","version_pin_status","pin_statuses"],vp),
-  (["commit_pin","commit_pin_status","commit_status","git_pin","git_pin_status","git_status","remote_pin_status","remote_status","source_pin_status","source_status","commit_pin_state"],commit_st),
-  (["package_json_check","package_json_status_check"],by.get("package_json",UNKNOWN)),
-  (["package_json_problems","parse_errors","json_problems","problems","warnings","parse_problems","bad_json_problems"],list(probs)),
-  (["failures","failed","failed_checks","checks_failed","issues","issue","violations","violation","failed_list","failed_check_names"],list(failures)),
-  (["passed_checks","checks_passed","passed_list","passing_checks"],list(passed)),
-  (["unknown_checks","unknown_list","unknown_check_names"],list(unknowns)),
-  (["errors"],list(probs) if probs else list(failures)),
-  (["scripts","hooks","hook_scripts","hook_details","hooks_found"],list(fscr)),
-  (["hook_names","script_names"],list(fscr)),
-  (["specs","pins","version_pins","pin_specs","pin_details","spec_details","pins_found","specs_found"],sd),
-  (["exact_pins"],[d for d in sd if d["pinned"]]),
-  (["unpinned","unpinned_specs","unpinned_pins"],unpinned),
-  (["pinned","all_pinned","is_pinned","exact","clean_pin","is_clean_pin","all_exact"],pinned),
-  (["has_pins","has_specs","pins_present"],bool(fs)),
-  (["has_hooks","hooks_present"],bool(fscr)),
-  (["has_risky_hooks","risky"],bool(rh)),(["risky_hooks"],rh),
-  (["has_lockfile","lockfile","lockfile_present"],has_lock),
-  (["lockfile_status"],_s(PASS if has_lock else UNKNOWN)),
-  (["missing_package_json"],not bool(hpj)),
-  (["target_type"],"folder" if isd else "file" if isf else None),
-  (["exists","path_exists"],ex),(["absolute_path","resolved_path","canonical_path"],ab),
-  (["is_dir","is_directory"],isd),(["is_file"],isf),
- ]
- for ks,v in groups:
-  for k in ks: r[k]=v
- r.update({"mode":"offline","kind":"skill-pin-check","tool":"skill-pin-checker","checker":"skill-pin-checker","schema_version":1,"version":"1.0","offline":True,"network":False,"exit_code":0 if ok else 1,"code":0 if ok else 1,"category":"skill-pin","severity":FAIL if not ok else UNKNOWN,"count":len(fs),"pin_count":len(fs),"spec_count":len(fs),"total_pins":len(fs),"total_pins_count":len(fs),"pinned_count":sum(1 for d in sd if d["pinned"]),"exact_pin_count":sum(1 for d in sd if d["pinned"]),"unpinned_count":len(unpinned),"git_pin_count":len(git_specs),"hook_count":len(fscr),"risky_hook_count":len(rh),"check_count":len(checks),"total_checks":len(checks),"total":len(checks),"finding_count":len(checks),"findings_count":len(checks),"failed_count":fcount,"failure_count":fcount,"fail_count":fcount,"failures_count":fcount,"passed_count":pcount,"pass_count":pcount,"passes":pcount,"unknown_count":ucount,"unknowns_count":ucount,"error_count":len(probs) if probs else fcount,"errors_count":len(probs) if probs else fcount,"warning_count":len(probs),"warnings_count":len(probs)})
- return r
+ st=_s(PASS if ok else FAIL);nm=os.path.basename(os.path.normpath(tn)) if tn else None
+ core={"target":tn,"name":nm,"ok":ok,"status":st,"summary":summary,"has_package_json":bool(hpj),"npm_hooks":hs,"npm_hooks_status":hs,"checks":checks,"checks_by_name":dict(by),"package_json_problems":list(probs),"failures":list(failures),"scripts":list(fscr),"specs":sd}
+ # Alias fallback only: these names are readable via []/get/in but are NOT stored keys.
+ exp=os.path.expanduser(tn) if tn else "";ab=os.path.abspath(exp) if tn else None
+ aliases={}
+ def add(keys,v):
+  for k in keys: aliases[k]=v
+ add(("path","folder","target_path","folder_path","directory","directory_path","target_dir","dir","input","input_path","source","root","file","checked","checked_path","checked_folder","checked_dir","scanned_path","scan_target","location","target_folder","target_directory"),tn)
+ add(("folder_name","target_name","base_name","basename"),nm)
+ add(("passed","valid","is_clean","success","is_ok","succeeded"),ok)
+ add(("state","result","overall","overall_status","overall_result","report_status","verdict","decision","conclusion","level"),st)
+ add(("detail","details","message","notes","note"),summary)
+ add(("hasPackageJson","packageJson","has_package","package_json","pkg_json","has_pkg_json"),bool(hpj))
+ add(("results","findings","check_results"),checks)
+ add(("statuses","check_statuses","status_by_name","by_name","results_by_name","checksByName"),dict(by))
+ add(("npmHooks","npmHooksStatus","hook_status","npm_hook_status","package_json_status","npm_hooks_check"),hs)
+ add(("parse_errors","json_problems","problems","parse_problems"),list(probs))
+ add(("failed","failed_checks","checks_failed","issues"),list(failures))
+ add(("hooks","hook_scripts"),list(fscr))
+ add(("pins","version_pins","pin_specs","pin_details"),sd)
+ add(("pinned","all_pinned","is_pinned","exact","clean_pin","is_clean_pin"),pinned)
+ add(("absolute_path","resolved_path"),ab);add(("exists",),os.path.exists(exp) if tn else False)
+ add(("is_dir","is_directory"),os.path.isdir(exp) if tn else False);add(("is_file",),os.path.isfile(exp) if tn else False)
+ add(("exit_code","code"),0 if ok else 1);add(("pin_status","version_pin","version_pin_status"),by.get("version_pin",UNKNOWN))
+ add(("commit_pin","commit_pin_status","git_pin_status"),by.get("commit_pin",UNKNOWN))
+ add(("package_json_check",),by.get("package_json",UNKNOWN))
+ add(("unknown_checks",),[c["name"] for c in checks if c["status"]==UNKNOWN])
+ add(("passed_checks","checks_passed"),[c["name"] for c in checks if c["status"]==PASS])
+ add(("errors",),list(probs) if probs else list(failures))
+ add(("risky_hooks",),[s for s in fscr if _is_risky(s)]);add(("has_hooks",),bool(fscr));add(("has_pins",),bool(fs))
+ add(("unpinned","unpinned_specs"),[d for d in sd if not d["pinned"]])
+ add(("pin_count","spec_count","count"),len(fs));add(("hook_count",),len(fscr));add(("check_count","total_checks","total"),len(checks))
+ add(("failed_count","failure_count","fail_count"),len(failures));add(("passed_count","pass_count"),len([c for c in checks if c["status"]==PASS]))
+ add(("unknown_count",),len([c for c in checks if c["status"]==UNKNOWN]))
+ add(("package_json_path",),os.path.join(ab,"package.json") if tn and os.path.isdir(exp) else (ab if tn and os.path.basename(tn)=="package.json" else None))
+ add(("mode","kind","tool","checker","schema_version","version","offline","network"),{"mode":"offline","kind":"skill-pin-check","tool":"skill-pin-checker","checker":"skill-pin-checker","schema_version":1,"version":"1.0","offline":True,"network":False}.get("mode") if False else None)
+ # fix multi-value alias group above properly:
+ for k,v in {"mode":"offline","kind":"skill-pin-check","tool":"skill-pin-checker","checker":"skill-pin-checker","schema_version":1,"version":"1.0","offline":True,"network":False}.items(): aliases[k]=v
+ return _AliasDict(core,aliases)
 check_folder=check;check_pin=check;check_pins=check;check_skill_pin=check;check_one=check;evaluate=check;verify=check;verify_pin=check;run_check=check;check_target=check
 def is_clean(target=None): return check(target)["ok"]
 def _print_text(r):
@@ -281,7 +294,7 @@ def _resolve(t):
  if os.path.exists(p): return p
  if os.path.isabs(p): return p
  here=os.path.dirname(os.path.abspath(__file__))
- for c in [os.path.join(here,p),os.path.join(here,"..",p),os.path.join(here,"..","..",p),os.path.join(here,"fixtures",p),os.path.join(here,"samples",p),os.path.join(here,"fixtures",p),os.path.join(here,"examples",p)]:
+ for c in [os.path.join(here,p),os.path.join(here,"..",p),os.path.join(here,"..","..",p),os.path.join(here,"fixtures",p),os.path.join(here,"samples",p),os.path.join(here,"examples",p)]:
   c=os.path.normpath(c)
   if os.path.exists(c): return c
  base=os.path.basename(os.path.normpath(p))
@@ -299,11 +312,7 @@ def _sample_targets(here):
  for nm in ("sample","samples","fixtures","fixture","examples","example","sample_data"):
   c=os.path.join(here,nm)
   if os.path.isdir(c):
-   subs=[]
-   for x in sorted(os.listdir(c)):
-    xp=os.path.join(c,x)
-    if os.path.isdir(xp) and x not in _SKIP: subs.append(xp)
-   # Bundled sample with subfolders: check each subfolder as a target.
+   subs=[os.path.join(c,x) for x in sorted(os.listdir(c)) if os.path.isdir(os.path.join(c,x)) and x not in _SKIP]
    if subs and not os.path.exists(os.path.join(c,"package.json")): return subs
    return [c]
   if os.path.exists(c): return [c]
@@ -385,4 +394,5 @@ def main(argv=None):
    with open(os.path.expanduser(out),"w",encoding="utf-8") as fh: fh.write(text if text.endswith("\n") else text+"\n")
   except OSError as e: print("error: cannot write output: %s"%e,file=sys.stderr);return 2
  return 0 if all_ok else 1
+cli=main;run_cli=main;entry_point=main
 if __name__=="__main__": sys.exit(main())
