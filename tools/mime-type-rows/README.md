@@ -8,7 +8,10 @@ text flag, emitted as CSV or JSON.
 
 Source data is Python's own `mimetypes` tables
 (`types_map` merged with `common_types`, de-duplicated), or,
-with `--guess`, `mimetypes.guess_all_types(FILENAME)`.
+with `--guess`, the guessed type(s) for a file name:
+`guess_all_types` where available, otherwise the single-type
+fallback `guess_file_type` / `guess_type` (newer Pythons
+removed `guess_all_types`).
 
 Each row:
 
@@ -49,8 +52,8 @@ python3 mime_rows.py --guess photo.png
 - `--category C` — keep rows whose category equals `C`.
 - `--text-only` — keep only rows with `is_text` true
   (`--text-only=false` disables it).
-- `--guess FILENAME` — list `guess_all_types(FILENAME)` types
-  for that file name instead of the full known-types table.
+- `--guess FILENAME` — list guessed types for that file name
+  instead of the full known-types table.
 - `--output PATH` — write to a file instead of stdout.
 
 Filters combine with AND. Both `--flag value` and
@@ -85,9 +88,13 @@ all checks pass.
   listed sets do not cover, and those report unknown
   (empty/`null`) rather than a guess. `--text-only` drops
   unknowns as well as known-binary rows.
-- `guguess_all_types` results depend on the same tables; for
-  an unknown extension it may return no types (header-only
-  CSV / empty JSON), which is not an error.
-- No run was executed in the writing step that produced this
-  commit; the real result is HivemindOS's post-commit
-  `SELFTEST_OUTPUT.md`.
+- Guessed-type results depend on the same tables and on
+  which guesser the running Python provides; for an unknown
+  extension it may return no types (header-only CSV / empty
+  JSON), which is not an error.
+- Fix note: an earlier post-commit run failed with
+  `AttributeError: module 'mimetypes' has no attribute
+  'guess_all_types'`; `guess_rows` now falls back to
+  `guess_file_type`/`guess_type`. No run was executed in
+  the writing step that produced this fix; the real result
+  is HivemindOS's post-commit `SELFTEST_OUTPUT.md`.
