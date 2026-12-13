@@ -3,18 +3,19 @@
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
 - Result: **failed**
-- Ran: 2026-12-13T13:37:00Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49116311940
-- Tested commit: ba328a04c2114f63a60c4d73f1e0901074bd6186
+- Ran: 2026-12-13T13:56:31Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49118267332
+- Tested commit: 515e5c90ba1437fa2a3ee64f53ad39eb38a4c67b
 - Verified by: none
 - Check from: none
 
 What it printed (what failed first, then its last lines):
 
 ~~~
-FAIL: report keys: got ['check_count', 'checked', 'checks', 'checksByName', 'checks_by_name', 'clean', 'count', 'detail', 'details', 'directory', 'errors', 'exact', 'failed', 'failures', 'file', 'find
+FAIL: report keys: got ['check_count', 'checked', 'checked_folder', 'checked_path', 'checks', 'checksByName', 'checks_by_name', 'checks_failed', 'clean', 'count', 'detail', 'details', 'directory', 'di
 FAIL: cli reports none: got False want True
 FAIL: cli reports UNKNOWN: got False want True
+FAIL: cli sample exit 1 (has bad json): got 0 want 1
 FAIL: cli sample mentions clean pin: got False want True
-self-test: 4 of 20 checks failed
+self-test: 5 of 20 checks failed
 ~~~
