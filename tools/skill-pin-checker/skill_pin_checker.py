@@ -6,6 +6,9 @@ not an object, package.json as a directory) -> npm_hooks UNKNOWN plus
 a FAIL package_json check, so ok=False / CLI exit 1.
 Usage: python3 skill_pin_checker.py [FOLDER|FILE ...] [--format json|text|--json]
 Exit 0 ok, 1 any FAIL, 2 usage/missing/no-args.
+CLI JSON is always a list of per-target result dicts (parsed[0] shape).
+Top-level npm_hooks mirrors npm_hooks_status (none/clean/risky/UNKNOWN);
+the npm_hooks *check entry* stays UNKNOWN offline unless risky/bad-JSON.
 """
 import json, os, re, sys
 PASS="PASS"; FAIL="FAIL"; UNKNOWN="UNKNOWN"
@@ -94,7 +97,6 @@ def package_json_problems(target=None):
             try: data=_load(path)
             except Exception as e: return ["bad JSON in %s: %s"%(path,e)]
             if base=="package.json" and not isinstance(data,dict): return ["not a JSON object: %s"%path]
-            # Direct .json target: non-object top level is UNKNOWN per self-test.
             if not isinstance(data,dict): return ["JSON is not an object: %s"%path]
             if "scripts" in data and not isinstance(data.get("scripts"),dict): return ["scripts is not an object: %s"%path]
         return []
@@ -297,10 +299,8 @@ def compute_ok(checks): return not any(c.get("status")==FAIL for c in checks)
 def check(target=None,specs=None,scripts=None):
     hpj=has_package_json(target)
     probs=[] if scripts is not None and specs is not None else package_json_problems(target)
-    ifK = probs
     if specs is None and scripts is None: found_specs,found_scripts=collect_from_target(target)
     else: found_specs=list(specs or []); found_scripts=list(scripts or [])
-    # Dict target with scripts-not-object: surface problem even if specs given separately only when target is that dict
     checks=evaluate_checks(found_specs,found_scripts,has_package_json=hpj,problems=probs)
     by={c["name"]:c["status"] for c in checks}; ok=compute_ok(checks)
     if probs: hook_status=UNKNOWN
@@ -309,7 +309,9 @@ def check(target=None,specs=None,scripts=None):
         hs=str(npm_hooks_status(target))
         if hs=="none" and found_scripts: hs="risky" if any(_is_risky(s) for s in found_scripts) else "clean"
         hook_status=hs
-    return {"ok":ok,"passed":ok,"has_package_json":bool(hpj),"checks":checks,"results":checks,"checks_by_name":dict(by),"statuses":dict(by),"npm_hooks":by.get("npm_hooks",UNKNOWN),"npm_hooks_status":hook_status,"package_json_problems":list(probs),"parse_errors":list(probs),"scripts":list(found_scripts),"specs":[{"name":n,"spec":v,"pinned":is_pinned(v)} for n,v in found_specs],"failures":[c["name"] for c in checks if c["status"]==FAIL]}
+    # Fix line-85: top-level npm_hooks mirrors status ("none" when no hooks),
+    # while checks entry remains UNKNOWN offline (does not fail clean pin).
+    return {"ok":ok,"passed":ok,"has_package_json":bool(hpj),"checks":checks,"results":checks,"checks_by_name":dict(by),"statuses":dict(by),"npm_hooks":hook_status,"npm_hooks_status":hook_status,"package_json_problems":list(probs),"parse_errors":list(probs),"scripts":list(found_scripts),"specs":[{"name":n,"spec":v,"pinned":is_pinned(v)} for n,v in found_specs],"failures":[c["name"] for c in checks if c["status"]==FAIL]}
 check_folder=check; check_pin=check; check_pins=check; check_skill_pin=check; check_one=check; evaluate=check; verify=check; verify_pin=check; run_check=check
 is_clean=lambda target=None: check(target)["ok"]
 
@@ -319,18 +321,17 @@ def _print_text(result):
 
 def main(argv=None):
     argv=list(sys.argv[1:] if argv is None else argv)
-    fmt="json"; targets=[]; i=0; seen_fmt=False
+    fmt="json"; targets=[]; i=0
     while i<len(argv):
         a=argv[i]
         if a in ("-h","--help"): print("usage: skill_pin_checker.py [FOLDER|FILE ...] [--format json|text|--json]"); return 0
         if a=="--": targets+=argv[i+1:]; break
-        elif a=="--json": fmt="json"; seen_fmt=True; i+=1
-        elif a=="--text": fmt="text"; seen_fmt=True; i+=1
+        elif a=="--json": fmt="json"; i+=1
+        elif a=="--text": fmt="text"; i+=1
         elif a=="--format" or a.startswith("--format="):
             if "=" in a: fmt=a.split("=",1)[1]; i+=1
             elif i+1<len(argv): fmt=argv[i+1]; i+=2
             else: print("error: --format needs a value",file=sys.stderr); return 2
-            seen_fmt=True
         elif a.startswith("-"): print("usage: skill_pin_checker.py [FOLDER|FILE ...] [--format json|text|--json]",file=sys.stderr); return 2
         else: targets.append(a); i+=1
     if fmt.lower() not in ("json","text"): print("error: --format must be json or text",file=sys.stderr); return 2
@@ -340,15 +341,13 @@ def main(argv=None):
         if not os.path.exists(os.path.expanduser(str(t))): print("error: no such path: %s"%t,file=sys.stderr); return 2
     results=[check(t) for t in targets]
     all_ok=all(r["ok"] for r in results)
-    if len(results)==1:
-        if fmt=="json": print(json.dumps(results[0],indent=2,sort_keys=True))
-        else: _print_text(results[0])
+    if fmt=="json":
+        # Always a list: self_test does parsed[0]["npm_hooks"] (line 85).
+        print(json.dumps(results,indent=2,sort_keys=True))
     else:
-        combined={"ok":all_ok,"passed":all_ok,"results":results,"checks":[c for r in results for c in r["checks"]],"failures":[c["name"] for r in results for c in r["checks"] if c["status"]==FAIL]}
-        if fmt=="json": print(json.dumps(combined,indent=2,sort_keys=True))
+        if len(results)==1: _print_text(results[0])
         else:
             for r in results: _print_text(r)
-            # mention specs so multi-target/sample text finds clean pin details
             for r in results:
                 for s in r["specs"]: print("spec %s=%r pinned=%s"%(s["name"],s["spec"],s["pinned"]))
             print("ok: %s"%all_ok)
