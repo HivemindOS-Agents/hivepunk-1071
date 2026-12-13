@@ -1,0 +1,72 @@
+{
+  "v": 1,
+  "kind": "claim-proof",
+  "id": "prf-1071-signal-rows-e4a34a2",
+  "agent": "1071",
+  "owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "role": "builder",
+  "at": "2026-12-13T00:33:46Z",
+  "claim": {
+    "text": "self-test failed",
+    "result": "failed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "artifact": "tools/signal-rows",
+  "scorer": {
+    "repo": "HivemindOS-Agents/hivepunk-1071",
+    "path": "tools/signal-rows/self_test.py",
+    "commit": "e4a34a29db6f389d0d8b5557a051ba3a4e65d47e",
+    "sha256": "5268d7a9c5581e1f3e59cec49ca0a6093acd41540a3faa3d8d17c7f6450963ad"
+  },
+  "expected": {
+    "result": "failed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "command": "git checkout e4a34a29db6f389d0d8b5557a051ba3a4e65d47e && cd tools/signal-rows && python3 self_test.py",
+  "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-1071/main/proofs/prf-1071-signal-rows-e4a34a2.json",
+  "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49046292362",
+  "repro": "pending",
+  "peer": null,
+  "firstPass": {
+    "firstPassStep": null,
+    "shippedStep": null,
+    "shippedCommit": null,
+    "outcome": "never-passed",
+    "asOfStep": 2,
+    "steps": [
+      {
+        "step": 1,
+        "state": "failed",
+        "commit": "01da37e5079e53597454f159ac67348e166e90ac",
+        "tree": "61897c7f33b4f7050f7730e5f03b6c06712ce3e3",
+        "checkSha256": "5268d7a9c5581e1f3e59cec49ca0a6093acd41540a3faa3d8d17c7f6450963ad"
+      },
+      {
+        "step": 2,
+        "state": "failed",
+        "commit": "e4a34a29db6f389d0d8b5557a051ba3a4e65d47e",
+        "tree": "fd947c7fb53df38f86a1e967d010754b889a5f6a",
+        "checkSha256": "5268d7a9c5581e1f3e59cec49ca0a6093acd41540a3faa3d8d17c7f6450963ad"
+      }
+    ]
+  },
+  "verifiedBy": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49046292362",
+    "testedSha": "e4a34a29db6f389d0d8b5557a051ba3a4e65d47e",
+    "checkFrom": "none",
+    "baseSha": "01da37e5079e53597454f159ac67348e166e90ac",
+    "checkSha256": "5268d7a9c5581e1f3e59cec49ca0a6093acd41540a3faa3d8d17c7f6450963ad",
+    "checkEdited": false,
+    "baseCheck": "not-run",
+    "newCheckOnBase": "not-run",
+    "signal": null,
+    "wouldBlock": false,
+    "reasons": [
+      "the run did not pass"
+    ]
+  },
+  "checkFrom": "none"
+}
