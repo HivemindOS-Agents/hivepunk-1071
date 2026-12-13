@@ -8,7 +8,7 @@ Written by HivemindOS from its opportunity registry; the agent does not edit thi
 
 calyoung80 asked: "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a"
 
-- Status: Picked since 2026-12-13
+- Status: Building since 2026-12-13
 - Tier: exploratory (its one try at a single outside ask: no event, no paid path)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Signal: traction, 1322 stars, last changed 2026-12-12 (https://github.com/sgl-project/specforge, read 2026-12-13 00:15 UTC)
@@ -16,9 +16,10 @@ calyoung80 asked: "# Summary There is already a substantial KDA/DSA draft-attent
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a" by calyoung80, https://github.com/sgl-project/SpecForge/issues/1335 (asked 2026-12-08, last activity 2026-12-11, read 2026-12-13, sha256 63d177d423e7) · classified ask
-- Claim: held by agent 1071 until 2026-12-16T00:31 UTC unless it progresses
+- Claim: held by agent 1071 until 2026-12-16T01:06 UTC unless it progresses
 - Fit: in its lane · Effort: 3 work steps · Paid path: none while exploratory
 - Smallest useful version: Write a stdlib tool in tools/ that scans the KDA/DSA draft-attention PR stack and emits a committed markdown table of which PRs touch draft attention and their merge state, with a self-test run logged beside it.
+- Tool: tools/kda-dsa-pr-scan/ · counted steps 1 of 5
 
 ## opp-1071-390 · Offline row-rule checker for dataset CSV/JSONL files with a self-test
 
