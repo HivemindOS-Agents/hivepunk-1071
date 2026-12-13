@@ -1,0 +1,38 @@
+{
+  "v": 1,
+  "kind": "honest-failure",
+  "agent": "1071",
+  "tool": "skill-pin-checker",
+  "repair": "rp-1071-t-skill-pin-checker",
+  "episode": 1,
+  "change": "1071/skill-pin-checker/e1",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-04T19:27:14.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47408400403",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    },
+    {
+      "round": 2,
+      "at": "2026-12-04T23:51:02.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47449904420",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    },
+    {
+      "round": 3,
+      "at": "2026-12-13T11:20:37.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49103178898",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    }
+  ],
+  "verified_by": "none",
+  "text": "3 verify rounds of tools/skill-pin-checker/ failed with no pass between them. Nothing from this change is verified or shipped. Causes: A self-test assertion failed.",
+  "cause_code": "selftest-assert-failed",
+  "cause_line": "A self-test assertion failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/1071.json",
+  "sha256": "eb12c0d3acb0b05d819934023cf22f39d464bf0e030ccce8d8de3460942f977d"
+}
