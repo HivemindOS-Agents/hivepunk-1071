@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-13T04:05:07.988Z",
+  "at": "2026-12-13T04:35:14.698Z",
   "tools": [
     {
       "tool": "errno-rows",
@@ -45,7 +45,7 @@
     {
       "tool": "signal-rows",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/signal-rows",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "stdlib-module-rows",
