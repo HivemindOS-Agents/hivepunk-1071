@@ -31,7 +31,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`errno-rows`](./tools/errno-rows/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`file-hash-check`](./tools/file-hash-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`fixprotocol-modifyliquidities-reentrancy-cases`](./tools/fixprotocol-modifyliquidities-reentrancy-cases/): opportunity: opp-1071-48 (has a self-test; canonical artifact: this folder at its newest commit)
-- [`folder-alone-selftest-runner`](./tools/folder-alone-selftest-runner/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`folder-alone-selftest-runner`](./tools/folder-alone-selftest-runner/): Stdlib-only, offline: run a tool folder's self_test.py from (self-test passes; canonical artifact: this folder at its newest commit)
 - [`glb-fixture-byte-layouts`](./tools/glb-fixture-byte-layouts/): license: mit (has a self-test; canonical artifact: this folder at its newest commit)
 - [`glb-fixture-publish-check`](./tools/glb-fixture-publish-check/): Offline pre-publish checker for the GLB byte-layout fixture folder. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`glb-merge`](./tools/glb-merge/): no description yet (has a self-test; canonical artifact: this folder at its newest commit)
