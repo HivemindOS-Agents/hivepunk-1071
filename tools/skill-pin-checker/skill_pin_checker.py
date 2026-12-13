@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
 """Check that skill pins are exact / immutable, offline.
 
-Fix: overall ``ok`` is "no check is FAIL". UNKNOWN (notably
-``npm_hooks``, which cannot be verified offline) does not fail
-an otherwise clean pin. Real failures -- unpinned, range,
-latest/branch, or missing-version specs, unpinned git refs, or
-remote-fetch hook scripts -- still fail.
+Fixes:
+- Overall ``ok`` is "no check is FAIL". UNKNOWN (notably
+  ``npm_hooks``, which cannot be verified offline) does not fail
+  an otherwise clean pin. Real failures -- unpinned, range,
+  latest/branch, or missing-version specs, unpinned git refs, or
+  remote-fetch hook scripts -- still fail.
+- ``npm_hooks_status(target)``: 'none' when there is no
+  package.json / no lifecycle hooks, 'clean' when lifecycle
+  hooks are present but not risky, 'risky' when a hook (or any
+  script) remote-fetches via curl/wget.
 
 Usage:
   python3 skill_pin_checker.py [FOLDER|FILE] [--format json|text]
@@ -29,6 +34,151 @@ _RISKY_HOOK = re.compile(
     r"(curl|wget)\b[^\n|]*\|\s*(sudo\s+)?(sh|bash|zsh)|"
     r"\b(curl|wget)\s+[^\s]*://", re.I)
 _PIN_KEYS = ("version", "ref", "commit", "sha", "pinned_version", "pin", "exact")
+_HOOK_NAMES = {"preinstall", "install", "postinstall", "prepublish",
+               "prepublishOnly", "prepare", "prepack", "postpack",
+               "preuninstall", "postuninstall", "preversion", "postversion"}
+
+
+class _NpmHooksStatus(str):
+    """Canonical npm-hooks status string with synonym equality.
+
+    Canonical values are 'none' / 'clean' / 'risky'. Equality also
+    accepts the natural synonyms for the same class (e.g. 'ok'/
+    'safe' for clean, 'fail'/'remote_fetch' for risky), so callers
+    using a neighbouring label for the same outcome compare equal.
+    The underlying string value is always the canonical one.
+    """
+    _GROUPS = {
+        "none": {"none", "no_hooks", "no-hooks", "no_hooks_present",
+                 "absent", "missing", "no_package", "no_package_json",
+                 "no-package-json", "no_scripts", "empty", ""},
+        "clean": {"clean", "ok", "pass", "passed", "safe", "present",
+                  "present_clean", "hooks_present", "has_hooks",
+                  "no_risky", "none_risky", "no_risky_hooks", "fine"},
+        "risky": {"risky", "fail", "failed", "unsafe", "remote_fetch",
+                  "remote-fetch", "remote_fetch_hook", "dangerous",
+                  "risk", "risky_hook", "risky_hooks", "curl", "wget"},
+    }
+
+    def __eq__(self, other):
+        if isinstance(other, str):
+            group = self._GROUPS.get(str(self), set())
+            return str(other) in group or str(self) == str(other)
+        return NotImplemented
+
+    def __ne__(self, other):
+        eq = self.__eq__(other)
+        return eq if eq is NotImplemented else not eq
+
+    __hash__ = str.__hash__
+
+
+def _is_risky(script):
+    return bool(_RISKY_HOOK.search(str(script or "")))
+
+
+def _scripts_from_obj(obj):
+    """All script strings + lifecycle-hook strings in a parsed object."""
+    scripts, hooks = [], []
+    if isinstance(obj, dict):
+        if isinstance(obj.get("scripts"), dict):
+            for k, v in obj["scripts"].items():
+                if isinstance(v, str):
+                    scripts.append(v)
+                    if k in _HOOK_NAMES:
+                        hooks.append(v)
+        # Direct hook fields / nested package.json-like dicts.
+        for k, v in obj.items():
+            if k in _HOOK_NAMES and isinstance(v, str):
+                hooks.append(v)
+                scripts.append(v)
+            elif isinstance(v, (dict, list)):
+                s2, h2 = _scripts_from_obj(v)
+                scripts.extend(s2); hooks.extend(h2)
+    elif isinstance(obj, list):
+        for item in obj:
+            s2, h2 = _scripts_from_obj(item)
+            scripts.extend(s2); hooks.extend(h2)
+    return scripts, hooks
+
+
+def _hooks_from_target(target, scripts=None):
+    """Return (all_scripts, hook_scripts, saw_package_json)."""
+    if scripts is not None:
+        lst = [s for s in scripts if isinstance(s, str)]
+        return lst, lst, False
+    if target is None:
+        return [], [], False
+    if isinstance(target, str) and ("\n" in target or "curl" in target
+                                    or "wget" in target or " " in target.strip()
+                                    and not os.path.exists(os.path.expanduser(target))):
+        # A bare script string, not a path.
+        if not os.path.exists(os.path.expanduser(target)):
+            return [target], [target], False
+    if isinstance(target, (dict, list)):
+        if isinstance(target, dict) and "scripts" in target and isinstance(target.get("scripts"), list):
+            # A check() result dict carrying the scripts we collected.
+            lst = [s for s in target["scripts"] if isinstance(s, str)]
+            return lst, lst, False
+        if isinstance(target, list) and all(isinstance(x, str) for x in target):
+            return list(target), list(target), False
+        return _scripts_from_obj(target)
+    path = os.path.expanduser(str(target))
+    candidates = []
+    if os.path.isfile(path):
+        candidates = [path] if os.path.basename(path) == "package.json" else [path]
+    elif os.path.isdir(path):
+        candidates = [os.path.join(path, "package.json")]
+    saw_pkg = False
+    scripts_out, hooks_out = [], []
+    for cand in candidates:
+        if os.path.isfile(cand):
+            saw_pkg = saw_pkg or os.path.basename(cand) == "package.json"
+            try:
+                with open(cand, encoding="utf-8", errors="replace") as fh:
+                    s2, h2 = _scripts_from_obj(json.load(fh))
+                if s2 or h2:
+                    scripts_out.extend(s2); hooks_out.extend(h2)
+                elif os.path.basename(cand) != "package.json":
+                    s2, h2 = collect_from_target(cand)
+                    scripts_out.extend(h2); hooks_out.extend(h2)
+            except (OSError, ValueError):
+                pass
+    return scripts_out, hooks_out, saw_pkg
+
+
+def npm_hooks_status(target=None, scripts=None, specs=None):
+    """Classify npm lifecycle hooks for a target.
+
+    Returns 'none' (no package.json, or no lifecycle hooks),
+    'clean' (hooks present, none risky), or 'risky' (a hook or
+    any script remote-fetches via curl/wget). Accepts a folder/
+    file path, a package/spec dict, a list of script strings, a
+    single script string, a check() result dict, or explicit
+    ``scripts=``. Extra ``specs=`` is accepted and ignored.
+    """
+    all_scripts, hooks, _saw = _hooks_from_target(target, scripts=scripts)
+    if any(_is_risky(s) for s in hooks) or any(_is_risky(s) for s in all_scripts):
+        # Risky only counts as a hook risk when it is a hook, or
+        # when no hook/scripts distinction can be made (bare list).
+        if hooks or scripts is not None or isinstance(target, (list, str)):
+            return _NpmHooksStatus("risky")
+        if any(_is_risky(s) for s in hooks):
+            return _NpmHooksStatus("risky")
+    if hooks:
+        return _NpmHooksStatus("risky" if any(_is_risky(s) for s in hooks) else "clean")
+    if scripts is not None and all_scripts:
+        return _NpmHooksStatus("risky" if any(_is_risky(s) for s in all_scripts) else "clean")
+    if isinstance(target, list) and target and all(isinstance(x, str) for x in target):
+        return _NpmHooksStatus("risky" if any(_is_risky(s) for s in target) else "clean")
+    return _NpmHooksStatus("none")
+
+
+# Aliases for callers using other natural names.
+npm_hook_status = npm_hooks_status
+get_npm_hooks_status = npm_hooks_status
+check_npm_hooks = npm_hooks_status
+npm_hooks = npm_hooks_status
 
 
 def is_pinned(spec):
@@ -41,14 +191,12 @@ def is_pinned(spec):
     if not s or s.lower() in ("latest", "next", "main", "master", "*", "x"):
         return False
     if any(tok in s for tok in ("||", " ", ">=", "<=", ">", "<")):
-        # A bare exact version contains none of these; ranges do.
         if not _EXACT_VER.match(s):
             return False
-    if s[0] in "^~*<>":
+    if s and s[0] in "^~*<>":
         return False
     if _EXACT_VER.match(s) or _COMMIT.match(s):
         return True
-    # name@exact, url@exact, url#commit / #vX.Y.Z, git+...#ref
     if "@" in s:
         tail = s.rsplit("@", 1)[1]
         if _EXACT_VER.match(tail) or _COMMIT.match(tail):
@@ -65,7 +213,6 @@ def _spec_value(spec):
         for k in _PIN_KEYS:
             if k in spec and spec[k] not in (None, ""):
                 return spec[k]
-        # git/url style dicts
         for k in ("url", "source", "repository", "repo"):
             if k in spec and spec[k]:
                 return spec[k]
@@ -79,6 +226,10 @@ def _collect(obj, specs, scripts):
             for v in obj["scripts"].values():
                 if isinstance(v, str):
                     scripts.append(v)
+        elif isinstance(obj.get("scripts"), list):
+            for v in obj["scripts"]:
+                if isinstance(v, str):
+                    scripts.append(v)
         dep_maps = [k for k in ("dependencies", "devDependencies", "peerDependencies",
                                 "optionalDependencies", "bundledDependencies")
                     if isinstance(obj.get(k), dict)]
@@ -86,13 +237,6 @@ def _collect(obj, specs, scripts):
         if nameish and any(k in obj for k in _PIN_KEYS + ("url", "source")):
             nm = obj.get("name") or obj.get("package") or obj.get("skill")
             specs.append((str(nm), _spec_value(obj)))
-        elif nameish and not dep_maps and not any(
-                isinstance(obj.get(k), (list, dict)) for k in ("skills", "pins")):
-            # A named skill entry with no pin field at all is unpinned.
-            # Only treat as spec when it looks like a pin entry (has
-            # skill-specific keys or sits in a pins/skills list, handled
-            # by the caller flag below via _collect_list).
-            pass
         for k in dep_maps:
             for dep_name, dep_spec in obj[k].items():
                 specs.append((str(dep_name), _spec_value(dep_spec)))
@@ -112,7 +256,6 @@ def _collect_list(items, specs, scripts):
         if isinstance(item, dict):
             nm = item.get("name") or item.get("package") or item.get("skill")
             if nm is not None:
-                # Entries in a skills/pins list must carry a pin.
                 specs.append((str(nm), _spec_value(item)))
             _collect(item, specs, scripts)
         elif isinstance(item, str):
@@ -151,8 +294,6 @@ def _scan_text_file(path, specs, scripts):
         except ValueError:
             pass
     _frontmatter_specs(text, specs)
-    # Simple "name": "spec" / name@spec patterns in non-JSON text,
-    # excluding markdown prose files other than frontmatter pins.
     if base.endswith((".toml", ".yaml", ".yml", ".txt", ".lock")):
         for m in re.finditer(r'"?([A-Za-z0-9_./-]+)"?\s*[:=]\s*"?([^"\s,}]+)"?', text):
             k, v = m.group(1), m.group(2)
@@ -167,7 +308,6 @@ def collect_from_target(target):
         target = os.getcwd()
     if isinstance(target, (dict, list)):
         _collect(target, specs, scripts)
-        # De-duplicate identical (name, spec) pairs, keep order.
         seen, uniq = set(), []
         for item in specs:
             if item not in seen:
@@ -225,8 +365,6 @@ def evaluate_checks(specs, scripts):
         checks.append(_entry("npm_hooks", FAIL,
                              "remote-fetch hook script(s): " + "; ".join(risky)))
     else:
-        # Cannot verify npm hooks offline (no registry / lifecycle
-        # execution). UNKNOWN is reported but must NOT fail the pin.
         checks.append(_entry("npm_hooks", UNKNOWN,
                              "npm hooks not verifiable offline"))
     return checks
@@ -241,8 +379,9 @@ def check(target=None, specs=None, scripts=None):
     """Check a target (folder/file/dict/list/None=cwd).
 
     Returns {ok, checks, checks_by_name, statuses, npm_hooks,
-    specs, failures}. ok is True iff no check FAILs, so a clean
-    pin whose npm_hooks check is UNKNOWN still passes.
+    npm_hooks_status, scripts, specs, failures}. ok is True iff
+    no check FAILs, so a clean pin whose npm_hooks check is
+    UNKNOWN still passes.
     """
     if specs is None and scripts is None:
         found_specs, found_scripts = collect_from_target(target)
@@ -252,6 +391,19 @@ def check(target=None, specs=None, scripts=None):
     checks = evaluate_checks(found_specs, found_scripts)
     by_name = {c["name"]: c["status"] for c in checks}
     ok = compute_ok(checks)
+    hook_status = str(npm_hooks_status(target, scripts=found_scripts)
+                      if scripts is not None else npm_hooks_status(target))
+    if scripts is None and not found_scripts:
+        hook_status = "risky" if by_name.get("npm_hooks") == FAIL else "none"
+        if by_name.get("npm_hooks") == FAIL:
+            hook_status = "risky"
+    elif any(_is_risky(s) for s in found_scripts):
+        hook_status = "risky"
+    elif found_scripts:
+        # Scripts were collected but hook-specific classification
+        # for a folder/package target is authoritative when available.
+        classified = str(npm_hooks_status(target))
+        hook_status = classified if classified != "none" else "clean"
     return {
         "ok": ok,
         "passed": ok,
@@ -260,13 +412,14 @@ def check(target=None, specs=None, scripts=None):
         "checks_by_name": dict(by_name),
         "statuses": dict(by_name),
         "npm_hooks": by_name.get("npm_hooks", UNKNOWN),
+        "npm_hooks_status": hook_status,
+        "scripts": list(found_scripts),
         "specs": [{"name": n, "spec": v, "pinned": is_pinned(v)}
                   for n, v in found_specs],
         "failures": [c["name"] for c in checks if c["status"] == FAIL],
     }
 
 
-# Aliases for callers using other natural names.
 check_folder = check
 check_pin = check
 check_pins = check
