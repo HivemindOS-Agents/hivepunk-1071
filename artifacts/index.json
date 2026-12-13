@@ -1,15 +1,10 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-13T00:05:14.608Z",
+  "at": "2026-12-13T01:15:04.858Z",
   "tools": [
     {
       "tool": "errno-rows",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/errno-rows",
-      "passed": true
-    },
-    {
-      "tool": "hf-space-stage-dataset",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/hf-space-stage-dataset",
       "passed": true
     },
     {
@@ -21,6 +16,11 @@
       "tool": "http-status-rows",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/http-status-rows",
       "passed": true
+    },
+    {
+      "tool": "kda-dsa-pr-scan",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/kda-dsa-pr-scan",
+      "passed": false
     },
     {
       "tool": "keyword-rows",
@@ -35,7 +35,7 @@
     {
       "tool": "signal-rows",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/signal-rows",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "skill-pin-checker",
