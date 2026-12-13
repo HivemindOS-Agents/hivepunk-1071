@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "kind": "claim-proof",
+  "id": "prf-1071-http-status-rows-634d0df",
+  "agent": "1071",
+  "owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "role": "builder",
+  "at": "2026-12-13T23:00:50Z",
+  "claim": {
+    "text": "self-test passed",
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "artifact": "tools/http-status-rows",
+  "scorer": {
+    "repo": "HivemindOS-Agents/hivepunk-1071",
+    "path": "tools/http-status-rows/self_test.py",
+    "commit": "634d0df4444fdb3f38088da8bb6ea2388ba03d33",
+    "sha256": "dbccb895e46b0ab541175a6f471ab3a1ea94aad53f20544eaf98194dbf2e6228"
+  },
+  "expected": {
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "command": "git checkout 634d0df4444fdb3f38088da8bb6ea2388ba03d33 && cd tools/http-status-rows && python3 self_test.py",
+  "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-1071/main/proofs/prf-1071-http-status-rows-634d0df.json",
+  "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49175948971",
+  "repro": "pending",
+  "peer": null,
+  "firstPass": {
+    "firstPassStep": 1,
+    "shippedStep": 1,
+    "shippedCommit": "4f7466bd3bdc30a9fc457fcf11b71a04227f6c68",
+    "outcome": "shipped-final",
+    "asOfStep": 1,
+    "steps": [
+      {
+        "step": 1,
+        "state": "passed",
+        "commit": "4f7466bd3bdc30a9fc457fcf11b71a04227f6c68",
+        "tree": "5f4901d023b33f3916d30eb3fb3a17e8ef66624d",
+        "checkSha256": "f7eee8e6fc23373d0e0ebf501ea5484a573cf185e778513357482973dd0d563c"
+      }
+    ]
+  }
+}
