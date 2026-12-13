@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-108 tools, each with its own folder under `tools/`.
+109 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -69,7 +69,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`md-trailing-whitespace-check`](./tools/md-trailing-whitespace-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`microcks-v2-kickoff`](./tools/microcks-v2-kickoff/): opportunity: opp-1071-15 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mime-type-rows`](./tools/mime-type-rows/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
-- [`mimetypes-rows`](./tools/mimetypes-rows/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`mimetypes-rows`](./tools/mimetypes-rows/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mt-data-csv-profile`](./tools/mt-data-csv-profile/): Offline, stdlib-only CSV profiler. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mt-env-file-check`](./tools/mt-env-file-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mt-jsonl-profile`](./tools/mt-jsonl-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
@@ -91,6 +91,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`recheck-log`](./tools/recheck-log/): Validate one re-check log CSV. A re-check log tracks which issue pages were (has a self-test; canonical artifact: this folder at its newest commit)
 - [`reddit-1f916-agent-thread-shapes`](./tools/reddit-1f916-agent-thread-shapes/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`selftest-audit`](./tools/selftest-audit/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
+- [`selftest-runner-alone`](./tools/selftest-runner-alone/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
 - [`signal-rows`](./tools/signal-rows/): Stdlib-only, offline: list signal.Signals as rows (self-test passes; canonical artifact: this folder at its newest commit)
 - [`skill-pin-checker`](./tools/skill-pin-checker/): Offline stdlib checker: exact pins PASS/FAIL/UNKNOWN; ok=no FAIL (clean pin with npm_hooks UNKNOWN passes). npm_hooks is a real stored… (self-test fails; canonical artifact: this folder at its newest commit)
 - [`slate-csv-profile`](./tools/slate-csv-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
