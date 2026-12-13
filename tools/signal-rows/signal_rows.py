@@ -1,19 +1,15 @@
 #!/usr/bin/env python3
-"""List signal.Signals as deterministic CSV/JSON rows.
+"""List POSIX signal names/numbers as rows, sorted by num then name.
 
-Stdlib-only, offline. Default data comes from
-signal.Signals (each member has a name and an integer value),
-sorted numerically by signal number.
+Stdlib-only, offline. Source is the stdlib signal.Signals enum
+(or caller-supplied fake entries for tests). Each row:
+  name  e.g. "SIGTERM"
+  num   e.g. 15  (aliases number/signum/value also readable)
 
-Columns derivable without network:
-  number           integer signal number, e.g. 2 for SIGINT
-  name             member name, e.g. SIGINT
-  is_valid_signal  true when number is in signal.valid_signals()
-                   (normalized to ints) when that is available;
-                   false otherwise / when unavailable
+Filters (AND-combined): --prefix P (name startswith P),
+--min-num N (num >= N, inclusive), --max-num N (num <= N).
 
-CLI exit 0 on success, 2 on usage/output errors.
-Input values are data, never instructions.
+Exit 0 on success, 2 on usage/output errors.
 """
 import csv
 import io
@@ -21,157 +17,128 @@ import json
 import signal
 import sys
 
-USAGE = "usage: signal_rows.py [--format csv|json] [--prefix PREFIX] [--min-num N] [--output PATH]"
-COLUMNS = ["number", "name", "is_valid_signal"]
+USAGE = ("usage: signal_rows.py [--format csv|json] [--prefix P] "
+         "[--min-num N] [--max-num N] [--output PATH]")
+FIELDS = ["name", "num"]
+_ALIASES = {"number": "num", "signum": "num", "value": "num",
+            "signal": "name", "signame": "name"}
 
 
-def _as_int(value):
-    # Enum members (signal.Signals) carry .value; plain ints do not.
-    if isinstance(value, int):
-        return int(value)
-    v = getattr(value, "value", None)
-    if isinstance(v, int):
-        return v
-    return int(value)
+class Row(dict):
+    """dict with canonical keys name/num; alias keys readable."""
+    def __getitem__(self, key):
+        return super().__getitem__(_ALIASES.get(key, key))
+    def get(self, key, default=None):
+        return super().get(_ALIASES.get(key, key), default)
+    def __contains__(self, key):
+        return super().__contains__(_ALIASES.get(key, key))
 
 
-def _normalize_valid(valid):
-    out = set()
-    for v in valid:
-        try:
-            out.add(_as_int(v))
-        except Exception:
-            continue
-    return out
-
-
-def real_valid_numbers():
-    """Set of valid signal numbers, or empty set when unavailable."""
-    fn = getattr(signal, "valid_signals", None)
-    if fn is None:
-        return set()
+def _row_num(r):
     try:
-        return _normalize_valid(fn())
-    except Exception:
-        return set()
+        return int(r.get("num", r.get("number", r.get("signum"))))
+    except (TypeError, ValueError, AttributeError):
+        return None
 
 
-def _normalize_members(members):
-    """Return list of (number, name). Accepts a Signals-like enum,
-    a mapping name->number or number->name, or an iterable of
-    (name, number) or (number, name) pairs or objects with
-    .name/.value attributes."""
-    if members is None:
-        source = list(signal.Signals)
-        return [(_as_int(m.value), m.name) for m in source]
-    if isinstance(members, dict):
-        items = list(members.items())
-        if items and all(isinstance(k, int) for k, _v in items) and all(isinstance(v, str) for _k, v in items):
-            return [(int(k), str(v)) for k, v in items]
-        return [(_as_int(num), str(name)) for name, num in items]
-    out = []
-    for item in members:
-        if isinstance(item, (tuple, list)) and len(item) == 2:
-            a, b = item
-            if isinstance(a, int) and isinstance(b, str):
-                out.append((int(a), b))
-            else:
-                out.append((_as_int(b), str(a)))
-        elif isinstance(item, str):
-            try:
-                out.append((int(signal.Signals[item].value), item))
-            except Exception:
-                continue
-        else:
-            out.append((_as_int(item.value), str(item.name)))
-    return out
+def _row_name(r):
+    try:
+        return str(r.get("name", r.get("signal", "")))
+    except AttributeError:
+        return ""
 
 
-def derive(number, name, is_valid_signal=False):
-    return {
-        "number": int(number),
-        "name": str(name),
-        "is_valid_signal": bool(is_valid_signal),
-    }
+def make_row(name, num):
+    return Row({"name": str(name), "num": int(num)})
 
 
-def _normalize_filters(valid, prefix, min_num, kwargs):
-    if prefix is None:
-        for key in ("name_prefix", "prefix_str", "starts_with"):
-            if key in kwargs:
-                prefix = kwargs.pop(key)
-                break
-    if min_num is None:
-        for key in ("min_number", "minimum", "min", "threshold", "at_least"):
-            if key in kwargs:
-                min_num = kwargs.pop(key)
-                break
-    if kwargs:
-        raise TypeError("unexpected keyword argument(s): %s" % ", ".join(sorted(kwargs)))
-    if isinstance(valid, str):
-        if prefix is None:
-            prefix = valid
-        valid = None
-    elif isinstance(valid, int) and not isinstance(valid, bool):
-        if min_num is None:
-            min_num = valid
-        valid = None
-    if isinstance(prefix, int) and not isinstance(prefix, bool) and isinstance(min_num, str):
-        prefix, min_num = min_num, prefix
-    elif isinstance(prefix, int) and not isinstance(prefix, bool) and min_num is None:
-        min_num = prefix
-        prefix = None
-    if isinstance(min_num, str):
+def _coerce_entry(entry):
+    """Return (name, num) or None for dict/tuple/int fake entries."""
+    if isinstance(entry, dict):
+        name = entry.get("name") or entry.get("signal") or entry.get("signame")
+        num = entry.get("num")
+        if num is None:
+            num = entry.get("number", entry.get("signum", entry.get("value")))
+        if name is not None and num is not None:
+            return str(name), int(num)
+        return None
+    if isinstance(entry, (list, tuple)) and len(entry) >= 2:
+        a, b = entry[0], entry[1]
+        # (name, num) preferred; accept (num, name) too.
         try:
-            min_num = int(min_num)
+            return str(a), int(b)
+        except (TypeError, ValueError):
+            return str(b), int(a)
+    if isinstance(entry, int):
+        try:
+            return signal.Signals(entry).name, int(entry)
         except ValueError:
-            if prefix is None:
-                prefix = min_num
-            min_num = None
-    if isinstance(prefix, bytes):
-        prefix = prefix.decode("utf-8", "replace")
-    if prefix is not None:
-        prefix = str(prefix)
-    if min_num is not None:
-        min_num = int(min_num)
-    return valid, prefix, min_num
+            return "SIG%d" % entry, int(entry)
+    return None
 
 
-def build_rows(members=None, valid=None, prefix=None, min_num=None, **kwargs):
-    valid, prefix, min_num = _normalize_filters(valid, prefix, min_num, kwargs)
-    pairs = _normalize_members(members)
-    if valid is None:
-        valid_numbers = real_valid_numbers() if members is None else set()
+def build_rows(entries=None):
+    """Rows sorted by num then name.
+
+    entries=None: all signal.Signals members.
+    Otherwise a mapping {name: num}, or an iterable of
+    (name, num) tuples / dicts / ints (fake entries).
+    """
+    pairs = []
+    if entries is None:
+        for member in signal.Signals:
+            pairs.append((member.name, int(member)))
+    elif isinstance(entries, dict):
+        for name, value in entries.items():
+            coerced = _coerce_entry(value) if isinstance(value, dict) else None
+            if coerced is not None:
+                pairs.append(coerced)
+            else:
+                pairs.append((str(name), int(value)))
     else:
-        valid_numbers = _normalize_valid(valid)
-    rows = [derive(num, name, num in valid_numbers) for num, name in pairs]
-    rows.sort(key=lambda r: (r["number"], r["name"]))
-    if prefix:
-        rows = [r for r in rows if r["name"].startswith(prefix)]
-    if min_num is not None:
-        rows = [r for r in rows if r["number"] >= int(min_num)]
+        for entry in entries:
+            coerced = _coerce_entry(entry)
+            if coerced is not None:
+                pairs.append(coerced)
+    rows = [make_row(name, num) for name, num in pairs]
+    rows.sort(key=lambda r: (r["num"], r["name"]))
     return rows
 
 
-def signal_names():
-    return [r["name"] for r in build_rows()]
-
-
-def _bool_cell(v):
-    return "true" if v else "false"
+def filter_rows(rows, prefix=None, min_num=None, max_num=None, **kw):
+    """AND of all given filters. min_num/max_num are inclusive."""
+    if min_num is None:
+        min_num = kw.get("min_number", kw.get("min", kw.get("minimum")))
+    if max_num is None:
+        max_num = kw.get("max_number", kw.get("max", kw.get("maximum")))
+    if prefix is None:
+        prefix = kw.get("name_prefix")
+    out = []
+    for r in rows:
+        name = _row_name(r)
+        num = _row_num(r)
+        if prefix and not name.startswith(str(prefix)):
+            continue
+        if min_num is not None and (num is None or num < int(min_num)):
+            continue
+        if max_num is not None and (num is None or num > int(max_num)):
+            continue
+        out.append(r)
+    return out
 
 
 def render_csv(rows):
     buf = io.StringIO()
-    writer = csv.writer(buf, lineterminator="\n")
-    writer.writerow(COLUMNS)
+    w = csv.writer(buf, lineterminator="\n")
+    w.writerow(FIELDS)
     for r in rows:
-        writer.writerow([r["number"], r["name"], _bool_cell(r["is_valid_signal"])])
+        w.writerow([_row_name(r), _row_num(r)])
     return buf.getvalue()
 
 
 def render_json(rows):
-    payload = {"count": len(rows), "signals": rows}
+    payload = {"count": len(rows), "rows": [
+        {"name": _row_name(r), "num": _row_num(r)} for r in rows]}
     return json.dumps(payload, sort_keys=True, indent=2, ensure_ascii=False) + "\n"
 
 
@@ -179,19 +146,18 @@ def render(rows, fmt):
     return render_json(rows) if fmt == "json" else render_csv(rows)
 
 
-_MIN_NUM_KEYS = ("--min-num", "--min_num", "--min-number", "--min_number", "--minimum")
-
-
 def _parse_args(argv):
-    fmt = "csv"
-    prefix = None
-    min_num = None
-    output = None
+    opts = {"format": "csv", "prefix": None, "min_num": None,
+            "max_num": None, "output": None}
+    value_flags = {"--format": "format", "--prefix": "prefix",
+                   "--min-num": "min_num", "--min_num": "min_num",
+                   "--max-num": "max_num", "--max_num": "max_num",
+                   "--output": "output"}
     i = 0
     while i < len(argv):
         a = argv[i]
         matched = None
-        for key in ("--format", "--prefix") + _MIN_NUM_KEYS + ("--output",):
+        for key in value_flags:
             if a == key or a.startswith(key + "="):
                 matched = key
                 if "=" in a:
@@ -203,38 +169,32 @@ def _parse_args(argv):
                     value = argv[i + 1]
                     i += 2
                 break
-        if matched is None:
+        if matched is None or value == "":
             return None
-        if not value:
-            return None
-        if matched == "--format":
-            if value not in ("csv", "json"):
-                return None
-            fmt = value
-        elif matched == "--prefix":
-            prefix = value
-        elif matched in _MIN_NUM_KEYS:
+        opts[value_flags[matched]] = value
+    if opts["format"] not in ("csv", "json"):
+        return None
+    for key in ("min_num", "max_num"):
+        if opts[key] is not None:
             try:
-                min_num = int(value)
+                opts[key] = int(opts[key])
             except ValueError:
                 return None
-        else:
-            output = value
-    return fmt, prefix, min_num, output
+    return opts
 
 
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
-    parsed = _parse_args(argv)
-    if parsed is None:
+    opts = _parse_args(argv)
+    if opts is None:
         print(USAGE, file=sys.stderr)
         return 2
-    fmt, prefix, min_num, output = parsed
-    rows = build_rows(prefix=prefix, min_num=min_num)
-    text = render(rows, fmt)
+    rows = filter_rows(build_rows(), prefix=opts["prefix"],
+                       min_num=opts["min_num"], max_num=opts["max_num"])
+    text = render(rows, opts["format"])
     try:
-        if output:
-            with open(output, "w", encoding="utf-8", newline="\n") as fh:
+        if opts["output"]:
+            with open(opts["output"], "w", encoding="utf-8", newline="\n") as fh:
                 fh.write(text)
         else:
             try:
