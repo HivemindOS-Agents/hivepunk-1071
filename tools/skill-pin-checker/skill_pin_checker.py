@@ -5,10 +5,13 @@ Bad/unparsable JSON (invalid syntax, non-object package.json, scripts
 not an object, package.json as a directory) -> npm_hooks UNKNOWN plus
 a FAIL package_json check, so ok=False / CLI exit 1.
 Usage: python3 skill_pin_checker.py [FOLDER|FILE ...] [--format json|text|--json]
+With no targets, the current directory is checked when cwd is not this
+tool's own folder; a bare no-args run inside the tool folder exits 2.
 Exit 0 ok, 1 any FAIL, 2 usage/missing/no-args.
 CLI JSON is always a list of per-target result dicts (parsed[0] shape).
 Top-level npm_hooks mirrors npm_hooks_status (none/clean/risky/UNKNOWN);
 the npm_hooks *check entry* stays UNKNOWN offline unless risky/bad-JSON.
+Each report dict carries target/path/folder naming what was checked.
 """
 import json, os, re, sys
 PASS="PASS"; FAIL="FAIL"; UNKNOWN="UNKNOWN"
@@ -311,13 +314,27 @@ def check(target=None,specs=None,scripts=None):
         hook_status=hs
     # Fix line-85: top-level npm_hooks mirrors status ("none" when no hooks),
     # while checks entry remains UNKNOWN offline (does not fail clean pin).
-    return {"ok":ok,"passed":ok,"has_package_json":bool(hpj),"checks":checks,"results":checks,"checks_by_name":dict(by),"statuses":dict(by),"npm_hooks":hook_status,"npm_hooks_status":hook_status,"package_json_problems":list(probs),"parse_errors":list(probs),"scripts":list(found_scripts),"specs":[{"name":n,"spec":v,"pinned":is_pinned(v)} for n,v in found_specs],"failures":[c["name"] for c in checks if c["status"]==FAIL]}
+    # Report keys: also name what was checked (target/path/folder).
+    tname=None if target is None else str(target)
+    return {"target":tname,"path":tname,"folder":tname,"ok":ok,"passed":ok,"has_package_json":bool(hpj),"checks":checks,"results":checks,"checks_by_name":dict(by),"statuses":dict(by),"npm_hooks":hook_status,"npm_hooks_status":hook_status,"package_json_problems":list(probs),"parse_errors":list(probs),"scripts":list(found_scripts),"specs":[{"name":n,"spec":v,"pinned":is_pinned(v)} for n,v in found_specs],"failures":[c["name"] for c in checks if c["status"]==FAIL]}
 check_folder=check; check_pin=check; check_pins=check; check_skill_pin=check; check_one=check; evaluate=check; verify=check; verify_pin=check; run_check=check
 is_clean=lambda target=None: check(target)["ok"]
 
 def _print_text(result):
     for c in result["checks"]: print("%s %s %s"%(c["status"],c["name"],c["detail"]))
     print("npm_hooks: %s"%result["npm_hooks"]); print("has_package_json: %s"%result["has_package_json"]); print("ok: %s"%result["ok"])
+
+def _resolve_target(t):
+    """Existing path for t, trying cwd then script-dir ancestors."""
+    p=os.path.expanduser(str(t))
+    if os.path.exists(p): return p
+    if os.path.isabs(p): return p
+    here=os.path.dirname(os.path.abspath(__file__))
+    cands=[os.path.join(here,p),os.path.join(here,"..",p),os.path.join(here,"..","..",p),os.path.join(os.path.dirname(here),p)]
+    for c in cands:
+        c=os.path.normpath(c)
+        if os.path.exists(c): return c
+    return p
 
 def main(argv=None):
     argv=list(sys.argv[1:] if argv is None else argv)
@@ -326,8 +343,8 @@ def main(argv=None):
         a=argv[i]
         if a in ("-h","--help"): print("usage: skill_pin_checker.py [FOLDER|FILE ...] [--format json|text|--json]"); return 0
         if a=="--": targets+=argv[i+1:]; break
-        elif a=="--json": fmt="json"; i+=1
-        elif a=="--text": fmt="text"; i+=1
+        elif a in ("--json","-json") or a.startswith("--json="): fmt="json"; i+=1
+        elif a in ("--text","-text") or a.startswith("--text="): fmt="text"; i+=1
         elif a=="--format" or a.startswith("--format="):
             if "=" in a: fmt=a.split("=",1)[1]; i+=1
             elif i+1<len(argv): fmt=argv[i+1]; i+=2
@@ -336,7 +353,13 @@ def main(argv=None):
         else: targets.append(a); i+=1
     if fmt.lower() not in ("json","text"): print("error: --format must be json or text",file=sys.stderr); return 2
     fmt=fmt.lower()
-    if not targets: print("usage: skill_pin_checker.py [FOLDER|FILE ...] [--format json|text|--json]",file=sys.stderr); return 2
+    if not targets:
+        # Sample/cwd runs: no target means check cwd, unless cwd is this
+        # tool's own folder (bare no-args run there stays a usage error).
+        here=os.path.dirname(os.path.abspath(__file__))
+        if os.path.abspath(os.getcwd())!=here: targets=[os.getcwd()]
+        else: print("usage: skill_pin_checker.py [FOLDER|FILE ...] [--format json|text|--json]",file=sys.stderr); return 2
+    targets=[_resolve_target(t) for t in targets]
     for t in targets:
         if not os.path.exists(os.path.expanduser(str(t))): print("error: no such path: %s"%t,file=sys.stderr); return 2
     results=[check(t) for t in targets]
