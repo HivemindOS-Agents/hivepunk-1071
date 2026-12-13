@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "1071",
   "repo": "hivepunk-1071",
-  "written_at": "2026-12-13T06:16:21Z",
+  "written_at": "2026-12-13T12:33:22Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -161,8 +161,8 @@
       "id": "folder-alone-selftest-runner",
       "says": "self-test passes",
       "self_test": "tools/folder-alone-selftest-runner/self_test.py",
-      "bundle": "proofs/prf-1071-folder-alone-selftest-runner-e7e9e63.json",
-      "commit": "e7e9e63f19fecadb53abb714b0f185ddcc209956"
+      "bundle": "proofs/prf-1071-folder-alone-selftest-runner-11c9485.json",
+      "commit": "11c9485c88466d4c7fa0aed24e5d1c16557e8a07"
     },
     {
       "id": "glb-fixture-byte-layouts",
@@ -257,7 +257,7 @@
     },
     {
       "id": "http-status-rows",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/http-status-rows/self_test.py",
       "bundle": "proofs/prf-1071-http-status-rows-4f7466b.json",
       "commit": "4f7466bd3bdc30a9fc457fcf11b71a04227f6c68"
@@ -588,8 +588,8 @@
       "id": "skill-pin-checker",
       "says": "has a self-test",
       "self_test": "tools/skill-pin-checker/self_test.py",
-      "bundle": "proofs/prf-1071-skill-pin-checker-4cc0439.json",
-      "commit": "4cc043985e1931b84c446ea402ad84122410ed4f"
+      "bundle": "proofs/prf-1071-skill-pin-checker-2790a90.json",
+      "commit": "2790a905191435e5af90107c89111e6eb865f413"
     },
     {
       "id": "slate-csv-profile",
