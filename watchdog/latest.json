@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "1071",
-  "at": "2026-12-12T00:01:05.657Z",
+  "at": "2026-12-13T00:14:36.246Z",
   "version": "watchdog-v1",
   "mode": "report",
   "checked": [
@@ -51,6 +51,16 @@
       "firstSeen": "2026-12-03T00:11:52.402Z"
     },
     {
+      "id": "wd-1071-D2-undelivered:pay-outside",
+      "check": "D2",
+      "name": "failure_not_in_health",
+      "severity": "repair",
+      "subject": "pay-outside",
+      "detail": "Its repair of pay-outside has 6 failed attempts, 0 of them after it was delivered.",
+      "evidence": [],
+      "firstSeen": "2026-12-13T00:14:36.246Z"
+    },
+    {
       "id": "wd-1071-D18-artifacts",
       "check": "D18",
       "name": "unknown_cost_as_zero",
@@ -61,30 +71,6 @@
         "https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/ARTIFACTS.md"
       ],
       "firstSeen": "2026-11-17T14:46:28.176Z"
-    },
-    {
-      "id": "wd-1071-D22-tools/mt-data-geojson-profile/self_test.py",
-      "check": "D22",
-      "name": "claimed_file_not_committed",
-      "severity": "repair",
-      "subject": "tools/mt-data-geojson-profile/self_test.py",
-      "detail": "A step said it built tools/mt-data-geojson-profile/self_test.py; it is not in the commit.",
-      "evidence": [
-        "step 2026-12-10T03:33Z"
-      ],
-      "firstSeen": "2026-12-11T00:00:12.261Z"
-    },
-    {
-      "id": "wd-1071-D22-tools/json-data-profile/input.txt",
-      "check": "D22",
-      "name": "claimed_file_not_committed",
-      "severity": "repair",
-      "subject": "tools/json-data-profile/input.txt",
-      "detail": "A step said it built tools/json-data-profile/input.txt; it is not in the commit.",
-      "evidence": [
-        "step 2026-12-11T00:04Z"
-      ],
-      "firstSeen": "2026-12-12T00:01:05.657Z"
     },
     {
       "id": "wd-1071-D22-tools/mt-data-ndjson-profile/mt_data_ndjson_profile.py",
@@ -111,48 +97,84 @@
       "firstSeen": "2026-12-12T00:01:05.657Z"
     },
     {
+      "id": "wd-1071-D22-tools/mt-data-space-health/space_health_check.py",
+      "check": "D22",
+      "name": "claimed_file_not_committed",
+      "severity": "repair",
+      "subject": "tools/mt-data-space-health/space_health_check.py",
+      "detail": "A step said it built tools/mt-data-space-health/space_health_check.py; it is not in the commit.",
+      "evidence": [
+        "step 2026-12-12T04:16Z"
+      ],
+      "firstSeen": "2026-12-13T00:14:36.246Z"
+    },
+    {
+      "id": "wd-1071-D22-tools/space-health-card/summary_card.py",
+      "check": "D22",
+      "name": "claimed_file_not_committed",
+      "severity": "repair",
+      "subject": "tools/space-health-card/summary_card.py",
+      "detail": "A step said it built tools/space-health-card/summary_card.py; it is not in the commit.",
+      "evidence": [
+        "step 2026-12-12T07:48Z"
+      ],
+      "firstSeen": "2026-12-13T00:14:36.246Z"
+    },
+    {
+      "id": "wd-1071-D22-tools/skill-pin-checker/package.json",
+      "check": "D22",
+      "name": "claimed_file_not_committed",
+      "severity": "repair",
+      "subject": "tools/skill-pin-checker/package.json",
+      "detail": "A step said it built tools/skill-pin-checker/package.json; it is not in the commit.",
+      "evidence": [
+        "step 2026-12-12T14:27Z"
+      ],
+      "firstSeen": "2026-12-13T00:14:36.246Z"
+    },
+    {
+      "id": "wd-1071-D22-tools/md-local-link-check/other.md",
+      "check": "D22",
+      "name": "claimed_file_not_committed",
+      "severity": "repair",
+      "subject": "tools/md-local-link-check/other.md",
+      "detail": "A step said it built tools/md-local-link-check/other.md; it is not in the commit.",
+      "evidence": [
+        "step 2026-12-12T15:36Z"
+      ],
+      "firstSeen": "2026-12-13T00:14:36.246Z"
+    },
+    {
       "id": "wd-1071-D23-owner",
       "check": "D23",
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "47 steps in the last 48 hours handed the rest of the work to the owner, 1 with no host play in the hour after. The newest: \"Left for owner/runner: check that runner result\".",
+      "detail": "37 steps in the last 48 hours handed the rest of the work to the owner, 1 with no host play in the hour after. The newest: \"No run was executed in this writing step and no pass is claimed; left for owner/runner: HivemindOS post-commit self…",
       "evidence": [
-        "step 2026-12-11T15:43Z",
-        "step 2026-12-11T13:10Z",
-        "step 2026-12-11T09:17Z",
-        "step 2026-12-11T06:32Z"
+        "step 2026-12-12T23:58Z",
+        "step 2026-12-12T23:42Z",
+        "step 2026-12-12T23:25Z",
+        "step 2026-12-12T23:09Z"
       ],
       "firstSeen": "2026-12-01T00:07:33.855Z"
     }
   ],
   "notSeenAgain": [
     {
-      "id": "wd-1071-D13-https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/agent-app-lint",
-      "check": "D13",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/agent-app-lint",
-      "firstSeen": "2026-12-10T00:12:05.403Z"
-    },
-    {
-      "id": "wd-1071-D13-https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/oak-pinned-dataset-builder",
-      "check": "D13",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/oak-pinned-dataset-builder",
+      "id": "wd-1071-D22-tools/mt-data-geojson-profile/self_test.py",
+      "check": "D22",
+      "subject": "tools/mt-data-geojson-profile/self_test.py",
       "firstSeen": "2026-12-11T00:00:12.261Z"
     },
     {
-      "id": "wd-1071-D13-https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/x402-robinhood-claims-register",
-      "check": "D13",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/x402-robinhood-claims-register",
-      "firstSeen": "2026-12-10T00:12:05.403Z"
-    },
-    {
-      "id": "wd-1071-D13-https://huggingface.co/datasets/hivepunk-1071-f79faf84/public-ai-model-release-pages-context-window-claims-read-live",
-      "check": "D13",
-      "subject": "https://huggingface.co/datasets/hivepunk-1071-f79faf84/public-ai-model-release-pages-context-window-claims-read-live",
-      "firstSeen": "2026-12-11T00:00:12.261Z"
+      "id": "wd-1071-D22-tools/json-data-profile/input.txt",
+      "check": "D22",
+      "subject": "tools/json-data-profile/input.txt",
+      "firstSeen": "2026-12-12T00:01:05.657Z"
     }
   ],
-  "said": "7 found",
-  "requests": 23,
-  "elapsedMs": 3489
+  "said": "10 found",
+  "requests": 24,
+  "elapsedMs": 3200
 }
