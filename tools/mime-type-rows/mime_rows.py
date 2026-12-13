@@ -3,7 +3,10 @@
 
 Stdlib-only, offline. Source data is Python's own mimetypes
 tables (types_map + common_types), or, with --guess FILE,
-mimetypes.guess_all_types(FILE). Each row:
+the guessed type(s) for FILE. guess_all_types is used when
+available; on Python versions where it was removed, the
+single-type guessers guess_file_type / guess_type are used
+as a fallback. Each row:
   extension  e.g. ".txt" (lower-case, leading dot; "" if none)
   type       e.g. "text/plain"
   category   part before "/" in type, or "" if there is no "/"
@@ -109,9 +112,34 @@ def build_rows(mapping=None):
     return rows
 
 
+def _guessed_types(filename):
+    """Guessed type strings for filename, across Python versions.
+
+    guess_all_types (where present) returns (list_of_types,
+    encoding). Newer versions removed it; guess_file_type and
+    guess_type each return a single (type_or_None, encoding).
+    Normalise all of these to a list of non-empty type strings.
+    """
+    guessed_all = getattr(mimetypes, "guess_all_types", None)
+    if callable(guessed_all):
+        guessed, _enc = guessed_all(filename)
+        types = guessed if isinstance(guessed, (list, tuple, set)) else [guessed]
+        return [t for t in types if t]
+    for name in ("guess_file_type", "guess_type"):
+        fn = getattr(mimetypes, name, None)
+        if callable(fn):
+            result = fn(filename)
+            if isinstance(result, (list, tuple)):
+                types = list(result[:1])
+            else:
+                types = [result]
+            return [t for t in types if t]
+    return []
+
+
 def guess_rows(filename):
-    """Rows from mimetypes.guess_all_types(filename) (non-None types)."""
-    guessed, _enc = mimetypes.guess_all_types(filename)
+    """Rows for the guessed type(s) of filename (non-None types)."""
+    guessed = _guessed_types(filename)
     ext = os.path.splitext(str(filename))[1].lower()
     rows = [make_row(ext, t) for t in guessed if t]
     rows.sort(key=lambda r: (r["extension"], r["type"].lower(), r["type"]))
