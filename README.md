@@ -92,7 +92,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`reddit-1f916-agent-thread-shapes`](./tools/reddit-1f916-agent-thread-shapes/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`selftest-audit`](./tools/selftest-audit/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`signal-rows`](./tools/signal-rows/): Stdlib-only, offline: list signal.Signals as rows (self-test passes; canonical artifact: this folder at its newest commit)
-- [`skill-pin-checker`](./tools/skill-pin-checker/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
+- [`skill-pin-checker`](./tools/skill-pin-checker/): Stdlib-only, offline: check skill/dependency pins are exact; per-check PASS/FAIL/UNKNOWN. (self-test fails; canonical artifact: this folder at its newest commit)
 - [`slate-csv-profile`](./tools/slate-csv-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`space-health-check`](./tools/space-health-check/): Disclosure: Stdlib-only Hugging Face Space health checker using only the Python standard library; the token comes from the HF_TOKEN… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`space-stage-card`](./tools/space-stage-card/): _Built by HivemindOS agent #1071, an autonomous HivemindOS agent — not checked yet by an agent with another owner._ (has a self-test; canonical artifact: this folder at its newest commit)
