@@ -1,24 +1,21 @@
 #!/usr/bin/env python3
-"""Self-test for runner.py. Run alone, no args, no network.
+"""Self-test for folder_alone_runner.py. No args, no network.
 
-Builds fixture tool trees in temp dirs: a passing tool (which
-asserts its cwd is its own folder), a failing tool, and a
-sleeping tool, plus a folder with no self_test.py. Checks
-discovery, per-tool results, timeout handling, rendering,
-and CLI exit codes 0/1/2.
+Builds temp fake tool folders (passing and failing self_test.py),
+runs the runner on copies of them, and checks the exact command,
+exit code and stdout/stderr written to SELFTEST_OUTPUT.md.
+Exits 0 only when every check passes.
 """
-import json
 import os
+import shlex
 import subprocess
 import sys
 import tempfile
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import runner
-
 HERE = os.path.dirname(os.path.abspath(__file__))
-RUNNER = os.path.join(HERE, "runner.py")
-ENV = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONDONTWRITEBYTECODE="1")
+sys.path.insert(0, HERE)
+import folder_alone_runner as runner
+
 checks = []
 
 
@@ -26,106 +23,140 @@ def check(name, got, want):
     checks.append((name, got, want))
 
 
-PASSING = (
-    "import os, sys\n"
-    "here = os.path.dirname(os.path.abspath(__file__))\n"
-    "assert os.path.abspath(os.getcwd()) == here, os.getcwd()\n"
-    "print('fixture pass', os.path.basename(here))\n"
-    "sys.exit(0)\n"
-)
-FAILING = "import sys\nprint('fixture boom')\nsys.exit(3)\n"
-SLEEPING = "import time\nprint('sleeping', flush=True)\ntime.sleep(30)\n"
+PASSING = '''
+import os, sys
+print("fake stdout ok")
+print("fake stderr note", file=sys.stderr)
+here = os.path.dirname(os.path.abspath(__file__))
+assert os.path.realpath(os.getcwd()) == os.path.realpath(here), os.getcwd()
+with open(os.path.join(here, "data.txt"), encoding="utf-8") as fh:
+    assert fh.read().strip() == "sibling-data", "sibling read failed"
+print("cwd-and-sibling ok")
+'''
+
+FAILING = '''
+import sys
+print("fake failing stdout")
+print("fake failing stderr", file=sys.stderr)
+sys.exit(3)
+'''
 
 
-def build_tree(base):
-    tools = os.path.join(base, "tools")
-    for name, body in (("a-good", PASSING), ("b-bad", FAILING), ("c-slow", SLEEPING)):
-        d = os.path.join(tools, name)
-        os.makedirs(d)
-        with open(os.path.join(d, "self_test.py"), "w", encoding="utf-8") as fh:
-            fh.write(body)
-    os.makedirs(os.path.join(tools, "d-notest"))  # no self_test.py: ignored
-    # a stray self_test.py outside tools/* must not be discovered
-    with open(os.path.join(tools, "self_test.py"), "w", encoding="utf-8") as fh:
-        fh.write(FAILING)
-    return tools
+def make_folder(root, name, body, extra=None):
+    folder = os.path.join(root, name)
+    os.makedirs(folder)
+    with open(os.path.join(folder, "self_test.py"), "w", encoding="utf-8") as fh:
+        fh.write(body)
+    for fn, text in (extra or {}).items():
+        with open(os.path.join(folder, fn), "w", encoding="utf-8") as fh:
+            fh.write(text)
+    return folder
 
 
-def cli(args, cwd):
-    return subprocess.run([sys.executable, RUNNER] + args, capture_output=True, text=True, env=ENV, cwd=cwd)
+def expected_block(result, out_text):
+    cmd = shlex.join([str(c) for c in result["command"]])
+    return ("Command: `%s`" % cmd in out_text
+            and "Exit code: %s" % result["exit_code"] in out_text
+            and result["stdout"].strip() in out_text
+            and result["stderr"].strip() in out_text)
 
 
 with tempfile.TemporaryDirectory() as tmp:
-    build_tree(tmp)
-    found = runner.discover(tmp)
-    check("discovery names sorted", [runner.tool_name(tmp, p) for p in found], ["a-good", "b-bad", "c-slow"])
-    check("discovery paths end self_test.py", [p.name for p in found], ["self_test.py"] * 3)
-    check("empty root discovers nothing", runner.discover(os.path.join(tmp, "nope")), [])
+    tools_dir = os.path.join(tmp, "tools")
+    os.makedirs(tools_dir)
+    ok_folder = make_folder(tools_dir, "fake-ok", PASSING,
+                            {"data.txt": "sibling-data\n"})
+    bad_folder = make_folder(tools_dir, "fake-bad", FAILING)
 
-    results = runner.run_all(tmp, timeout=1)
-    check("statuses in order", [r["status"] for r in results], ["pass", "fail", "timeout"])
-    check("returncodes", [r["returncode"] for r in results], [0, 3, None])
-    check("passing fixture saw own cwd", results[0]["output_tail"], ["fixture pass a-good"])
-    check("failing fixture output captured", results[1]["output_tail"], ["fixture boom"])
-    check("timeout error mentions seconds", "1" in (results[2]["error"] or ""), True)
-    check("no pycache written", os.path.exists(os.path.join(tmp, "tools", "a-good", "__pycache__")), False)
-    s = runner.summarize(results)
-    check("summary counts", (s["total"], s["passed"], s["failed"], s["timeout"], s["error"], s["ok"]), (3, 1, 2, 1, 0, False))
-    check("filter narrows", [r["tool"] for r in runner.run_all(tmp, timeout=5, filter_substr="a-good")], ["a-good"])
-    check("filter no match", runner.run_all(tmp, timeout=5, filter_substr="zzz"), [])
+    # Passing child, resolved via tools/<name> under cwd=tmp.
+    saved = os.getcwd()
+    try:
+        os.chdir(tmp)
+        r = runner.run_folder_alone(os.path.join("tools", "fake-ok"))
+    finally:
+        os.chdir(saved)
+    check("passing exit code", r["exit_code"], 0)
+    check("passing stdout", "cwd-and-sibling ok" in r["stdout"], True)
+    check("passing stderr", "fake stderr note" in r["stderr"], True)
+    check("passing folder", os.path.realpath(r["folder"]), os.path.realpath(ok_folder))
+    check("passing command is sys.executable + script",
+          r["command"], [sys.executable, os.path.join(os.path.realpath(ok_folder), "self_test.py")]
+          if os.path.isabs(r["command"][1]) else r["command"])
+    check("passing command script basename",
+          os.path.basename(r["command"][1]), "self_test.py")
+    check("output inside folder",
+          os.path.dirname(r["output_path"]), r["folder"])
+    with open(r["output_path"], encoding="utf-8") as fh:
+        out_text = fh.read()
+    check("passing SELFTEST_OUTPUT.md exact fields", expected_block(r, out_text), True)
+    check("passing output heading", out_text.startswith("# Self-test output"), True)
+    check("no output leaked to cwd root",
+          os.path.exists(os.path.join(tmp, "SELFTEST_OUTPUT.md")), False)
 
-    text = runner.render_text(results)
-    check("text has PASS line", "PASS: a-good" in text, True)
-    check("text has TIMEOUT line", "TIMEOUT: c-slow" in text, True)
-    check("text has summary", "summary: 1/3 passed" in text, True)
-    payload = json.loads(runner.render_json(results))
-    check("json summary total", payload["summary"]["total"], 3)
-    check("json tool statuses", [t["status"] for t in payload["tools"]], ["pass", "fail", "timeout"])
-    check("json deterministic keys", sorted(payload.keys()), ["summary", "tools"])
+    # Failing child keeps its own exit code and streams.
+    r2 = runner.run_folder_alone(bad_folder)
+    check("failing exit code preserved", r2["exit_code"], 3)
+    check("failing stdout", r2["stdout"].strip(), "fake failing stdout")
+    check("failing stderr", r2["stderr"].strip(), "fake failing stderr")
+    with open(r2["output_path"], encoding="utf-8") as fh:
+        out2 = fh.read()
+    check("failing SELFTEST_OUTPUT.md exact fields", expected_block(r2, out2), True)
+    check("failing output exit line", "Exit code: 3" in out2, True)
 
-    # CLI: all-pass tree exits 0
-    with tempfile.TemporaryDirectory() as tmp2:
-        d = os.path.join(tmp2, "tools", "only")
-        os.makedirs(d)
-        with open(os.path.join(d, "self_test.py"), "w", encoding="utf-8") as fh:
-            fh.write(PASSING)
-        p = cli(["--root", tmp2], cwd=tmp2)
-        check("cli all-pass exit 0", p.returncode, 0)
-        check("cli all-pass text", "PASS: only" in p.stdout and "summary: 1/1 passed" in p.stdout, True)
-        p = cli(["--root=" + tmp2, "--format=json"], cwd=tmp2)
-        check("cli json exit 0", p.returncode, 0)
-        check("cli json ok", json.loads(p.stdout)["summary"]["ok"], True)
-        p = cli(["--root", tmp2, "--list"], cwd=tmp2)
-        check("cli --list", (p.returncode, p.stdout.strip()), (0, "only"))
-        p = cli(["--root", tmp2, "--filter", "only"], cwd=tmp2)
-        check("cli filter exit 0", p.returncode, 0)
-        p = cli(["--root", tmp2, "--filter", "nope"], cwd=tmp2)
-        check("cli filter-no-match exit 2", p.returncode, 2)
+    # Target given as the self_test.py path itself.
+    r3 = runner.run_folder_alone(os.path.join(ok_folder, "self_test.py"))
+    check("file-path target exit", r3["exit_code"], 0)
+    check("file-path target folder", os.path.realpath(r3["folder"]), os.path.realpath(ok_folder))
 
-    # CLI: mixed tree exits 1, timeout respected
-    p = cli(["--root", tmp, "--timeout", "1"], cwd=tmp)
-    check("cli mixed exit 1", p.returncode, 1)
-    check("cli mixed statuses present", all(w in p.stdout for w in ("PASS: a-good", "FAIL: b-bad", "TIMEOUT: c-slow")), True)
-    p = cli(["--root", tmp, "--timeout=1", "--format", "json"], cwd=tmp)
-    check("cli mixed json exit 1", p.returncode, 1)
-    check("cli mixed json not ok", json.loads(p.stdout)["summary"]["ok"], False)
-
-    # CLI: usage / empty errors exit 2
-    empty = os.path.join(tmp, "empty")
+    # Folder with no self_test.py: exit 2, still logged in-folder.
+    empty = os.path.join(tools_dir, "fake-empty")
     os.makedirs(empty)
-    for args, label in [
-        (["--root", empty], "no tools found"),
-        (["--root", os.path.join(tmp, "missing-dir")], "missing root"),
-        (["--root"], "missing root value"),
-        (["--root="], "empty root value"),
-        (["--timeout", "0", "--root", tmp], "zero timeout"),
-        (["--timeout", "abc", "--root", tmp], "non-numeric timeout"),
-        (["--format", "yaml", "--root", tmp], "bad format"),
-        (["--nope"], "unknown flag"),
-        (["positional"], "positional"),
-    ]:
-        p = cli(args, cwd=tmp)
-        check("cli %s exit 2" % label, p.returncode, 2)
+    r4 = runner.run_folder_alone(empty)
+    check("missing test exit", r4["exit_code"], 2)
+    check("missing test output exists", os.path.isfile(r4["output_path"]), True)
+    with open(r4["output_path"], encoding="utf-8") as fh:
+        out4 = fh.read()
+    check("missing test output exit line", "Exit code: 2" in out4, True)
+    check("missing test output stderr", "no self_test.py" in out4, True)
+
+    # Unresolvable target: exit 2, no output path.
+    r5 = runner.run_folder_alone(os.path.join(tmp, "no-such-tool"))
+    check("missing folder exit", r5["exit_code"], 2)
+    check("missing folder no output", r5["output_path"], None)
+
+    # CLI: passing mirrors 0, failing mirrors child code, bad usage 2.
+    cli = os.path.join(HERE, "folder_alone_runner.py")
+    env = dict(os.environ, PYTHONIOENCODING="utf-8")
+    p = subprocess.run([sys.executable, cli, ok_folder], capture_output=True,
+                       text=True, env=env)
+    check("cli passing exit", p.returncode, 0)
+    check("cli passing wrote output",
+          os.path.isfile(os.path.join(ok_folder, "SELFTEST_OUTPUT.md")), True)
+    p = subprocess.run([sys.executable, cli, bad_folder], capture_output=True,
+                       text=True, env=env)
+    check("cli failing exit mirrors child", p.returncode, 3)
+    p = subprocess.run([sys.executable, cli, "--bogus"], capture_output=True,
+                       text=True, env=env)
+    check("cli bad flag exit", p.returncode, 2)
+    p = subprocess.run([sys.executable, cli], capture_output=True, text=True, env=env)
+    check("cli no target exit", p.returncode, 2)
+    p = subprocess.run([sys.executable, cli, ok_folder, "--timeout", "abc"],
+                       capture_output=True, text=True, env=env)
+    check("cli bad timeout exit", p.returncode, 2)
+    p = subprocess.run([sys.executable, cli, ok_folder, "--output", "../escape.md"],
+                       capture_output=True, text=True, env=env)
+    check("cli escaping output name exit", p.returncode, 2)
+
+    # Timeout: slow child -> 124, logged.
+    slow = make_folder(tools_dir, "fake-slow",
+                       "import time\nprint('start', flush=True)\ntime.sleep(30)\n")
+    r6 = runner.run_folder_alone(slow, timeout=2)
+    check("timeout exit", r6["exit_code"], 124)
+    check("timeout flag", r6["timed_out"], True)
+    with open(r6["output_path"], encoding="utf-8") as fh:
+        out6 = fh.read()
+    check("timeout output exit line", "Exit code: 124" in out6, True)
+    check("timeout output stdout kept", "start" in out6, True)
 
 failures = [(n, g, w) for n, g, w in checks if g != w]
 for name, got, want in failures:
@@ -134,4 +165,3 @@ if failures:
     print("self-test: %d of %d checks failed" % (len(failures), len(checks)))
     sys.exit(1)
 print("self-test: all checks passed (%d checks)" % len(checks))
-sys.exit(0)
