@@ -1,93 +1,69 @@
-# folder-alone-selftest-runner
+# folder-alone-runner
 
-opportunity: none
-
-Stdlib-only, offline runner that discovers every
-`tools/*/self_test.py` under a root directory and runs each
-test alone: as a fresh subprocess (`sys.executable self_test.py`)
-with its own tool folder as the working directory and a
-per-tool timeout. It reports pass/fail/timeout per tool and
-exits non-zero if anything fails — the same isolation a host
-runner applies when it runs one tool folder at a time.
+Stdlib-only, offline: run a tool folder's `self_test.py` from
+inside its own folder (cwd = that folder, `PYTHONPATH` stripped,
+`PYTHONNOUSERSITE=1`, so the child relies only on its own folder
+plus the interpreter/stdlib) and write the exact command, exit
+code and stdout/stderr to `SELFTEST_OUTPUT.md` in that folder.
 
 ## Usage
-
 ~~~
-python3 runner.py [--root DIR] [--timeout SECONDS]
-                 [--filter SUBSTR] [--format text|json] [--list]
-python3 runner.py --root . --timeout 60
-python3 runner.py --root=. --format=json --filter signal
-python3 runner.py --root . --list
+python3 folder_alone_runner.py tools/<name>
+python3 folder_alone_runner.py tools/<name> --timeout 60
+python3 folder_alone_runner.py <folder>|<bare-name>|<...>/self_test.py
+python3 folder_alone_runner.py tools/<name> --python /path/to/python --output CUSTOM.md
 ~~~
+- TARGET may be a folder path, `tools/<name>` relative to the
+  cwd or this repo, a bare tool name, or a `self_test.py` path.
+- `--timeout SECONDS` — kill and log exit 124 on timeout.
+- `--python EXE` — interpreter for the child (default: current).
+- `--output NAME` — output file name inside the target folder
+  (default `SELFTEST_OUTPUT.md`); path separators are refused.
+- Exit code: the child's exit code; 2 on usage errors, an
+  unresolvable folder, or a folder with no `self_test.py`
+  (still logged in-folder when a folder exists); 124 on timeout.
 
-- `--root DIR` — directory containing `tools/`. Default `.`.
-- `--timeout SECONDS` — per-tool timeout (float, must be > 0).
-  Default `60`.
-- `--filter SUBSTR` — only run tools whose folder name (or path)
-  contains `SUBSTR`.
-- `--format text|json` — default `text`.
-- `--list` — print discovered tool names (one per line), run nothing.
+Programmatic: `run_folder_alone(target, python=None, timeout=None,
+out_name=None)` returns `{folder, self_test, command, exit_code,
+stdout, stderr, output_path, timed_out}`; `resolve_target(target)`
+and `render_output(command, exit_code, stdout, stderr)` are helpers.
 
-Both `--flag value` and `--flag=value` work.
-
-How each test is run: fresh subprocess, `cwd` set to the tool's
-own folder, environment inherited plus
-`PYTHONDONTWRITEBYTECODE=1` (so runs leave no `__pycache__` in
-the tree) and `PYTHONIOENCODING=utf-8` if unset. Stdout/stderr
-are captured; the last 20 lines per tool are shown.
-
-Text output example:
-
+Output file shape:
 ~~~
-PASS: alpha (exit=0, 0.042s)
-  | self-test: all checks passed (10 checks)
-FAIL: beta (exit=1, 0.051s)
-  | FAIL: some check: got 1 want 2
-TIMEOUT: gamma (exit=None, 5.000s)
-  error: timed out after 5.0 seconds
-summary: 1/3 passed, 1 failed, 1 timeout, 0 error
+# Self-test output
+
+Command: `<exe> <...>/self_test.py`
+
+Exit code: 0
+
+## Stdout
+
+```
+<exact stdout>
+```
+
+## Stderr
+
+```
+<exact stderr>
+```
 ~~~
-
-JSON output is `{"summary": {total, passed, failed, timeout,
-error, ok}, "tools": [{tool, path, status, returncode,
-seconds, output_tail, error}...]}` with `status` one of
-`pass`, `fail`, `timeout`, `error`.
-
-## Exit codes
-
-- `0` — every discovered (matching) tool passed.
-- `1` — at least one tool failed, timed out, or errored.
-- `2` — usage error, missing root, or no tools found
-  (including `--list` with none, and a `--filter` matching none).
 
 ## Self-test
-
 ~~~
 python3 self_test.py
 ~~~
-
-Run alone with no arguments and no network. It builds fixture
-trees in temp dirs — a passing tool (which asserts its cwd is
-its own folder), a failing tool (exit 3), a sleeping tool
-(timeout), a folder with no `self_test.py`, and a stray
-`tools/self_test.py` that must be ignored — then checks
-discovery order, per-tool statuses/return codes, summary
-counts, text/JSON rendering, `--filter`, `--list`, and CLI
-exit codes 0/1/2. It exits 0 only when all checks pass.
+Uses temp dirs only: builds fake folders with passing and failing
+`self_test.py` files (the passing one asserts cwd is its own
+folder and reads a sibling file), checks `SELFTEST_OUTPUT.md`
+contents, exit-code mirroring, CLI usage errors, missing
+test/folder, and timeout handling. Exits 0 only when all pass.
 
 ## Untested limits
-
-- Tests run sequentially in sorted folder order; there is no
-  parallelism, so a tree of many slow tests takes the sum of
-  their times (bounded per tool by `--timeout`).
-- "Alone" means a separate process with `cwd` set to the tool
-  folder. It is not a sandbox: a test can still read/write
-  anywhere the invoking user can, and can use the network if
-  it wants — this runner does not enforce offline behaviour.
-- Timeout kills the direct child process; grandchildren a test
-  spawns may outlive it. Timings (`seconds`) vary by machine.
-- Only `tools/*/self_test.py` (exact name, `.py`) is discovered;
-  `.mjs`/`.sh` self-tests and nested layouts are not found.
-- No run was executed in the writing step that produced this
-  commit; the real result is HivemindOS's post-commit
-  `SELFTEST_OUTPUT.md`.
+A folder-alone run is not a sandbox: the child still runs with
+the caller's user rights and can read absolute paths it chooses;
+the runner only sets cwd and env and logs the result. The child
+interpreter's import path beyond the stripped `PYTHONPATH` is
+platform-dependent. No run was executed in the writing step that
+produced this commit; the real result is HivemindOS's post-commit
+`SELFTEST_OUTPUT.md`.
