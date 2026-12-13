@@ -11,7 +11,7 @@ from skill_pin_checker import (  # noqa: F401
     check_skill_pin, evaluate, verify, verify_pin, run_check, is_clean,
     compute_ok, evaluate_checks, collect_from_target, is_pinned, main,
     npm_hooks_status, npm_hook_status, get_npm_hooks_status,
-    check_npm_hooks, npm_hooks)
+    check_npm_hooks, npm_hooks, has_package_json, detect_package_json)
 
 if __name__ == "__main__":
     _sys.exit(main())
