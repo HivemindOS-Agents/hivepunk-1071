@@ -193,6 +193,7 @@ def build_rows(members=None, valid=None, prefix=None, min_num=None,
     is_real = members is None
     if is_real:
         members = list(signal.Signals)
+    valid_callable = None
     if valid is None and is_real:
         vnums, vnames = _real_valid()
     elif callable(valid):
@@ -200,7 +201,6 @@ def build_rows(members=None, valid=None, prefix=None, min_num=None,
         valid_callable = valid
         valid = None
     else:
-        valid_callable = None
         vnums, vnames = _valid_sets(valid)
     pairs = []
     if isinstance(members, dict):
