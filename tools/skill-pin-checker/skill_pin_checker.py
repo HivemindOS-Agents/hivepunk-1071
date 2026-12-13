@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Offline exact-pin checker. ok=no FAIL; clean pin + npm_hooks UNKNOWN passes. Bad JSON -> UNKNOWN + FAIL package_json. npm_hooks_status: plain str none/present/risky/UNKNOWN. CLI JSON always list. No args -> exit 2; flags-only -> cwd; --sample -> bundled sample subfolders (clean first), synthesizing clean+bad targets if sample/ is absent.
-Report stores only the 8 canonical core keys; conventional aliases (name, npm_hooks, failures, scripts, specs, path, ...) remain accessible on the returned dict via []/get/in but are not stored keys (so set(report)==core keys and CLI JSON has core keys only)."""
+"""Offline exact-pin checker. ok=no FAIL; clean pin + npm_hooks UNKNOWN passes. Bad JSON -> UNKNOWN + FAIL package_json. npm_hooks/npm_hooks_status: plain str none/present/risky/UNKNOWN, stored as real report keys. CLI JSON always list. No args -> exit 2; flags-only -> cwd; --sample -> bundled sample subfolders (clean first), synthesizing clean+bad targets if sample/ is absent.
+Report stores only the canonical core keys; conventional aliases (name, failures, scripts, specs, path, ...) remain accessible on the returned dict via []/get/in but are not stored keys."""
 import json,os,re,sys,shlex
 PASS='PASS';FAIL='FAIL';UNKNOWN='UNKNOWN'
 def _s(x): return sys.intern(str(x))
@@ -231,7 +231,7 @@ def evaluate_checks(specs,scripts,has_package_json=False,has_pkg=None,problems=N
  else: checks.append(_entry("npm_hooks",UNKNOWN,"npm hooks not verifiable offline",hpj))
  return checks
 def compute_ok(checks): return not any(c.get("status")==FAIL for c in checks)
-CORE_KEYS=("target","ok","status","summary","has_package_json","npm_hooks_status","checks","package_json_problems")
+CORE_KEYS=("target","ok","status","summary","has_package_json","npm_hooks","npm_hooks_status","checks","package_json_problems")
 def check(target=None,specs=None,scripts=None):
  hpj=has_package_json(target);probs=[] if (scripts is not None and specs is not None) else package_json_problems(target)
  if specs is None and scripts is None: fs,fscr=collect_from_target(target)
@@ -246,12 +246,11 @@ def check(target=None,specs=None,scripts=None):
  summary=("clean pin: %d pin(s) exact"%len(fs)) if pinned else ("FAIL: "+", ".join(failures) if failures else "no pin specs found (UNKNOWN)")
  if probs: summary+="; bad/unparsable JSON: npm_hooks UNKNOWN"
  st=_s(PASS if ok else FAIL);nm=os.path.basename(os.path.normpath(tn)) if isinstance(tn,str) and tn else None
- core={"target":tn,"ok":ok,"status":st,"summary":summary,"has_package_json":bool(hpj),"npm_hooks_status":hs,"checks":checks,"package_json_problems":list(probs)}
+ core={"target":tn,"ok":ok,"status":st,"summary":summary,"has_package_json":bool(hpj),"npm_hooks":hs,"npm_hooks_status":hs,"checks":checks,"package_json_problems":list(probs)}
  aliases={}
  def add(keys,v):
   for k in keys: aliases[k]=v
  add(("name","folder_name","target_name","base_name","basename"),nm)
- add(("npm_hooks",),hs)
  add(("checks_by_name","statuses","check_statuses","status_by_name","by_name","results_by_name","checksByName"),dict(by))
  add(("failures","failed","failed_checks","checks_failed","issues"),list(failures))
  add(("scripts","hooks","hook_scripts"),list(fscr))
