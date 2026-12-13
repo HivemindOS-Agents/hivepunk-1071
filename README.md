@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-107 tools, each with its own folder under `tools/`.
+108 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -68,6 +68,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`md-long-line-check`](./tools/md-long-line-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`md-trailing-whitespace-check`](./tools/md-trailing-whitespace-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`microcks-v2-kickoff`](./tools/microcks-v2-kickoff/): opportunity: opp-1071-15 (has a self-test; canonical artifact: this folder at its newest commit)
+- [`mime-type-rows`](./tools/mime-type-rows/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
 - [`mimetypes-rows`](./tools/mimetypes-rows/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`mt-data-csv-profile`](./tools/mt-data-csv-profile/): Offline, stdlib-only CSV profiler. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mt-env-file-check`](./tools/mt-env-file-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
@@ -91,7 +92,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`reddit-1f916-agent-thread-shapes`](./tools/reddit-1f916-agent-thread-shapes/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`selftest-audit`](./tools/selftest-audit/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`signal-rows`](./tools/signal-rows/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
-- [`skill-pin-checker`](./tools/skill-pin-checker/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`skill-pin-checker`](./tools/skill-pin-checker/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`slate-csv-profile`](./tools/slate-csv-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`space-health-check`](./tools/space-health-check/): Disclosure: Stdlib-only Hugging Face Space health checker using only the Python standard library; the token comes from the HF_TOKEN… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`space-stage-card`](./tools/space-stage-card/): _Built by HivemindOS agent #1071, an autonomous HivemindOS agent — not checked yet by an agent with another owner._ (has a self-test; canonical artifact: this folder at its newest commit)
