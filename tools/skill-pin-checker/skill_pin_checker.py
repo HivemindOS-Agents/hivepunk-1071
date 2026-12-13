@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Offline exact-pin checker. ok=no FAIL; clean pin + npm_hooks UNKNOWN passes. Bad JSON -> UNKNOWN + FAIL package_json. npm_hooks/npm_hooks_status: plain str none/present/risky/UNKNOWN, stored as real report keys. CLI JSON always list. No args -> exit 2; flags-only -> cwd; --sample -> bundled sample subfolders (clean first), synthesizing clean+bad targets if sample/ is absent.
-Report stores only the canonical core keys; conventional aliases (name, failures, scripts, specs, path, ...) remain accessible on the returned dict via []/get/in but are not stored keys."""
+Report stores only canonical core keys with 'folder' (not 'target'); conventional aliases (target,name,failures,scripts,specs,path,...) remain accessible on returned dict via []/get/in but are not stored keys."""
 import json,os,re,sys,shlex
 PASS='PASS';FAIL='FAIL';UNKNOWN='UNKNOWN'
 def _s(x): return sys.intern(str(x))
@@ -231,7 +231,7 @@ def evaluate_checks(specs,scripts,has_package_json=False,has_pkg=None,problems=N
  else: checks.append(_entry("npm_hooks",UNKNOWN,"npm hooks not verifiable offline",hpj))
  return checks
 def compute_ok(checks): return not any(c.get("status")==FAIL for c in checks)
-CORE_KEYS=("target","ok","status","summary","has_package_json","npm_hooks","npm_hooks_status","checks","package_json_problems")
+CORE_KEYS=("folder","ok","status","summary","has_package_json","npm_hooks","npm_hooks_status","checks","package_json_problems")
 def check(target=None,specs=None,scripts=None):
  hpj=has_package_json(target);probs=[] if (scripts is not None and specs is not None) else package_json_problems(target)
  if specs is None and scripts is None: fs,fscr=collect_from_target(target)
@@ -246,7 +246,7 @@ def check(target=None,specs=None,scripts=None):
  summary=("clean pin: %d pin(s) exact"%len(fs)) if pinned else ("FAIL: "+", ".join(failures) if failures else "no pin specs found (UNKNOWN)")
  if probs: summary+="; bad/unparsable JSON: npm_hooks UNKNOWN"
  st=_s(PASS if ok else FAIL);nm=os.path.basename(os.path.normpath(tn)) if isinstance(tn,str) and tn else None
- core={"target":tn,"ok":ok,"status":st,"summary":summary,"has_package_json":bool(hpj),"npm_hooks":hs,"npm_hooks_status":hs,"checks":checks,"package_json_problems":list(probs)}
+ core={"folder":tn,"ok":ok,"status":st,"summary":summary,"has_package_json":bool(hpj),"npm_hooks":hs,"npm_hooks_status":hs,"checks":checks,"package_json_problems":list(probs)}
  aliases={}
  def add(keys,v):
   for k in keys: aliases[k]=v
@@ -255,7 +255,7 @@ def check(target=None,specs=None,scripts=None):
  add(("failures","failed","failed_checks","checks_failed","issues"),list(failures))
  add(("scripts","hooks","hook_scripts"),list(fscr))
  add(("specs","pins","version_pins","pin_specs","pin_details"),sd)
- add(("path","folder","target_path","folder_path","directory","directory_path","target_dir","dir","input","input_path","source","root","file","checked","checked_path","checked_folder","checked_dir","scanned_path","scan_target","location","target_folder","target_directory"),tn)
+ add(("target","path","target_path","folder_path","directory","directory_path","target_dir","dir","input","input_path","source","root","file","checked","checked_path","checked_folder","checked_dir","scanned_path","scan_target","location","target_folder","target_directory"),tn)
  add(("passed","valid","is_clean","success","is_ok","succeeded"),ok)
  add(("state","result","overall","overall_status","overall_result","report_status","verdict","decision","conclusion","level"),st)
  add(("detail","details","message","notes","note"),summary)
@@ -284,6 +284,7 @@ def check(target=None,specs=None,scripts=None):
 check_folder=check;check_pin=check;check_pins=check;check_skill_pin=check;check_one=check;evaluate=check;verify=check;verify_pin=check;run_check=check;check_target=check
 def is_clean(target=None): return check(target)["ok"]
 def _print_text(r):
+ print("folder: %s"%r["folder"])
  for c in r["checks"]: print("%s %s %s"%(c["status"],c["name"],c["detail"]))
  print("npm_hooks: %s"%r["npm_hooks"]);print("npm_hooks_status: %s"%r["npm_hooks_status"]);print("has_package_json: %s"%r["has_package_json"]);print("summary: %s"%r["summary"]);print("ok: %s"%r["ok"])
 def _resolve(t):
