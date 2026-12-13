@@ -2,22 +2,22 @@
 
 Stdlib-only, offline: check skill/dependency pins are exact; per-check PASS/FAIL/UNKNOWN.
 
-Fixes preserved: overall ok = no FAIL (clean pin with npm_hooks UNKNOWN passes; real FAILs fail); npm_hooks_status none/clean/risky for valid targets; has_package_json on every check() result/entry.
+Fixes preserved: overall ok = no FAIL (clean pin with npm_hooks check entry UNKNOWN passes; real FAILs fail); npm_hooks_status none/clean/risky for valid targets; has_package_json on every check() result/entry; bad/unparsable JSON -> UNKNOWN plus FAIL package_json check (ok=False, CLI exit 1).
 
-This step: bad/unparsable JSON now yields exactly UNKNOWN for npm_hooks/npm_hooks_status (invalid syntax, non-object package.json, scripts not an object, package.json as a directory; syntax-bad .json in a folder), plus a FAIL package_json check so ok=False and CLI exit 1. package_json_problems(target) lists the problems. CLI: no args exits 2; --json and --format json|text accepted in any position; multiple targets allowed; clean-pin text detail says 'clean pin'.
+This step (line-85 KeyError: 0): CLI JSON is now always a list of per-target results, so parsed[0] works for a single target; top-level npm_hooks mirrors npm_hooks_status ("none" when no hooks/package, UNKNOWN for bad JSON), while the npm_hooks check entry remains UNKNOWN offline. CLI: no args exits 2; --json/--format accepted in any position; multiple targets allowed.
 
 ## Usage
 ~~~
 python3 skill_pin_checker.py [FOLDER|FILE ...] [--format json|text|--json]
 python3 checker.py [FOLDER|FILE]; python3 main.py [FOLDER|FILE]
 ~~~
-Exit 0 ok, 1 any FAIL, 2 usage/missing/no-args.
+Exit 0 ok, 1 any FAIL, 2 usage/missing/no-args. JSON output: a list.
 
 ## Self-test
 ~~~
 python3 self_test.py
 ~~~
-Existing self_test.py/fixtures not edited/included here. No pass claimed from this writing step: real result is the post-commit folder-alone run writing SELFTEST_OUTPUT.md in this folder; prior run failed 13/20 (bad-json 'none' not UNKNOWN, CLI codes) which this addresses.
+Existing self_test.py/fixtures not edited/included here. No pass claimed from this writing step: real result is the post-commit folder-alone run writing SELFTEST_OUTPUT.md; prior run crashed at line 85 with KeyError: 0 on parsed[0]["npm_hooks"].
 
 ## Untested limits
-Could not confirm: outcome of the post-commit run; exact check names/counts the test expects beyond reported messages (extra package_json FAIL entry is the chosen mechanism); whether generic non-object .json files inside a folder (not package.json, not direct targets) should also be UNKNOWN (currently only syntax errors there); exotic pin formats; live npm behaviour (hooks never executed).
+Could not confirm: outcome of the post-commit run; assertions after line 85; whether any earlier CLI-JSON use expected a bare dict rather than a list (list chosen per line 85); exotic pin formats; generic non-object .json inside folders; live npm behaviour (hooks never executed).
