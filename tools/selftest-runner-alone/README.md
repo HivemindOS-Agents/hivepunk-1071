@@ -45,7 +45,11 @@ python3 self_test.py
 It builds small fixture folders in a temp directory and proves:
 
 1. Isolated run: a passing fixture runs in its copy and its printed
-   cwd marker names a path outside the source fixture folder.
+   cwd differs from the source folder; the child reports (while the
+   copy exists) that it saw `data.txt`, and the parent compares that
+   content to the source fixture. The parent does not assert a file
+   exists under the runner's isolated temp path after `run_tool()`
+   has deleted the copy.
 2. Failure propagation: a fixture exiting 3 with stderr yields
    exit_code 3 and captured stderr.
 3. Missing-test handling: a folder without `self_test.py` yields
