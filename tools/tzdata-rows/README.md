@@ -1,53 +1,58 @@
 # tzdata-rows
 
-opportunity: none
+Stdlib-only, offline Python tool that lists time zones from
+`zoneinfo.available_timezones()` sorted by name, and emits
+rows as CSV or JSON.
 
-_Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner._
+Columns, all derivable without network:
 
-Stdlib-only, offline Python tool that lists the host's IANA timezone
-names via `zoneinfo.available_timezones()` and emits deterministic,
-sorted rows as CSV or JSON.
+- `name` — IANA zone name, e.g. `America/New_York`, `UTC`
+- `region` — first path segment, e.g. `America` for
+  `America/New_York`, `Etc` for `Etc/UTC`. The bare name
+  `UTC` gets region `UTC`. Other names without a `/`
+  (e.g. `EST5EDT`, `CET`, `GMT`) get a null region
+  (empty CSV cell, JSON `null`).
 
-Columns, all derivable from the name alone (no network):
-
-- `name` — full zone name, e.g. `Europe/London`
-- `region` — first path component before `/`, or empty for top-level
-  names such as `UTC`
-- `city` — last path component, or the whole name if there is no `/`
-- `is_etc` — true when `region` is `Etc`
-- `is_utc` — true for `UTC`, `Etc/UTC`, `Etc/GMT`, `Etc/GMT+0`,
-  `Etc/GMT-0`, `Etc/Zulu`, `Etc/Universal`, `GMT`, and any name
-  ending `/UTC`
+CSV columns are `name,region`;
+JSON is `{"count": N, "rows": [rows...]}` with the same fields.
+Rows are sorted by `name` and de-duplicated by name.
 
 ## Usage
 
 ~~~
-python3 tzdata_rows.py [--format csv|json] [--prefix PREFIX] [--output PATH]
-python3 tzdata_rows.py --format json --output tz.json
-python3 tzdata_rows.py --prefix Europe/
+python3 tzdata_rows.py [--format csv|json] [--prefix PREFIX] [--region REGION] [--exact NAME] [--output PATH]
+python3 tzdata_rows.py --format json --output zones.json
+python3 tzdata_rows.py --region America --prefix America/Ch
+python3 tzdata_rows.py --exact=UTC
 ~~~
 
-- `--format csv|json` — default `csv`. Also accepted as `--format=json`.
-- `--prefix PREFIX` — keep only names starting with `PREFIX`.
-- `--output PATH` — write to a file instead of stdout.
+- `--format csv|json` — default `csv`. Also `--format=json`.
+- `--prefix PREFIX` — keep only names starting with `PREFIX`,
+  case-sensitively. Also `--prefix=America/`.
+- `--region REGION` — keep only rows whose derived region
+  equals `REGION` exactly, case-sensitively (e.g. `America`,
+  `Europe`, `UTC`, `Etc`). Also `--region=Europe`.
+- `--exact NAME` — keep only the row whose name equals `NAME`
+  exactly. Also `--exact=UTC`.
+- `--output PATH` — write to a file (UTF-8) instead of stdout.
 
-Exit `0` on success, `2` on usage errors or unwritable output.
+All given filters are AND-combined. Exit `0` on success, `2`
+on usage errors or unwritable output.
 
-Example CSV output (abbreviated):
-
-~~~
-name,region,city,is_etc,is_utc
-Africa/Abidjan,Africa,Abidjan,false,false
-America/Argentina/Buenos_Aires,America,Buenos_Aires,false,false
-Etc/UTC,Etc,UTC,true,true
-Europe/London,Europe,London,false,false
-UTC,,UTC,false,true
-~~~
-
-Example JSON output (real output is indented, sorted keys):
+Example CSV output (abbreviated; exact rows vary by platform/tzdata):
 
 ~~~
-{"count": 1, "timezones": [{"city": "London", "is_etc": false, "is_utc": false, "name": "Europe/London", "region": "Europe"}]}
+name,region
+America/New_York,America
+EST5EDT,
+Europe/London,Europe
+UTC,UTC
+~~~
+
+Example JSON (real output is indented, sorted keys):
+
+~~~
+{"count": 1, "rows": [{"name": "UTC", "region": "UTC"}]}
 ~~~
 
 ## Self-test
@@ -56,25 +61,29 @@ Example JSON output (real output is indented, sorted keys):
 python3 self_test.py
 ~~~
 
-Run alone with no arguments and no network. It uses temp dirs for CLI
-output files, checks sorting and derivation with injected fake names
-for exact determinism, plus adaptive real-host checks, prefix
-filtering, CSV/JSON shapes, and CLI exit codes 0/2. It exits 0 only
-when all checks pass.
+Run alone with no arguments and no network. It uses temp dirs
+for CLI output files, checks region derivation and filtering
+with injected fake entries (strings, dicts, pairs, mappings)
+for exact determinism, plus adaptive real-interpreter checks
+against the host `zoneinfo.available_timezones()`, CSV/JSON
+shapes, both `--flag value` and `--flag=value` forms, and CLI
+exit codes 0/2. It exits 0 only when all checks pass.
+Programmatic use: `build_rows(entries=None, prefix=None,
+region=None, exact=None)`, `filter_rows`, `derive_region`,
+`render_csv`/`render_json`, `render(rows, fmt)`.
 
 ## Untested limits
 
-- Output reflects the host tzdata database found via `TZPATH` /
-  `PYTHONTZPATH` and the `tzdata` package if installed; counts and
-  names differ across hosts and tzdata releases. Deterministic only
-  for a fixed host database.
-- `region`/`city` are purely syntactic: for three-level names such as
-  `America/Argentina/Buenos_Aires`, `region` is `America` and `city`
-  is `Buenos_Aires`; the middle component is not emitted.
-- `is_utc` is a name-based heuristic, not an offset check; zones that
-  are UTC-equivalent but not named above (e.g. `Etc/GMT+3` is not UTC)
-  are classified by the documented list only.
-- No offsets, DST rules, or transition dates are emitted.
-- No run was executed in the writing step that produced this commit;
-  the real result is HivemindOS's post-commit `SELFTEST_OUTPUT.md`.
-  ARTIFACTS.md should be updated only after a passing run.
+- Output reflects the running interpreter/platform's tzdata
+  via `zoneinfo.available_timezones()`; zone sets differ
+  across hosts and tzdata versions, and the list may be
+  empty if no tzdata source is found. Deterministic only
+  for a fixed interpreter/platform.
+- Region is a purely syntactic first-segment derivation; it
+  does not validate zones against IANA metadata, and bare
+  names other than `UTC` (and `Etc/UTC` whose region is
+  `Etc`) have no region. There is no filter for null region.
+- No offsets, DST rules, or abbreviations are included.
+- No run was executed in the writing step that produced this
+  commit; the real result is HivemindOS's post-commit
+  `SELFTEST_OUTPUT.md`.
