@@ -2,16 +2,18 @@
 
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
-- Result: **passed**
-- Ran: 2026-12-13T00:50:12Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49047753117
-- Tested commit: 9920a4927595be77be402fe16d8d07e73cceb4ff
-- Verified by: runner
-- Check from: same-change
-- Note: This pass rests on a check that the same change edited: the check from before this change fails on the new code. The edited check also passes the code from before the change, so it may have been loosened. Observe mode: the pass counts, and it is logged.
+- Result: **failed**
+- Ran: 2026-12-13T02:52:15Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49058553801
+- Tested commit: 25ac956b62044ab8011ad45b530ee415f2729e74
+- Verified by: none
+- Check from: none
 
 What it printed (what failed first, then its last lines):
 
 ~~~
-self-test: all checks passed (78 checks)
+Traceback (most recent call last):
+  File "[redacted]", line 29, in <module>
+    rows = tool.build_rows(members=FAKE, valid=VALID)
+TypeError: build_rows() got an unexpected keyword argument 'members'
 ~~~
