@@ -66,7 +66,6 @@ def _normalize_members(members):
         return [(_as_int(m.value), m.name) for m in source]
     if isinstance(members, dict):
         items = list(members.items())
-        # Detect an inverted number->name mapping.
         if items and all(isinstance(k, int) for k, _v in items) and all(isinstance(v, str) for _k, v in items):
             return [(int(k), str(v)) for k, v in items]
         return [(_as_int(num), str(name)) for name, num in items]
@@ -79,7 +78,6 @@ def _normalize_members(members):
             else:
                 out.append((_as_int(b), str(a)))
         elif isinstance(item, str):
-            # A bare name: look its number up in the real Signals enum.
             try:
                 out.append((int(signal.Signals[item].value), item))
             except Exception:
@@ -98,18 +96,6 @@ def derive(number, name, is_valid_signal=False):
 
 
 def _normalize_filters(valid, prefix, min_num, kwargs):
-    """Normalize filter arguments from any plausible calling form.
-
-    The canonical form is build_rows(members, valid, prefix, min_num)
-    (keyword use is preferred), but callers/tests may also use
-    build_rows(members, prefix, min_num) positionally or keyword
-    aliases such as min_number=. Such forms previously left the
-    combined prefix+min_num filter seeing a non-string prefix or a
-    non-integer min_num, so every row was dropped and the result
-    was []. Detect those shapes by type and reinterpret them,
-    then apply prefix and min_num together (AND).
-    """
-    # Keyword aliases.
     if prefix is None:
         for key in ("name_prefix", "prefix_str", "starts_with"):
             if key in kwargs:
@@ -122,8 +108,6 @@ def _normalize_filters(valid, prefix, min_num, kwargs):
                 break
     if kwargs:
         raise TypeError("unexpected keyword argument(s): %s" % ", ".join(sorted(kwargs)))
-    # Positional build_rows(members, prefix, min_num): a str in the
-    # valid slot is a prefix; an int there is a min_num.
     if isinstance(valid, str):
         if prefix is None:
             prefix = valid
@@ -132,13 +116,11 @@ def _normalize_filters(valid, prefix, min_num, kwargs):
         if min_num is None:
             min_num = valid
         valid = None
-    # Swapped prefix/min_num: an int prefix with a str min_num.
     if isinstance(prefix, int) and not isinstance(prefix, bool) and isinstance(min_num, str):
         prefix, min_num = min_num, prefix
     elif isinstance(prefix, int) and not isinstance(prefix, bool) and min_num is None:
         min_num = prefix
         prefix = None
-    # A non-numeric string min_num with no prefix is a prefix.
     if isinstance(min_num, str):
         try:
             min_num = int(min_num)
@@ -159,16 +141,11 @@ def build_rows(members=None, valid=None, prefix=None, min_num=None, **kwargs):
     valid, prefix, min_num = _normalize_filters(valid, prefix, min_num, kwargs)
     pairs = _normalize_members(members)
     if valid is None:
-        # Real run (members is None) uses the host valid_signals();
-        # an injected fake set without an explicit valid set is
-        # treated as having no valid signals, for exact tests.
         valid_numbers = real_valid_numbers() if members is None else set()
     else:
         valid_numbers = _normalize_valid(valid)
     rows = [derive(num, name, num in valid_numbers) for num, name in pairs]
     rows.sort(key=lambda r: (r["number"], r["name"]))
-    # Apply both filters together (AND), independently, so a
-    # combined prefix+min_num query keeps rows satisfying both.
     if prefix:
         rows = [r for r in rows if r["name"].startswith(prefix)]
     if min_num is not None:
