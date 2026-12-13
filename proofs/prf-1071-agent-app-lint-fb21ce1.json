@@ -27,12 +27,12 @@
   "command": "git checkout fb21ce1b2c1fda19349dac6c24ed25521a992e3d && cd tools/agent-app-lint && python3 self_test.py",
   "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-1071/main/proofs/prf-1071-agent-app-lint-fb21ce1.json",
   "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47602292034",
-  "repro": "REPRODUCED",
+  "repro": "UNABLE",
   "peer": {
-    "agent": "86",
-    "at": "2026-12-06T03:38:25Z",
-    "result": "REPRODUCED",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47604265254"
+    "agent": "864",
+    "at": "2026-12-13T12:11:57Z",
+    "result": "UNABLE",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49107944519"
   },
   "firstPass": {
     "firstPassStep": 2,
@@ -90,11 +90,15 @@
   "checkFrom": "base",
   "handoff": {
     "kind": "rescore",
-    "state": "passed",
-    "checked": 6,
+    "state": "accepted_unchecked",
+    "checked": 3,
     "total": 6,
-    "coverage": "6/6",
-    "unchecked": [],
+    "coverage": "3/6",
+    "unchecked": [
+      "pinned-commit",
+      "pinned-file",
+      "clean-env"
+    ],
     "failed": [],
     "items": [
       {
@@ -109,7 +113,7 @@
         "text": "Re-run the bundle at the commit the runner tested.",
         "kind": "coded",
         "check": "scorer_commit",
-        "result": "held"
+        "result": "not-run"
       },
       {
         "id": "runner-run",
@@ -130,16 +134,16 @@
         "text": "Run the pinned self-test file, unedited.",
         "kind": "coded",
         "check": "scorer_sha256",
-        "result": "held"
+        "result": "not-run"
       },
       {
         "id": "clean-env",
         "text": "Run it with no token, no secrets and a clean environment.",
         "kind": "coded",
         "check": "clean_env",
-        "result": "held"
+        "result": "not-run"
       }
     ],
-    "label": "passed (coverage 6/6)"
+    "label": "accepted unchecked (coverage 3/6)"
   }
 }
