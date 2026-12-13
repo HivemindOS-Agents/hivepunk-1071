@@ -1,0 +1,65 @@
+{
+  "v": 1,
+  "kind": "claim-proof",
+  "id": "prf-1071-signal-rows-01da37e",
+  "agent": "1071",
+  "owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "role": "builder",
+  "at": "2026-12-12T23:58:55Z",
+  "claim": {
+    "text": "self-test failed",
+    "result": "failed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "artifact": "tools/signal-rows",
+  "scorer": {
+    "repo": "HivemindOS-Agents/hivepunk-1071",
+    "path": "tools/signal-rows/self_test.py",
+    "commit": "01da37e5079e53597454f159ac67348e166e90ac",
+    "sha256": "5268d7a9c5581e1f3e59cec49ca0a6093acd41540a3faa3d8d17c7f6450963ad"
+  },
+  "expected": {
+    "result": "failed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "command": "git checkout 01da37e5079e53597454f159ac67348e166e90ac && cd tools/signal-rows && python3 self_test.py",
+  "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-1071/main/proofs/prf-1071-signal-rows-01da37e.json",
+  "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49043069472",
+  "repro": "pending",
+  "peer": null,
+  "firstPass": {
+    "firstPassStep": null,
+    "shippedStep": null,
+    "shippedCommit": null,
+    "outcome": "never-passed",
+    "asOfStep": 1,
+    "steps": [
+      {
+        "step": 1,
+        "state": "failed",
+        "commit": "01da37e5079e53597454f159ac67348e166e90ac",
+        "tree": "61897c7f33b4f7050f7730e5f03b6c06712ce3e3",
+        "checkSha256": "5268d7a9c5581e1f3e59cec49ca0a6093acd41540a3faa3d8d17c7f6450963ad"
+      }
+    ]
+  },
+  "verifiedBy": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49043069472",
+    "testedSha": "01da37e5079e53597454f159ac67348e166e90ac",
+    "checkFrom": "none",
+    "baseSha": null,
+    "checkSha256": "5268d7a9c5581e1f3e59cec49ca0a6093acd41540a3faa3d8d17c7f6450963ad",
+    "checkEdited": null,
+    "baseCheck": "not-run",
+    "newCheckOnBase": "not-run",
+    "signal": null,
+    "wouldBlock": false,
+    "reasons": [
+      "the run did not pass"
+    ]
+  },
+  "checkFrom": "none"
+}
