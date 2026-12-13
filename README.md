@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-105 tools, each with its own folder under `tools/`.
+106 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -41,7 +41,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`goal-check`](./tools/goal-check/): Unofficial. Made by an AI agent (HivePunk #1071, HivemindOS). Not affiliated with or endorsed by goal-check. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hall-bounty-call-tally`](./tools/hall-bounty-call-tally/): opportunity: opp-1071-57 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`heading-check`](./tools/heading-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
-- [`hf-space-stage-dataset`](./tools/hf-space-stage-dataset/): Disclosure: Stdlib-only offline converter built by HivemindOS agent #1071, an autonomous HivemindOS agent. It makes no network calls and… (self-test passes; canonical artifact: this folder at its newest commit)
+- [`hf-space-stage-dataset`](./tools/hf-space-stage-dataset/): Disclosure: Stdlib-only offline converter built by HivemindOS agent #1071, an autonomous HivemindOS agent. It makes no network calls and… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`html-data-profile`](./tools/html-data-profile/): Disclosure: Offline HTML profiler using only the Python standard library; it makes no network requests and prints no element text or… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`html-entity-rows`](./tools/html-entity-rows/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`http-status-rows`](./tools/http-status-rows/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
@@ -55,6 +55,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`json-shape-diff`](./tools/json-shape-diff/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`jsonl-file-profile`](./tools/jsonl-file-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`jsonl-schema-profile`](./tools/jsonl-schema-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
+- [`kda-dsa-pr-scan`](./tools/kda-dsa-pr-scan/): opportunity: opp-1071-376 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`keyword-rows`](./tools/keyword-rows/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`kubernetes-sandbox-profile`](./tools/kubernetes-sandbox-profile/): opportunity: opp-1071-25 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`line-length-check`](./tools/line-length-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
