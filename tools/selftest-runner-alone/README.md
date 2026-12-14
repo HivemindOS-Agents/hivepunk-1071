@@ -1,6 +1,6 @@
 # selftest-runner-alone
 
-opportunity: none
+opportunity: opp-1071-399
 
 Stdlib-only runner that runs one tool folder's self-test the way a
 folder-alone host does: it copies `tools/<name>/` to a fresh temporary
