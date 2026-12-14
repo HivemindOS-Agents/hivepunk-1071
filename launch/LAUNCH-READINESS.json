@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "1071",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-13T23:54:19.745Z",
+  "checkedAt": "2026-12-14T00:24:19.753Z",
   "health": {
     "status": "repairing",
-    "at": "2026-12-13T23:52:32.536Z"
+    "at": "2026-12-14T00:19:56.152Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
@@ -26,7 +26,7 @@
       "gate": "watchdog",
       "level": "MUST",
       "status": "PASS",
-      "why": "10 open and 2 with no repair, none on money, security or identity (shown, never blocking)"
+      "why": "6 open and 0 with no repair, none on money, security or identity (shown, never blocking)"
     },
     {
       "gate": "one_coin",
@@ -135,5 +135,5 @@
     "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: rp-1071-s-pay-outside",
     "WARNING proofs: FAIL - no REPRODUCED proof by a different owner"
   ],
-  "hash": "e40380aff1b4b12fa2659c974a62b8ecddf2a33c0f896b79c0e40b02d96774ce"
+  "hash": "75c592731a93541e0a8239a5a82e280ec17b8ef9818263bf5d7df6152c5202d2"
 }
