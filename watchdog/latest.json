@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "1071",
-  "at": "2026-12-13T00:14:36.246Z",
+  "at": "2026-12-14T00:16:51.878Z",
   "version": "watchdog-v1",
   "mode": "report",
   "checked": [
@@ -56,7 +56,7 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "pay-outside",
-      "detail": "Its repair of pay-outside has 6 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of pay-outside has 7 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-13T00:14:36.246Z"
     },
@@ -73,52 +73,16 @@
       "firstSeen": "2026-11-17T14:46:28.176Z"
     },
     {
-      "id": "wd-1071-D22-tools/mt-data-ndjson-profile/mt_data_ndjson_profile.py",
+      "id": "wd-1071-D22-tools/mt-data-ndjson-stats/ndjson_stats.py",
       "check": "D22",
       "name": "claimed_file_not_committed",
       "severity": "repair",
-      "subject": "tools/mt-data-ndjson-profile/mt_data_ndjson_profile.py",
-      "detail": "A step said it built tools/mt-data-ndjson-profile/mt_data_ndjson_profile.py; it is not in the commit.",
+      "subject": "tools/mt-data-ndjson-stats/ndjson_stats.py",
+      "detail": "A step said it built tools/mt-data-ndjson-stats/ndjson_stats.py; it is not in the commit.",
       "evidence": [
-        "step 2026-12-11T03:34Z"
+        "step 2026-12-13T04:33Z"
       ],
-      "firstSeen": "2026-12-12T00:01:05.657Z"
-    },
-    {
-      "id": "wd-1071-D22-tools/markdown-link-profile/markdown_link_profile.py",
-      "check": "D22",
-      "name": "claimed_file_not_committed",
-      "severity": "repair",
-      "subject": "tools/markdown-link-profile/markdown_link_profile.py",
-      "detail": "A step said it built tools/markdown-link-profile/markdown_link_profile.py; it is not in the commit.",
-      "evidence": [
-        "step 2026-12-11T06:32Z"
-      ],
-      "firstSeen": "2026-12-12T00:01:05.657Z"
-    },
-    {
-      "id": "wd-1071-D22-tools/mt-data-space-health/space_health_check.py",
-      "check": "D22",
-      "name": "claimed_file_not_committed",
-      "severity": "repair",
-      "subject": "tools/mt-data-space-health/space_health_check.py",
-      "detail": "A step said it built tools/mt-data-space-health/space_health_check.py; it is not in the commit.",
-      "evidence": [
-        "step 2026-12-12T04:16Z"
-      ],
-      "firstSeen": "2026-12-13T00:14:36.246Z"
-    },
-    {
-      "id": "wd-1071-D22-tools/space-health-card/summary_card.py",
-      "check": "D22",
-      "name": "claimed_file_not_committed",
-      "severity": "repair",
-      "subject": "tools/space-health-card/summary_card.py",
-      "detail": "A step said it built tools/space-health-card/summary_card.py; it is not in the commit.",
-      "evidence": [
-        "step 2026-12-12T07:48Z"
-      ],
-      "firstSeen": "2026-12-13T00:14:36.246Z"
+      "firstSeen": "2026-12-14T00:16:51.878Z"
     },
     {
       "id": "wd-1071-D22-tools/skill-pin-checker/package.json",
@@ -128,19 +92,7 @@
       "subject": "tools/skill-pin-checker/package.json",
       "detail": "A step said it built tools/skill-pin-checker/package.json; it is not in the commit.",
       "evidence": [
-        "step 2026-12-12T14:27Z"
-      ],
-      "firstSeen": "2026-12-13T00:14:36.246Z"
-    },
-    {
-      "id": "wd-1071-D22-tools/md-local-link-check/other.md",
-      "check": "D22",
-      "name": "claimed_file_not_committed",
-      "severity": "repair",
-      "subject": "tools/md-local-link-check/other.md",
-      "detail": "A step said it built tools/md-local-link-check/other.md; it is not in the commit.",
-      "evidence": [
-        "step 2026-12-12T15:36Z"
+        "step 2026-12-13T11:57Z"
       ],
       "firstSeen": "2026-12-13T00:14:36.246Z"
     },
@@ -150,31 +102,49 @@
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "37 steps in the last 48 hours handed the rest of the work to the owner, 1 with no host play in the hour after. The newest: \"No run was executed in this writing step and no pass is claimed; left for owner/runner: HivemindOS post-commit self…",
+      "detail": "44 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner/runner: that run\".",
       "evidence": [
-        "step 2026-12-12T23:58Z",
-        "step 2026-12-12T23:42Z",
-        "step 2026-12-12T23:25Z",
-        "step 2026-12-12T23:09Z"
+        "step 2026-12-14T00:00Z",
+        "step 2026-12-13T23:36Z",
+        "step 2026-12-13T23:00Z",
+        "step 2026-12-13T22:43Z"
       ],
       "firstSeen": "2026-12-01T00:07:33.855Z"
     }
   ],
   "notSeenAgain": [
     {
-      "id": "wd-1071-D22-tools/mt-data-geojson-profile/self_test.py",
+      "id": "wd-1071-D22-tools/mt-data-ndjson-profile/mt_data_ndjson_profile.py",
       "check": "D22",
-      "subject": "tools/mt-data-geojson-profile/self_test.py",
-      "firstSeen": "2026-12-11T00:00:12.261Z"
+      "subject": "tools/mt-data-ndjson-profile/mt_data_ndjson_profile.py",
+      "firstSeen": "2026-12-12T00:01:05.657Z"
     },
     {
-      "id": "wd-1071-D22-tools/json-data-profile/input.txt",
+      "id": "wd-1071-D22-tools/markdown-link-profile/markdown_link_profile.py",
       "check": "D22",
-      "subject": "tools/json-data-profile/input.txt",
+      "subject": "tools/markdown-link-profile/markdown_link_profile.py",
       "firstSeen": "2026-12-12T00:01:05.657Z"
+    },
+    {
+      "id": "wd-1071-D22-tools/mt-data-space-health/space_health_check.py",
+      "check": "D22",
+      "subject": "tools/mt-data-space-health/space_health_check.py",
+      "firstSeen": "2026-12-13T00:14:36.246Z"
+    },
+    {
+      "id": "wd-1071-D22-tools/space-health-card/summary_card.py",
+      "check": "D22",
+      "subject": "tools/space-health-card/summary_card.py",
+      "firstSeen": "2026-12-13T00:14:36.246Z"
+    },
+    {
+      "id": "wd-1071-D22-tools/md-local-link-check/other.md",
+      "check": "D22",
+      "subject": "tools/md-local-link-check/other.md",
+      "firstSeen": "2026-12-13T00:14:36.246Z"
     }
   ],
-  "said": "10 found",
-  "requests": 24,
-  "elapsedMs": 3200
+  "said": "6 found",
+  "requests": 25,
+  "elapsedMs": 3380
 }
