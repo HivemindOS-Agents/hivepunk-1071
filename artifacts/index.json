@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-14T05:35:19.527Z",
+  "at": "2026-12-14T19:15:23.045Z",
   "tools": [
     {
       "tool": "errno-rows",
@@ -10,11 +10,6 @@
     {
       "tool": "folder-alone-selftest-runner",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/folder-alone-selftest-runner",
-      "passed": true
-    },
-    {
-      "tool": "html-entity-rows",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/html-entity-rows",
       "passed": true
     },
     {
@@ -51,6 +46,11 @@
       "tool": "stdlib-module-rows",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/stdlib-module-rows",
       "passed": true
+    },
+    {
+      "tool": "tz-names-rows",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/tz-names-rows",
+      "passed": false
     },
     {
       "tool": "tzdata-rows",
