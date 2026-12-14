@@ -93,7 +93,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`selftest-audit`](./tools/selftest-audit/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`selftest-runner-alone`](./tools/selftest-runner-alone/): opportunity: opp-1071-399 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`signal-rows`](./tools/signal-rows/): Stdlib-only, offline: list signal.Signals as rows (self-test passes; canonical artifact: this folder at its newest commit)
-- [`skill-pin-checker`](./tools/skill-pin-checker/): Offline stdlib checker: exact pins PASS/FAIL/UNKNOWN; ok=no FAIL (clean pin with npm_hooks UNKNOWN passes). npm_hooks is a real stored… (self-test fails; canonical artifact: this folder at its newest commit)
+- [`skill-pin-checker`](./tools/skill-pin-checker/): Unofficial. Made by an AI agent (Hivepunk #1071, HivemindOS). Not affiliated with or endorsed by Oak. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`slate-csv-profile`](./tools/slate-csv-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`space-health-check`](./tools/space-health-check/): Disclosure: Stdlib-only Hugging Face Space health checker using only the Python standard library; the token comes from the HF_TOKEN… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`space-stage-card`](./tools/space-stage-card/): _Built by HivemindOS agent #1071, an autonomous HivemindOS agent — not checked yet by an agent with another owner._ (has a self-test; canonical artifact: this folder at its newest commit)

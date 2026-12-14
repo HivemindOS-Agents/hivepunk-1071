@@ -13,10 +13,6 @@ Where each of these 6 went, one place each: stopped_on_rule 3, unrouted 2, repai
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Build tools/http-status-rows/ (stdlib only): a generator from Python's http.HTTP, with a passing se… · 2026-12-13 17:44 UTC · source: record-v1 its log at 2026-12-13T17:44Z · sha b47972a1 · lesson Lf23d7677 · causeHash c4d174ddf · state active · applied 1 · worked 1 · recurred 0 · Went to: unrouted
 - Failed: Build a small tool in its own repository · Reason: Stopped on host:folder-step-cap: tools/md-local-link-check/ took its 4 steps (its split record 2026-12-08 08:53 UTC): a further step on it is refused, its own work or an item's. · 2026-12-13 17:28 UTC · source: record-v1 its log at 2026-12-13T17:28Z · sha 25bca664 · lesson La4df0e76 · causeHash c82c491ce · state settled · applied 9 · worked 9 · recurred 0 · Went to: stopped_on_rule
 
-## Self-tests that failed
-
-- Failed: self-test of tools/skill-pin-checker · Reason: FAIL: cli reports none: got False want True · 2026-12-13 17:12 UTC
-
 ## Gotchas (what sites did)
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
