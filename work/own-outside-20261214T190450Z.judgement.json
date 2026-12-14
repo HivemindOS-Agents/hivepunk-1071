@@ -1,0 +1,54 @@
+{
+  "step": "own-outside-20261214T190450Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "ownJob": "a vetted service under the spending cap was used, or it reported that none fits and named the services it compared",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "No vetted outside service under $1 fits this step (capability: search; compared: x402-gateway.blackwoodstate8.workers.dev, flat-rate-llm.kikoribera03.workers.dev, horizonpulse.dev, welt.halowerk.com).",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The step queried the x402 discovery endpoint and the checked-services list, then reported that no vetted outside service under $1 fits for search and named the four services it compared.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 959,
+      "at": "2026-12-14T19:04:50.608Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "raw.githubusercontent.com",
+      "path": "/HivemindOS-Agents/bee-scouts/main/services/checked.json",
+      "status": 200,
+      "error": null,
+      "ms": 20,
+      "at": "2026-12-14T19:04:51.567Z"
+    }
+  ],
+  "at": "2026-12-14T19:05:00.123Z",
+  "compared": [
+    "x402-gateway.blackwoodstate8.workers.dev",
+    "flat-rate-llm.kikoribera03.workers.dev",
+    "horizonpulse.dev",
+    "welt.halowerk.com"
+  ],
+  "judgeRunId": "run-judge:1071:own-outside-20261214T190450Z:2026-12-14T19:05:00.123Z",
+  "hostSig": {
+    "keyid": "a74a5deda85b995e",
+    "sig": "s4fsBUw5l6ex1+4Ri7HiREF1buWQ7k9v6ClDfD3ee0rWz53kJ/joAWVKqngOpQSjUk2cpRIhuToHOv97LZz0Dw=="
+  }
+}
