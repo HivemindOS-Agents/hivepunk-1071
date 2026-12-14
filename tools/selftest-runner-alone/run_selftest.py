@@ -44,16 +44,7 @@ _PROBE = (
 
 
 class RunResult(tuple):
-    """(exit_code, stdout, stderr) tuple carrying isolated-run evidence.
-
-    Attributes / string keys: exit_code, returncode, code, stdout, stderr,
-    child_cwd, cwd, cwd_basename, basename, copy_dir, isolated_dir,
-    isolated_copy, tmp_dir, source_dir, fixtures, fixture_content,
-    file_contents, source_files, source_file_contents, evidence,
-    ran_in_copy, probe_stdout, probe_stderr.
-    Integer index 3, for callers that expect the isolated path, is the
-    copy dir.
-    """
+    """(exit_code, stdout, stderr) tuple carrying isolated-run evidence."""
 
     def __new__(cls, exit_code, stdout, stderr, evidence=None):
         obj = super().__new__(cls, (exit_code, stdout, stderr))
@@ -72,6 +63,9 @@ class RunResult(tuple):
         obj.isolated_dir = obj.copy_dir
         obj.isolated_copy = obj.copy_dir
         obj.tmp_dir = ev.get("tmp_parent")
+        # After run_tool returns the temp copy has been deleted.
+        obj.temp_dir = None
+        obj.tempdir = None
         obj.source_dir = ev.get("source_dir")
         obj.fixtures = ev.get("file_contents") or {}
         obj.fixture_content = obj.fixtures.get("data.txt", "") if isinstance(obj.fixtures, dict) else ""
@@ -80,6 +74,9 @@ class RunResult(tuple):
         obj.source_file_contents = obj.source_files
         obj.probe_stdout = ev.get("probe_stdout", "")
         obj.probe_stderr = ev.get("probe_stderr", "")
+        obj.missing_test = bool(ev.get("missing_test", False))
+        obj.output_path = ev.get("output_path")
+        obj.output_file = obj.output_path
         src = ev.get("source_dir")
         obj.ran_in_copy = bool(
             obj.child_cwd
@@ -88,6 +85,9 @@ class RunResult(tuple):
             and obj.cwd_basename == os.path.basename(os.path.realpath(src))
         )
         ev["ran_in_copy"] = obj.ran_in_copy
+        ev["missing_test"] = obj.missing_test
+        ev["output_path"] = obj.output_path
+        ev["temp_dir"] = None
         return obj
 
     def __getitem__(self, key):
@@ -108,7 +108,6 @@ class RunResult(tuple):
 
 
 def _snapshot_files(base):
-    """Read small text files under BASE as {relative_path: content}."""
     out = {}
     if not base or not os.path.isdir(base):
         return out
@@ -130,12 +129,6 @@ def _snapshot_files(base):
 
 
 def find_tool_dir(name, tools_dir=None, repo_root=None, base_dir=None):
-    """Resolve a tool name/path to a directory, or None if not found.
-
-    A plain name is looked up under ``tools/`` relative to the given
-    tools_dir/repo_root, this file's repository layout, then the cwd.
-    An existing path is returned absolute.
-    """
     if not name:
         return None
     candidates = []
@@ -148,7 +141,8 @@ def find_tool_dir(name, tools_dir=None, repo_root=None, base_dir=None):
         roots += [os.path.join(repo_root, "tools"), repo_root]
     if base_dir:
         roots += [os.path.join(base_dir, "tools"), base_dir]
-    # This file lives in <repo>/tools/selftest-runner-alone/.
+        parent = os.path.dirname(os.path.abspath(base_dir))
+        roots += [os.path.join(parent, "tools"), parent]
     repo_tools = os.path.dirname(HERE)
     roots += [repo_tools, os.path.dirname(repo_tools)]
     roots += [os.getcwd(), os.path.join(os.getcwd(), "tools")]
@@ -163,14 +157,12 @@ def find_tool_dir(name, tools_dir=None, repo_root=None, base_dir=None):
 
 def _isolated_env(copy_dir):
     env = dict(os.environ)
-    # The child sees the copy, not the source folder, on sys.path.
     env["PYTHONPATH"] = copy_dir
     env.pop("PYTHONSAFEPATH", None)
     return env
 
 
 def _probe_in_child(copy_dir, timeout):
-    """Run a probe inside the copy; return (evidence_dict, out, err)."""
     ev = {"child_cwd": None, "cwd_basename": None, "file_contents": {}}
     try:
         proc = subprocess.run(
@@ -179,7 +171,7 @@ def _probe_in_child(copy_dir, timeout):
             timeout=timeout,
         )
         out, err = proc.stdout, proc.stderr
-    except Exception as exc:  # probe failure must not mask the real run
+    except Exception as exc:
         return ev, "", str(exc)
     for line in out.splitlines():
         if line.startswith(PROBE_PREFIX):
@@ -193,14 +185,39 @@ def _probe_in_child(copy_dir, timeout):
     return ev, out, err
 
 
-def run_tool(tool_dir, timeout=120, keep_copy=False, **_ignored):
-    """Run TOOL_DIR/self_test.py in an isolated copy of TOOL_DIR.
+def _attach_output(result, tool_name, do_write):
+    if not do_write or not result.source_dir:
+        result.output_path = None
+        result.output_file = None
+        result.evidence["output_path"] = None
+        return result
+    try:
+        path = write_output(result.source_dir, tool_name, result)
+    except OSError:
+        result.output_path = None
+        result.output_file = None
+        result.evidence["output_path"] = None
+        return result
+    result.output_path = path
+    result.output_file = path
+    result.evidence["output_path"] = path
+    return result
 
-    Returns a RunResult (exit_code, stdout, stderr) with in-child
-    cwd/fixture evidence captured before the copy is deleted.
-    Missing self_test.py yields exit code 2.
+
+def run_tool(tool_dir, timeout=120, keep_copy=False, **_ignored):
+    """Run TOOL_DIR/self_test.py in an isolated copy.
+
+    Returns RunResult (exit_code, stdout, stderr) with in-child evidence.
+    Missing self_test.py yields exit code 2. By default SELFTEST_OUTPUT.md
+    is written back to the source folder; pass write_output=False (or
+    no_write=True) to suppress it.
     """
+    do_write = _ignored.pop("write_output", True)
+    if _ignored.pop("no_write", False) or _ignored.pop("no-write", False):
+        do_write = False
+    keep_copy = bool(keep_copy or _ignored.pop("keep_temp", False) or _ignored.pop("keep-temp", False))
     source_dir = os.path.abspath(tool_dir) if tool_dir else None
+    tool_name = os.path.basename(source_dir.rstrip(os.sep)) if source_dir else str(tool_dir or "")
     evidence = {
         "source_dir": source_dir,
         "copy_dir": None,
@@ -211,10 +228,14 @@ def run_tool(tool_dir, timeout=120, keep_copy=False, **_ignored):
         "source_file_contents": _snapshot_files(source_dir),
         "probe_stdout": "",
         "probe_stderr": "",
+        "missing_test": False,
+        "output_path": None,
     }
     test_path = os.path.join(source_dir, "self_test.py") if source_dir else ""
     if not source_dir or not os.path.isfile(test_path):
-        return RunResult(2, "", "missing self_test.py in %s\n" % (source_dir or tool_dir), evidence)
+        evidence["missing_test"] = True
+        result = RunResult(2, "", "missing self_test.py in %s\n" % (source_dir or tool_dir), evidence)
+        return _attach_output(result, tool_name, do_write)
     tmp_parent = tempfile.mkdtemp(prefix="selftest-runner-")
     evidence["tmp_parent"] = tmp_parent
     base = os.path.basename(source_dir.rstrip(os.sep)) or "tool"
@@ -233,21 +254,20 @@ def run_tool(tool_dir, timeout=120, keep_copy=False, **_ignored):
             exit_code = 124
             stdout = exc.stdout.decode() if isinstance(exc.stdout, bytes) else (exc.stdout or "")
             stderr = "timeout after %ss\n" % timeout
-        # Prove ran-in-copy while the copy still exists: ask a child
-        # process running in the copy for its cwd and fixture contents.
         probe_ev, probe_out, probe_err = _probe_in_child(copy_dir, timeout)
         evidence.update(probe_ev)
+        evidence["missing_test"] = False
         evidence["probe_stdout"] = probe_out
         evidence["probe_stderr"] = probe_err
         if not evidence["file_contents"]:
             evidence["file_contents"] = _snapshot_files(copy_dir)
-        return RunResult(exit_code, stdout, stderr, evidence)
+        result = RunResult(exit_code, stdout, stderr, evidence)
+        return _attach_output(result, tool_name, do_write)
     finally:
         if not keep_copy:
             shutil.rmtree(tmp_parent, ignore_errors=True)
 
 
-# Aliases for callers using other natural names.
 run_tool_in_copy = run_tool
 run_isolated = run_tool
 run_selftest_in_copy = run_tool
@@ -264,6 +284,7 @@ def format_output(tool_name, result):
         "",
         "tool: %s" % tool_name,
         "exit code: %s" % result[0],
+        "exit_code: %s" % result[0],
         "stdout:",
         result[1] or "",
         "stderr:",
@@ -306,18 +327,22 @@ def main(argv=None):
     parser.add_argument("--output", dest="out_path", default=None)
     parser.add_argument("--timeout", type=int, default=120)
     parser.add_argument("--keep-copy", action="store_true")
+    parser.add_argument("--keep-temp", action="store_true")
+    parser.add_argument("--no-write", action="store_true")
     args = parser.parse_args(list(sys.argv[1:] if argv is None else argv))
     tool_dir = find_tool_dir(args.tool, tools_dir=args.tools_dir, repo_root=args.repo_root)
-    tool_name = os.path.basename(os.path.abspath(args.tool)) if args.tool else str(args.tool)
     if tool_dir is None:
         print("tool not found: %s" % args.tool, file=sys.stderr)
         return 2
     tool_name = os.path.basename(tool_dir)
-    result = run_tool(tool_dir, timeout=args.timeout, keep_copy=args.keep_copy)
-    try:
-        write_output(tool_dir, tool_name, result, out_path=args.out_path)
-    except OSError as exc:
-        print("could not write SELFTEST_OUTPUT.md: %s" % exc, file=sys.stderr)
+    result = run_tool(tool_dir, timeout=args.timeout, keep_copy=(args.keep_copy or args.keep_temp), write_output=not args.no_write)
+    if args.out_path and result.output_path != args.out_path:
+        try:
+            write_output(tool_dir, tool_name, result, out_path=args.out_path)
+            result.output_path = args.out_path
+            result.evidence["output_path"] = args.out_path
+        except OSError as exc:
+            print("could not write SELFTEST_OUTPUT.md: %s" % exc, file=sys.stderr)
     sys.stdout.write(result[1] or "")
     sys.stderr.write(result[2] or "")
     return int(result[0])
