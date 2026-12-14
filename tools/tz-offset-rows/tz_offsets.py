@@ -17,9 +17,18 @@ Modes:
                       datetime (taken as UTC), a datetime with offset,
                       or a trailing 'Z'. Default: today at midnight UTC
                       (datetime.now(timezone.utc).date()). Bad dates exit 2.
+  --compare-at ISO    second instant; list only zones whose UTC offset
+                      differs between --at and --compare-at.
+                      CSV: zone,region,offset_at,offset_seconds_at,
+                           offset_compare_at,offset_seconds_compare_at,delta_seconds
+                      JSON: {at,compare_at,count,zones:[...]} with the
+                      same fields. delta_seconds = compare - at, signed.
+                      May be combined with --region and --json, but not
+                      with --group-by (that combination exits 2).
   --region PREFIX     keep only rows whose region (text before first '/')
                       starts with PREFIX (case-sensitive). No match is
                       success with empty output. Bad/empty prefix exits 2.
+                      Applies in rows, group-by, and compare modes.
   --group-by offset   per-offset counts, sorted by offset_seconds then
                       utc_offset string (unknown/empty offset last).
                       CSV: utc_offset,offset_seconds,count
@@ -38,11 +47,36 @@ from zoneinfo import ZoneInfo, available_timezones
 
 FIELDS = ["zone", "region", "utc_offset", "offset_seconds"]
 GROUP_FIELDS = ["utc_offset", "offset_seconds", "count"]
+COMPARE_FIELDS = ["zone", "region", "offset_at", "offset_seconds_at", "offset_compare_at", "offset_seconds_compare_at", "delta_seconds"]
 _REGION_PREFIX_RE = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9_+\-]*$")
 
 
 class BadInput(ValueError):
     pass
+
+
+def _parse_instant(text, label):
+    """Parse an instant for --at / --compare-at. Raises BadInput."""
+    if text is None:
+        return default_at()
+    if not isinstance(text, str) or text.strip() == "":
+        raise BadInput("bad %s date: %r" % (label, text))
+    s = text.strip()
+    if s != text:
+        raise BadInput("bad %s date: %r" % (label, text))
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", s):
+        try:
+            return datetime.strptime(s, "%Y-%m-%d").replace(tzinfo=timezone.utc)
+        except ValueError as exc:
+            raise BadInput("bad %s date: %r (%s)" % (label, text, exc))
+    iso = s[:-1] + "+00:00" if s.endswith("Z") or s.endswith("z") else s
+    try:
+        dt = datetime.fromisoformat(iso)
+    except ValueError as exc:
+        raise BadInput("bad %s date: %r (%s)" % (label, text, exc))
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt
 
 
 def parse_at(text):
@@ -52,27 +86,12 @@ def parse_at(text):
     Trailing 'Z' -> UTC. Aware datetimes kept as-is (converted per-zone
     later). Empty/whitespace/garbled input raises BadInput.
     """
-    if text is None:
-        return default_at()
-    if not isinstance(text, str) or text.strip() == "":
-        raise BadInput("bad --at date: %r" % (text,))
-    s = text.strip()
-    if s != text:
-        raise BadInput("bad --at date: %r" % (text,))
-    # Date-only fast path (also gives a clear error for bad dates).
-    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", s):
-        try:
-            return datetime.strptime(s, "%Y-%m-%d").replace(tzinfo=timezone.utc)
-        except ValueError as exc:
-            raise BadInput("bad --at date: %r (%s)" % (text, exc))
-    iso = s[:-1] + "+00:00" if s.endswith("Z") or s.endswith("z") else s
-    try:
-        dt = datetime.fromisoformat(iso)
-    except ValueError as exc:
-        raise BadInput("bad --at date: %r (%s)" % (text, exc))
-    if dt.tzinfo is None:
-        dt = dt.replace(tzinfo=timezone.utc)
-    return dt
+    return _parse_instant(text, "--at")
+
+
+def parse_compare_at(text):
+    """Parse --compare-at like parse_at, with --compare-at in errors."""
+    return _parse_instant(text, "--compare-at")
 
 
 def default_at():
@@ -137,6 +156,30 @@ def build_rows(at_dt=None, zones=None):
     return [make_row(z, at_dt) for z in sorted(zones)]
 
 
+def build_compare_rows(at_dt, compare_dt, zones=None):
+    """Rows for zones whose offset differs between at_dt and compare_dt.
+
+    Sorted by zone. Zones with an empty offset at either instant are
+    excluded (no delta can be computed). delta_seconds is the integer
+    (compare_seconds - at_seconds), rendered as a string in rows.
+    Field order is COMPARE_FIELDS.
+    """
+    if zones is None:
+        zones = get_zones()
+    out = []
+    for zone in sorted(zones):
+        region = zone.split("/", 1)[0] if "/" in zone else ""
+        off_at, secs_at = offset_for_zone(zone, at_dt)
+        off_cmp, secs_cmp = offset_for_zone(zone, compare_dt)
+        if secs_at == "" or secs_cmp == "":
+            continue
+        delta = int(secs_cmp) - int(secs_at)
+        if delta == 0:
+            continue
+        out.append({"zone": zone, "region": region, "offset_at": off_at, "offset_seconds_at": secs_at, "offset_compare_at": off_cmp, "offset_seconds_compare_at": secs_cmp, "delta_seconds": str(delta)})
+    return out
+
+
 def filter_by_region_prefix(rows, prefix):
     prefix = validate_region_prefix(prefix)
     return [r for r in rows if r["region"].startswith(prefix)]
@@ -144,7 +187,6 @@ def filter_by_region_prefix(rows, prefix):
 
 def _group_sort_key(item):
     off, secs = item
-    # Known offsets first, ordered numerically; empty offset last.
     return (1, 0, off) if secs == "" else (0, int(secs), off)
 
 
@@ -190,15 +232,42 @@ def grouped_to_json(groups, at_dt):
     return json.dumps(grouped_to_json_obj(groups, at_dt), indent=2, ensure_ascii=True) + "\n"
 
 
+def compare_to_csv(rows):
+    buf = io.StringIO()
+    w = csv.DictWriter(buf, fieldnames=COMPARE_FIELDS, lineterminator="\n")
+    w.writeheader()
+    for r in rows:
+        w.writerow({k: r[k] for k in COMPARE_FIELDS})
+    return buf.getvalue()
+
+
+def compare_to_json_obj(rows, at_dt, compare_dt):
+    return {"at": at_dt.isoformat(), "compare_at": compare_dt.isoformat(), "count": len(rows), "zones": [{k: r[k] for k in COMPARE_FIELDS} for r in rows]}
+
+
+def compare_to_json(rows, at_dt, compare_dt):
+    return json.dumps(compare_to_json_obj(rows, at_dt, compare_dt), indent=2, ensure_ascii=True) + "\n"
+
+
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Deterministic CSV/JSON of zoneinfo zones with UTC offset at --at, sorted by zone.")
+    parser = argparse.ArgumentParser(description="Deterministic CSV/JSON of zoneinfo zones with UTC offset at --at, sorted by zone; --compare-at lists zones whose offset changes.")
     parser.add_argument("--json", action="store_true", help="emit JSON instead of CSV text")
     parser.add_argument("--at", default=None, metavar="ISO_DATE", help="date/datetime instant to evaluate offsets at (default: today UTC midnight); bad dates exit 2")
+    parser.add_argument("--compare-at", default=None, metavar="ISO_DATE", dest="compare_at", help="second instant; list only zones whose offset differs between --at and --compare-at (bad dates exit 2; cannot combine with --group-by)")
     parser.add_argument("--region", default=None, metavar="PREFIX", help="keep only rows whose region starts with PREFIX (case-sensitive; empty/bad exits 2)")
     parser.add_argument("--group-by", default=None, choices=["offset"], dest="group_by", help="emit deterministic per-offset counts sorted by offset")
     args = parser.parse_args(list(sys.argv[1:] if argv is None else argv))
+    if args.compare_at is not None and args.group_by is not None:
+        parser.error("--compare-at cannot be combined with --group-by")
     try:
         at_dt = parse_at(args.at)
+        if args.compare_at is not None:
+            compare_dt = parse_compare_at(args.compare_at)
+            rows = build_compare_rows(at_dt, compare_dt)
+            if args.region is not None:
+                rows = filter_by_region_prefix(rows, args.region)
+            sys.stdout.write(compare_to_json(rows, at_dt, compare_dt) if args.json else compare_to_csv(rows))
+            return 0
         rows = build_rows(at_dt)
         if args.region is not None:
             rows = filter_by_region_prefix(rows, args.region)
