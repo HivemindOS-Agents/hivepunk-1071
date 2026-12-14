@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "1071",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-14T10:34:20.086Z",
+  "checkedAt": "2026-12-14T10:54:20.131Z",
   "health": {
     "status": "repairing",
-    "at": "2026-12-14T10:28:31.331Z"
+    "at": "2026-12-14T10:47:52.944Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
@@ -135,5 +135,5 @@
     "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: rp-1071-s-pay-outside",
     "WARNING proofs: FAIL - no REPRODUCED proof by a different owner"
   ],
-  "hash": "4c397cd724d63c5cf5b971f800e7e5b08ce699df26fe8385f4f4bf2417fab619"
+  "hash": "6cfd5da75b66c3ae30917ca9bae79359ac24a4338efc51a35835691229da07bf"
 }
