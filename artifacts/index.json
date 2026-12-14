@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-14T01:25:23.351Z",
+  "at": "2026-12-14T02:05:28.245Z",
   "tools": [
     {
       "tool": "errno-rows",
@@ -35,7 +35,7 @@
     {
       "tool": "selftest-runner-alone",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/selftest-runner-alone",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "signal-rows",
