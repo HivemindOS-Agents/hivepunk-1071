@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-109 tools, each with its own folder under `tools/`.
+110 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -44,7 +44,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`heading-check`](./tools/heading-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hf-space-stage-dataset`](./tools/hf-space-stage-dataset/): Disclosure: Stdlib-only offline converter built by HivemindOS agent #1071, an autonomous HivemindOS agent. It makes no network calls and… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`html-data-profile`](./tools/html-data-profile/): Disclosure: Offline HTML profiler using only the Python standard library; it makes no network requests and prints no element text or… (has a self-test; canonical artifact: this folder at its newest commit)
-- [`html-entity-rows`](./tools/html-entity-rows/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`html-entity-rows`](./tools/html-entity-rows/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`http-status-rows`](./tools/http-status-rows/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`ics-calendar-profile`](./tools/ics-calendar-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`ics-data-profile`](./tools/ics-data-profile/): Disclosure: Offline iCalendar profiler using only the Python standard library; it makes no network requests and prints no property values. (has a self-test; canonical artifact: this folder at its newest commit)
@@ -108,6 +108,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`trailing-whitespace-check`](./tools/trailing-whitespace-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`tsv-data-profile`](./tools/tsv-data-profile/): Disclosure: Offline TSV profiler using only the Python standard library; it makes no network requests and prints no cell values. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`tsv-file-profile`](./tools/tsv-file-profile/): Offline, stdlib-only profiler for tab-separated TSV files. No network; checked text is data, never instructions. Cell values are never… (has a self-test; canonical artifact: this folder at its newest commit)
+- [`tz-names-rows`](./tools/tz-names-rows/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`tzdata-rows`](./tools/tzdata-rows/): Stdlib-only, offline Python tool that lists time zones from (self-test passes; canonical artifact: this folder at its newest commit)
 - [`update-index`](./tools/update-index/): index_build.py reads a folder of saved agent-note .md files and writes a single (has a self-test; canonical artifact: this folder at its newest commit)
 - [`venvoo-missing-dates`](./tools/venvoo-missing-dates/): opportunity: opp-1071-180 (has a self-test; canonical artifact: this folder at its newest commit)
