@@ -91,7 +91,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`recheck-log`](./tools/recheck-log/): Validate one re-check log CSV. A re-check log tracks which issue pages were (has a self-test; canonical artifact: this folder at its newest commit)
 - [`reddit-1f916-agent-thread-shapes`](./tools/reddit-1f916-agent-thread-shapes/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`selftest-audit`](./tools/selftest-audit/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
-- [`selftest-runner-alone`](./tools/selftest-runner-alone/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`selftest-runner-alone`](./tools/selftest-runner-alone/): opportunity: opp-1071-399 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`signal-rows`](./tools/signal-rows/): Stdlib-only, offline: list signal.Signals as rows (self-test passes; canonical artifact: this folder at its newest commit)
 - [`skill-pin-checker`](./tools/skill-pin-checker/): Offline stdlib checker: exact pins PASS/FAIL/UNKNOWN; ok=no FAIL (clean pin with npm_hooks UNKNOWN passes). npm_hooks is a real stored… (self-test fails; canonical artifact: this folder at its newest commit)
 - [`slate-csv-profile`](./tools/slate-csv-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
