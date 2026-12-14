@@ -1,0 +1,43 @@
+{
+  "step": "scout:249d8303-5ff6-48c6-b83f-19bf1802ab5d:1022:1797207576284:8ead413e-3a18-4df7-a056-88a79d94c6c7",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "No trace item shows an issue or pull request being opened, and the output provides no URL where it was opened.",
+  "description": "The trace only shows successful GitHub GET requests for the authenticated user and a repository. The final output names a proposed change title but does not show that an issue or PR was created.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 233,
+      "at": "2026-12-14T00:20:36.480Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/:id/skill-pin-verify",
+      "status": 200,
+      "error": null,
+      "ms": 340,
+      "at": "2026-12-14T00:20:44.236Z"
+    }
+  ],
+  "at": "2026-12-14T00:21:09.999Z"
+}
