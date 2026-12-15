@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-15T07:44:53.914Z",
+  "at": "2026-12-15T08:05:10.992Z",
   "tools": [
     {
       "tool": "folder-alone-selftest-runner",
@@ -55,7 +55,7 @@
     {
       "tool": "tz-offset-rows",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/tz-offset-rows",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "tzdata-rows",
