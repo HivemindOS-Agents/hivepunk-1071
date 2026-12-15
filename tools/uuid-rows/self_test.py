@@ -46,7 +46,7 @@ def main():
     assert parsed[0] == ["input","canonical","hex","version","variant","status","error"], parsed
     assert parsed[1] == [canon, canon, hex32, "4", "rfc4122", "ok", ""], parsed
     assert parsed[2][1] == parsed[2][2] == parsed[2][3] == "" and parsed[2][5] == "bad" and parsed[2][6], parsed
-    p = cli("--text", canon.upper(), "--text", "{550e8400-e29b-11d4-9716-446655440000}")
+    p = cli("--text", canon.upper(), "--text", "{550e8400-e29b-11d4-0716-446655440000}")
     assert p.returncode == 0, (p.returncode, p.stdout, p.stderr)
     out = rows_of(p.stdout); assert out[2][4] == "ncs" and out[2][3] == "1", out
     p = cli("--json", "--text", "urn:uuid:" + hex32.upper(), "--text", "bogus")
