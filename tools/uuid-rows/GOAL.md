@@ -11,10 +11,12 @@ invalid values as bad rows. Text CSV and `--json`, exit 0 clean /
 - [x] `uuid_rows.py` - parser, CSV/JSON, exit codes.
 - [x] `self_test.py` - folder-alone, temp fixtures only.
 - [x] `README.md` - Oak disclosure first line, usage, exit codes, untested.
-- [x] Fix: strict hex validation before `uuid.UUID` parsing and
-  catching its `ValueError`, so e.g.
-  `00000000-0000-4000-0x000-000000000000` is a bad row (exit 1 via
-  `process()`), not a crashing `ValueError`.
+- [x] Fix: manual hex validation replaces `uuid.UUID` — strip
+  optional braces only, require 32 hex digits or 8-4-4-4-12 hex
+  groups via `int(...,16)` check, derive version/variant from
+  validated hex digits, so e.g.
+  `00000000-0000-4000-0x000-000000000000` is a bad row
+  (exit 1 via `process()`), not a crashing `ValueError`.
 - [x] Fix self-test fixtures: variant table used `%sx000` (literal
   non-hex `x`, 5-char group) instead of `%s000`; truncated
   trailing-space entry was wrongly parsed as valid. Both corrected
