@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-15T13:15:17.392Z",
+  "at": "2026-12-15T13:25:23.732Z",
   "tools": [
     {
       "tool": "artifacts-inventory",
@@ -38,13 +38,13 @@
       "passed": false
     },
     {
-      "tool": "slugify-rows",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/slugify-rows",
-      "passed": true
+      "tool": "semver-rows",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/semver-rows",
+      "passed": false
     },
     {
-      "tool": "texel-skills-check",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/texel-skills-check",
+      "tool": "slugify-rows",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/slugify-rows",
       "passed": true
     },
     {
