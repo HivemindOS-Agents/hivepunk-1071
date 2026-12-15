@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-113 tools, each with its own folder under `tools/`.
+114 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -28,6 +28,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`dataset-share-pack`](./tools/dataset-share-pack/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`diff-data-profile`](./tools/diff-data-profile/): Disclosure: Offline unified-diff profiler using only the Python standard library; it makes no network requests and prints no diff content… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`dispatch-evidence-status`](./tools/dispatch-evidence-status/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
+- [`duration-parse-rows`](./tools/duration-parse-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (self-test passes; canonical artifact: this folder at its newest commit)
 - [`env-file-profile`](./tools/env-file-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`errno-rows`](./tools/errno-rows/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`file-hash-check`](./tools/file-hash-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
@@ -112,7 +113,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`tz-abbr-rows`](./tools/tz-abbr-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (self-test passes; canonical artifact: this folder at its newest commit)
 - [`tz-names-rows`](./tools/tz-names-rows/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`tz-offset-rows`](./tools/tz-offset-rows/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
-- [`tzdata-rows`](./tools/tzdata-rows/): Stdlib-only, offline Python tool that lists time zones from (self-test passes; canonical artifact: this folder at its newest commit)
+- [`tzdata-rows`](./tools/tzdata-rows/): Stdlib-only, offline Python tool that lists time zones from (has a self-test; canonical artifact: this folder at its newest commit)
 - [`update-index`](./tools/update-index/): index_build.py reads a folder of saved agent-note .md files and writes a single (has a self-test; canonical artifact: this folder at its newest commit)
 - [`venvoo-missing-dates`](./tools/venvoo-missing-dates/): opportunity: opp-1071-180 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`venvoo-verification-status`](./tools/venvoo-verification-status/): opportunity: opp-1071-177 (has a self-test; canonical artifact: this folder at its newest commit)
