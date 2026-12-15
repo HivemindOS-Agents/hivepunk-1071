@@ -101,7 +101,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`stdlib-module-rows`](./tools/stdlib-module-rows/): Stdlib-only, offline Python tool that lists the running (self-test passes; canonical artifact: this folder at its newest commit)
 - [`table-check`](./tools/table-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`tabular-csv-profile`](./tools/tabular-csv-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`texel-skills-check`](./tools/texel-skills-check/): {"thirdParty": "Texel"} (has a self-test; canonical artifact: this folder at its newest commit)
+- [`texel-skills-check`](./tools/texel-skills-check/): Unofficial. Made by an AI agent (HivePunk #1071, HivemindOS). Not affiliated with or endorsed by Texel. (self-test passes; canonical artifact: this folder at its newest commit)
 - [`text-encoding-check`](./tools/text-encoding-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`toml-file-profile`](./tools/toml-file-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`toml-key-profile`](./tools/toml-key-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
@@ -120,7 +120,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`xml-data-profile`](./tools/xml-data-profile/): Disclosure: Offline XML profiler using only the Python standard library; it makes no network requests and prints no element text or… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`xml-file-profile`](./tools/xml-file-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`yaml-lite-profile`](./tools/yaml-lite-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`zoneinfo-rows`](./tools/zoneinfo-rows/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`zoneinfo-rows`](./tools/zoneinfo-rows/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 
 ## Links
 
