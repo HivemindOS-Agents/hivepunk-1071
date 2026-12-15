@@ -33,17 +33,14 @@ def bad(s):
 
 
 def main():
-    # Bare query strings and full URLs.
     assert parse_query("a=1&b=2") == [("a", "1"), ("b", "2")]
     assert parse_query("https://example.com/path?x=1&y=2") == [("x", "1"), ("y", "2")]
     assert parse_query("?x=1") == [("x", "1")]
     assert extract_query("https://e.example/p?a=1#frag") == "a=1"
-    assert extract_query("a=1?b=2") == "b=2"  # first '?' wins
-    # Fragment stripping, including garbage after '#'.
+    assert extract_query("a=1?b=2") == "b=2"
     assert parse_query("https://e.example/p?a=1#section") == [("a", "1")]
     assert parse_query("a=1#frag%zz") == [("a", "1")]
     assert parse_query("a=1&b=2#x=9&c=3") == [("a", "1"), ("b", "2")]
-    # Percent-decoding and '+' as space (keys and values).
     assert parse_query("q=hello+world") == [("q", "hello world")]
     assert parse_query("q=hello%20world") == [("q", "hello world")]
     assert parse_query("a%20b=c+d") == [("a b", "c d")]
@@ -53,31 +50,26 @@ def main():
     assert parse_query("empty=%41%42") == [("empty", "AB")]
     assert parse_query("a=+b") == [("a", " b")]
     assert parse_query("a=%2Bb") == [("a", "+b")]
-    # Repeated keys preserved in order.
     assert parse_query("a=1&a=2&b=3&a=4") == [("a", "1"), ("a", "2"), ("b", "3"), ("a", "4")]
-    # Missing '=' -> empty value; empty key kept; split on first '=' only.
     assert parse_query("flag&x=1") == [("flag", ""), ("x", "1")]
     assert parse_query("flag") == [("flag", "")]
     assert parse_query("a=") == [("a", "")]
     assert parse_query("=v") == [("", "v")]
     assert parse_query("a=b=c=d") == [("a", "b=c=d")]
-    # ';' is data; empty segments skipped.
     assert parse_query("a=1;b=2") == [("a", "1;b=2")]
     assert parse_query("a=1&&b=2&") == [("a", "1"), ("b", "2")]
     assert parse_query("  a=1  ") == [("a", "1")]
-    # Invalid percent escapes / invalid UTF-8 / no pairs are bad.
     for s in ["a=%zz", "a=%G1", "a=%1", "a=%", "a=100%", "%zz=1", "a=%2",
               "a=%FF", "a=%C3%28", "", "?", "https://e.example/path",
-              "https://e.example/path?", "?#frag", "&&", "a=ok&b=%zz"]:
+              "https://e.example/path?", "?#frag", "&&", "a=ok&b=%zz",
+              "http://e.example", "ftp://e.example/p#frag"]:
         assert bad(s), repr(s)
-    # process(): order, shared input index, one bad row per bad input.
     res = process(["a=1&a=2", "", "b=%zz", "c=3"])
     assert [(r["index"], r["key"], r["value"], r["ok"]) for r in res["rows"]] == [
         (1, "a", "1", True), (1, "a", "2", True), (2, "", "", False), (3, "c", "3", True)], res
     assert res["rows"][2]["error"] and res["summary"] == {"total": 4, "ok": 3, "bad": 1} and res["clean"] is False, res
     assert process([])["clean"] is True
     assert process(["a=1"]) ["summary"] == {"total": 1, "ok": 1, "bad": 0}
-    # process_lines(): blanks and '#' comments skipped.
     res2 = process_lines(["# comment", "", "a=1"])
     assert [r["input"] for r in res2["rows"]] == ["a=1"], res2
     parsed = rows_of(render_csv(res))
@@ -101,7 +93,6 @@ def main():
         assert [r["key"] for r in obj["rows"]] == ["a", "", "c"], obj
         assert obj["rows"][1]["ok"] is False and obj["summary"] == {"total": 3, "ok": 2, "bad": 1}, obj
         p = cli("--json", str(good)); assert p.returncode == 0 and json.loads(p.stdout)["clean"] is True, p.stdout
-        # --text mode: order preserved, takes priority over path.
         p = cli("--text", "x=1+2", "--text", "https://e.example/?x=%41#y")
         assert p.returncode == 0, (p.returncode, p.stdout, p.stderr)
         out = rows_of(p.stdout)
