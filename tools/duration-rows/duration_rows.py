@@ -55,6 +55,7 @@ _RE = re.compile(
 )
 _FIELDS = ("weeks", "days", "hours", "minutes", "seconds")
 _SECONDS_PER = {"weeks": 7 * 86400, "days": 86400, "hours": 3600, "minutes": 60, "seconds": 1}
+_KNOWN_OPTIONS = {"--text", "--json", "--help", "-h"}
 
 
 def _num(text):
@@ -174,14 +175,44 @@ def render_csv(result):
     return buf.getvalue()
 
 
+def preprocess_argv(argv):
+    """Rewrite '--text VALUE' to '--text=VALUE' before argparse.
+
+    argparse treats a following token starting with '-' (e.g. the
+    negative duration '-PT1H') as a new option and errors with
+    'argument --text: expected one argument' (exit 2). Joining the
+    pair with '=' makes argparse take the next token verbatim as
+    the value, including values starting with '-' and the empty
+    string ('--text='). A '--text' with no following token, or one
+    followed by a known option (--json/--help/-h/--text or a
+    '--text=...' token), is left untouched so argparse still
+    reports it as a usage error (exit 2).
+    """
+    argv = [str(a) for a in argv]
+    out = []
+    i = 0
+    while i < len(argv):
+        tok = argv[i]
+        if tok == "--text" and i + 1 < len(argv):
+            nxt = argv[i + 1]
+            if nxt not in _KNOWN_OPTIONS and not nxt.startswith("--text="):
+                out.append("--text=" + nxt)
+                i += 2
+                continue
+        out.append(tok)
+        i += 1
+    return out
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description="Parse ISO-8601 durations to total_seconds and normalized components.")
     p.add_argument("path", nargs="?", default="-", help="input file, or '-' / omitted for stdin")
     p.add_argument("--text", action="append", default=None, metavar="TEXT",
-                   help="parse TEXT as a duration; repeatable, order preserved; takes priority over path")
+                   help="parse TEXT as a duration; repeatable, order preserved; takes priority over path; values starting with '-' (e.g. -PT1H) are accepted")
     p.add_argument("--json", action="store_true", help="emit JSON instead of text CSV")
+    raw = list(sys.argv[1:] if argv is None else argv)
     try:
-        args = p.parse_args(list(sys.argv[1:] if argv is None else argv))
+        args = p.parse_args(preprocess_argv(raw))
     except SystemExit as exc:
         return 0 if exc.code == 0 else 2
     if args.text:
