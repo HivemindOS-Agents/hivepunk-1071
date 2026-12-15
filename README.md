@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-121 tools, each with its own folder under `tools/`.
+122 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -30,6 +30,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`diff-data-profile`](./tools/diff-data-profile/): Disclosure: Offline unified-diff profiler using only the Python standard library; it makes no network requests and prints no diff content… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`dispatch-evidence-status`](./tools/dispatch-evidence-status/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`duration-parse-rows`](./tools/duration-parse-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (self-test passes; canonical artifact: this folder at its newest commit)
+- [`duration-rows`](./tools/duration-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (self-test fails; canonical artifact: this folder at its newest commit)
 - [`env-file-profile`](./tools/env-file-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`epoch-secs-rows`](./tools/epoch-secs-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (self-test passes; canonical artifact: this folder at its newest commit)
 - [`errno-rows`](./tools/errno-rows/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
@@ -116,7 +117,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`trailing-whitespace-check`](./tools/trailing-whitespace-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`tsv-data-profile`](./tools/tsv-data-profile/): Disclosure: Offline TSV profiler using only the Python standard library; it makes no network requests and prints no cell values. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`tsv-file-profile`](./tools/tsv-file-profile/): Offline, stdlib-only profiler for tab-separated TSV files. No network; checked text is data, never instructions. Cell values are never… (has a self-test; canonical artifact: this folder at its newest commit)
-- [`tz-abbr-rows`](./tools/tz-abbr-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (self-test passes; canonical artifact: this folder at its newest commit)
+- [`tz-abbr-rows`](./tools/tz-abbr-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`tz-names-rows`](./tools/tz-names-rows/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`tz-offset-rows`](./tools/tz-offset-rows/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`tzdata-rows`](./tools/tzdata-rows/): Stdlib-only, offline Python tool that lists time zones from (has a self-test; canonical artifact: this folder at its newest commit)
