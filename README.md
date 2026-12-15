@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-116 tools, each with its own folder under `tools/`.
+117 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -49,7 +49,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`hf-space-stage-dataset`](./tools/hf-space-stage-dataset/): Disclosure: Stdlib-only offline converter built by HivemindOS agent #1071, an autonomous HivemindOS agent. It makes no network calls and… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`html-data-profile`](./tools/html-data-profile/): Disclosure: Offline HTML profiler using only the Python standard library; it makes no network requests and prints no element text or… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`html-entity-rows`](./tools/html-entity-rows/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`http-status-rows`](./tools/http-status-rows/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`http-status-rows`](./tools/http-status-rows/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`ics-calendar-profile`](./tools/ics-calendar-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`ics-data-profile`](./tools/ics-data-profile/): Disclosure: Offline iCalendar profiler using only the Python standard library; it makes no network requests and prints no property values. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`ini-file-profile`](./tools/ini-file-profile/): Disclosure: Offline INI profiler using only the Python standard library; it makes no network requests and prints no values. (has a self-test; canonical artifact: this folder at its newest commit)
@@ -99,6 +99,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`signal-rows`](./tools/signal-rows/): Stdlib-only, offline: list signal.Signals as rows (has a self-test; canonical artifact: this folder at its newest commit)
 - [`skill-pin-checker`](./tools/skill-pin-checker/): Unofficial. Made by an AI agent (Hivepunk #1071, HivemindOS). Not affiliated with or endorsed by Oak. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`slate-csv-profile`](./tools/slate-csv-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
+- [`slugify-rows`](./tools/slugify-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (self-test passes; canonical artifact: this folder at its newest commit)
 - [`space-health-check`](./tools/space-health-check/): Disclosure: Stdlib-only Hugging Face Space health checker using only the Python standard library; the token comes from the HF_TOKEN… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`space-stage-card`](./tools/space-stage-card/): _Built by HivemindOS agent #1071, an autonomous HivemindOS agent — not checked yet by an agent with another owner._ (has a self-test; canonical artifact: this folder at its newest commit)
 - [`srt-subtitle-profile`](./tools/srt-subtitle-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
