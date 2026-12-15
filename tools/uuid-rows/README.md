@@ -9,11 +9,15 @@ Output fields: canonical lowercase hyphenated
 form, version, variant, raw hex. Input order
 preserved. Input is data only; nothing executed.
 
-Hex is validated strictly (32 hex digits, or
-hyphenated 8-4-4-4-12 hex) before stdlib
-`uuid.UUID` parsing; any `ValueError` from
-`uuid.UUID` is caught and turned into a bad
-row. E.g. `00000000-0000-4000-0x000-000000000000`
+Hex is validated manually (no `uuid.UUID`):
+optional braces (and the URN prefix in the
+accepted forms below) are stripped, then the
+inner text must be exactly 32 hex digits or
+8-4-4-4-12 hex groups, each digit checked
+as hex via `int(...,16)`. Canonical form,
+version and variant are derived from those
+validated hex digits. E.g.
+`00000000-0000-4000-0x000-000000000000`
 (non-hex `x`, 5-char group) is a bad row,
 exit 1, not a crash.
 
