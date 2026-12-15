@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-14T20:35:26.960Z",
+  "at": "2026-12-15T01:35:15.547Z",
   "tools": [
     {
       "tool": "folder-alone-selftest-runner",
@@ -43,6 +43,11 @@
       "passed": true
     },
     {
+      "tool": "texel-skills-check",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/texel-skills-check",
+      "passed": true
+    },
+    {
       "tool": "tz-names-rows",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/tz-names-rows",
       "passed": true
@@ -50,16 +55,11 @@
     {
       "tool": "tz-offset-rows",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/tz-offset-rows",
-      "passed": true
+      "passed": false
     },
     {
       "tool": "tzdata-rows",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/tzdata-rows",
-      "passed": true
-    },
-    {
-      "tool": "zoneinfo-rows",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/zoneinfo-rows",
       "passed": true
     }
   ]
