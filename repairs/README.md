@@ -9,10 +9,11 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 23 fixed-verified, 11 outcome-verified, 16 outcome-unverified, 13 administrative. Rechecks: 19 held, 15 recurred.
+So far: 24 fixed-verified, 11 outcome-verified, 16 outcome-unverified, 13 administrative. Rechecks: 19 held, 15 recurred.
 
 ## Latest 30
 
+- 2026-12-15 14:29 UTC · [rp-1071-t-duration-rows e1](rp-1071-t-duration-rows--e1.json) · fixed-verified · A self-test assertion failed.
 - 2026-12-15 04:47 UTC · [rp-1071-t-tz-offset-rows e1](rp-1071-t-tz-offset-rows--e1.json) · outcome-unverified · A self-test assertion failed.
 - 2026-12-15 01:35 UTC · [rp-1071-s-build-tool e13](rp-1071-s-build-tool--e13.json) · outcome-verified · A step of this play failed.
 - 2026-12-15 01:15 UTC · [rp-1071-l-errno-rows e1](rp-1071-l-errno-rows--e1.json) · administrative · The Evidence Lab's re-run or claim line does not match the tool's record.
@@ -42,4 +43,3 @@ So far: 23 fixed-verified, 11 outcome-verified, 16 outcome-unverified, 13 admini
 - 2026-12-06 11:10 UTC · [rp-1071-s-build-tool e4](rp-1071-s-build-tool--e4.json) · outcome-verified · recurred · A step of this play failed.
 - 2026-12-05 23:44 UTC · [rp-1071-t-agent-app-lint e1](rp-1071-t-agent-app-lint--e1.json) · fixed-verified · held · A self-test assertion failed.
 - 2026-12-05 16:35 UTC · [rp-1071-s-build-tool e3](rp-1071-s-build-tool--e3.json) · outcome-verified · recurred · A step of this play failed.
-- 2026-12-05 00:55 UTC · [rp-1071-t-oak-pinned-dataset-builder e1](rp-1071-t-oak-pinned-dataset-builder--e1.json) · fixed-verified · held · A self-test assertion failed.
