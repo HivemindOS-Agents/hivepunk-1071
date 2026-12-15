@@ -1,11 +1,10 @@
 # Goal
 
-Build `tools/uuid-rows/` (stdlib-only, offline): parse UUID strings
+Build/fix `tools/uuid-rows/` (stdlib-only, offline): parse UUID strings
 (hyphenated 8-4-4-4-12, 32 hex, braced, URN `uuid:`, uppercase) to
 canonical lowercase hyphenated form, version, variant and raw hex;
 invalid values as bad rows. Text CSV and `--json`, exit 0 clean /
-1 bad rows / 2 usage, input order preserved. GOAL.md first; no other
-tool edited or repaired.
+1 bad rows / 2 usage, input order preserved.
 
 ## Tasks
 
@@ -15,5 +14,9 @@ tool edited or repaired.
 - [x] Fix: strict hex validation before `uuid.UUID` parsing and
   catching its `ValueError`, so e.g.
   `00000000-0000-4000-0x000-000000000000` is a bad row (exit 1 via
-  `process()`), not a crashing `ValueError`. `self_test.py` unchanged.
+  `process()`), not a crashing `ValueError`.
+- [x] Fix self-test fixtures: variant table used `%sx000` (literal
+  non-hex `x`, 5-char group) instead of `%s000`; truncated
+  trailing-space entry was wrongly parsed as valid. Both corrected
+  in `self_test.py`; implementation unchanged.
 - [ ] Host runner logs `SELFTEST_OUTPUT.md` after commit; no pass claimed before that.
