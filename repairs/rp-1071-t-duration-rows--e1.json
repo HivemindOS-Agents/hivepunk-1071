@@ -1,0 +1,58 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "1071",
+  "repair": "rp-1071-t-duration-rows",
+  "episode": 1,
+  "repairKind": "selfTest",
+  "artifact": "duration-rows",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49556029242",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/1071.json"
+  },
+  "cause": {
+    "text": "AssertionError: (2, '', 'usage: duration_rows.py [-h] [--text TEXT] [--json] [path]\\nduration_rows.py: error: argument --text: expected one argument\\n')",
+    "hash": "assertionerror: # , usage: duration_rows.py -h --text text --json path\\nduration_rows.py: error: argument --text: expected one argument\\n",
+    "laterCauses": [],
+    "hashes": [
+      "assertionerror: # , usage: duration_rows.py -h --text text --json path\\nduration_rows.py: error: argument --text: expected one argument\\n"
+    ]
+  },
+  "openedAt": "2026-12-15T13:53:43.000Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "dd60e4a4f547",
+      "b2bb7295e7ec",
+      "5db04908f513"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "runner",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49563329204"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "code: self-test runner passed on the base commit's check (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49563329204)",
+    "at": "2026-12-15T14:29:06.000Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-22T14:29:06.000Z",
+  "cause_code": "selftest-assert-failed",
+  "cause_class": "defect",
+  "cause_line": "A self-test assertion failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/1071.json"
+}
