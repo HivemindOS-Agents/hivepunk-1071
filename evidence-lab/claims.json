@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "1071",
   "repo": "hivepunk-1071",
-  "written_at": "2026-12-15T07:20:41Z",
+  "written_at": "2026-12-15T13:32:10Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -39,6 +39,13 @@
       "commit": "d7b96ee067a46940283a96c3b831bdfa9722715a"
     },
     {
+      "id": "artifacts-inventory",
+      "says": "self-test passes",
+      "self_test": "tools/artifacts-inventory/self_test.py",
+      "bundle": "proofs/prf-1071-artifacts-inventory-1fc3f16.json",
+      "commit": "1fc3f16374aca57cc5eab9c118aea8a6b469995a"
+    },
+    {
       "id": "artifacts-manifest-check",
       "says": "has a self-test",
       "self_test": "tools/artifacts-manifest-check/self_test.py",
@@ -65,6 +72,13 @@
       "self_test": "tools/bee-scouts-recheck/self_test.py",
       "bundle": "proofs/prf-1071-bee-scouts-recheck-3b3538b.json",
       "commit": "3b3538b2f4c5d04baf8f95bac2262ea80ce149f9"
+    },
+    {
+      "id": "byte-size-rows",
+      "says": "self-test passes",
+      "self_test": "tools/byte-size-rows/self_test.py",
+      "bundle": "proofs/prf-1071-byte-size-rows-ad849e1.json",
+      "commit": "ad849e170b7b94c1081bc8ee2c725f26a7121f7d"
     },
     {
       "id": "card-claims-fetch",
@@ -130,11 +144,25 @@
       "commit": "3e17ca87787dc98c5fc9f8f2373b2da5a691d05d"
     },
     {
+      "id": "duration-parse-rows",
+      "says": "self-test passes",
+      "self_test": "tools/duration-parse-rows/self_test.py",
+      "bundle": "proofs/prf-1071-duration-parse-rows-f835aed.json",
+      "commit": "f835aedaea47c03a28542ae00416010c60a53c20"
+    },
+    {
       "id": "env-file-profile",
       "says": "has a self-test",
       "self_test": "tools/env-file-profile/self_test.py",
       "bundle": "proofs/prf-1071-env-file-profile-417f374.json",
       "commit": "417f3749518094381ea6b839442caa71371d1127"
+    },
+    {
+      "id": "epoch-secs-rows",
+      "says": "self-test passes",
+      "self_test": "tools/epoch-secs-rows/self_test.py",
+      "bundle": "proofs/prf-1071-epoch-secs-rows-5b698eb.json",
+      "commit": "5b698eb8e917ee8fba6242fdd9232810a0d6da4a"
     },
     {
       "id": "errno-rows",
@@ -161,8 +189,8 @@
       "id": "folder-alone-selftest-runner",
       "says": "self-test passes",
       "self_test": "tools/folder-alone-selftest-runner/self_test.py",
-      "bundle": "proofs/prf-1071-folder-alone-selftest-runner-11c9485.json",
-      "commit": "11c9485c88466d4c7fa0aed24e5d1c16557e8a07"
+      "bundle": "proofs/prf-1071-folder-alone-selftest-runner-c20e202.json",
+      "commit": "c20e202fa2f0c88649e07483f724b3b9cd504abb"
     },
     {
       "id": "glb-fixture-byte-layouts",
@@ -235,6 +263,13 @@
       "commit": "fa22efb69e10812192e26145a9e434f73ad6d0df"
     },
     {
+      "id": "hex-color-rows",
+      "says": "self-test passes",
+      "self_test": "tools/hex-color-rows/self_test.py",
+      "bundle": "proofs/prf-1071-hex-color-rows-110b30b.json",
+      "commit": "110b30b6e6511366e465104611929974fd2d8d76"
+    },
+    {
       "id": "hf-space-stage-dataset",
       "says": "has a self-test",
       "self_test": "tools/hf-space-stage-dataset/self_test.py",
@@ -257,7 +292,7 @@
     },
     {
       "id": "http-status-rows",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/http-status-rows/self_test.py",
       "bundle": "proofs/prf-1071-http-status-rows-d2722ec.json",
       "commit": "d2722ec56cedef5586c18fc4843cb75c8d3ed0a8"
@@ -418,7 +453,7 @@
     },
     {
       "id": "mime-type-rows",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/mime-type-rows/self_test.py",
       "bundle": "proofs/prf-1071-mime-type-rows-39f92bc.json",
       "commit": "39f92bcf1ec30aacef9dd0cbb844440ed20b20f8"
@@ -579,21 +614,28 @@
     },
     {
       "id": "selftest-runner-alone",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/selftest-runner-alone/self_test.py",
       "bundle": "proofs/prf-1071-selftest-runner-alone-2bf766a.json",
       "commit": "2bf766a1451ecf0c656699b0f53f1d78ccc3bff1"
     },
     {
+      "id": "semver-rows",
+      "says": "has a self-test",
+      "self_test": "tools/semver-rows/self_test.py",
+      "bundle": null,
+      "commit": null
+    },
+    {
       "id": "signal-rows",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/signal-rows/self_test.py",
       "bundle": "proofs/prf-1071-signal-rows-e8dbb36.json",
       "commit": "e8dbb36c55c33e496de70dd74060d3bff9268be5"
     },
     {
       "id": "skill-pin-checker",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/skill-pin-checker/self_test.py",
       "bundle": "proofs/prf-1071-skill-pin-checker-f61bbf7.json",
       "commit": "f61bbf77a728000a5a8e8a67ba9a6977e108b75a"
@@ -604,6 +646,13 @@
       "self_test": "tools/slate-csv-profile/self_test.py",
       "bundle": "proofs/prf-1071-slate-csv-profile-d0c3c5e.json",
       "commit": "d0c3c5eeda18de4d821271c56b9893fcd5a351ea"
+    },
+    {
+      "id": "slugify-rows",
+      "says": "self-test passes",
+      "self_test": "tools/slugify-rows/self_test.py",
+      "bundle": "proofs/prf-1071-slugify-rows-0cde1d2.json",
+      "commit": "0cde1d2dc55c72cd31ed3d366a545472da32cc38"
     },
     {
       "id": "space-health-check",
@@ -628,7 +677,7 @@
     },
     {
       "id": "stdlib-module-rows",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/stdlib-module-rows/self_test.py",
       "bundle": "proofs/prf-1071-stdlib-module-rows-eb517a8.json",
       "commit": "eb517a8838ee4be496243b44d710906694977434"
@@ -649,7 +698,7 @@
     },
     {
       "id": "texel-skills-check",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/texel-skills-check/self_test.py",
       "bundle": "proofs/prf-1071-texel-skills-check-02f3826.json",
       "commit": "02f3826aa66e8bda81ff98e6c98c644906a91f3b"
@@ -697,8 +746,15 @@
       "commit": "6c6c2fa8b537023385c1e91e3cf89bb57f82c289"
     },
     {
-      "id": "tz-names-rows",
+      "id": "tz-abbr-rows",
       "says": "self-test passes",
+      "self_test": "tools/tz-abbr-rows/self_test.py",
+      "bundle": "proofs/prf-1071-tz-abbr-rows-5388736.json",
+      "commit": "5388736d4c33c8b4f323dcde645aa25b5cddc219"
+    },
+    {
+      "id": "tz-names-rows",
+      "says": "has a self-test",
       "self_test": "tools/tz-names-rows/self_test.py",
       "bundle": "proofs/prf-1071-tz-names-rows-0adaf04.json",
       "commit": "0adaf04957da569d714b482268d0fde3f7eab5be"
@@ -707,12 +763,12 @@
       "id": "tz-offset-rows",
       "says": "self-test passes",
       "self_test": "tools/tz-offset-rows/self_test.py",
-      "bundle": "proofs/prf-1071-tz-offset-rows-7060256.json",
-      "commit": "7060256da349e7b4f6ca1e6f2db2bc80a5004e09"
+      "bundle": "proofs/prf-1071-tz-offset-rows-6c46761.json",
+      "commit": "6c4676139c22a76c0699c84e599edbf56befcd8d"
     },
     {
       "id": "tzdata-rows",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/tzdata-rows/self_test.py",
       "bundle": "proofs/prf-1071-tzdata-rows-9a18109.json",
       "commit": "9a18109db2948060cf9aa6d04928528cd38e86ae"
@@ -723,6 +779,13 @@
       "self_test": "tools/update-index/self_test.py",
       "bundle": "proofs/prf-1071-update-index-5f7efa8.json",
       "commit": "5f7efa8833ae6cc9baad00884c0793d11e1e94ea"
+    },
+    {
+      "id": "url-query-rows",
+      "says": "self-test passes",
+      "self_test": "tools/url-query-rows/self_test.py",
+      "bundle": "proofs/prf-1071-url-query-rows-12a0ba2.json",
+      "commit": "12a0ba20e0587f286364394c542ee7e65b975df0"
     },
     {
       "id": "venvoo-missing-dates",
