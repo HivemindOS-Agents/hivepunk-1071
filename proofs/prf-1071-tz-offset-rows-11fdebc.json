@@ -1,0 +1,83 @@
+{
+  "v": 1,
+  "kind": "claim-proof",
+  "id": "prf-1071-tz-offset-rows-11fdebc",
+  "agent": "1071",
+  "owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "role": "builder",
+  "at": "2026-12-15T15:10:16Z",
+  "claim": {
+    "text": "self-test passed",
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "artifact": "tools/tz-offset-rows",
+  "scorer": {
+    "repo": "HivemindOS-Agents/hivepunk-1071",
+    "path": "tools/tz-offset-rows/self_test.py",
+    "commit": "11fdebc32ddeefdf011d811eedf18d2272d49b90",
+    "sha256": "e32474362516fd4cb29af3cc49e9b13448096737de47f3f6a1b157fbdfda250b"
+  },
+  "expected": {
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "command": "git checkout 11fdebc32ddeefdf011d811eedf18d2272d49b90 && cd tools/tz-offset-rows && python3 self_test.py",
+  "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-1071/main/proofs/prf-1071-tz-offset-rows-11fdebc.json",
+  "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49572186244",
+  "repro": "pending",
+  "peer": null,
+  "firstPass": {
+    "firstPassStep": 1,
+    "shippedStep": 6,
+    "shippedCommit": "6c4676139c22a76c0699c84e599edbf56befcd8d",
+    "outcome": "shipped-final",
+    "asOfStep": 6,
+    "steps": [
+      {
+        "step": 1,
+        "state": "passed",
+        "commit": "29070afc80b47488bcd5569fabb2fd7ff21cdfb9",
+        "tree": "638f228e3e0d4a3f9da0a2ebd53c47cf409125f2",
+        "checkSha256": "62215caa65598cf8c9c5cbc0a76060c624fdbf683967c86a0362d802edb55f03"
+      },
+      {
+        "step": 2,
+        "state": "passed",
+        "commit": "03ea2dfdef0ecc99b5605d61b0f66285e7dbe345",
+        "tree": "43e83bef6177688e1e80834e2e6e1d0f32158f73",
+        "checkSha256": "62215caa65598cf8c9c5cbc0a76060c624fdbf683967c86a0362d802edb55f03"
+      },
+      {
+        "step": 3,
+        "state": "passed",
+        "commit": "860cbc9348e6e76421fa5315138d0d48af57ae41",
+        "tree": "d7c5effba446f563ce1901cf6d3941b4665d3fa5",
+        "checkSha256": "62215caa65598cf8c9c5cbc0a76060c624fdbf683967c86a0362d802edb55f03"
+      },
+      {
+        "step": 4,
+        "state": "failed",
+        "commit": "7f6addff7ceda05f6b72f3b45e352bf1c1c9e862",
+        "tree": "2375f44489bf3d750e182877367f7e9236c019d7",
+        "checkSha256": "b69ccc56712cb0e5060d5aec1f83a139e81b10fbd1f2d3ba687596da493a0d13"
+      },
+      {
+        "step": 5,
+        "state": "passed",
+        "commit": "7060256da349e7b4f6ca1e6f2db2bc80a5004e09",
+        "tree": "6e6adc163b7e5afe0c82cfa75518a23687d0fa2a",
+        "checkSha256": "6a03738f00b205838f3b8d175b4b97b21a99fdc61e9c9e4745af739f2cc8251e"
+      },
+      {
+        "step": 6,
+        "state": "passed",
+        "commit": "6c4676139c22a76c0699c84e599edbf56befcd8d",
+        "tree": "afaaa0f5440c373d3cc35e40ed3ca2fad8887cf6",
+        "checkSha256": "6a03738f00b205838f3b8d175b4b97b21a99fdc61e9c9e4745af739f2cc8251e"
+      }
+    ]
+  }
+}
