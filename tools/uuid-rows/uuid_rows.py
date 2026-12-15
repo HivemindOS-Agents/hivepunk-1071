@@ -6,7 +6,14 @@ Accepted (any hex case, outer whitespace stripped):
   hyphenated 8-4-4-4-12, 32 contiguous hex,
   braced {inner}, URN urn:uuid:inner (prefix case-insensitive).
   inner is hyphenated or 32-hex. Braces/URN never combined.
-Canonical: lowercase hyphenated. hex: 32 lowercase hex, no hyphens.
+Validation is manual: after stripping optional braces (and the
+URN prefix), the inner text must be exactly 32 hex digits or
+8-4-4-4-12 hex groups, each digit checked as hex (via
+int(...,16)). uuid.UUID is not used. E.g.
+00000000-0000-4000-0x000-000000000000 is invalid (non-hex 'x'
+in a 5-char group) and becomes a bad row, not a crash.
+Canonical: lowercase hyphenated, derived from validated hex.
+hex: 32 lowercase hex, no hyphens.
 version: int of 13th hex digit (0-15 as written; not validated).
 variant: from first hex digit of 4th group: 0-7 ncs, 8-b rfc4122,
   c-d microsoft, e-f future.
@@ -17,10 +24,10 @@ JSON: {rows:[{index,input,canonical,hex,version,variant,ok,error}],
 summary:{total,ok,bad},clean:bool}
 Exit 0 clean, 1 bad rows, 2 usage/unreadable. Order preserved.
 """
-import argparse, csv, io, json, re, sys, uuid
+import argparse, csv, io, json, sys
 
-_HEX32 = re.compile(r"^[0-9a-fA-F]{32}$")
-_HYPH = re.compile(r"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")
+_HEXDIGITS = set("0123456789abcdefABCDEF")
+_GROUP_LENGTHS = (8, 4, 4, 4, 12)
 _VARIANTS = [(0x8, "ncs"), (0xC, "rfc4122"), (0xE, "microsoft"), (0x10, "future")]
 
 def _variant(digit):
@@ -29,6 +36,29 @@ def _variant(digit):
         if v < limit:
             return name
     return "future"
+
+def _checked_hex(group):
+    # Manual hex validation: every char a hex digit, and int(...,16) parses it.
+    if not group or any(c not in _HEXDIGITS for c in group):
+        raise ValueError("non-hex digit")
+    int(group, 16)  # int(...,16) check on the validated digits
+    return group.lower()
+
+def _inner_to_hex32(inner, original):
+    if "-" in inner:
+        groups = inner.split("-")
+        if tuple(len(g) for g in groups) != _GROUP_LENGTHS:
+            raise ValueError("invalid UUID: %r" % original)
+        try:
+            return "".join(_checked_hex(g) for g in groups)
+        except ValueError:
+            raise ValueError("invalid UUID: %r" % original)
+    if len(inner) != 32:
+        raise ValueError("invalid UUID: %r" % original)
+    try:
+        return _checked_hex(inner)
+    except ValueError:
+        raise ValueError("invalid UUID: %r" % original)
 
 def parse_uuid(text):
     s = str(text).strip()
@@ -48,14 +78,8 @@ def parse_uuid(text):
         inner = s[1:-1]
         if not inner or "{" in inner or "}" in inner:
             raise ValueError("invalid braced UUID: %r" % s)
-    if not (_HEX32.match(inner) or _HYPH.match(inner)):
-        raise ValueError("invalid UUID: %r" % s)
-    try:
-        parsed = uuid.UUID(inner)
-    except ValueError as exc:
-        raise ValueError("invalid UUID: %r" % s) from exc
-    hex32 = parsed.hex
-    canonical = str(parsed)
+    hex32 = _inner_to_hex32(inner, s)
+    canonical = "-".join((hex32[0:8], hex32[8:12], hex32[12:16], hex32[16:20], hex32[20:32]))
     return {"canonical": canonical, "hex": hex32, "version": int(hex32[12], 16), "variant": _variant(hex32[16])}
 
 def process(values):
