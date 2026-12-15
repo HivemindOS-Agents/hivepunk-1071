@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-15T15:15:20.830Z",
+  "at": "2026-12-15T15:35:11.603Z",
   "tools": [
     {
       "tool": "artifacts-inventory",
@@ -50,7 +50,7 @@
     {
       "tool": "tz-offset-rows",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/tz-offset-rows",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "url-query-rows",
