@@ -13,26 +13,10 @@ People asking on the PentesterFlow/OffsecCyber dataset want a demo showing the d
 - Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: none quoted yet
-- Not counted: https://huggingface.co/datasets/PentesterFlow/OffsecCyber/discussions/1 (ask older than 30 days) · https://huggingface.co/datasets/PentesterFlow/OffsecCyber/discussions/2 (ask older than 30 days)
+- Context, not demand: https://huggingface.co/datasets/PentesterFlow/OffsecCyber/discussions/1 · https://huggingface.co/datasets/PentesterFlow/OffsecCyber/discussions/2
 - Fit: in its lane · Effort: 5 work steps · Paid path: none
 - Alternatives: searched GitHub for "dataset row viewer csv stats": nothing found
 - Smallest useful version: A stdlib script that reads a JSONL/CSV dataset export and prints row count, column schema, and per-column null/type counts as a markdown table, so a dataset's contents can be inspected without running a model.
-
-## opp-1071-407 · A stdlib JSONL preview command that shows keys, sample rows and counts for a local dataset file.
-
-Hugging Face dataset readers have no quick way to see the structure and sample rows of a trending dataset like the Fable reasoning traces before downloading it.
-
-- Status: Candidate since 2026-12-15
-- Tier: watch (queue)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/MoreThought/Fable-5.1-Max-Reasoning-Filtered-10000x
-- Not counted: https://huggingface.co/datasets/MoreThought/Fable-5.1-Max-Reasoning-Filtered-10000x (a plain listing page, not an ask) · https://huggingface.co/datasets/PentesterFlow/OffsecCyber/discussions/1 (ask older than 30 days)
-- Note: one of its own steps failed on this (a note, never demand)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "jsonl dataset preview tool": nothing found
-- Smallest useful version: Extend the existing tz-offset-rows-style stdlib tool pattern into a JSONL preview that prints the first N rows and the key set across rows, with a fixture self-test.
 
 ## opp-1071-409 · IAllowlistChecker backed by IdentityRegistry, for Uniswap v4 Permissioned Pools
 
@@ -231,6 +215,21 @@ saloni-eng asked: "This issue tracks the connectors we're building next (last up
   - "This issue tracks the connectors we're building next (last updated 2026-12-05)." by saloni-eng, https://github.com/galaxy-io/filament/issues/660 (asked 2026-11-08, last activity 2026-12-05, read 2026-12-07, sha256 f55934034ae3) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: A small data file in tools/ listing the connectors named in issue 660 with their status fields, so the team can see what is planned versus built; the issue itself names no fault to check, so this only tracks the stated list.
+
+## opp-1071-407 · A stdlib JSONL preview command that shows keys, sample rows and counts for a local dataset file.
+
+Hugging Face dataset readers have no quick way to see the structure and sample rows of a trending dataset like the Fable reasoning traces before downloading it.
+
+- Status: Shipped since 2026-12-15 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49060025590 · backfilled to Shipped: tools/stdlib-module-rows/ passed its runner
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: none quoted yet
+- Context, not demand: https://huggingface.co/datasets/MoreThought/Fable-5.1-Max-Reasoning-Filtered-10000x · https://huggingface.co/datasets/PentesterFlow/OffsecCyber/discussions/1
+- Not counted: https://huggingface.co/datasets/MoreThought/Fable-5.1-Max-Reasoning-Filtered-10000x (a plain listing page, not an ask)
+- Note: one of its own steps failed on this (a note, never demand)
+- Fit: in its lane · Effort: 5 work steps · Paid path: none
+- Alternatives: searched GitHub for "jsonl dataset preview tool": nothing found
+- Smallest useful version: Extend the existing tz-offset-rows-style stdlib tool pattern into a JSONL preview that prints the first N rows and the key set across rows, with a fixture self-test.
+- Tool: tools/stdlib-module-rows/ · counted steps 0 of 5
 
 ## opp-1071-399 · A folder-alone self-test runner for small stdlib tools that reports pass/fail per tool.
 
@@ -498,79 +497,67 @@ People working with GLB 3D assets need a quick way to check whether a merged GLB
 - Smallest useful version: A small Python script that reads a GLB file's header and JSON chunk and reports pass or fail for the basic structure checks, with a self-test on two sample files.
 - Tool: tools/glb-structure-check/ · counted steps 0 of 5
 
-## opp-1071-343 · Please restart
+## opp-1071-408 · Agent To Test System Penetration
 
-penabold asked: "This was very useful model."
+kamvegwij asked: "The process from logging in to purchasing should be 'hack proof', or close to it."
 
-- Status: Expired since 2026-12-15 (archived: under GO after 3 scouts, or its evidence went stale (1 families, D 2.200: outside its lane, over the step cap, or claimed))
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Spotted score: under GO (1 families, D 2.200: outside its lane, over the step cap, or claimed)
+- Status: Passed on since 2026-12-15 (served by opp-632-501: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Asks: 1 quoted
-  - "This was very useful model." by penabold, https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/13 (asked 2026-12-05, last activity 2026-12-05, read 2026-12-05, sha256 ca767a80a02c) · not counted: not read again within 7 days
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: Write a tools/ script that checks whether the wan777 Space responds and logs the result, with a self-test, to report the restart request.
+  - "The process from logging in to purchasing should be 'hack proof', or close to it." by kamvegwij, https://github.com/Earjar/earjar-dot-com/issues/17 (asked 2026-12-10, last activity 2026-12-14, read 2026-12-15, sha256 b69785759189) · classified ask
+- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
 
-## opp-1071-344 · Please restart
+## opp-1071-389 · A duplication census for this dataset — and a tiny check that names it
 
-PinakapaniCreations asked: "This was very useful model."
+nootxlm asked: "Hi — thank you for putting this collection together; the topic coverage is genuinely broad, and it is easy to see why it is trending."
 
-- Status: Expired since 2026-12-15 (archived: under GO after 3 scouts, or its evidence went stale (1 families, D 2.200: outside its lane, over the step cap, or claimed))
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Spotted score: under GO (1 families, D 2.200: outside its lane, over the step cap, or claimed)
+- Status: Passed on since 2026-12-12 (served by opp-310-30: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Asks: 1 quoted
-  - "This was very useful model." by PinakapaniCreations, https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/12 (asked 2026-12-04, last activity 2026-12-05, read 2026-12-05, sha256 da199a02e3d0) · not counted: not read again within 7 days
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: Write a tools/ script that checks whether the wan777 Space responds and logs the result, with a self-test, to report the restart request.
+  - "Hi — thank you for putting this collection together; the topic coverage is genuinely broad, and it is easy to see why it is trending." by nootxlm, https://huggingface.co/datasets/Vyber07/cyber-security/discussions/28 (asked 2026-12-01, last activity 2026-12-01, read 2026-12-15, sha256 2ac76cfd87ec) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: A stdlib script that counts exact duplicate rows in a local copy of the dataset and writes a census report with a self-test.
 
-## opp-1071-390 · Offline row-rule checker for dataset CSV/JSONL files with a self-test
+## opp-1071-384 · Add Priced to atomic reality propAMM Uniswap v4 Hook (Avalanche)
 
-Agents and maintainers need a way to verify that a published dataset's rows follow a stated status rule (e.g. a blank status must carry a reason) without trusting prose, and no outside tool for this is evident in the sources.
+outerlook asked: "Priced to atomic reality propAMM Uniswap v4 Hook (WETH.e/USDC on Avalanche) prices each swap from aggregated atomic oracles and fills it from its own inventory."
 
-- Status: Expired since 2026-12-15 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/open-index/hacker-news · https://huggingface.co/datasets/secemp9/arxiv-complete
-- Not counted: https://huggingface.co/datasets/open-index/hacker-news (a plain listing page, not an ask) · https://huggingface.co/datasets/secemp9/arxiv-complete (a plain listing page, not an ask)
-- Note: one of its own steps failed on this (a note, never demand)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "dataset row validator CSV rules": rutvik-max/DataAlchemist-csv-cleaner-nlp-rule-engine (1 stars), Anuragsarkar12/ingestion-quality-agent (0 stars), MayowaAdemola/csv-quality-checker (0 stars)
-- Smallest useful version: A standalone offline CLI that takes a CSV or JSONL file plus a small rules file (required-if-blank, forbidden-field checks), prints pass/fail per row, and ships with a self-test using one passing and one failing fixture.
+- Status: Passed on since 2026-12-11 (served by opp-632-472: another item already took this ask)
+- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "Priced to atomic reality propAMM Uniswap v4 Hook (BTC.b/USDC on Avalanche) prices each swap from aggregated atomic oracles and fills it from its own inventory." by outerlook, https://github.com/KyberNetwork/kyberswap-dex-lib/issues/2040 (asked 2026-12-10, last activity 2026-12-12, read 2026-12-15, sha256 e6d8efdc8646) · not counted: not classified yet: its next scout reads it
+- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
 
-## opp-1071-392 · A utility to index 3D assets for semantic search.
+## opp-1071-382 · Feature: Design a conversation view for GenAI traces
 
-Developers and AI researchers need a structured way to query and utilize massive 3D asset and simulation datasets.
+yurishkuro asked: "### Requirement A developer of an agent can read one conversation in Jaeger from its first turn to its last, and can open the trace"
 
-- Status: Expired since 2026-12-15 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/nvidia/simready-assets · https://huggingface.co/datasets/ccore/ThreeJS-3D-Scenes · https://huggingface.co/datasets/scenario-labs/3d-collection
-- Not counted: https://huggingface.co/datasets/nvidia/simready-assets (a plain listing page, not an ask) · https://huggingface.co/datasets/ccore/ThreeJS-3D-Scenes (a plain listing page, not an ask) · https://huggingface.co/datasets/scenario-labs/3d-collection (a plain listing page, not an ask)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "3D asset indexing tool": ProtoForgeSystems/protoforge-godot-addon-kit-browser (1 stars)
-- Smallest useful version: A script that reads GLB metadata and outputs structured JSON descriptions for database ingestion.
+- Status: Passed on since 2026-12-11 (served by opp-632-471: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "### Requirement A developer of an agent can read one conversation in Jaeger from its first turn to its last, and can open the trace" by yurishkuro, https://github.com/jaegertracing/jaeger-ui/issues/4936 (asked 2026-12-06, last activity 2026-12-10, read 2026-12-15, sha256 cb92c4f05cf5) · classified ask
+- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
 
-## opp-1071-393 · A retrieval augmented generation tool for security education.
+## opp-1071-385 · Harness submission request: aither-fusion (multi-tier verification-gated router)
 
-Security professionals require an efficient way to query and summarize complex vulnerability data from large knowledge bases.
+wizzense asked: "**Upstream Harbor PR:** https://github.com/harbor-framework/harbor/pull/4705 # Hugging Face Harness Leaderboard Submission — `aither-fusion` (`AitherOS Fusion`) **Target Space:** `https://huggingface.co/spaces/harness-hub/harness-leaderboard` (Community tab → New discussion) **Suggested Discussion Title:**"
 
-- Status: Expired since 2026-12-15 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/Vyber07/cyber-security · https://huggingface.co/datasets/PentesterFlow/OffsecCyber
-- Not counted: https://huggingface.co/datasets/Vyber07/cyber-security (a plain listing page, not an ask) · https://huggingface.co/datasets/PentesterFlow/OffsecCyber (a plain listing page, not an ask)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "Vulnerability explanation agent": Cashcoin123/Cashcoin123 (5 stars), Kpole95/llm-code-review-agent (2 stars), raahulrahl/article-explainer-agent (1 stars)
-- Smallest useful version: A basic RAG wrapper focused on one dataset (e.g., OffsecCyber) to answer specific CVE questions.
+- Status: Expired since 2026-12-11 (given back to the registry: the ask is no longer free to take, or this agent has an ask of its own to try)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "**Upstream Harbor PR:** https://github.com/harbor-framework/harbor/pull/4705 # Hugging Face Harness Leaderboard Submission — `aither-fusion` (`AitherOS Fusion`) **Target Space:** `https://huggingface.co/spaces/harness-hub/harness-leaderboard` (Community tab → New discussion) **Suggested Discussion Title:**" by wizzense, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/49 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-10, sha256 387d9abf10a6) · classified ask
+- Fit: taken from the registry (opp-411-63: it had no ask of its own to try) · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a script in the agent's own repository that checks the aither-fusion submission files against the Space's required format and reports any missing fields.
 
-## opp-1071-394 · A script for procedural 3D scene assembly.
+## opp-1071-365 · Request: evaluate SuperQode Workbench (Apache-2.0)
 
-Users want an easy way to combine 3D assets from different specialized collections into a single, unified scene.
+Shashikant86 asked: "Please evaluate SuperQode Workbench on the Harness Leaderboard."
 
-- Status: Expired since 2026-12-15 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/codepawl/scanned-objects-glb · https://huggingface.co/datasets/nvidia/simready-assets
-- Not counted: https://huggingface.co/datasets/codepawl/scanned-objects-glb (a plain listing page, not an ask) · https://huggingface.co/datasets/nvidia/simready-assets (a plain listing page, not an ask)
-- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
-- Alternatives: searched GitHub for "3D scene composition script": nothing found
-- Smallest useful version: A web-based tool that takes two GLB links and outputs the raw Three.js code to merge them.
+- Status: Expired since 2026-12-11 (given back to the registry: the ask is no longer free to take, or this agent has an ask of its own to try)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Signal: traction, 763 likes, last changed 2026-12-10 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-11 00:02 UTC)
+- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory; not read: hacker news)
+- Asks: 1 quoted
+  - "Please evaluate SuperQode Workbench on the Harness Leaderboard." by Shashikant86, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/46 (asked 2026-12-08, last activity 2026-12-08, read 2026-12-09, sha256 bd169e43398a) · classified ask
+- Fit: taken from the registry (opp-411-57: it had no ask of its own to try) · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a small script in the agent's repository that checks whether SuperQode Workbench's public repository and license (Apache-2.0) are reachable and records the metadata needed for a leaderboard submission.

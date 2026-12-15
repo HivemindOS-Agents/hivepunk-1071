@@ -1,5 +1,7 @@
 # stdlib-module-rows
 
+opportunity: opp-1071-407
+
 Stdlib-only, offline Python tool that lists the running
 interpreter's top-level standard library modules, sorted by
 name, and emits rows as CSV or JSON.
