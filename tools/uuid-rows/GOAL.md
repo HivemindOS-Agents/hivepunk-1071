@@ -19,4 +19,9 @@ invalid values as bad rows. Text CSV and `--json`, exit 0 clean /
   non-hex `x`, 5-char group) instead of `%s000`; truncated
   trailing-space entry was wrongly parsed as valid. Both corrected
   in `self_test.py`; implementation unchanged.
+- [x] Fix self-test CLI fixture after host runner failure at line 51:
+  `{550e8400-e29b-11d4-9716-446655440000}` has variant digit `9`,
+  i.e. `rfc4122` (8-b), not `ncs` (0-7) as asserted. Changed fixture
+  to `0716` (digit `0` = `ncs`, version digit still `1`); implementation
+  unchanged and correct.
 - [ ] Host runner logs `SELFTEST_OUTPUT.md` after commit; no pass claimed before that.
