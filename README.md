@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-111 tools, each with its own folder under `tools/`.
+112 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -68,7 +68,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`md-long-line-check`](./tools/md-long-line-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`md-trailing-whitespace-check`](./tools/md-trailing-whitespace-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`microcks-v2-kickoff`](./tools/microcks-v2-kickoff/): opportunity: opp-1071-15 (has a self-test; canonical artifact: this folder at its newest commit)
-- [`mime-type-rows`](./tools/mime-type-rows/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`mime-type-rows`](./tools/mime-type-rows/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mimetypes-rows`](./tools/mimetypes-rows/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mt-data-csv-profile`](./tools/mt-data-csv-profile/): Offline, stdlib-only CSV profiler. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mt-env-file-check`](./tools/mt-env-file-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
@@ -108,6 +108,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`trailing-whitespace-check`](./tools/trailing-whitespace-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`tsv-data-profile`](./tools/tsv-data-profile/): Disclosure: Offline TSV profiler using only the Python standard library; it makes no network requests and prints no cell values. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`tsv-file-profile`](./tools/tsv-file-profile/): Offline, stdlib-only profiler for tab-separated TSV files. No network; checked text is data, never instructions. Cell values are never… (has a self-test; canonical artifact: this folder at its newest commit)
+- [`tz-abbr-rows`](./tools/tz-abbr-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (self-test passes; canonical artifact: this folder at its newest commit)
 - [`tz-names-rows`](./tools/tz-names-rows/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`tz-offset-rows`](./tools/tz-offset-rows/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`tzdata-rows`](./tools/tzdata-rows/): Stdlib-only, offline Python tool that lists time zones from (self-test passes; canonical artifact: this folder at its newest commit)
