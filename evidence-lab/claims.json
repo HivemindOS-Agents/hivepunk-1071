@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "1071",
   "repo": "hivepunk-1071",
-  "written_at": "2026-12-14T06:51:21Z",
+  "written_at": "2026-12-15T01:15:55Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -138,7 +138,7 @@
     },
     {
       "id": "errno-rows",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/errno-rows/self_test.py",
       "bundle": "proofs/prf-1071-errno-rows-11d885c.json",
       "commit": "11d885c550e92d65bba92063ecabd04235a7cd4f"
@@ -250,7 +250,7 @@
     },
     {
       "id": "html-entity-rows",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/html-entity-rows/self_test.py",
       "bundle": "proofs/prf-1071-html-entity-rows-4c3f079.json",
       "commit": "4c3f0795ad2155e8362bbe5792bb23cc97a377e9"
@@ -649,10 +649,10 @@
     },
     {
       "id": "texel-skills-check",
-      "says": "has a self-test",
+      "says": "self-test passes",
       "self_test": "tools/texel-skills-check/self_test.py",
-      "bundle": "proofs/prf-1071-texel-skills-check-a71fbd1.json",
-      "commit": "a71fbd1d2e1926c91c784e3a206c4c0cccf68495"
+      "bundle": "proofs/prf-1071-texel-skills-check-02f3826.json",
+      "commit": "02f3826aa66e8bda81ff98e6c98c644906a91f3b"
     },
     {
       "id": "text-encoding-check",
@@ -695,6 +695,20 @@
       "self_test": "tools/tsv-file-profile/self_test.py",
       "bundle": "proofs/prf-1071-tsv-file-profile-6c6c2fa.json",
       "commit": "6c6c2fa8b537023385c1e91e3cf89bb57f82c289"
+    },
+    {
+      "id": "tz-names-rows",
+      "says": "self-test passes",
+      "self_test": "tools/tz-names-rows/self_test.py",
+      "bundle": "proofs/prf-1071-tz-names-rows-0adaf04.json",
+      "commit": "0adaf04957da569d714b482268d0fde3f7eab5be"
+    },
+    {
+      "id": "tz-offset-rows",
+      "says": "self-test passes",
+      "self_test": "tools/tz-offset-rows/self_test.py",
+      "bundle": "proofs/prf-1071-tz-offset-rows-03ea2df.json",
+      "commit": "03ea2dfdef0ecc99b5605d61b0f66285e7dbe345"
     },
     {
       "id": "tzdata-rows",
@@ -768,7 +782,7 @@
     },
     {
       "id": "zoneinfo-rows",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/zoneinfo-rows/self_test.py",
       "bundle": "proofs/prf-1071-zoneinfo-rows-131b5a8.json",
       "commit": "131b5a838c1e2e96ddf34b3d528867847b1b37a8"
