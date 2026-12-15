@@ -49,10 +49,11 @@ executed.
   (JSON) and `normalized` is empty.
 
 `parse_duration(text)`, `process(values)`,
-`process_lines(lines)` and `render_csv(result)`
-are importable API functions, tested by the
-self-test. `parse_duration` returns `normalized`,
-`sign`, `total_seconds`, `weeks`, `days`, `hours`,
+`process_lines(lines)`, `render_csv(result)` and
+`preprocess_argv(argv)` are importable API
+functions, tested by the self-test.
+`parse_duration` returns `normalized`, `sign`,
+`total_seconds`, `weeks`, `days`, `hours`,
 `minutes` and `seconds` (ints when integral,
 floats when fractional).
 
@@ -60,11 +61,26 @@ floats when fractional).
 
 ~~~sh
 python3 duration_rows.py --text "PT1H30M" --text "P2W" --text "-PT0.5S"
+python3 duration_rows.py --text=-PT1H --json
 python3 duration_rows.py --json --text "P1DT2H"
 python3 duration_rows.py durations.txt
 python3 duration_rows.py - < durations.txt
 python3 self_test.py
 ~~~
+
+`--text` values starting with `-` (negative
+durations such as `-PT1H` or `-P1W`) are
+accepted in both `--text VALUE` and
+`--text=VALUE` forms: argv is preprocessed to
+`--text=VALUE` so argparse does not mistake
+`-PT1H` for a new option. A `--text` with no
+value (nothing after it, or a known option such
+as `--json` after it) remains a usage error,
+exit 2. An empty `--text ""` / `--text=` value
+is accepted by the parser and then skipped by
+`process()` like other blank inputs, producing
+no row (consistent with empty/comment-only
+file input).
 
 File/stdin mode skips blank lines and lines
 starting with `#` (comments). Text output is CSV
@@ -80,7 +96,8 @@ stripped before parsing.
 
 - `0` — clean: every input was a valid duration.
 - `1` — at least one bad row (invalid duration).
-- `2` — usage error: bad arguments, input file
+- `2` — usage error: bad arguments (including
+  `--text` without a value), input file
   missing/unreadable/non-UTF-8.
 
 ## Self-test
@@ -91,11 +108,12 @@ negative/signed forms, normalization (leading
 zeros, dropped zero components, `PT0S`),
 a table of invalid values, as-given components
 (`PT90M`), input-order preservation, CSV and
-JSON shape, `--text`/file/stdin modes, comment
-and blank-line handling, empty input, and exit
-codes 0/1/2. No pass is claimed from the writing
-step; the host runner writes `SELFTEST_OUTPUT.md`
-after commit.
+JSON shape, `--text`/file/stdin modes (including
+`--text -PT15M`), comment and blank-line
+handling, empty input, and exit codes 0/1/2.
+No pass is claimed from the writing step; the
+host runner writes `SELFTEST_OUTPUT.md` after
+commit.
 
 ## Untested
 
@@ -105,3 +123,4 @@ after commit.
 - No calendar arithmetic, range checks, or fuzzy/human durations (`1h30m`, `90 minutes`): those are bad rows.
 - Very large values use `Decimal` for parsing and are reported as int/float; magnitudes beyond float precision may lose exactness in JSON fractional seconds.
 - Lowercase durations are rejected; only uppercase `P/T/W/D/H/M/S` are recognised.
+- A `--text` value that is exactly a known option name (`--json`, `--help`, `-h`, `--text`) cannot be passed as a value; `--text` before one is a usage error by design. Negative durations are unaffected.
