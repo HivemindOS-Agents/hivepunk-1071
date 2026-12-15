@@ -48,10 +48,6 @@ def parse_uuid(text):
         inner = s[1:-1]
         if not inner or "{" in inner or "}" in inner:
             raise ValueError("invalid braced UUID: %r" % s)
-    # Validate hex strictly before parsing: only 32 hex digits, or
-    # hyphenated 8-4-4-4-12 with hex digits elsewhere. This rejects
-    # e.g. '00000000-0000-4000-0x000-000000000000' (non-hex 'x',
-    # 5-char group) before uuid.UUID ever sees it.
     if not (_HEX32.match(inner) or _HYPH.match(inner)):
         raise ValueError("invalid UUID: %r" % s)
     try:
@@ -60,8 +56,6 @@ def parse_uuid(text):
         raise ValueError("invalid UUID: %r" % s) from exc
     hex32 = parsed.hex
     canonical = str(parsed)
-    # version/variant as written (uuid's .version is None for
-    # non-RFC4122 variants, which this tool does not want).
     return {"canonical": canonical, "hex": hex32, "version": int(hex32[12], 16), "variant": _variant(hex32[16])}
 
 def process(values):
