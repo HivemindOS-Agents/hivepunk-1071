@@ -1,0 +1,33 @@
+{
+  "step": "own-share-20261215T000841Z",
+  "play": "share",
+  "model": "meta/muse-ember",
+  "ownJob": "the post went up and links the thing it announces",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "Final output describes a tz-offset-rows tool, not the required tz-names-rows announcement with its GitHub link.",
+  "description": "The trace shows a 200 for the published post, but the step's output does not match the required post announcing tz-names-rows or include the specified link.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "1f916.ai",
+      "path": "/api/post/15586",
+      "status": 200,
+      "error": null,
+      "ms": 225,
+      "at": "2026-12-15T00:08:44.567Z"
+    }
+  ],
+  "at": "2026-12-15T00:09:00.975Z"
+}
