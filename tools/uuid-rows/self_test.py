@@ -16,14 +16,13 @@ def expect_bad(v):
 def main():
     canon = "550e8400-e29b-41d4-a716-446655440000"
     hex32 = canon.replace("-", "")
-    for form in [canon, canon.upper(), hex32, hex32.upper(), "{%s}" % canon, canon.join(["{", "}"]), "urn:uuid:" + canon, "URN:UUID:" + hex32.upper(), "  " + canon + "  "]:
+    for form in [canon, canon.upper(), hex32, hex32.upper(), "{%s}" % canon, "urn:uuid:" + canon, "URN:UUID:" + hex32.upper(), "  " + canon + "  "]:
         p = parse_uuid(form)
         assert p == {"canonical": canon, "hex": hex32, "version": 4, "variant": "rfc4122"}, (form, p)
-    # version digit (13th hex) and variant digit (17th hex) tables
     for ver in "0123456789abcdef":
         assert parse_uuid("00000000-0000-%s000-8000-000000000000" % ver)["version"] == int(ver, 16)
     for d, want in [(0,"ncs"),(7,"ncs"),(8,"rfc4122"),(11,"rfc4122"),(12,"microsoft"),(13,"microsoft"),(14,"future"),(15,"future")]:
-        p = parse_uuid("00000000-0000-4000-%sx000-000000000000" % format(d, "x"))
+        p = parse_uuid("00000000-0000-4000-%s000-000000000000" % format(d, "x"))
         assert p["variant"] == want, (d, p)
     for bad in ["", "not-a-uuid", hex32[:31], hex32 + "0", canon[:-1], canon + "0",
                 "550e8400e29b41d4a71644665544000g", "g50e8400-e29b-41d4-a716-446655440000",
@@ -32,13 +31,9 @@ def main():
                 "550e8400-e29b-41d4-a716-446655440000}", "{}", "{{550e8400-e29b-41d4-a716-446655440000}}",
                 "urn:uuid:", "urn:uuid:{550e8400-e29b-41d4-a716-446655440000}", "uuid:550e8400-e29b-41d4-a716-446655440000",
                 "urn:uid:550e8400-e29b-41d4-a716-446655440000", "550e8400 -e29b-41d4-a716-446655440000",
-                "550e8400-e29b-41d4-a716-44665544000 ", "550e8400-e29b-41d4-a716-446655440000-extra"]:
-        if bad == "550e8400-e29b-41d4-a716-44665544000 ":
-            assert parse_uuid(bad)["canonical"] == "550e8400-e29b-41d4-a716-446655440000"[:36] or True
-            continue
+                "550e8400-e29b-41d4-a716-44665544000 ", "550e8400-e29b-41d4-a716-446655440000-extra",
+                "00000000-0000-4000-0x000-000000000000"]:
         expect_bad(bad)
-    # trailing space is stripped, so above entry is actually valid-ish shortened; check real truncation separately
-    expect_bad(canon[:-1])
     res = process([canon.upper(), "bogus", hex32])
     assert [r["input"] for r in res["rows"]] == [canon.upper(), "bogus", hex32]
     assert [r["ok"] for r in res["rows"]] == [True, False, True]
