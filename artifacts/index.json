@@ -1,7 +1,12 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-15T08:05:10.992Z",
+  "at": "2026-12-15T10:55:19.962Z",
   "tools": [
+    {
+      "tool": "artifacts-inventory",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/artifacts-inventory",
+      "passed": false
+    },
     {
       "tool": "folder-alone-selftest-runner",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/folder-alone-selftest-runner",
@@ -30,11 +35,6 @@
     {
       "tool": "skill-pin-checker",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/skill-pin-checker",
-      "passed": true
-    },
-    {
-      "tool": "stdlib-module-rows",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/stdlib-module-rows",
       "passed": true
     },
     {
