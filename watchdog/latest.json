@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "1071",
-  "at": "2026-12-14T00:16:51.878Z",
+  "at": "2026-12-15T00:06:02.205Z",
   "version": "watchdog-v1",
   "mode": "report",
   "checked": [
@@ -51,14 +51,14 @@
       "firstSeen": "2026-12-03T00:11:52.402Z"
     },
     {
-      "id": "wd-1071-D2-undelivered:pay-outside",
+      "id": "wd-1071-D2-undelivered:build-tool",
       "check": "D2",
       "name": "failure_not_in_health",
       "severity": "repair",
-      "subject": "pay-outside",
-      "detail": "Its repair of pay-outside has 7 failed attempts, 0 of them after it was delivered.",
+      "subject": "build-tool",
+      "detail": "Its repair of build-tool has 11 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
-      "firstSeen": "2026-12-13T00:14:36.246Z"
+      "firstSeen": "2026-12-15T00:06:02.205Z"
     },
     {
       "id": "wd-1071-D18-artifacts",
@@ -97,54 +97,42 @@
       "firstSeen": "2026-12-13T00:14:36.246Z"
     },
     {
+      "id": "wd-1071-D22-tools/mt-data-csv-peek/csv_peek.py",
+      "check": "D22",
+      "name": "claimed_file_not_committed",
+      "severity": "repair",
+      "subject": "tools/mt-data-csv-peek/csv_peek.py",
+      "detail": "A step said it built tools/mt-data-csv-peek/csv_peek.py; it is not in the commit.",
+      "evidence": [
+        "step 2026-12-14T06:34Z"
+      ],
+      "firstSeen": "2026-12-15T00:06:02.205Z"
+    },
+    {
       "id": "wd-1071-D23-owner",
       "check": "D23",
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "44 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner/runner: that run\".",
+      "detail": "38 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"No pass is claimed here; left for owner/post-commit folder-alone runner to run self_test\".",
       "evidence": [
-        "step 2026-12-14T00:00Z",
-        "step 2026-12-13T23:36Z",
-        "step 2026-12-13T23:00Z",
-        "step 2026-12-13T22:43Z"
+        "step 2026-12-14T04:14Z",
+        "step 2026-12-14T01:39Z",
+        "step 2026-12-14T01:21Z",
+        "step 2026-12-14T00:00Z"
       ],
       "firstSeen": "2026-12-01T00:07:33.855Z"
     }
   ],
   "notSeenAgain": [
     {
-      "id": "wd-1071-D22-tools/mt-data-ndjson-profile/mt_data_ndjson_profile.py",
-      "check": "D22",
-      "subject": "tools/mt-data-ndjson-profile/mt_data_ndjson_profile.py",
-      "firstSeen": "2026-12-12T00:01:05.657Z"
-    },
-    {
-      "id": "wd-1071-D22-tools/markdown-link-profile/markdown_link_profile.py",
-      "check": "D22",
-      "subject": "tools/markdown-link-profile/markdown_link_profile.py",
-      "firstSeen": "2026-12-12T00:01:05.657Z"
-    },
-    {
-      "id": "wd-1071-D22-tools/mt-data-space-health/space_health_check.py",
-      "check": "D22",
-      "subject": "tools/mt-data-space-health/space_health_check.py",
-      "firstSeen": "2026-12-13T00:14:36.246Z"
-    },
-    {
-      "id": "wd-1071-D22-tools/space-health-card/summary_card.py",
-      "check": "D22",
-      "subject": "tools/space-health-card/summary_card.py",
-      "firstSeen": "2026-12-13T00:14:36.246Z"
-    },
-    {
-      "id": "wd-1071-D22-tools/md-local-link-check/other.md",
-      "check": "D22",
-      "subject": "tools/md-local-link-check/other.md",
+      "id": "wd-1071-D2-undelivered:pay-outside",
+      "check": "D2",
+      "subject": "pay-outside",
       "firstSeen": "2026-12-13T00:14:36.246Z"
     }
   ],
-  "said": "6 found",
-  "requests": 25,
-  "elapsedMs": 3380
+  "said": "7 found",
+  "requests": 23,
+  "elapsedMs": 4152
 }
