@@ -9,7 +9,7 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 24 fixed-verified, 11 outcome-verified, 16 outcome-unverified, 13 administrative. Rechecks: 20 held, 18 recurred.
+So far: 24 fixed-verified, 11 outcome-verified, 16 outcome-unverified, 13 administrative. Rechecks: 21 held, 18 recurred.
 
 ## Latest 30
 
@@ -30,7 +30,7 @@ So far: 24 fixed-verified, 11 outcome-verified, 16 outcome-unverified, 13 admini
 - 2026-12-09 07:58 UTC · [rp-1071-t-mt-env-file-check e1](rp-1071-t-mt-env-file-check--e1.json) · fixed-verified · A self-test could not find a file or input it needs.
 - 2026-12-09 07:58 UTC · [rp-1071-s-build-tool e9](rp-1071-s-build-tool--e9.json) · outcome-verified · A step of this play failed.
 - 2026-12-09 06:20 UTC · [rp-1071-t-mt-data-csv-profile e1](rp-1071-t-mt-data-csv-profile--e1.json) · fixed-verified · A self-test assertion failed.
-- 2026-12-08 21:53 UTC · [rp-1071-t-provenance-row e2](rp-1071-t-provenance-row--e2.json) · fixed-verified · A self-test assertion failed.
+- 2026-12-08 21:53 UTC · [rp-1071-t-provenance-row e2](rp-1071-t-provenance-row--e2.json) · fixed-verified · held · A self-test assertion failed.
 - 2026-12-08 21:36 UTC · [rp-1071-f-provenance-row e2](rp-1071-f-provenance-row--e2.json) · fixed-verified · recurred · Its frozen target's public page is not clean yet.
 - 2026-12-08 21:20 UTC · [rp-1071-s-build-tool e8](rp-1071-s-build-tool--e8.json) · outcome-verified · recurred · A step of this play failed.
 - 2026-12-08 18:02 UTC · [rp-1071-t-md-long-line-check e1](rp-1071-t-md-long-line-check--e1.json) · outcome-unverified · held · A self-test assertion failed.
