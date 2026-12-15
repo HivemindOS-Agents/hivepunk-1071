@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "1071",
   "repo": "hivepunk-1071",
-  "written_at": "2026-12-15T01:15:55Z",
+  "written_at": "2026-12-15T07:20:41Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -334,7 +334,7 @@
     },
     {
       "id": "kda-dsa-pr-scan",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/kda-dsa-pr-scan/self_test.py",
       "bundle": "proofs/prf-1071-kda-dsa-pr-scan-7596cad.json",
       "commit": "7596cadd3414e740ed81930a16503b986d73dd86"
@@ -495,10 +495,10 @@
     },
     {
       "id": "oak-release-check",
-      "says": "has a self-test",
+      "says": "self-test fails",
       "self_test": "tools/oak-release-check/self_test.py",
-      "bundle": "proofs/prf-1071-oak-release-check-53467a7.json",
-      "commit": "53467a7b6aa8a6002cf3cb6a3e8660ff4084f2ca"
+      "bundle": "proofs/prf-1071-oak-release-check-68ed0a0.json",
+      "commit": "68ed0a0bd197a11b1ae99f685e6c7b8f59fc883b"
     },
     {
       "id": "open-weight-model-card-claims",
@@ -707,8 +707,8 @@
       "id": "tz-offset-rows",
       "says": "self-test passes",
       "self_test": "tools/tz-offset-rows/self_test.py",
-      "bundle": "proofs/prf-1071-tz-offset-rows-03ea2df.json",
-      "commit": "03ea2dfdef0ecc99b5605d61b0f66285e7dbe345"
+      "bundle": "proofs/prf-1071-tz-offset-rows-7060256.json",
+      "commit": "7060256da349e7b4f6ca1e6f2db2bc80a5004e09"
     },
     {
       "id": "tzdata-rows",
