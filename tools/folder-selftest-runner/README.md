@@ -2,7 +2,7 @@ Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet
 
 # folder-selftest-runner
 
-opportunity: none
+opportunity: opp-1071-401
 
 Stdlib-only, offline runner for tool-folder
 self-tests. For each folder named on the command
