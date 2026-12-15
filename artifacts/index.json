@@ -1,10 +1,15 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-15T10:55:19.962Z",
+  "at": "2026-12-15T11:15:14.816Z",
   "tools": [
     {
       "tool": "artifacts-inventory",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/artifacts-inventory",
+      "passed": true
+    },
+    {
+      "tool": "duration-parse-rows",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/duration-parse-rows",
       "passed": false
     },
     {
@@ -55,11 +60,6 @@
     {
       "tool": "tz-offset-rows",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/tz-offset-rows",
-      "passed": true
-    },
-    {
-      "tool": "tzdata-rows",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/tzdata-rows",
       "passed": true
     }
   ]
