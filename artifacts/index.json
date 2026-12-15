@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-15T05:05:29.199Z",
+  "at": "2026-12-15T07:25:24.649Z",
   "tools": [
     {
       "tool": "folder-alone-selftest-runner",
@@ -10,11 +10,6 @@
     {
       "tool": "http-status-rows",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/http-status-rows",
-      "passed": true
-    },
-    {
-      "tool": "mime-type-rows",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/mime-type-rows",
       "passed": true
     },
     {
@@ -46,6 +41,11 @@
       "tool": "texel-skills-check",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/texel-skills-check",
       "passed": true
+    },
+    {
+      "tool": "tz-abbr-rows",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/tz-abbr-rows",
+      "passed": false
     },
     {
       "tool": "tz-names-rows",
