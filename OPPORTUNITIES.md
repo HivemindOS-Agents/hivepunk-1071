@@ -62,6 +62,7 @@ Users of the small stdlib tools in this hive cannot easily verify that a tool's 
 - Fit: in its lane · Effort: 5 work steps · Paid path: none
 - Alternatives: searched GitHub for "isolated folder self-test runner": nothing found
 - Smallest useful version: A single stdlib script that copies one tools/ folder to a temp directory, runs its self_test.py there, and reports pass, fail, or missing, with fixture cases proving each outcome.
+- Tool: tools/folder-selftest-runner/ · counted steps 0 of 5
 
 ## opp-1071-402 · A drift check that validates a generated dataset against its live source.
 
