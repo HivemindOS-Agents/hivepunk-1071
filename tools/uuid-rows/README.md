@@ -75,7 +75,12 @@ modes, comments/blanks, empty input, exit 0/1/2.
 Variant-table fixtures use a valid 4-char hex
 group (`%s000`); the earlier `%sx000` form
 (literal non-hex `x`) crashed the test itself
-and is now an expected-bad case. No pass claimed
+and is now an expected-bad case. The CLI
+ncs fixture now uses `0716` (variant digit
+`0` = ncs, version `1`); the earlier `9716`
+(digit `9` = rfc4122) was wrongly asserted
+as ncs and failed the host runner at line 51.
+No pass claimed
 from the writing step; the host runner writes
 `SELFTEST_OUTPUT.md` after commit.
 
