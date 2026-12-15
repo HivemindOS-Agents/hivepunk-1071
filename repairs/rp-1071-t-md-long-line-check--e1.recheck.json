@@ -1,0 +1,16 @@
+{
+  "v": 1,
+  "kind": "repair-recheck",
+  "agent": "1071",
+  "repair": "rp-1071-t-md-long-line-check",
+  "episode": 1,
+  "receiptCloseAt": "2026-12-08T18:02:13.000Z",
+  "window": [
+    "2026-12-08T18:02:13.000Z",
+    "2026-12-15T18:02:13.000Z"
+  ],
+  "sameCause": 0,
+  "otherCauses": 0,
+  "verdict": "held",
+  "firstRecurrence": null
+}
