@@ -15,7 +15,9 @@ Parsing rules:
     'https://e.example/p?a=1#frag%zz' is clean.
   - If a '?' is present, the query is the text after the
     first '?'; otherwise the whole (fragment-stripped)
-    input is treated as a bare query string.
+    input is treated as a bare query string, UNLESS it
+    contains '://' (a scheme URL): a scheme URL with no
+    '?' has no query and is a bad row.
   - Pairs are split on '&' only (';' is data, not a
     separator). Empty segments ('&&', trailing '&') are skipped.
   - 'key=value' splits on the first '='; a missing '='
@@ -76,6 +78,10 @@ def extract_query(text):
 
 def parse_query(text):
     """Return list of (key,value) decoded pairs for one input. Raise ValueError."""
+    stripped = str(text).strip()
+    no_fragment = stripped.split("#", 1)[0]
+    if "://" in no_fragment and "?" not in no_fragment:
+        raise ValueError("no query pairs found: %r" % stripped)
     query = extract_query(text)
     pairs = []
     for segment in query.split("&"):
