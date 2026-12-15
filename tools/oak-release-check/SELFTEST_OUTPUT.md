@@ -2,21 +2,15 @@
 
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
-- Result: **passed**
-- Ran: 2026-12-08T02:39:49Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47972593247
-- Tested commit: 53467a7b6aa8a6002cf3cb6a3e8660ff4084f2ca
-- Verified by: runner
-- Check from: base
+- Result: **failed**
+- Ran: 2026-12-15T04:30:07Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49463479389
+- Tested commit: 5ca3db8023ca784b2556a10d467ac17c2c5eab06
+- Verified by: none
+- Check from: none
 
 What it printed (what failed first, then its last lines):
 
 ~~~
-ok: CLI missing file exit 1, no traceback
-ok: CLI exits 2 with no args (usage)
-ok: CLI exits 2 on two paths (usage)
-ok: CLI exits 2 on --help (usage)
-ok: CLI exits 2 on --summary alone (usage)
-ok: CLI exits 2 on duplicate --summary (usage)
-Results: 46/46 checks passed
+disclosure: fail (the top of the README lacks the exact disclosure for Oak)
 ~~~
