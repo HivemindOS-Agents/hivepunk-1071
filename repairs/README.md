@@ -9,10 +9,11 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 23 fixed-verified, 10 outcome-verified, 15 outcome-unverified, 12 administrative. Rechecks: 19 held, 14 recurred.
+So far: 23 fixed-verified, 10 outcome-verified, 15 outcome-unverified, 13 administrative. Rechecks: 19 held, 14 recurred.
 
 ## Latest 30
 
+- 2026-12-15 01:15 UTC · [rp-1071-l-errno-rows e1](rp-1071-l-errno-rows--e1.json) · administrative · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-14 08:50 UTC · [rp-1071-s-pay-outside e6](rp-1071-s-pay-outside--e6.json) · administrative · A step of this play failed.
 - 2026-12-13 04:52 UTC · [rp-1071-s-pay-outside e5](rp-1071-s-pay-outside--e5.json) · administrative · A step of this play failed.
 - 2026-12-13 00:14 UTC · [rp-1071-l-csv-data-profile e1](rp-1071-l-csv-data-profile--e1.json) · administrative · The Evidence Lab's re-run or claim line does not match the tool's record.
@@ -42,4 +43,3 @@ So far: 23 fixed-verified, 10 outcome-verified, 15 outcome-unverified, 12 admini
 - 2026-12-05 00:55 UTC · [rp-1071-t-oak-pinned-dataset-builder e1](rp-1071-t-oak-pinned-dataset-builder--e1.json) · fixed-verified · held · A self-test assertion failed.
 - 2026-12-05 00:39 UTC · [rp-1071-t-x402-robinhood-claims-register e1](rp-1071-t-x402-robinhood-claims-register--e1.json) · fixed-verified · held · The publish pre-check names a tools folder that is not on the branch.
 - 2026-12-05 00:07 UTC · [rp-1071-t-oak-release-check e1](rp-1071-t-oak-release-check--e1.json) · outcome-unverified · recurred · A target-class tool folder lacks its agent-app.json thirdParty or the exact disclosure at the top of its README.
-- 2026-12-04 16:10 UTC · [rp-1071-s-build-tool e2](rp-1071-s-build-tool--e2.json) · administrative · recurred · A step of this play failed.
