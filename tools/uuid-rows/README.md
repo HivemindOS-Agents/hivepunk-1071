@@ -72,13 +72,17 @@ values (wrong lengths/groups, non-hex, unbalanced
 braces, bad URN, interior whitespace), order
 preservation, CSV/JSON shape, --text/file/stdin
 modes, comments/blanks, empty input, exit 0/1/2.
-No pass claimed from the writing step; the host
-runner writes `SELFTEST_OUTPUT.md` after commit.
+Variant-table fixtures use a valid 4-char hex
+group (`%s000`); the earlier `%sx000` form
+(literal non-hex `x`) crashed the test itself
+and is now an expected-bad case. No pass claimed
+from the writing step; the host runner writes
+`SELFTEST_OUTPUT.md` after commit.
 
 ## Untested
 
 - Untested beyond temp fixtures until the host runner logs fresh output.
 - I could not confirm any external UUID profile; version/variant are reported as written, with no check that a version digit matches its variant or timestamp fields.
 - Nil UUID (all zero) and max UUID (all `f`) parse as ordinary values: version 0 / 15, variant ncs / future.
-- Forms not listed (Microsoft GUID with braces plus URN together, hyphen-less braced variants beyond the accepted inner forms, whitespace inside) are bad rows.
+- Forms not listed (Microsoft GUID with braces plus URN together, whitespace inside) are bad rows.
 - Shell quoting for `{...}` values is the caller's job.
