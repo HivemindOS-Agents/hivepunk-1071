@@ -1,119 +1,85 @@
 #!/usr/bin/env python3
-"""Self-test for tz_offsets.py: stdlib only, no network, CLI subprocess checks."""
-import csv, io, json, subprocess, sys
+"""Folder-alone self-test for tz_offset_rows.py (temp fixtures only)."""
+import csv, io, json, subprocess, sys, tempfile
 from pathlib import Path
-from zoneinfo import available_timezones
-
 HERE = Path(__file__).resolve().parent
-TOOL = HERE / "tz_offsets.py"
-
-def run(*args):
-    p = subprocess.run([sys.executable, str(TOOL), *args], cwd=str(HERE),
-                       capture_output=True, text=True, timeout=60)
-    return p.returncode, p.stdout, p.stderr
-
-def ok(*args):
-    c, out, err = run(*args)
-    assert c == 0, (args, c, err)
-    return out
-
-def csv_rows(out):
-    return list(csv.DictReader(io.StringIO(out)))
-
-def jrows(out):
-    return json.loads(out)
-
-def by_zone(rows, zone):
-    m = [r for r in rows if r["zone"] == zone]
-    assert len(m) == 1, (zone, m)
-    return m[0]
-
+sys.path.insert(0, str(HERE))
+from tz_offset_rows import parse_tz_offset, process, process_lines, render_csv
+SCRIPT = HERE / "tz_offset_rows.py"
+def cli(*args, inp=None):
+    return subprocess.run([sys.executable, str(SCRIPT), *[str(a) for a in args]], cwd=str(HERE), input=inp, capture_output=True, text=True, timeout=60)
+def rows_of(t):
+    return list(csv.reader(io.StringIO(t)))
+def expect_bad(v):
+    try:
+        parse_tz_offset(v)
+    except ValueError:
+        return
+    raise AssertionError("expected bad for %r" % (v,))
 def main():
-    # Sorted CSV (winter) + header/fields + full zone set
-    out = ok("--at", "2024-01-15")
-    assert out.splitlines()[0] == "zone,region,utc_offset,offset_seconds"
-    rows = csv_rows(out)
-    zones = [r["zone"] for r in rows]
-    assert zones == sorted(zones), "CSV not sorted"
-    assert zones == sorted(available_timezones()), "zone set mismatch"
-    assert len(zones) > 100, len(zones)
-    assert all(list(r) == ["zone", "region", "utc_offset", "offset_seconds"] for r in rows[:3])
-
-    # JSON agreement with CSV
-    j = jrows(ok("--at", "2024-01-15", "--json"))
-    assert j["count"] == len(rows) and j["zones"] == rows, "JSON/CSV mismatch"
-    assert j["at"].startswith("2024-01-15"), j["at"]
-
-    # DST: Europe/London and America/New_York, winter vs summer
-    cases = [
-        ("Europe", "Europe/London", "2024-01-15", "+00:00", "0"),
-        ("Europe", "Europe/London", "2024-07-15", "+01:00", "3600"),
-        ("America", "America/New_York", "2024-01-15", "-05:00", "-18000"),
-        ("America", "America/New_York", "2024-07-15", "-04:00", "-14400"),
+    good = [
+        ("Z", "+00:00", 0, 0, 0, 0, 0),
+        ("z", "+00:00", 0, 0, 0, 0, 0),
+        ("UTC", "+00:00", 0, 0, 0, 0, 0),
+        ("gmt", "+00:00", 0, 0, 0, 0, 0),
+        ("+05:30", "+05:30", 19800, 330, 1, 5, 30),
+        ("-08:00", "-08:00", -28800, -480, -1, 8, 0),
+        ("-05:00", "-05:00", -18000, -300, -1, 5, 0),
+        ("+0530", "+05:30", 19800, 330, 1, 5, 30),
+        ("-0800", "-08:00", -28800, -480, -1, 8, 0),
+        ("+05", "+05:00", 18000, 300, 1, 5, 0),
+        ("-5", "-05:00", -18000, -300, -1, 5, 0),
+        ("+5:45", "+05:45", 20700, 345, 1, 5, 45),
+        ("UTC+05:30", "+05:30", 19800, 330, 1, 5, 30),
+        ("GMT-08:00", "-08:00", -28800, -480, -1, 8, 0),
+        ("utc-12:00", "-12:00", -43200, -720, -1, 12, 0),
+        ("+14:00", "+14:00", 50400, 840, 1, 14, 0),
+        ("-00:30", "-00:30", -1800, -30, -1, 0, 30),
+        ("+00:00", "+00:00", 0, 0, 0, 0, 0),
+        ("-00:00", "+00:00", 0, 0, 0, 0, 0),
+        ("  +02:00  ", "+02:00", 7200, 120, 1, 2, 0),
     ]
-    for region, zone, date, off, secs in cases:
-        r = by_zone(csv_rows(ok("--at", date, "--region", region)), zone)
-        assert r["utc_offset"] == off and r["offset_seconds"] == secs, (zone, date, r)
-        rj = by_zone(jrows(ok("--at", date, "--region", region, "--json"))["zones"], zone)
-        assert rj == r, (rj, r)
-
-    # --region filtering
-    erows = csv_rows(ok("--at", "2024-01-15", "--region", "Europe"))
-    assert erows and all(r["region"] == "Europe" for r in erows), erows[:3]
-    assert by_zone(erows, "Europe/London")["utc_offset"] == "+00:00"
-    arows = csv_rows(ok("--at", "2024-07-15", "--region", "America"))
-    assert arows and all(r["region"].startswith("America") for r in arows)
-    # Well-formed prefix matching nothing: success, header only
-    assert ok("--at", "2024-01-15", "--region", "Nowhere") == "zone,region,utc_offset,offset_seconds\n"
-    assert jrows(ok("--at", "2024-01-15", "--region", "Nowhere", "--json"))["count"] == 0
-
-    # --group-by offset: CSV/JSON agree, sorted numerically, totals match
-    gout = ok("--at", "2024-01-15", "--group-by", "offset")
-    assert gout.splitlines()[0] == "utc_offset,offset_seconds,count"
-    groups = csv_rows(gout)
-    gj = jrows(ok("--at", "2024-01-15", "--group-by", "offset", "--json"))
-    assert gj["total"] == len(rows) and gj["group_count"] == len(groups)
-    assert sum(int(g["count"]) for g in groups) == len(rows)
-    secs = [int(g["offset_seconds"]) for g in groups if g["offset_seconds"] != ""]
-    assert secs == sorted(secs), "groups not sorted by offset_seconds"
-    norm = [{"utc_offset": g["utc_offset"], "offset_seconds": g["offset_seconds"], "count": int(g["count"])} for g in groups]
-    assert gj["groups"] == norm, "group JSON/CSV mismatch"
-    assert any(g["utc_offset"] == "+00:00" and g["offset_seconds"] == "0" for g in groups)
-    # Group-by respects --region
-    ej = jrows(ok("--at", "2024-01-15", "--region", "Europe", "--group-by", "offset", "--json"))
-    assert ej["total"] == len(erows), (ej["total"], len(erows))
-
-    # --compare-at: delta, inclusions/exclusions, sorted, determinism
-    cargs = ("--at", "2024-01-15", "--compare-at", "2024-07-15")
-    cout1 = ok(*cargs); cout2 = ok(*cargs)
-    assert cout1 == cout2, "compare-at not deterministic"
-    assert cout1.splitlines()[0] == ("zone,region,offset_at,offset_seconds_at," "offset_compare_at,offset_seconds_compare_at,delta_seconds")
-    crows = csv_rows(cout1)
-    czones = [r["zone"] for r in crows]
-    assert czones == sorted(czones), "compare rows not sorted"
-    cj = jrows(ok(*cargs, "--json"))
-    assert cj["count"] == len(crows) and cj["zones"] == crows, "compare JSON/CSV mismatch"
-    for zone, delta in [("Europe/London", "3600"), ("America/New_York", "3600"), ("Australia/Sydney", "-3600")]:
-        r = by_zone(crows, zone)
-        assert r["delta_seconds"] == delta, (zone, r)
-        assert int(r["offset_seconds_compare_at"]) - int(r["offset_seconds_at"]) == int(delta)
-    assert "UTC" not in czones and "Asia/Kathmandu" not in czones, czones
-    # Compare respects --region; comparing a date to itself is empty
-    crj = jrows(ok(*cargs, "--region", "Europe", "--json"))
-    assert all(r["region"] == "Europe" for r in crj["zones"]) and crj["count"] > 0
-    assert jrows(ok("--at", "2024-01-15", "--compare-at", "2024-01-15", "--json"))["count"] == 0
-
-    # Bad date / bad region / bad combination: exit 2, nothing on stdout
-    bad = [
-        ("--at", "2024-13-40"), ("--at", "not-a-date"), ("--at", "2024-01-15", "--compare-at", "bogus"),
-        ("--at", "2024-01-15", "--region", "Bad Region"), ("--at", "2024-01-15", "--region", "../bad"),
-        ("--at", "2024-01-15", "--region", ""),
-        ("--at", "2024-01-15", "--compare-at", "2024-07-15", "--group-by", "offset"),
-    ]
-    for args in bad:
-        c, out2, err = run(*args)
-        assert c == 2 and out2 == "" and err.strip(), (args, c, out2, err)
+    for text, canon, secs, mins, sign, hh, mm in good:
+        p = parse_tz_offset(text)
+        assert p == {"canonical": canon, "total_seconds": secs, "total_minutes": mins, "sign": sign, "hours": hh, "minutes": mm}, (text, p)
+    for bad in ["", "   ", "05:30", "5:30", "UTC05:30", "+05:60", "+15:00", "+14:01",
+                "-13:00x", "+05:30:00", "+5:3", "+053", "+", "-", "Z+05:00", "UT+05:00",
+                "GMT+25:00", "+ 05:00", "05", "EST", "UTC+05:30:00", "+05:3a", "++05:00",
+                "+0060", "+99:00"]:
+        expect_bad(bad)
+    res = process(["Z", "bogus", "-08:00"])
+    assert [r["input"] for r in res["rows"]] == ["Z", "bogus", "-08:00"]
+    assert [r["ok"] for r in res["rows"]] == [True, False, True]
+    assert res["summary"] == {"total": 3, "ok": 2, "bad": 1} and res["clean"] is False
+    b = res["rows"][1]
+    assert b["canonical"] == "" and b["total_seconds"] is None and b["total_minutes"] is None and b["error"], b
+    assert process(["Z", "+05:30"])["clean"] is True
+    assert [r["input"] for r in process_lines(["# c", "", "  Z  "])["rows"]] == ["Z"]
+    parsed = rows_of(render_csv(process(["+05:30", "bogus"])))
+    assert parsed[0] == ["input", "canonical", "total_seconds", "total_minutes", "sign", "hours", "minutes", "status", "error"], parsed
+    assert parsed[1] == ["+05:30", "+05:30", "19800", "330", "1", "5", "30", "ok", ""], parsed
+    assert parsed[2][1] == "" and parsed[2][2] == "" and parsed[2][7] == "bad" and parsed[2][8], parsed
+    p = cli("--text", "Z", "--text", "-05:00")
+    assert p.returncode == 0, (p.returncode, p.stdout, p.stderr)
+    p = cli("--json", "--text", "UTC+05:30", "--text", "bogus")
+    assert p.returncode == 1, (p.returncode, p.stdout, p.stderr)
+    obj = json.loads(p.stdout)
+    assert [r["ok"] for r in obj["rows"]] == [True, False] and obj["rows"][0]["canonical"] == "+05:30"
+    assert obj["rows"][1]["total_seconds"] is None and obj["summary"] == {"total": 2, "ok": 1, "bad": 1} and obj["clean"] is False
+    assert all(set(r) == {"index", "input", "canonical", "total_seconds", "total_minutes", "sign", "hours", "minutes", "ok", "error"} for r in obj["rows"])
+    with tempfile.TemporaryDirectory() as td:
+        f = Path(td) / "tz.txt"
+        f.write_text("# h\nZ\n\nbad\n+05:30\n")
+        p = cli(f); assert p.returncode == 1; assert [r[7] for r in rows_of(p.stdout)[1:]] == ["ok", "bad", "ok"]
+        p = cli("--json", f); assert p.returncode == 1 and json.loads(p.stdout)["summary"]["bad"] == 1
+        p = cli("-", inp="-08:00\n"); assert p.returncode == 0
+        p = cli(inp="Z\n"); assert p.returncode == 0 and "+00:00" in p.stdout
+        f.write_text("# only\n\n")
+        p = cli(f); assert p.returncode == 0 and len(rows_of(p.stdout)) == 1
+        p = cli("--json", f); assert p.returncode == 0 and json.loads(p.stdout)["summary"] == {"total": 0, "ok": 0, "bad": 0}
+        for args in [(str(Path(td) / "missing.txt"),), ("--nope",), ("--text",)]:
+            p = cli(*args); assert p.returncode == 2, (args, p.returncode, p.stdout, p.stderr)
+    assert cli("--help").returncode == 0
     print("PASS")
-
 if __name__ == "__main__":
     main()
