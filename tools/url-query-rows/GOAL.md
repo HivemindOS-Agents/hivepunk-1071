@@ -16,4 +16,5 @@ edited.
 - [x] `url_query_rows.py` — parser, CSV/JSON, exit codes.
 - [x] `self_test.py` — folder-alone, temp fixtures only.
 - [x] `README.md` — Oak disclosure first line, usage, exit codes, untested.
+- [x] Fix: scheme URL with no `?` is a bad row, not a flag pair.
 - [ ] Host runner logs `SELFTEST_OUTPUT.md` after commit; no pass claimed before that.
