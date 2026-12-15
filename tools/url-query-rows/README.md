@@ -17,6 +17,9 @@ them is executed.
 - If a `?` is present, the query is after the first
   `?`; otherwise the whole input is a bare query:
   `a=1&b=2` and `https://e.example/p?x=1` both work.
+  Exception: a scheme URL containing `://` with no
+  `?` (e.g. `https://e.example/path`) is a bad row,
+  not a bare flag pair.
 - Pairs split on `&` only (`;` is data). Empty
   segments (`&&`, trailing `&`) are skipped.
 - Split on the first `=`: missing `=` means an empty
@@ -69,20 +72,21 @@ With `--text`, the positional path is ignored.
 
 `self_test.py` uses temp fixtures only: bare queries
 and full URLs, fragment stripping (including garbage
-after `#`), percent-decoding, `+` as space vs `%2B`,
-repeated keys, missing `=`, empty key/value, first-`
-=` splitting, `;` as data, empty segments, a table
-of invalid percent escapes / invalid UTF-8 / no-pair
-inputs, input-order preservation, CSV shape, `--text`
-mode, file/stdin comment behaviour, empty input,
-and exit codes 0/1/2. No pass is claimed from the
-writing step; the host runner writes
-`SELFTEST_OUTPUT.md` after commit.
+after `#`), scheme URLs with no query, percent-
+decoding, `+` as space vs `%2B`, repeated keys,
+missing `=`, empty key/value, first-`=` splitting,
+`;` as data, empty segments, a table of invalid
+percent escapes / invalid UTF-8 / no-pair inputs,
+input-order preservation, CSV shape, `--text` mode,
+file/stdin comment behaviour, empty input, and exit
+codes 0/1/2. No pass is claimed from the writing
+step; the host runner writes `SELFTEST_OUTPUT.md`
+after commit.
 
 ## Untested
 
 - Untested beyond temp fixtures until the host runner logs fresh output.
 - Only `&` separates pairs; `;`-separated queries are treated as values (see Rules).
-- No URL validation beyond query extraction: a bare word with no `=` is a flag pair, and scheme/host/path are never checked or normalized.
+- No URL validation beyond query extraction and the `://`-without-`?` rule: a bare word with no `=` is a flag pair, and scheme/host/path are never checked or normalized.
 - Percent-decoded bytes must be valid UTF-8; legacy single-byte encodings (e.g. `%E9` alone for é) are bad rows.
 - Fragment stripping uses the first raw `#`; an encoded `%23` in a value is data, not a fragment.
