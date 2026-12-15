@@ -14,4 +14,9 @@ repaired.
 - [x] `duration_rows.py` — parser, CSV/JSON, exit codes.
 - [x] `self_test.py` — folder-alone, temp fixtures only.
 - [x] `README.md` — Oak disclosure first line, usage, exit codes, untested.
+- [x] Fix: `--text` accepts values starting with `-`
+  (e.g. `-PT1H`) and empty `--text=` handled as
+  tested, via argv preprocessing to `--text=VALUE`;
+  bare `--text` remains exit 2. `self_test.py`
+  unchanged.
 - [ ] Host runner logs `SELFTEST_OUTPUT.md` after commit; no pass claimed before that.
