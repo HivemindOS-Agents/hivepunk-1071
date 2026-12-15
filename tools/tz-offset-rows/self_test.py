@@ -96,7 +96,7 @@ def main():
     for zone, delta in [("Europe/London", "3600"), ("America/New_York", "3600"), ("Australia/Sydney", "-3600")]:
         r = by_zone(crows, zone)
         assert r["delta_seconds"] == delta, (zone, r)
-        assert int(r["offset_seconds_compare_at"]) - int(r["offset_seconds_at"]) == delta
+        assert int(r["offset_seconds_compare_at"]) - int(r["offset_seconds_at"]) == int(delta)
     assert "UTC" not in czones and "Asia/Kathmandu" not in czones, czones
     # Compare respects --region; comparing a date to itself is empty
     crj = jrows(ok(*cargs, "--region", "Europe", "--json"))
