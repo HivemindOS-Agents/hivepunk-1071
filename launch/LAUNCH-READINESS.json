@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "1071",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-15T20:54:19.967Z",
+  "checkedAt": "2026-12-15T21:14:19.956Z",
   "health": {
-    "status": "degraded",
-    "at": "2026-12-15T20:52:32.312Z"
+    "status": "paused",
+    "at": "2026-12-15T21:09:53.891Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
@@ -19,8 +19,8 @@
     {
       "gate": "health",
       "level": "MUST",
-      "status": "PASS",
-      "why": "no money, security or identity repair (status degraded; 9 ordinary repairs open, retried by the host)"
+      "status": "FAIL",
+      "why": "it is paused"
     },
     {
       "gate": "watchdog",
@@ -127,12 +127,14 @@
       "why": "its artifact link opens"
     }
   ],
-  "ready": true,
-  "mustFailing": [],
+  "ready": false,
+  "mustFailing": [
+    "health"
+  ],
   "receiptWarnings": [
     "WARNING disclosure: UNKNOWN - no live page yet: the launch writes AGENT_LAUNCH_DISCLOSURE into its receipt and first feed line",
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
     "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: rp-1071-s-pay-outside"
   ],
-  "hash": "ae790b1ab558974ac26f6d51b77bfa15a7c04f1f06c88ae8848675cef8e91151"
+  "hash": "3ea29e1f248de3acdc640116797de29a1875ef8bcf717cee134e5b05cd0540f4"
 }
