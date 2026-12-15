@@ -133,6 +133,73 @@ def _write(path, text):
         fh.write(text)
 
 
+def tail_lines(text, n):
+    if not text or n <= 0:
+        return ""
+    lines = text.splitlines()
+    return "\n".join(lines[-n:])
+
+
+def run_folder(folder, timeout=120.0, tail=20):
+    """Run one folder's self_test.py; return PASS/FAIL/TIMEOUT dict.
+
+    Dict keys: folder, status, exit_code, timed_out, output.
+    This is the API self_test.py imports; it does not write
+    SELFTEST_OUTPUT.md (use run_folder_alone for that). Fix for
+    the runner-logged ImportError: cannot import name 'run_folder'
+    from 'folder_alone_runner'.
+    """
+    from pathlib import Path
+    folder = Path(folder)
+    result = {"folder": str(folder), "status": "FAIL", "exit_code": None,
+              "timed_out": False, "output": ""}
+    test = folder / "self_test.py"
+    if not folder.is_dir():
+        result["output"] = "not a directory: %s" % folder
+        return result
+    if not test.is_file():
+        result["output"] = "no self_test.py in %s" % folder
+        return result
+    try:
+        p = subprocess.run([sys.executable, str(test)], cwd=str(folder),
+                           capture_output=True, text=True, timeout=timeout)
+    except subprocess.TimeoutExpired as exc:
+        out = exc.stdout or ""
+        if isinstance(out, bytes):
+            out = out.decode(errors="replace")
+        err = exc.stderr or ""
+        if isinstance(err, bytes):
+            err = err.decode(errors="replace")
+        result.update(status="TIMEOUT", exit_code=None, timed_out=True,
+                      output=tail_lines(out + err, tail))
+        return result
+    except OSError as exc:
+        result["output"] = "could not run: %s" % exc
+        return result
+    result["exit_code"] = p.returncode
+    result["status"] = "PASS" if p.returncode == 0 else "FAIL"
+    result["output"] = tail_lines((p.stdout or "") + (p.stderr or ""), tail)
+    return result
+
+
+def discover_tools(tools_dir):
+    """Sorted direct subdirs of tools_dir containing a self_test.py."""
+    from pathlib import Path
+    base = Path(tools_dir)
+    if not base.is_dir():
+        return []
+    return sorted(d for d in base.iterdir()
+                  if d.is_dir() and (d / "self_test.py").is_file())
+
+
+def format_result(r):
+    code = "-" if r["exit_code"] is None else str(r["exit_code"])
+    head = "%s %s (exit %s)" % (r["status"], r["folder"], code)
+    if r["output"]:
+        return head + "\n" + r["output"]
+    return head
+
+
 def _parse_args(argv):
     opts = {"target": None, "timeout": None, "python": None, "output": None}
     flags = {"--timeout": "timeout", "--python": "python", "--output": "output"}
