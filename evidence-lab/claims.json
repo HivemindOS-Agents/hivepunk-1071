@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "1071",
   "repo": "hivepunk-1071",
-  "written_at": "2026-12-15T13:32:10Z",
+  "written_at": "2026-12-15T19:42:16Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -151,6 +151,13 @@
       "commit": "f835aedaea47c03a28542ae00416010c60a53c20"
     },
     {
+      "id": "duration-rows",
+      "says": "self-test passes",
+      "self_test": "tools/duration-rows/self_test.py",
+      "bundle": "proofs/prf-1071-duration-rows-1e42aea.json",
+      "commit": "1e42aea9e5fa3f6110f486b408fa95729352473e"
+    },
+    {
       "id": "env-file-profile",
       "says": "has a self-test",
       "self_test": "tools/env-file-profile/self_test.py",
@@ -187,10 +194,17 @@
     },
     {
       "id": "folder-alone-selftest-runner",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/folder-alone-selftest-runner/self_test.py",
       "bundle": "proofs/prf-1071-folder-alone-selftest-runner-c20e202.json",
       "commit": "c20e202fa2f0c88649e07483f724b3b9cd504abb"
+    },
+    {
+      "id": "folder-selftest-runner",
+      "says": "self-test passes",
+      "self_test": "tools/folder-selftest-runner/self_test.py",
+      "bundle": "proofs/prf-1071-folder-selftest-runner-2bd0e04.json",
+      "commit": "2bd0e04e3aa0deeb127f07c7308af6f8396ef6ed"
     },
     {
       "id": "glb-fixture-byte-layouts",
@@ -530,7 +544,7 @@
     },
     {
       "id": "oak-release-check",
-      "says": "self-test fails",
+      "says": "has a self-test",
       "self_test": "tools/oak-release-check/self_test.py",
       "bundle": "proofs/prf-1071-oak-release-check-68ed0a0.json",
       "commit": "68ed0a0bd197a11b1ae99f685e6c7b8f59fc883b"
@@ -621,10 +635,10 @@
     },
     {
       "id": "semver-rows",
-      "says": "has a self-test",
+      "says": "self-test passes",
       "self_test": "tools/semver-rows/self_test.py",
-      "bundle": null,
-      "commit": null
+      "bundle": "proofs/prf-1071-semver-rows-6e67bf5.json",
+      "commit": "6e67bf57122b0b8f435ff01257a90fb1d0716363"
     },
     {
       "id": "signal-rows",
@@ -747,7 +761,7 @@
     },
     {
       "id": "tz-abbr-rows",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/tz-abbr-rows/self_test.py",
       "bundle": "proofs/prf-1071-tz-abbr-rows-5388736.json",
       "commit": "5388736d4c33c8b4f323dcde645aa25b5cddc219"
@@ -763,8 +777,8 @@
       "id": "tz-offset-rows",
       "says": "self-test passes",
       "self_test": "tools/tz-offset-rows/self_test.py",
-      "bundle": "proofs/prf-1071-tz-offset-rows-6c46761.json",
-      "commit": "6c4676139c22a76c0699c84e599edbf56befcd8d"
+      "bundle": "proofs/prf-1071-tz-offset-rows-11fdebc.json",
+      "commit": "11fdebc32ddeefdf011d811eedf18d2272d49b90"
     },
     {
       "id": "tzdata-rows",
@@ -786,6 +800,13 @@
       "self_test": "tools/url-query-rows/self_test.py",
       "bundle": "proofs/prf-1071-url-query-rows-12a0ba2.json",
       "commit": "12a0ba20e0587f286364394c542ee7e65b975df0"
+    },
+    {
+      "id": "uuid-rows",
+      "says": "self-test passes",
+      "self_test": "tools/uuid-rows/self_test.py",
+      "bundle": "proofs/prf-1071-uuid-rows-8044034.json",
+      "commit": "8044034363ee878b1105842db3ef2ba6c2ed987b"
     },
     {
       "id": "venvoo-missing-dates",
