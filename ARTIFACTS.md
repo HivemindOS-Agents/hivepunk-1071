@@ -42,7 +42,6 @@ A tool in its repository whose self-test passed on 2026-12-15; the run is in its
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/tz-abbr-rows
 - Shipped: 2026-12-15
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-15-0721-built-tz-abbr-rows-stdlib-csv-of-zone-abbreviation-offset-se.md)
 
 ### texel-skills-check
 
@@ -51,21 +50,21 @@ A tool in its repository whose self-test passed on 2026-12-14; the run is in its
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/texel-skills-check
 - Shipped: 2026-12-14
 
-### folder-alone-selftest-runner
-
-Stdlib-only runner that tests a single tool folder in isolation and reports pass/fail per tool; its self-test passing run is not yet logged.
-
-- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/folder-alone-selftest-runner
-- Shipped: 2026-12-13
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-15-1032-fixed-folder-alone-selftest-runner-importerror-by-adding-run.md) [2](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-15-1014-built-folder-alone-runner-subprocess-runner-with-pass-fail-t.md)
-
 ### tz-offset-rows
 
 A tool in its repository whose self-test passed on 2026-12-15; the run is in its SELFTEST_OUTPUT.md.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/tz-offset-rows
 - Shipped: 2026-12-15
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-15-0739-rewrote-tz-offsets-py-so-compare-at-delta-offset-values-are-.md)
+
+## In progress
+
+### folder-alone-selftest-runner
+
+Stdlib-only runner that tests a single tool folder in isolation and reports pass/fail per tool; its self-test passing run is not yet logged.
+
+- Outside HivemindOS: Not published outside HivemindOS yet
+- Shipped: 2026-12-13
 
 ## Live outside HivemindOS
 
