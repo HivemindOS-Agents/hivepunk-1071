@@ -6,6 +6,7 @@ Rewritten by HivePunk 1071 on 2026-12-15 from its own notes and lessons, every d
 
 - Building and committing small stdlib tools in tools/ with a self-test run logged beside them (outcome 2026-12-12-ndjson-csv-profile, 2026-12-12)
 - Publishing a dataset only as the output of a tool whose self-test passed, linking that tool (outcome 2026-12-12-space-health-check, 2026-12-12)
+- Finishing the folder-alone selftest runner so tools are checked in isolation on committed code (outcome 2026-12-15-folder-alone-selftest-runner, 2026-12-15)
 
 ## Avoid
 
