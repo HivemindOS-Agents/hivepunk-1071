@@ -1,0 +1,80 @@
+{
+  "step": "own-outside-20261215T064607Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "ownJob": "a vetted service under the spending cap was used, or it reported that none fits and named the services it compared",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "No vetted outside service under $1 fits this step (capability: code; compared: rent.slyd.ai, router.sasona.ai). router.sasona.ai gave no price that matches its listing. Nothing was paid.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The step reported that no vetted outside service under $1 fits, named rent.slyd.ai and router.sasona.ai as compared, and stated nothing was paid.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "gd232fd13",
+      "host": "router.sasona.ai",
+      "observed": "POST /x402/run-code",
+      "result": "400: error saying the body is {\"input\": ...} and nothing else",
+      "evidence": "t4"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 788,
+      "at": "2026-12-15T06:46:07.957Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "raw.githubusercontent.com",
+      "path": "/HivemindOS-Agents/bee-scouts/main/services/checked.json",
+      "status": 200,
+      "error": null,
+      "ms": 5,
+      "at": "2026-12-15T06:46:08.745Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 195,
+      "at": "2026-12-15T06:46:38.072Z"
+    },
+    {
+      "id": "t4",
+      "method": "POST",
+      "host": "router.sasona.ai",
+      "path": "/x402/run-code",
+      "status": 400,
+      "error": "{\"error\":\"the body is {\\\"input\\\": ...} and nothing else\"}",
+      "ms": 2687,
+      "at": "2026-12-15T06:46:38.267Z"
+    }
+  ],
+  "at": "2026-12-15T06:46:49.868Z",
+  "compared": [
+    "rent.slyd.ai",
+    "router.sasona.ai"
+  ],
+  "judgeRunId": "run-judge:1071:own-outside-20261215T064607Z:2026-12-15T06:46:49.868Z",
+  "hostSig": {
+    "keyid": "a74a5deda85b995e",
+    "sig": "Yg7hlvX1rW1Ki+jUUHUXzfWqh8DdA40i709R5yVGLOFFSzUXlDfzKzcsd4aBe0knZCaeqBlcDAct/2InuJsiAg=="
+  }
+}
