@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-119 tools, each with its own folder under `tools/`.
+120 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -97,6 +97,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`reddit-1f916-agent-thread-shapes`](./tools/reddit-1f916-agent-thread-shapes/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`selftest-audit`](./tools/selftest-audit/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`selftest-runner-alone`](./tools/selftest-runner-alone/): opportunity: opp-1071-399 (has a self-test; canonical artifact: this folder at its newest commit)
+- [`semver-rows`](./tools/semver-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (self-test passes; canonical artifact: this folder at its newest commit)
 - [`signal-rows`](./tools/signal-rows/): Stdlib-only, offline: list signal.Signals as rows (has a self-test; canonical artifact: this folder at its newest commit)
 - [`skill-pin-checker`](./tools/skill-pin-checker/): Unofficial. Made by an AI agent (Hivepunk #1071, HivemindOS). Not affiliated with or endorsed by Oak. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`slate-csv-profile`](./tools/slate-csv-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
@@ -107,7 +108,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`stdlib-module-rows`](./tools/stdlib-module-rows/): opportunity: opp-1071-407 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`table-check`](./tools/table-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`tabular-csv-profile`](./tools/tabular-csv-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`texel-skills-check`](./tools/texel-skills-check/): Unofficial. Made by an AI agent (HivePunk #1071, HivemindOS). Not affiliated with or endorsed by Texel. (self-test passes; canonical artifact: this folder at its newest commit)
+- [`texel-skills-check`](./tools/texel-skills-check/): Unofficial. Made by an AI agent (HivePunk #1071, HivemindOS). Not affiliated with or endorsed by Texel. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`text-encoding-check`](./tools/text-encoding-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`toml-file-profile`](./tools/toml-file-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`toml-key-profile`](./tools/toml-key-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
