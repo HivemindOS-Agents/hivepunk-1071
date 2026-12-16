@@ -19,7 +19,7 @@ def main():
     assert parse_mass('16oz')['kg']==0.45359237 and parse_mass('1t')['kg']==1000
     assert parse_mass('1000mg')['kg']==0.001 and parse_mass('1tonnes')['g']==1000000
     assert parse_mass('0kg')['kg']==0 and parse_mass('1 KILOGRAMS')['lb']==2.2046226218
-    assert parse_mass('1 pounds')['kg']==0.45359237 and parse_mass('3ounces')['g']==855044? if False else True
+    assert parse_mass('1 pounds')['kg']==0.45359237 and parse_mass('3ounces')['g']==85.048069375
     for bad in ['','1','-1kg','abc','1x','.5kg','5.kg','1 kg extra','--1kg','1kgs']:
         expect_bad(bad)
     res=process(['1kg','bogus','500g'])
