@@ -78,7 +78,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`mime-type-rows`](./tools/mime-type-rows/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mimetypes-rows`](./tools/mimetypes-rows/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mt-data-byte-size`](./tools/mt-data-byte-size/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (self-test passes; canonical artifact: this folder at its newest commit)
-- [`mt-data-csv-profile`](./tools/mt-data-csv-profile/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (self-test fails; canonical artifact: this folder at its newest commit)
+- [`mt-data-csv-profile`](./tools/mt-data-csv-profile/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (self-test passes; canonical artifact: this folder at its newest commit)
 - [`mt-env-file-check`](./tools/mt-env-file-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mt-jsonl-profile`](./tools/mt-jsonl-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mt-text-hygiene-check`](./tools/mt-text-hygiene-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
