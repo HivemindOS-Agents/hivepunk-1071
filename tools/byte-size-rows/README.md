@@ -4,64 +4,33 @@ Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet
 
 opportunity: none
 
-Stdlib-only, offline parser/formatter converting human byte
-sizes to integer bytes, one size per line. Input order is
-preserved in output. Blank lines and `#` comment lines are
-skipped. Input text is data only; nothing in it is executed.
+Stdlib-only, offline parser turning byte-size strings into a byte count. Input values are data only; nothing in them is executed.
 
-Supported forms:
+## Rules
 
-- Plain integer/decimal — bytes (e.g. `42`, `1024`)
-- `B` — bytes (e.g. `512 B`, `512B`)
-- Binary: `KiB`, `MiB`, `GiB`, `TiB`, `PiB`, `EiB` (1024-based;
-  e.g. `1.5 KiB` = 1536, `1 GiB` = 1073741824)
-- Decimal/SI: `KB`, `MB`, `GB`, `TB`, `PB`, `EB` (1000-based;
-  e.g. `1.5 KB` = 1500, `1 GB` = 1000000000)
-- Units are case-insensitive, the space before the unit is
-  optional, decimals use `.` only, and results round to the
-  nearest integer byte (halves up).
+- Accepted: `<number><unit>` with optional space. Number is non-negative with digits both sides of `.` or `,`. Units case-insensitive: `B`=1, decimal `KB/MB/GB/TB/PB`=1000^n, binary `KiB/MiB/GiB/TiB/PiB`=1024^n. Examples: `500B`, `1.5KiB`, `2MB`, `1GiB`.
+- `bytes` is number x multiplier. Normalized form is `<bytes> B` (`1.5KiB` -> `1536 B`, fractional bytes kept as decimal e.g. `1.5 B`).
+- Bad rows: empty, bare number, unknown unit, negative, malformed number, trailing text. On bad rows `bytes` is empty (CSV) / null (JSON) and `normalized` is empty.
 
-Invalid values (e.g. empty, `KB` alone, `-1KB`, `1e3KB`,
-`1,024`, `1 XB`, `hello`) are reported as bad rows with an
-error message; `bytes` is empty/`null` for them.
-
-`format_byte_size(n)` formats integer bytes with the largest
-binary unit (e.g. `1536` -> `1.5 KiB`, `1048576` -> `1 MiB`);
-it is an API function, tested by the self-test, not a CLI mode.
+`parse_bytes(text)`, `process(values)`, `process_lines(lines)`, `render_csv(result)` are importable.
 
 ## Usage
 
 ~~~sh
+python3 byte_size_rows.py --text "1.5KiB" --text "2MB"
+python3 byte_size_rows.py --json --text "1GiB"
 python3 byte_size_rows.py sizes.txt
-python3 byte_size_rows.py --json sizes.txt
-python3 byte_size_rows.py - < sizes.txt
-printf '1 KiB\n1.5 KB\n42\n' | python3 byte_size_rows.py
 python3 self_test.py
 ~~~
 
-Text output is CSV with header `input,bytes,status,error`.
-`--json` output is `{"rows":[{index,input,bytes,ok,error}],"summary":{total,ok,bad},"clean":bool}`.
+File/stdin mode skips blank lines and `#` comments. Text output is CSV `input,normalized,bytes,status,error`. `--json` output is `{rows:[{index,input,normalized,bytes,ok,error}],summary:{total,ok,bad},clean:bool}`. `--text` takes priority over the path.
 
 ## Exit codes
 
-- `0` — clean: every size row parsed.
-- `1` — at least one bad row.
-- `2` — usage error: bad arguments, input file missing/unreadable/non-UTF-8.
-
-## Self-test
-
-`self_test.py` uses temp fixtures only: known conversions
-(plain, `B`, binary vs decimal units, decimals, rounding,
-case/space variants), a list of invalid forms, formatting and
-parse/format round-trips, input-order preservation, CSV/JSON
-agreement, stdin, empty/comments-only input, and exit codes
-0/1/2. No pass is claimed from the writing step; the host
-runner writes `SELFTEST_OUTPUT.md` after commit.
+- `0` clean, `1` at least one bad row, `2` usage/unreadable input.
 
 ## Untested
 
 - Untested beyond temp fixtures until the host runner logs fresh output.
-- `KB`/`MB`/`GB` are treated as 1000-based (SI decimal) and `KiB`/`MiB`/`GiB` as 1024-based; tools that treat `KB` as 1024 will disagree.
-- Single-letter units (`1K`, `1M`), thousand separators, decimal commas, and scientific notation are rejected as invalid.
-- Formatting rounds to 2 decimal places, so arbitrary byte counts do not round-trip exactly through `format_byte_size` (only the tested exact values do).
-- No CSV-column input mode: each line must be exactly one byte size.
+- Bare single-letter units (`K`, `M`, `G`) and bit units (`kb` as kilobits) are bad rows by design; `KB` means kilobytes (1000 bytes).
+- Fractional byte results are not rounded.
