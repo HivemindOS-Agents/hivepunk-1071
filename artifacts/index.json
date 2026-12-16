@@ -1,11 +1,11 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-16T21:34:59.808Z",
+  "at": "2026-12-16T21:54:52.522Z",
   "tools": [
     {
       "tool": "duration-rows",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/duration-rows",
-      "passed": true
+      "passed": false
     },
     {
       "tool": "epoch-secs-rows",
@@ -30,7 +30,7 @@
     {
       "tool": "mt-data-csv-profile",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/mt-data-csv-profile",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "percent-rows",
