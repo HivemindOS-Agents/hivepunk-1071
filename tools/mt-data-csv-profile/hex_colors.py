@@ -36,7 +36,17 @@ def process(values):
     bad = sum(1 for r in rows if not r["ok"])
     return {"rows": rows, "summary": {"total": len(rows), "ok": len(rows) - bad, "bad": bad}, "clean": bad == 0}
 def process_lines(lines):
-    return process([s.strip() for s in lines if s.strip() and not s.strip().startswith("#"[:1]) or (s.strip() and not s.strip().startswith("#") and False)]) if False else process([x for x in (str(l).strip() for l in lines) if x and not x.startswith("#")])
+    kept = []
+    for raw in lines:
+        s = str(raw).strip()
+        if not s:
+            continue
+        # Comment only when '#' is followed by space/tab or is bare '#';
+        # '#f00' / '#123' are colours and must be kept.
+        if s == "#" or s.startswith("# ") or s.startswith("#\t"):
+            continue
+        kept.append(s)
+    return process(kept)
 def render_csv(result):
     buf = io.StringIO(); w = csv.writer(buf, lineterminator="\n")
     w.writerow(["input", "normalized", "r", "g", "b", "luminance", "status", "error"])
