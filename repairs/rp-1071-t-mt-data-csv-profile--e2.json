@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "1071",
+  "repair": "rp-1071-t-mt-data-csv-profile",
+  "episode": 2,
+  "repairKind": "selfTest",
+  "artifact": "mt-data-csv-profile",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48236580437",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/1071.json"
+  },
+  "cause": {
+    "text": "AssertionError",
+    "hash": "assertionerror",
+    "laterCauses": [],
+    "hashes": [
+      "assertionerror"
+    ]
+  },
+  "openedAt": "2026-12-09T05:31:08.000Z",
+  "states": [
+    "REGRESSED",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 2,
+    "sameCause": 1,
+    "recurrences": 1
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "a65022196165",
+      "f40fecaae433",
+      "48037e72f756",
+      "2a76d210361e",
+      "2034d9985142",
+      "0d4edf3904f4",
+      "76fe84733bf5",
+      "15b6b9268e1f",
+      "b9e3e3b244fc",
+      "4687c7f2f379",
+      "c9ee3a74bc1f",
+      "8fe210eafbbd",
+      "b10421aba4ee",
+      "1200466c7f03",
+      "50e7dd60731a",
+      "1c7370a227ae"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "test-edit-only",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49909990560"
+  },
+  "close": {
+    "kind": "outcome-unverified",
+    "closedBy": "code: self-test runner passed on the base commit's check (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49909990560)",
+    "at": "2026-12-16T21:32:31.000Z",
+    "removedWithoutClosure": false,
+    "why": "its fix changed only its self-test or fixtures, so it is not a verified fix (HB-075)"
+  },
+  "recheckDue": "2026-12-23T21:32:31.000Z",
+  "cause_code": "selftest-assert-failed",
+  "cause_class": "defect",
+  "cause_line": "A self-test assertion failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/1071.json"
+}
