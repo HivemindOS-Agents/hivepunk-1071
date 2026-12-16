@@ -22,7 +22,7 @@ python3 hex_colors.py colours.txt
 python3 self_test.py
 ~~~
 
-File/stdin mode skips blank lines and lines starting with `#` only when the whole line is a comment would be ambiguous with colours, so file mode skips lines starting with `#` followed by non-hex? Note: in file mode a line starting with `#` is treated as a comment and skipped; use `--text` for colours with `#`. Text output is CSV `input,normalized,r,g,b,luminance,status,error`. `--json` output is `{rows:[{index,input,normalized,r,g,b,luminance,ok,error}],summary:{total,ok,bad},clean:bool}`. `--text` takes priority over path.
+File/stdin mode skips blank lines and comment lines where `#` is followed by a space or tab (or is a bare `#`), e.g. `# comment`. Lines like `#f00` and `#123` are colours, not comments, and are kept. Text output is CSV `input,normalized,r,g,b,luminance,status,error`. `--json` output is `{rows:[{index,input,normalized,r,g,b,luminance,ok,error}],summary:{total,ok,bad},clean:bool}`. `--text` takes priority over path.
 
 ## Exit codes
 
@@ -33,4 +33,4 @@ File/stdin mode skips blank lines and lines starting with `#` only when the whol
 - Untested beyond temp fixtures until the host runner logs fresh output.
 - Alpha forms (`#RRGGBBAA`, `#RGBA`) are rejected by design.
 - Named colours, `rgb(...)` functions, ranges and phrases are bad rows.
-- File-mode comment handling: lines starting with `#` are skipped, so a file containing only `#f00` on its own line is skipped; use `--text` or stdin values without that ambiguity as documented in self-test fixtures.
+- File-mode comments: only `# ` / `#\t` / bare `#` lines are skipped; a `#`-line without space that is not a valid colour is a bad row, not a comment.
