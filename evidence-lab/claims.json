@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "1071",
   "repo": "hivepunk-1071",
-  "written_at": "2026-12-15T19:42:16Z",
+  "written_at": "2026-12-16T01:52:25Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -805,8 +805,8 @@
       "id": "uuid-rows",
       "says": "self-test passes",
       "self_test": "tools/uuid-rows/self_test.py",
-      "bundle": "proofs/prf-1071-uuid-rows-8044034.json",
-      "commit": "8044034363ee878b1105842db3ef2ba6c2ed987b"
+      "bundle": "proofs/prf-1071-uuid-rows-6975751.json",
+      "commit": "6975751a39bb270f7485ad983082b8073dc61208"
     },
     {
       "id": "venvoo-missing-dates",
