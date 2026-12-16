@@ -1,0 +1,6 @@
+PT1H30M
+P1DT2H
+PT45S
+P2W
+PT1.5S
+bogus
