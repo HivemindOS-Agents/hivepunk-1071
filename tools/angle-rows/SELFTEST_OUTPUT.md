@@ -2,22 +2,16 @@
 
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
-- Result: **failed**
-- Ran: 2026-12-16T22:23:57Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49920064507
-- Tested commit: 83c7a249c18dd448defec03f36cff8ecba10cffb
-- Verified by: none
-- Check from: none
+- Result: **passed**
+- Ran: 2026-12-16T22:40:22Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49923156455
+- Tested commit: 458b71a21768381c006771ee735f4a9a6a4c6fb6
+- Verified by: runner
+- Check from: same-change
+- Note: This pass rests on a check that the same change edited: the check from before this change fails on the new code. The edited check also passes the code from before the change, so it may have been loosened. Observe mode: the pass counts, and it is logged.
 
 What it printed (what failed first, then its last lines):
 
 ~~~
-Traceback (most recent call last):
-  File "[redacted]", line 45, in <module>
-    if __name__=="__main__": main()
-                             ~~^^
-  File "[redacted]", line 19, in main
-    assert parse_angle("3.1415926536rad")["degrees"]==180
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError
+PASS
 ~~~
