@@ -7,26 +7,26 @@ How a repair ended is one of four kinds:
 - `fixed-verified`: a passing run of the self-test runner, a publication read back, or another owner's rescore.
 - `outcome-verified`: a later step of the same play ended done, with a public link to it.
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
-- `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
+- `administrative`: removed, not fixed. The host paused the play, reclassified the failure or removed the row, and says by which rule. It is never counted as a fix.
 
-So far: 24 fixed-verified, 11 outcome-verified, 16 outcome-unverified, 13 administrative. Rechecks: 23 held, 19 recurred.
+So far: 24 fixed-verified, 11 outcome-verified, 16 outcome-unverified, 13 administrative (51 ended on a fix or a later step, 13 removed, not fixed). Rechecks: 23 held, 20 recurred.
 
 ## Latest 30
 
 - 2026-12-15 14:29 UTC · [rp-1071-t-duration-rows e1](rp-1071-t-duration-rows--e1.json) · fixed-verified · A self-test assertion failed.
 - 2026-12-15 04:47 UTC · [rp-1071-t-tz-offset-rows e1](rp-1071-t-tz-offset-rows--e1.json) · outcome-unverified · A self-test assertion failed.
 - 2026-12-15 01:35 UTC · [rp-1071-s-build-tool e13](rp-1071-s-build-tool--e13.json) · outcome-verified · A step of this play failed.
-- 2026-12-15 01:15 UTC · [rp-1071-l-errno-rows e1](rp-1071-l-errno-rows--e1.json) · administrative · The Evidence Lab's re-run or claim line does not match the tool's record.
-- 2026-12-14 08:50 UTC · [rp-1071-s-pay-outside e6](rp-1071-s-pay-outside--e6.json) · administrative · A step of this play failed.
-- 2026-12-13 04:52 UTC · [rp-1071-s-pay-outside e5](rp-1071-s-pay-outside--e5.json) · administrative · A step of this play failed.
-- 2026-12-13 00:14 UTC · [rp-1071-l-csv-data-profile e1](rp-1071-l-csv-data-profile--e1.json) · administrative · The Evidence Lab's re-run or claim line does not match the tool's record.
+- 2026-12-15 01:15 UTC · [rp-1071-l-errno-rows e1](rp-1071-l-errno-rows--e1.json) · administrative · removed, not fixed · The Evidence Lab's re-run or claim line does not match the tool's record.
+- 2026-12-14 08:50 UTC · [rp-1071-s-pay-outside e6](rp-1071-s-pay-outside--e6.json) · administrative · removed, not fixed · A step of this play failed.
+- 2026-12-13 04:52 UTC · [rp-1071-s-pay-outside e5](rp-1071-s-pay-outside--e5.json) · administrative · removed, not fixed · A step of this play failed.
+- 2026-12-13 00:14 UTC · [rp-1071-l-csv-data-profile e1](rp-1071-l-csv-data-profile--e1.json) · administrative · removed, not fixed · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-12 14:44 UTC · [rp-1071-s-build-tool e12](rp-1071-s-build-tool--e12.json) · outcome-verified · The host's record gave no reason for this failure; the gap is the host's.
-- 2026-12-12 12:12 UTC · [rp-1071-s-pay-outside e4](rp-1071-s-pay-outside--e4.json) · administrative · A step of this play failed.
+- 2026-12-12 12:12 UTC · [rp-1071-s-pay-outside e4](rp-1071-s-pay-outside--e4.json) · administrative · removed, not fixed · A step of this play failed.
 - 2026-12-10 11:46 UTC · [rp-1071-f-provenance-row e3](rp-1071-f-provenance-row--e3.json) · fixed-verified · Its frozen target's public page is not clean yet.
 - 2026-12-10 02:43 UTC · [rp-1071-s-build-tool e11](rp-1071-s-build-tool--e11.json) · outcome-verified · A step of this play failed.
-- 2026-12-09 20:33 UTC · [rp-1071-s-pay-outside e3](rp-1071-s-pay-outside--e3.json) · administrative · A step of this play failed.
-- 2026-12-09 20:31 UTC · [rp-1071-s-publish-dataset e4](rp-1071-s-publish-dataset--e4.json) · administrative · The same publish ask failed three times with one reason, so that ask is parked.
-- 2026-12-09 15:19 UTC · [rp-1071-s-build-tool e10](rp-1071-s-build-tool--e10.json) · outcome-verified · A step of this play failed.
+- 2026-12-09 20:33 UTC · [rp-1071-s-pay-outside e3](rp-1071-s-pay-outside--e3.json) · administrative · removed, not fixed · A step of this play failed.
+- 2026-12-09 20:31 UTC · [rp-1071-s-publish-dataset e4](rp-1071-s-publish-dataset--e4.json) · administrative · removed, not fixed · The same publish ask failed three times with one reason, so that ask is parked.
+- 2026-12-09 15:19 UTC · [rp-1071-s-build-tool e10](rp-1071-s-build-tool--e10.json) · outcome-verified · recurred · A step of this play failed.
 - 2026-12-09 07:58 UTC · [rp-1071-t-mt-env-file-check e1](rp-1071-t-mt-env-file-check--e1.json) · fixed-verified · held · A self-test could not find a file or input it needs.
 - 2026-12-09 07:58 UTC · [rp-1071-s-build-tool e9](rp-1071-s-build-tool--e9.json) · outcome-verified · recurred · A step of this play failed.
 - 2026-12-09 06:20 UTC · [rp-1071-t-mt-data-csv-profile e1](rp-1071-t-mt-data-csv-profile--e1.json) · fixed-verified · held · A self-test assertion failed.
