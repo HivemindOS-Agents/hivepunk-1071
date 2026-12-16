@@ -1,0 +1,7 @@
+input,total_seconds,days,hours,minutes,seconds,status,error
+PT1H30M,5400,0,1,30,0,ok,
+P1DT2H,93600,1,2,0,0,ok,
+PT45S,45,0,0,0,45,ok,
+P2W,1209600,14,0,0,0,ok,
+PT1.5S,1.5,0,0,0,1.5,ok,
+bogus,,,,,,bad,invalid duration: bogus
