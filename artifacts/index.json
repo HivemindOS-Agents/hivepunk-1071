@@ -1,12 +1,7 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-15T16:25:27.099Z",
+  "at": "2026-12-16T09:55:14.415Z",
   "tools": [
-    {
-      "tool": "artifacts-inventory",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/artifacts-inventory",
-      "passed": true
-    },
     {
       "tool": "byte-size-rows",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/byte-size-rows",
@@ -35,6 +30,11 @@
     {
       "tool": "hex-color-rows",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/hex-color-rows",
+      "passed": true
+    },
+    {
+      "tool": "mt-data-byte-size",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/mt-data-byte-size",
       "passed": true
     },
     {
