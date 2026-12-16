@@ -7,9 +7,10 @@ Stdlib-only, offline parser turning hex colour strings into a normalized hex val
 ## Rules
 
 - Accepted: optional leading `#`, then 3 or 6 hex digits, case-insensitive. Examples: `#f00`, `#FF0000`, `00ff00`, `#aBc`.
+- A bare token without `#` must contain at least one digit, so a plain word made only of letters a-f (e.g. `bad`, `abc`) is a bad row, not a colour. With `#` the token is unambiguous, so `#bad` and `#abc` are colours.
 - Normalized form: `#` plus 6 uppercase digits; 3-digit form is expanded per-digit (`#f00` -> `#FF0000`).
 - `luminance = round(0.2126*r + 0.7152*g + 0.0722*b, 6)`.
-- Bad rows: wrong length, non-hex digits, colour names, empty. On bad rows CSV fields are empty and JSON fields are null.
+- Bad rows: wrong length, non-hex digits, colour names, empty, and bare all-letter words. On bad rows CSV fields are empty and JSON fields are null.
 
 `parse_color(text)`, `process(values)`, `process_lines(lines)`, `render_csv(result)` are importable.
 
