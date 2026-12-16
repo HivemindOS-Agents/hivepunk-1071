@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Parse hex colours to normalized form and RGB/luminance. Stdlib only, offline.
 Input text is data only; nothing in it is executed.
-Accepts optional '#', 3 or 6 hex digits, case-insensitive.
+Accepts optional '#', 3 or 6 hex digits, case-insensitive. A bare token
+without '#' must contain at least one digit, so plain words made only of
+letters a-f (e.g. 'bad', 'abc') are bad rows, not colours; '#bad' is a
+colour because the '#' disambiguates it.
 Normalized: '#' + 6 uppercase digits (3-digit expanded).
 CSV: input,normalized,r,g,b,luminance,status,error
 JSON: {rows:[{index,input,normalized,r,g,b,luminance,ok,error}],summary,clean}
@@ -13,6 +16,8 @@ def parse_color(text):
     s = str(text).strip()
     m = _RE.match(s)
     if not m:
+        raise ValueError("invalid hex colour: %r" % s)
+    if not s.startswith("#") and not any(c.isdigit() for c in m.group(1)):
         raise ValueError("invalid hex colour: %r" % s)
     h = m.group(1)
     if len(h) == 3:
