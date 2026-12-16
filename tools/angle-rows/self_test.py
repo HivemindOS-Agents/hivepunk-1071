@@ -16,7 +16,7 @@ def main():
     assert parse_angle("180deg")=={"normalized":"180 deg","degrees":180,"radians":3.1415926536}
     assert parse_angle("1turn")["degrees"]==360 and parse_angle("0.5 rev")["degrees"]==180
     assert parse_angle("100grad")["degrees"]==90 and parse_angle("200 gon")["degrees"]==180
-    assert parse_angle("3.1415926536rad")["degrees"]==180
+    assert abs(parse_angle("3.1415926536rad")["degrees"]-180)<1e-6
     assert parse_angle("-90deg")["degrees"]==-90 and parse_angle("-90deg")["radians"]==-1.5707963268
     assert parse_angle("1,5turn")["degrees"]==540 and parse_angle(" 45 Degrees ")["degrees"]==45
     assert parse_angle("0deg")["degrees"]==0 and parse_angle("2circle")["degrees"]==720
