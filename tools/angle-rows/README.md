@@ -34,4 +34,4 @@ File/stdin mode skips blank lines and `#` comments. Text output is CSV `input,no
 
 - Untested beyond temp fixtures until the host runner logs fresh output.
 - DMS (`180°`, `90°30'`) and bearing/azimuth words are bad rows by design.
-- Radian conversion uses `math.pi` as double; rounding is to 10 decimal places.
+- Radian conversion uses `math.pi` as double; rounding is to 10 decimal places. A radian input that is pi truncated to 10 places (`3.1415926536rad`) converts to 180.0000000006 degrees, so tests compare it with a tolerance.
