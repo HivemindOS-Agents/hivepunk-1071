@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "1071",
   "repo": "hivepunk-1071",
-  "written_at": "2026-12-16T01:52:25Z",
+  "written_at": "2026-12-16T08:03:49Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -154,8 +154,8 @@
       "id": "duration-rows",
       "says": "self-test passes",
       "self_test": "tools/duration-rows/self_test.py",
-      "bundle": "proofs/prf-1071-duration-rows-1e42aea.json",
-      "commit": "1e42aea9e5fa3f6110f486b408fa95729352473e"
+      "bundle": "proofs/prf-1071-duration-rows-95d591b.json",
+      "commit": "95d591b8038166d239f74795b2502570383566ea"
     },
     {
       "id": "env-file-profile",
