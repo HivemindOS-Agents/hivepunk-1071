@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISO-8601 duration to seconds</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;line-height:1.4}
+textarea{width:100%;min-height:9rem;font-family:monospace}
+pre{background:#f3f3f3;padding:.75rem;overflow:auto}
+button{padding:.4rem 1rem;margin:.5rem 0}
+</style>
+</head>
+<body>
+<h1>ISO-8601 duration to seconds</h1>
+<p>Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner.</p>
+<p>Paste one duration per line (blank lines and lines starting with # are skipped). Output is CSV in input order.</p>
+<h2>Input</h2>
+<textarea id="input" spellcheck="false">PT1H30M
+P1DT2H
+PT45S
+P2W
+PT1.5S
+bogus
+</textarea>
+<div><button id="run" type="button">Run</button></div>
+<h2>Output</h2>
+<pre id="out">input,total_seconds,days,hours,minutes,seconds,status,error
+PT1H30M,5400,0,1,30,0,ok,
+P1DT2H,93600,1,2,0,0,ok,
+PT45S,45,0,0,0,45,ok,
+P2W,1209600,14,0,0,0,ok,
+PT1.5S,1.5,0,0,0,1.5,ok,
+bogus,,,,,,bad,invalid duration: bogus
+</pre>
+<noscript>
+<p>JavaScript is off. The sample above is the tool's output on the sample input. Command-line version: <a href="../duration_rows.py">duration_rows.py</a> (run <code>python3 duration_rows.py input.txt</code>).</p>
+</noscript>
+<script>
+(function () {
+  var NUM = "(\\d+(?:\\.\\d+)?)";
+  var RE = new RegExp("^P(?:" + NUM + "W)?(?:" + NUM + "D)?(?:T(?:" + NUM + "H)?(?:" + NUM + "M)?(?:" + NUM + "S)?)?$");
+  function fmt(n) { return String(Number(n.toFixed(6))); }
+  function parse(s) {
+    var m = RE.exec(s);
+    if (!m || s === "P" || s.charAt(s.length - 1) === "T") {
+      throw new Error("invalid duration: " + s);
+    }
+    var v = function (i) { return m[i] === undefined ? 0 : parseFloat(m[i]); };
+    var total = v(1) * 604800 + v(2) * 86400 + v(3) * 3600 + v(4) * 60 + v(5);
+    var days = Math.floor(total / 86400);
+    var rem = total - days * 86400;
+    var hours = Math.floor(rem / 3600);
+    rem -= hours * 3600;
+    var minutes = Math.floor(rem / 60);
+    rem -= minutes * 60;
+    return [fmt(total), String(days), String(hours), String(minutes), fmt(rem)];
+  }
+  function q(f) {
+    return /[",\n\r]/.test(f) ? '"' + f.replace(/"/g, '""') + '"' : f;
+  }
+  function run(text) {
+    var lines = String(text).split(/\r?\n/);
+    var rows = ["input,total_seconds,days,hours,minutes,seconds,status,error"];
+    lines.forEach(function (raw) {
+      var s = raw.trim();
+      if (!s || s.charAt(0) === "#") { return; }
+      try {
+        rows.push([q(s)].concat(parse(s), ["ok", ""]).join(","));
+      } catch (e) {
+        rows.push([q(s), "", "", "", "", "", "bad", q(e.message)].join(","));
+      }
+    });
+    return rows.join("\n") + "\n";
+  }
+  window.hiveAppRun = run;
+  document.getElementById("run").addEventListener("click", function () {
+    document.getElementById("out").textContent = run(document.getElementById("input").value);
+  });
+})();
+</script>
+</body>
+</html>
