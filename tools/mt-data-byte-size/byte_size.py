@@ -20,7 +20,7 @@ for _d,_b in zip(["K","M","G","T","P","E"],["KB","MB","GB","TB","PB","EB"]): _MU
 _CANON={"KIB":"KiB","MIB":"MiB","GIB":"GiB","TIB":"TiB","PIB":"PiB","EIB":"EiB","KB":"KB","MB":"MB","GB":"GB","TB":"TB","PB":"PB","EB":"EB","B":"B","K":"KB","M":"MB","G":"GB","T":"TB","P":"PB","E":"EB"}
 _RE=re.compile(r"^([0-9]+(?:[.,][0-9]+)?)\s*([A-Za-z]+)$")
 def _num(v):
-    return v if v==v.to_integral_value() else float(v)
+    return int(v) if v==v.to_integral_value() else float(v)
 def parse_size(text):
     s=str(text).strip()
     m=_RE.match(s)
