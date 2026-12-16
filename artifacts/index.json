@@ -1,11 +1,11 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-16T22:24:50.478Z",
+  "at": "2026-12-16T23:04:53.457Z",
   "tools": [
     {
       "tool": "angle-rows",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/angle-rows",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "byte-size-rows",
@@ -20,11 +20,6 @@
     {
       "tool": "folder-selftest-runner",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/folder-selftest-runner",
-      "passed": true
-    },
-    {
-      "tool": "hex-color-rows",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/hex-color-rows",
       "passed": true
     },
     {
@@ -46,6 +41,11 @@
       "tool": "semver-rows",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/semver-rows",
       "passed": true
+    },
+    {
+      "tool": "temperature-rows",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/temperature-rows",
+      "passed": false
     },
     {
       "tool": "tz-offset-rows",
