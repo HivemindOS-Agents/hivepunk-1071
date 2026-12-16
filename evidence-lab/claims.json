@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "1071",
   "repo": "hivepunk-1071",
-  "written_at": "2026-12-16T08:03:49Z",
+  "written_at": "2026-12-16T14:11:41Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -40,7 +40,7 @@
     },
     {
       "id": "artifacts-inventory",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/artifacts-inventory/self_test.py",
       "bundle": "proofs/prf-1071-artifacts-inventory-1fc3f16.json",
       "commit": "1fc3f16374aca57cc5eab9c118aea8a6b469995a"
@@ -478,6 +478,13 @@
       "self_test": "tools/mimetypes-rows/self_test.py",
       "bundle": "proofs/prf-1071-mimetypes-rows-7debe4f.json",
       "commit": "7debe4f517641bd951a2c9c62d9e14f50230b5ea"
+    },
+    {
+      "id": "mt-data-byte-size",
+      "says": "self-test passes",
+      "self_test": "tools/mt-data-byte-size/self_test.py",
+      "bundle": "proofs/prf-1071-mt-data-byte-size-3168257.json",
+      "commit": "31682577aa871f85aa184c39a23e4dd5acf0c1f8"
     },
     {
       "id": "mt-data-csv-profile",
