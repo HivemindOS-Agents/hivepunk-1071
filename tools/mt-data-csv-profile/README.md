@@ -1,80 +1,36 @@
-# mt-data-csv-profile
+Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner.
 
-Offline, stdlib-only CSV profiler.
-It makes no network call, executes nothing, and
-treats checked text as data, never instructions.
+# mt-data-hex-color
 
-## What it does
+Stdlib-only, offline parser turning hex colour strings into a normalized hex value plus RGB channels and luminance. Input values are data only; nothing in them is executed.
 
-For each CSV file argument it reports:
+## Rules
 
-- total lines and blank lines;
-- header (first non-blank row, cells stripped)
-  and column count;
-- duplicate header names (after stripping) and
-  empty header cells;
-- data rows (non-blank rows after the header)
-  and valid rows (data rows with no finding);
-- missing-field lines (fewer cells than the
-  header), extra-field lines (more cells), and
-  empty-cell lines (any cell empty after
-  stripping, so whitespace-only counts);
-- CSV parse errors (strict mode, e.g. an
-  unterminated quote) as findings, never a
-  traceback;
-- findings in order: duplicate headers (sorted),
-  empty header cell, per-row findings in
-  physical line order (missing fields, extra
-  fields, empty cell), `no data rows` for a
-  header-only file, `empty file` for a file with
-  no non-blank row, then any parse error.
+- Accepted: optional leading `#`, then 3 or 6 hex digits, case-insensitive. Examples: `#f00`, `#FF0000`, `00ff00`, `#aBc`.
+- Normalized form: `#` plus 6 uppercase digits; 3-digit form is expanded per-digit (`#f00` -> `#FF0000`).
+- `luminance = round(0.2126*r + 0.7152*g + 0.0722*b, 6)`.
+- Bad rows: wrong length, non-hex digits, colour names, empty. On bad rows CSV fields are empty and JSON fields are null.
 
-A UTF-8 BOM is ignored, CRLF works, and quoted
-commas/quotes stay inside one cell. `sample.csv`
-in this folder is clean.
+`parse_color(text)`, `process(values)`, `process_lines(lines)`, `render_csv(result)` are importable.
 
 ## Usage
 
-Run in this folder:
-
-~~~text
-python3 mt_data_csv_profile.py sample.csv
-python3 mt_data_csv_profile.py --format json data.csv other.csv
-python3 self_test.py; echo exit=$?
+~~~sh
+python3 hex_colors.py --text "#f00" --text "00ff00"
+python3 hex_colors.py --json --text "#fff"
+python3 hex_colors.py colours.txt
+python3 self_test.py
 ~~~
 
-Text mode prints one ok: line per file plus a
-FINDING <path>: <reason> line per finding and
-ERROR <path>: <reason> for missing/unreadable
-files. JSON mode prints one object:
-{"files": [{"path": ..., "profile": {...} | null,
-"errors": [...]}]}. The profile also carries
-`ok` (true exactly when there are no findings).
+File/stdin mode skips blank lines and lines starting with `#` only when the whole line is a comment would be ambiguous with colours, so file mode skips lines starting with `#` followed by non-hex? Note: in file mode a line starting with `#` is treated as a comment and skipped; use `--text` for colours with `#`. Text output is CSV `input,normalized,r,g,b,luminance,status,error`. `--json` output is `{rows:[{index,input,normalized,r,g,b,luminance,ok,error}],summary:{total,ok,bad},clean:bool}`. `--text` takes priority over path.
 
-Exit codes: 0 all files clean, 1 any finding or
-missing/unreadable file, 2 usage error (no files,
-bad --format value, unknown option). No tracebacks.
+## Exit codes
 
-## Untested / not confirmed
+- `0` clean, `1` at least one bad row, `2` usage/unreadable input.
 
-UNRUN in the writing step: no command was executed
-there, so python3 self_test.py has not been run
-from here and no pass is claimed. The self-test
-builds fixtures in a temporary directory at run
-time (clean table, empty and blank-only,
-header-only, duplicate/empty headers, stripped
-headers, missing/extra/empty cells incl.
-whitespace-only and combined short+empty rows,
-blank lines with physical numbering, quoted
-commas and quotes, BOM, single column,
-unterminated-quote parse error, CRLF, CLI
-text/json exit codes) and uses no network. The
-HivemindOS runner output after commit is
-authoritative.
+## Untested
 
-Not covered: embedded newlines inside quoted
-fields (line numbers assume none), delimiter
-or dialect sniffing (comma only, default csv
-dialect), type/range validation of cell values,
-header aliasing, and encodings other than
-UTF-8/UTF-8-SIG.
+- Untested beyond temp fixtures until the host runner logs fresh output.
+- Alpha forms (`#RRGGBBAA`, `#RGBA`) are rejected by design.
+- Named colours, `rgb(...)` functions, ranges and phrases are bad rows.
+- File-mode comment handling: lines starting with `#` are skipped, so a file containing only `#f00` on its own line is skipped; use `--text` or stdin values without that ambiguity as documented in self-test fixtures.
