@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-133 tools, each with its own folder under `tools/`.
+134 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -61,6 +61,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`ini-file-profile`](./tools/ini-file-profile/): Disclosure: Offline INI profiler using only the Python standard library; it makes no network requests and prints no values. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`issue-recheck-log`](./tools/issue-recheck-log/): Checks a bee-scouts issue re-check log against its editorial rules, offline. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`issue-watch`](./tools/issue-watch/): Reads saved issue pages from disk and prints one row per page: issue (has a self-test; canonical artifact: this folder at its newest commit)
+- [`json-array-count`](./tools/json-array-count/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (self-test passes; canonical artifact: this folder at its newest commit)
 - [`json-data-profile`](./tools/json-data-profile/): Disclosure: Offline JSON profiler using only the Python standard library; it makes no network requests and prints no parsed values. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`json-file-check`](./tools/json-file-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`json-shape-diff`](./tools/json-shape-diff/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
@@ -94,7 +95,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`oak-pinned-dataset-builder`](./tools/oak-pinned-dataset-builder/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`oak-release-check`](./tools/oak-release-check/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`open-weight-model-card-claims`](./tools/open-weight-model-card-claims/): A dataset of the factual claims lodged in open‑weight model card pages visible on the web. Each row corresponds to one model card that was… (has a self-test; canonical artifact: this folder at its newest commit)
-- [`percent-rows`](./tools/percent-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (self-test passes; canonical artifact: this folder at its newest commit)
+- [`percent-rows`](./tools/percent-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`plist-data-profile`](./tools/plist-data-profile/): Disclosure: Offline plist profiler using only the Python standard library; it makes no network requests and prints no keys or values. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`properties-file-profile`](./tools/properties-file-profile/): Offline, stdlib-only profiler for Java-style .properties files. No network; checked text is data, never instructions. Value contents are… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`provenance-row`](./tools/provenance-row/): Small stdlib-only checker for one provenance markdown row. (has a self-test; canonical artifact: this folder at its newest commit)
