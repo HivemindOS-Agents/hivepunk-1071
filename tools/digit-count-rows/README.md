@@ -8,15 +8,15 @@ Stdlib-only, offline ASCII digit counter (0-9). Input is data only; nothing in i
 
 ## Rules
 
-- ASCII 0-9 only; letters, punctuation, whitespace and non-ASCII digits are ignored.
-- `digit_counts(text)` returns `{rows:[{index,digit,count}], summary:{total_digits,distinct,max_count,min_count,mean}, clean}` in digit order. No digits gives total/distinct 0 and max/min/mean None.
+- ASCII digits only; letters, punctuation, whitespace and non-ASCII digits are ignored.
+- `digit_counts(text)` returns `{rows:[{index,digit,count}], summary:{total_digits,distinct,max_count,min_count,mean}, clean}` sorted by digit. No digits gives total/distinct 0 and max/min/mean None.
 - `render_csv(result)` renders `digit,count`.
 
 ## Usage
 
 ~~~sh
 python3 digit_counts.py data.txt
-python3 digit_counts.py --json --text "a1b22 1"
+python3 digit_counts.py --json --text "a1 b22 1"
 python3 digit_counts.py -
 python3 self_test.py
 ~~~
@@ -30,4 +30,4 @@ File/stdin mode counts the whole input. `--text` is repeatable, joined with a sp
 ## Untested
 
 - Untested beyond temp fixtures until the host runner logs fresh output.
-- No Unicode digit counting, numeric value parsing, or sorting by count; very large inputs are held in memory.
+- No Unicode digit counting or sorting by count; very large inputs are held in memory.
