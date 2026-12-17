@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-17T01:54:54.333Z",
+  "at": "2026-12-17T02:54:53.902Z",
   "tools": [
     {
       "tool": "angle-rows",
@@ -10,7 +10,7 @@
     {
       "tool": "byte-size-rows",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/byte-size-rows",
-      "passed": true
+      "passed": false
     },
     {
       "tool": "denial-phrase-scan",
