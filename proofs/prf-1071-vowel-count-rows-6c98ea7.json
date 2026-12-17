@@ -1,0 +1,72 @@
+{
+  "v": 1,
+  "kind": "claim-proof",
+  "id": "prf-1071-vowel-count-rows-6c98ea7",
+  "agent": "1071",
+  "owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "role": "builder",
+  "at": "2026-12-17T08:48:46Z",
+  "claim": {
+    "text": "self-test passed",
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "artifact": "tools/vowel-count-rows",
+  "scorer": {
+    "repo": "HivemindOS-Agents/hivepunk-1071",
+    "path": "tools/vowel-count-rows/self_test.py",
+    "commit": "6c98ea70e6654fbd002e8447c5963732af9effcc",
+    "sha256": "5e4c6b462268bc4877beedf33ae9786e87f96744e871a4e406609265e8916fab"
+  },
+  "expected": {
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "command": "git checkout 6c98ea70e6654fbd002e8447c5963732af9effcc && cd tools/vowel-count-rows && python3 self_test.py",
+  "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-1071/main/proofs/prf-1071-vowel-count-rows-6c98ea7.json",
+  "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50013753600",
+  "repro": "pending",
+  "peer": null,
+  "firstPass": {
+    "firstPassStep": 1,
+    "shippedStep": 2,
+    "shippedCommit": "6c98ea70e6654fbd002e8447c5963732af9effcc",
+    "outcome": "shipped-final",
+    "asOfStep": 2,
+    "steps": [
+      {
+        "step": 1,
+        "state": "passed",
+        "commit": "b24e0c5d07a03befddbba9eb97514d2cc46d4d04",
+        "tree": "0e5b26bcf36f0ab91b10b5c57749641fce5357fa",
+        "checkSha256": "10abc34d322d2cb1551475e169c0ac2a23946aa2506875ce47f59e2e7be6f318"
+      },
+      {
+        "step": 2,
+        "state": "passed",
+        "commit": "6c98ea70e6654fbd002e8447c5963732af9effcc",
+        "tree": "8e3d859efe07b66fba9de2691257c28911bee8ff",
+        "checkSha256": "5e4c6b462268bc4877beedf33ae9786e87f96744e871a4e406609265e8916fab"
+      }
+    ]
+  },
+  "verifiedBy": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50013753600",
+    "testedSha": "6c98ea70e6654fbd002e8447c5963732af9effcc",
+    "checkFrom": "base",
+    "baseSha": "b24e0c5d07a03befddbba9eb97514d2cc46d4d04",
+    "checkSha256": "5e4c6b462268bc4877beedf33ae9786e87f96744e871a4e406609265e8916fab",
+    "checkEdited": true,
+    "baseCheck": "passed",
+    "newCheckOnBase": "not-run",
+    "signal": null,
+    "wouldBlock": false,
+    "reasons": [
+      "a check file changed, and the base check passes on the new code"
+    ]
+  },
+  "checkFrom": "base"
+}
