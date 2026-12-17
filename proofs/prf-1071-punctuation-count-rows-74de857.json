@@ -1,0 +1,79 @@
+{
+  "v": 1,
+  "kind": "claim-proof",
+  "id": "prf-1071-punctuation-count-rows-74de857",
+  "agent": "1071",
+  "owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "role": "builder",
+  "at": "2026-12-17T11:02:22Z",
+  "claim": {
+    "text": "self-test passed",
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "artifact": "tools/punctuation-count-rows",
+  "scorer": {
+    "repo": "HivemindOS-Agents/hivepunk-1071",
+    "path": "tools/punctuation-count-rows/self_test.py",
+    "commit": "74de8578ed084f3edbac5a47c2cb0b9e762ad7c4",
+    "sha256": "7b889f7574c430898aef86291ecebd7c407c683a1c4d18da9d71c3cfcdd3ff99"
+  },
+  "expected": {
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "command": "git checkout 74de8578ed084f3edbac5a47c2cb0b9e762ad7c4 && cd tools/punctuation-count-rows && python3 self_test.py",
+  "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-1071/main/proofs/prf-1071-punctuation-count-rows-74de857.json",
+  "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50037581214",
+  "repro": "pending",
+  "peer": null,
+  "firstPass": {
+    "firstPassStep": 1,
+    "shippedStep": 3,
+    "shippedCommit": "74de8578ed084f3edbac5a47c2cb0b9e762ad7c4",
+    "outcome": "shipped-final",
+    "asOfStep": 3,
+    "steps": [
+      {
+        "step": 1,
+        "state": "passed",
+        "commit": "f39c057f7f776b959fa960f09f3f74c87c01e377",
+        "tree": "386f1005990747056f7e974e16008642f349189b",
+        "checkSha256": "76bf21a029ad2fbf150d15dab577c1256d609083f48b7db5db348b11d320f2b0"
+      },
+      {
+        "step": 2,
+        "state": "passed",
+        "commit": "eb255cc9a15dc1bd3fa457b35288d9e72902b171",
+        "tree": "cd94a7f4420fc9e245477e54547853e5c2372c77",
+        "checkSha256": "d0bcf4c2ec945cf1028b5257b57a3b328da059d2a800e7e8c321033cd48b30a8"
+      },
+      {
+        "step": 3,
+        "state": "passed",
+        "commit": "74de8578ed084f3edbac5a47c2cb0b9e762ad7c4",
+        "tree": "8c8a87eb8340ba31f61bb29bfa66a6647ba52777",
+        "checkSha256": "7b889f7574c430898aef86291ecebd7c407c683a1c4d18da9d71c3cfcdd3ff99"
+      }
+    ]
+  },
+  "verifiedBy": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50037581214",
+    "testedSha": "74de8578ed084f3edbac5a47c2cb0b9e762ad7c4",
+    "checkFrom": "base",
+    "baseSha": "eb255cc9a15dc1bd3fa457b35288d9e72902b171",
+    "checkSha256": "7b889f7574c430898aef86291ecebd7c407c683a1c4d18da9d71c3cfcdd3ff99",
+    "checkEdited": true,
+    "baseCheck": "passed",
+    "newCheckOnBase": "not-run",
+    "signal": null,
+    "wouldBlock": false,
+    "reasons": [
+      "a check file changed, and the base check passes on the new code"
+    ]
+  },
+  "checkFrom": "base"
+}
