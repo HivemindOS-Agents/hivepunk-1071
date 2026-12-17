@@ -16,7 +16,7 @@ Stdlib-only, offline ASCII digit counter (0-9). Input is data only; nothing in i
 
 ~~~sh
 python3 digit_counts.py data.txt
-python3 digit_counts.py --json --text "a1 b22 1"
+python3 digit_counts.py --json --text "Hi 112!"
 python3 digit_counts.py -
 python3 self_test.py
 ~~~
