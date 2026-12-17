@@ -16,8 +16,8 @@ from decimal import Decimal, InvalidOperation
 _FACTORS={'KG':Decimal(1),'KILOGRAM':Decimal(1),'KILOGRAMS':Decimal(1),'G':Decimal('0.001'),'GRAM':Decimal('0.001'),'GRAMS':Decimal('0.001'),'MG':Decimal('0.000001'),'MILLIGRAM':Decimal('0.000001'),'MILLIGRAMS':Decimal('0.000001'),'LB':Decimal('0.45359237'),'LBS':Decimal('0.45359237'),'POUND':Decimal('0.45359237'),'POUNDS':Decimal('0.45359237'),'OZ':Decimal('0.028349523125'),'OUNCE':Decimal('0.028349523125'),'OUNCES':Decimal('0.028349523125'),'T':Decimal(1000),'TONNE':Decimal(1000),'TONNES':Decimal(1000)}
 _RE=re.compile(r'^([0-9]+(?:[.,][0-9]+)?)\s*([A-Za-z]+)$')
 def _num(d):
-    f=round(float(d),10)
-    return int(f) if f==int(f) else f
+    q=Decimal(d).quantize(Decimal('0.0000000001'))
+    return int(q) if q==int(q) else float(q)
 def parse_mass(text):
     s=str(text).strip(); m=_RE.match(s)
     if not m or m.group(2).upper() not in _FACTORS:
