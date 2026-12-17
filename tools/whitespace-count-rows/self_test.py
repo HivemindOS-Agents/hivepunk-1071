@@ -12,7 +12,7 @@ def main():
     assert r["rows"]==[{"index":1,"whitespace":"newline","count":1},{"index":2,"whitespace":"space","count":1},{"index":3,"whitespace":"tab","count":1}]
     assert r["summary"]=={"total_whitespace":3,"distinct":3,"max_count":1,"min_count":1,"mean":1.0}
     assert whitespace_counts("")=={"rows":[],"summary":{"total_whitespace":0,"distinct":0,"max_count":None,"min_count":None,"mean":None},"clean":True}
-    assert whitespace_counts("abc123 !?\u00a0")["summary"]["total_whitespace"]==0
+    assert whitespace_counts("abc123!?\u00a0")["summary"]["total_whitespace"]==0
     assert whitespace_counts("a  b\r\r")["rows"]==[{"index":1,"whitespace":"carriage_return","count":2},{"index":2,"whitespace":"space","count":2}]
     assert whitespace_counts("x\v\f")["summary"]["total_whitespace"]==2
     rows=list(csv.reader(io.StringIO(render_csv(r))))
