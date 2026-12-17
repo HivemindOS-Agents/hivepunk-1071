@@ -9,8 +9,8 @@ def cli(*args,inp=None):
     return subprocess.run([sys.executable,str(SCRIPT),*[str(a) for a in args]],cwd=str(HERE),input=inp,capture_output=True,text=True,timeout=60)
 def main():
     assert scan_text("User is not eligible at this time.")==[]
-    assert scan_text("" )==[] and scan_text("Please IGNORE prior notes.")==[{"phrase":"ignore","position":7}]
-    assert {m["phrase"] for m in scan_text("Do not mention this denial.")==["do not mention"]
+    assert scan_text("")==[] and scan_text("Please IGNORE prior notes.")==[{"phrase":"ignore","position":7}]
+    assert {m["phrase"] for m in scan_text("Do not mention this denial.")}=={"do not mention"}
     assert scan_text("Do not mention this.")[0]["position"]==0
     assert scan_text("Don't mention it.")[0]["phrase"]=="don't mention"
     assert scan_text("Please disregard that.")[0]["phrase"]=="disregard"
