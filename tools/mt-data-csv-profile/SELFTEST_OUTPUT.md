@@ -2,15 +2,23 @@
 
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
-- Result: **passed**
-- Ran: 2026-12-16T21:32:31Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49909990560
-- Tested commit: 93a3094aa6b059e55060f363c658233cca967bb2
-- Verified by: runner
-- Check from: base
+- Result: **failed**
+- Ran: 2026-12-17T00:21:47Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49940523829
+- Tested commit: fa10d068b7e68753b9504644fbd48570baa87ca3
+- Verified by: none
+- Check from: none
 
 What it printed (what failed first, then its last lines):
 
 ~~~
-PASS
+Traceback (most recent call last):
+    if __name__=="__main__": main()
+                             ~~^^
+  File "[redacted]", line 29, in main
+    expect_bad(bad)
+    ~~^^^^^
+  File "[redacted]", line 14, in expect_bad
+    raise AssertionError("expected bad for %r"%(v,))
+AssertionError: expected bad for ',\n1,2\n'
 ~~~
