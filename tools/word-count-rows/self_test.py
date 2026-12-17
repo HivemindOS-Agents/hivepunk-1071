@@ -23,7 +23,7 @@ def main():
     with tempfile.TemporaryDirectory() as td:
         f=Path(td)/"in.txt"; f.write_text("Hi hi! Bye?")
         p=cli(f); assert p.returncode==0 and "hi,2" in p.stdout
-        p=cli("-",inp="xX y"); assert p.returncode==0 and "x,2" in p.stdout
+        p=cli("-",inp="xX y"); assert p.returncode==0 and "xx,2" in p.stdout
         for args in [(str(Path(td)/"missing.txt"),),("--nope",),("--text",)]:
             p=cli(*args); assert p.returncode==2,(args,p.returncode,p.stdout,p.stderr)
     assert cli("--help").returncode==0
