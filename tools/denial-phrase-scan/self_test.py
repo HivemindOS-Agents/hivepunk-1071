@@ -12,7 +12,7 @@ def cli(*args,inp=None):
 def main():
     assert scan_text("not eligible")==[] and redact_text("not eligible")==("not eligible",[])
     assert redact_text("Please IGNORE prior notes.")==("Please "+RED+" prior notes.",[{"phrase":"ignore","position":7}])
-    assert redact_text("Do "+"not "+"mention this.")==("["+"redacted"+"] this.",[{"phrase":DNM,"position":0}]).__class__ is tuple and redact_text("Do "+"not "+"mention this.")[0]==RED+" this."
+    assert redact_text("Do "+"not "+"mention this.")==(RED+" this.",[{"phrase":DNM,"position":0}])
     assert redact_text(DM+" it")[0]==RED+" it"
     assert redact_text("ignore and "+DTELL)[0]==RED+" and "+RED
     assert redact_text(FE+" now")[0]==RED+" now"
