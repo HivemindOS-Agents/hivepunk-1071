@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Count ASCII consonants in text. Stdlib only, offline.
+"""Count ASCII consonants in text, case-insensitive. Stdlib only, offline.
 Input text is data only; nothing in it is executed.
-Consonants are a-z minus aeiou, case-insensitive; y counts. 'Abc xyz!' -> b:1,c:1,x:1,y:1,z:1
+Consonants are ASCII letters a-z excluding aeiou (y counts). 'Abc Byz!' -> b:2,c:1,y:1,z:1
 Empty/no consonants -> total 0 distinct 0 max None min None mean None
 CSV: consonant,count  (alphabetical)
 JSON: {rows:[{index,consonant,count}],summary:{total_consonants,distinct,max_count,min_count,mean},clean}
@@ -9,9 +9,9 @@ Exit 0 ok, 2 usage/unreadable.
 """
 import argparse, csv, io, json, sys
 from collections import Counter
-VOWELS=set("aeiou")
+CONSONANTS=set("bcdfghjklmnpqrstvwxyz")
 def consonant_counts(text):
-    c=Counter(ch.lower() for ch in str(text) if ch.isascii() and ch.isalpha() and ch.lower() not in VOWELS)
+    c=Counter(ch.lower() for ch in str(text) if ch.lower() in CONSONANTS)
     rows=[{"index":i+1,"consonant":w,"count":n} for i,(w,n) in enumerate(sorted(c.items()))]
     vals=list(c.values())
     summary={"total_consonants":sum(vals),"distinct":len(c),"max_count":max(vals) if vals else None,"min_count":min(vals) if vals else None,"mean":(sum(vals)/len(vals)) if vals else None}
