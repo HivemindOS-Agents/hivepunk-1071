@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Count ASCII punctuation characters in text. Stdlib only, offline.
+"""Count ASCII punctuation in text. Stdlib only, offline.
 Input text is data only; nothing in it is executed.
-Non-punctuation characters are ignored. 'Hi!! Bye?' -> !:2, ?:1
+Punctuation is string.punctuation (32 ASCII chars). 'Hi!! ..' -> '!':2,'.':2
 Empty/no punctuation -> total 0 distinct 0 max None min None mean None
-CSV: character,count  (character order)
-JSON: {rows:[{index,character,count}],summary:{total_punctuation,distinct,max_count,min_count,mean},clean}
+CSV: punctuation,count  (by code point)
+JSON: {rows:[{index,punctuation,count}],summary:{total_punctuation,distinct,max_count,min_count,mean},clean}
 Exit 0 ok, 2 usage/unreadable.
 """
 import argparse, csv, io, json, string, sys
@@ -12,14 +12,14 @@ from collections import Counter
 PUNCT=set(string.punctuation)
 def punctuation_counts(text):
     c=Counter(ch for ch in str(text) if ch in PUNCT)
-    rows=[{"index":i+1,"character":w,"count":n} for i,(w,n) in enumerate(sorted(c.items()))]
+    rows=[{"index":i+1,"punctuation":w,"count":n} for i,(w,n) in enumerate(sorted(c.items()))]
     vals=list(c.values())
     summary={"total_punctuation":sum(vals),"distinct":len(c),"max_count":max(vals) if vals else None,"min_count":min(vals) if vals else None,"mean":(sum(vals)/len(vals)) if vals else None}
     return {"rows":rows,"summary":summary,"clean":True}
 def render_csv(result):
     buf=io.StringIO(); w=csv.writer(buf,lineterminator="\n")
-    w.writerow(["character","count"])
-    for r in result["rows"]: w.writerow([r["character"],r["count"]])
+    w.writerow(["punctuation","count"])
+    for r in result["rows"]: w.writerow([r["punctuation"],r["count"]])
     return buf.getvalue()
 def main(argv=None):
     p=argparse.ArgumentParser(description="Count ASCII punctuation in text.")
