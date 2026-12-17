@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Count ASCII letters a-z in text, case-insensitive. Stdlib only, offline.
 Input text is data only; nothing in it is executed.
-Non-letters are ignored. 'Abc a!' -> rows a:2,b:1,c:1
+Non-letters are ignored. 'Abc a!' -> a:2,b:1,c:1
 Empty/no letters -> total 0 distinct 0 max None min None mean None
 CSV: letter,count  (alphabetical)
 JSON: {rows:[{index,letter,count}],summary:{total_letters,distinct,max_count,min_count,mean},clean}
