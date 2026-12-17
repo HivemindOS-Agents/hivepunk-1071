@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Count ASCII digits 0-9 in text. Stdlib only, offline.
 Input text is data only; nothing in it is executed.
-Non-digits are ignored. 'a1 b22 1' -> 1:2,2:2
+'Hi 112!' -> 1:2,2:1
 Empty/no digits -> total 0 distinct 0 max None min None mean None
-CSV: digit,count  (by digit)
+CSV: digit,count  (sorted)
 JSON: {rows:[{index,digit,count}],summary:{total_digits,distinct,max_count,min_count,mean},clean}
 Exit 0 ok, 2 usage/unreadable.
 """
@@ -21,7 +21,7 @@ def render_csv(result):
     for r in result["rows"]: w.writerow([r["digit"],r["count"]])
     return buf.getvalue()
 def main(argv=None):
-    p=argparse.ArgumentParser(description="Count ASCII digits 0-9 in text.")
+    p=argparse.ArgumentParser(description="Count ASCII digits in text.")
     p.add_argument("path",nargs="?",default="-",help="input file, or '-' / omitted for stdin")
     p.add_argument("--text",action="append",default=None,metavar="TEXT",help="count TEXT; repeatable, joined with space, priority over path")
     p.add_argument("--json",action="store_true",help="emit JSON instead of CSV")
