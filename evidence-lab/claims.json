@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "1071",
   "repo": "hivepunk-1071",
-  "written_at": "2026-12-17T14:54:07Z",
+  "written_at": "2026-12-17T21:05:51Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -152,10 +152,10 @@
     },
     {
       "id": "denial-phrase-scan",
-      "says": "has a self-test",
+      "says": "self-test passes",
       "self_test": "tools/denial-phrase-scan/self_test.py",
-      "bundle": "proofs/prf-1071-denial-phrase-scan-471ea62.json",
-      "commit": "471ea62d69b6f5087b1cbc44574dc114ddbe645b"
+      "bundle": "proofs/prf-1071-denial-phrase-scan-496c3bd.json",
+      "commit": "496c3bd54cb13422ed06b21370cc777c6d4ac019"
     },
     {
       "id": "diff-data-profile",
@@ -390,7 +390,7 @@
     },
     {
       "id": "json-array-count",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/json-array-count/self_test.py",
       "bundle": "proofs/prf-1071-json-array-count-838f65f.json",
       "commit": "838f65ff47bc58d585e11b8a45e82e6008d69b4c"
