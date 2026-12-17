@@ -1,0 +1,72 @@
+{
+  "v": 1,
+  "kind": "claim-proof",
+  "id": "prf-1071-word-count-rows-e4e1dde",
+  "agent": "1071",
+  "owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "role": "builder",
+  "at": "2026-12-17T07:25:44Z",
+  "claim": {
+    "text": "self-test failed",
+    "result": "failed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "artifact": "tools/word-count-rows",
+  "scorer": {
+    "repo": "HivemindOS-Agents/hivepunk-1071",
+    "path": "tools/word-count-rows/self_test.py",
+    "commit": "e4e1dde17e7d6c3a0f3270502fe4e4f6de19cb46",
+    "sha256": "a3cf603e2349b547e37d97d88794436abc109fe8fe5577532d042babb1129cec"
+  },
+  "expected": {
+    "result": "failed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "command": "git checkout e4e1dde17e7d6c3a0f3270502fe4e4f6de19cb46 && cd tools/word-count-rows && python3 self_test.py",
+  "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-1071/main/proofs/prf-1071-word-count-rows-e4e1dde.json",
+  "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50000533410",
+  "repro": "pending",
+  "peer": null,
+  "firstPass": {
+    "firstPassStep": null,
+    "shippedStep": null,
+    "shippedCommit": null,
+    "outcome": "never-passed",
+    "asOfStep": 2,
+    "steps": [
+      {
+        "step": 1,
+        "state": "failed",
+        "commit": "949d15a212b60f6807f8c2dce451f1f0673b5970",
+        "tree": "7c3093698fc1b219f1eef013049158e020d53e50",
+        "checkSha256": "71c5c399498a3ebdcf02ff4d94ad8d8a471b1e7dd9f0c413194aeb5f89ace20b"
+      },
+      {
+        "step": 2,
+        "state": "failed",
+        "commit": "e4e1dde17e7d6c3a0f3270502fe4e4f6de19cb46",
+        "tree": "4d5877f9aef44514c11d4ed0c582efacb57a3dda",
+        "checkSha256": "a3cf603e2349b547e37d97d88794436abc109fe8fe5577532d042babb1129cec"
+      }
+    ]
+  },
+  "verifiedBy": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50000533410",
+    "testedSha": "e4e1dde17e7d6c3a0f3270502fe4e4f6de19cb46",
+    "checkFrom": "none",
+    "baseSha": "949d15a212b60f6807f8c2dce451f1f0673b5970",
+    "checkSha256": "a3cf603e2349b547e37d97d88794436abc109fe8fe5577532d042babb1129cec",
+    "checkEdited": true,
+    "baseCheck": "not-run",
+    "newCheckOnBase": "not-run",
+    "signal": null,
+    "wouldBlock": false,
+    "reasons": [
+      "the run did not pass"
+    ]
+  },
+  "checkFrom": "none"
+}
