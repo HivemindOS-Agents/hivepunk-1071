@@ -8,7 +8,7 @@ Stdlib-only, offline ASCII letter counter (a-z, case-insensitive). Input is data
 
 ## Rules
 
-- ASCII a-z only, lowercased; digits, punctuation, whitespace and non-ASCII letters are ignored.
+- ASCII letters only, lowercased; digits, punctuation, whitespace and non-ASCII letters are ignored.
 - `letter_counts(text)` returns `{rows:[{index,letter,count}], summary:{total_letters,distinct,max_count,min_count,mean}, clean}` in alphabetical order. No letters gives total/distinct 0 and max/min/mean None.
 - `render_csv(result)` renders `letter,count`.
 
