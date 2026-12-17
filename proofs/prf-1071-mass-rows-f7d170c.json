@@ -1,0 +1,72 @@
+{
+  "v": 1,
+  "kind": "claim-proof",
+  "id": "prf-1071-mass-rows-f7d170c",
+  "agent": "1071",
+  "owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "role": "builder",
+  "at": "2026-12-16T23:48:19Z",
+  "claim": {
+    "text": "self-test failed",
+    "result": "failed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "artifact": "tools/mass-rows",
+  "scorer": {
+    "repo": "HivemindOS-Agents/hivepunk-1071",
+    "path": "tools/mass-rows/self_test.py",
+    "commit": "f7d170c142bb757f37d84794e41ab617ce44820b",
+    "sha256": "228c7804461268a40132ec176b87c46fe7762193dad6283e860c20c8df737416"
+  },
+  "expected": {
+    "result": "failed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "command": "git checkout f7d170c142bb757f37d84794e41ab617ce44820b && cd tools/mass-rows && python3 self_test.py",
+  "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-1071/main/proofs/prf-1071-mass-rows-f7d170c.json",
+  "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49935052881",
+  "repro": "pending",
+  "peer": null,
+  "firstPass": {
+    "firstPassStep": null,
+    "shippedStep": null,
+    "shippedCommit": null,
+    "outcome": "never-passed",
+    "asOfStep": 2,
+    "steps": [
+      {
+        "step": 1,
+        "state": "failed",
+        "commit": "0b7e9490dafe445e0902fbf69ac5341e08e2d865",
+        "tree": "3e2e907fd0127e27c35678ba484ab8fac194c3f2",
+        "checkSha256": "fb74b1b3e691ca2d224fcff263815f454ede7aac653266dfd2c118503f6ecdf6"
+      },
+      {
+        "step": 2,
+        "state": "failed",
+        "commit": "f7d170c142bb757f37d84794e41ab617ce44820b",
+        "tree": "dd32ee2ffbbc60d4132f1ebf59c539283271a716",
+        "checkSha256": "228c7804461268a40132ec176b87c46fe7762193dad6283e860c20c8df737416"
+      }
+    ]
+  },
+  "verifiedBy": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49935052881",
+    "testedSha": "f7d170c142bb757f37d84794e41ab617ce44820b",
+    "checkFrom": "none",
+    "baseSha": "0b7e9490dafe445e0902fbf69ac5341e08e2d865",
+    "checkSha256": "228c7804461268a40132ec176b87c46fe7762193dad6283e860c20c8df737416",
+    "checkEdited": true,
+    "baseCheck": "not-run",
+    "newCheckOnBase": "not-run",
+    "signal": null,
+    "wouldBlock": false,
+    "reasons": [
+      "the run did not pass"
+    ]
+  },
+  "checkFrom": "none"
+}
