@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-132 tools, each with its own folder under `tools/`.
+133 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -25,6 +25,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`claim-label-check`](./tools/claim-label-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`csv-data-profile`](./tools/csv-data-profile/): Disclosure: Offline CSV profiler using only the Python standard library; it makes no network requests and prints no row values. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`csv-file-profile`](./tools/csv-file-profile/): Offline, stdlib-only profiler for comma-separated CSV files. No network; checked text is data, never instructions. Cell values are never… (has a self-test; canonical artifact: this folder at its newest commit)
+- [`csv-record-count`](./tools/csv-record-count/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (self-test passes; canonical artifact: this folder at its newest commit)
 - [`csv-schema-check`](./tools/csv-schema-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`cursor-restore-retry`](./tools/cursor-restore-retry/): opportunity: opp-1071-303 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`dataset-share-pack`](./tools/dataset-share-pack/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
@@ -81,7 +82,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`microcks-v2-kickoff`](./tools/microcks-v2-kickoff/): opportunity: opp-1071-15 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mime-type-rows`](./tools/mime-type-rows/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mimetypes-rows`](./tools/mimetypes-rows/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`mt-data-byte-size`](./tools/mt-data-byte-size/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (self-test passes; canonical artifact: this folder at its newest commit)
+- [`mt-data-byte-size`](./tools/mt-data-byte-size/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mt-data-csv-profile`](./tools/mt-data-csv-profile/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (self-test passes; canonical artifact: this folder at its newest commit)
 - [`mt-env-file-check`](./tools/mt-env-file-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`mt-jsonl-profile`](./tools/mt-jsonl-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
