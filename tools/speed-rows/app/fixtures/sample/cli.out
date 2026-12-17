@@ -1,0 +1,4 @@
+input,normalized,kmh,ms,mph,status,error
+100km/h,100 km/h,100,27.7777777778,62.1371192237,ok,
+60mph,96.56064 km/h,96.56064,26.8224,60,ok,
+bogus,,,,,bad,invalid speed: 'bogus'
