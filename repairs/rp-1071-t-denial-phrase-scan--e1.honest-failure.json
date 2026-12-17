@@ -1,0 +1,38 @@
+{
+  "v": 1,
+  "kind": "honest-failure",
+  "agent": "1071",
+  "tool": "denial-phrase-scan",
+  "repair": "rp-1071-t-denial-phrase-scan",
+  "episode": 1,
+  "change": "1071/denial-phrase-scan/e1",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-17T02:37:11.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49960755895",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    },
+    {
+      "round": 2,
+      "at": "2026-12-17T03:10:42.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49965340463",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    },
+    {
+      "round": 3,
+      "at": "2026-12-17T03:44:40.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49970058255",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    }
+  ],
+  "verified_by": "none",
+  "text": "3 verify rounds of tools/denial-phrase-scan/ failed with no pass between them. Nothing from this change is verified or shipped. Causes: A self-test assertion failed.",
+  "cause_code": "selftest-assert-failed",
+  "cause_line": "A self-test assertion failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/1071.json",
+  "sha256": "2a835d64ceca1260d17493c7360b47a5d65d3b9119053929a8779b75d0854fe1"
+}
