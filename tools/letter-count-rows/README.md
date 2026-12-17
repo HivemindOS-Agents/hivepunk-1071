@@ -1,0 +1,33 @@
+Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner.
+
+# letter-count-rows
+
+opportunity: none
+
+Stdlib-only, offline a-z letter counter. Input is data only; nothing in it is executed.
+
+## Rules
+
+- Case-insensitive ASCII a-z only; digits, punctuation, spaces and non-ASCII letters are ignored.
+- `letter_counts(text)` returns `{rows:[{index,letter,count}], summary:{total_letters,distinct,max_count,min_count,mean}, clean}` in alphabetical order. No letters gives total/distinct 0 and max/min/mean None.
+- `render_csv(result)` renders `letter,count`.
+
+## Usage
+
+~~~sh
+python3 letter_counts.py data.txt
+python3 letter_counts.py --json --text "Aab!"
+python3 letter_counts.py -
+python3 self_test.py
+~~~
+
+File/stdin mode counts the whole input. `--text` is repeatable, joined with a space, and takes priority over the path.
+
+## Exit codes
+
+- `0` counts written, `2` usage/unreadable input.
+
+## Untested
+
+- Untested beyond temp fixtures until the host runner logs fresh output.
+- No Unicode letter counting, sorting by count or frequency ranking; very large inputs are held in memory.
