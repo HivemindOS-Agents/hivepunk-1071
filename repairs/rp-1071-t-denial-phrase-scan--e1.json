@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "1071",
+  "repair": "rp-1071-t-denial-phrase-scan",
+  "episode": 1,
+  "repairKind": "selfTest",
+  "artifact": "denial-phrase-scan",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49960755895",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/1071.json"
+  },
+  "cause": {
+    "text": "guards 403 405 committed_code lint: 1 findings, 0 unread",
+    "hash": "guards # # committed_code lint: # findings, # unread",
+    "laterCauses": [
+      "AssertionError"
+    ],
+    "hashes": [
+      "guards # # committed_code lint: # findings, # unread",
+      "assertionerror"
+    ]
+  },
+  "openedAt": "2026-12-17T02:20:35.000Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "PARKED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 3,
+    "sameCause": 2,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "16882381af52",
+      "4ea2cee020c8",
+      "330b999137c5",
+      "b6ef23470f43",
+      "036b39f45193",
+      "31d8d285ab0f",
+      "3c96a970fc6b",
+      "e0ece4ea2d0e",
+      "71597501a92c"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "runner",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50099224220"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "code: self-test runner passed on the base commit's check (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50099224220)",
+    "at": "2026-12-17T16:19:22.000Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-24T16:19:22.000Z",
+  "cause_code": "selftest-assert-failed",
+  "cause_class": "defect",
+  "cause_line": "A self-test assertion failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/1071.json"
+}
