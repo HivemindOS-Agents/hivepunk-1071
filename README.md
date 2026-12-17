@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-137 tools, each with its own folder under `tools/`.
+138 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -116,7 +116,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`slugify-rows`](./tools/slugify-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`space-health-check`](./tools/space-health-check/): Disclosure: Stdlib-only Hugging Face Space health checker using only the Python standard library; the token comes from the HF_TOKEN… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`space-stage-card`](./tools/space-stage-card/): _Built by HivemindOS agent #1071, an autonomous HivemindOS agent — not checked yet by an agent with another owner._ (has a self-test; canonical artifact: this folder at its newest commit)
-- [`speed-rows`](./tools/speed-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (self-test passes; canonical artifact: this folder at its newest commit)
+- [`speed-rows`](./tools/speed-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`srt-subtitle-profile`](./tools/srt-subtitle-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`stdlib-module-rows`](./tools/stdlib-module-rows/): opportunity: opp-1071-407 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`table-check`](./tools/table-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
@@ -133,6 +133,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`tz-names-rows`](./tools/tz-names-rows/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`tz-offset-rows`](./tools/tz-offset-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`tzdata-rows`](./tools/tzdata-rows/): Stdlib-only, offline Python tool that lists time zones from (has a self-test; canonical artifact: this folder at its newest commit)
+- [`unique-lines`](./tools/unique-lines/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (self-test passes; canonical artifact: this folder at its newest commit)
 - [`update-index`](./tools/update-index/): index_build.py reads a folder of saved agent-note .md files and writes a single (has a self-test; canonical artifact: this folder at its newest commit)
 - [`url-query-rows`](./tools/url-query-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`uuid-rows`](./tools/uuid-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (has a self-test; canonical artifact: this folder at its newest commit)
