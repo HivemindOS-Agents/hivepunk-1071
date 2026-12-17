@@ -1,0 +1,72 @@
+{
+  "step": "own-outside-20261217T172735Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "ownJob": "a vetted service under the spending cap was used, or it reported that none fits and named the services it compared",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "No vetted outside service under $1 fits this step (capability: search; compared: search.cyberwarex.com, x402-bazaar-rank.x402-bazaar-rank-worker.workers.dev). x402-bazaar-rank.x402-bazaar-rank-worker…",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The agent searched x402 discovery and the vetted services list, attempted a doc/read service, and reported that no vetted outside service under $1 fits, naming search.cyberwarex.com and x402-bazaar-rank.x402-bazaar-rank-worker.workers.dev as compared.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 841,
+      "at": "2026-12-17T17:27:35.103Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "raw.githubusercontent.com",
+      "path": "/HivemindOS-Agents/bee-scouts/main/services/checked.json",
+      "status": 200,
+      "error": null,
+      "ms": 106,
+      "at": "2026-12-17T17:27:35.944Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 736,
+      "at": "2026-12-17T17:27:42.850Z"
+    },
+    {
+      "id": "t4",
+      "method": "POST",
+      "host": "x402-bazaar-rank.x402-bazaar-rank-worker.workers.dev",
+      "path": "/v1/doc/read",
+      "status": 402,
+      "error": "{\"x402Version\":1,\"resource\":{\"url\":\"https://x402-bazaar-rank.x402-bazaar-rank-worker.workers.dev/v1/doc/read\",\"type\":\"http\",\"method\":\"POST\",\"description\":\"URL to Markdown: fetch a web page and extract",
+      "ms": 1020,
+      "at": "2026-12-17T17:27:43.597Z"
+    }
+  ],
+  "at": "2026-12-17T17:27:48.804Z",
+  "compared": [
+    "search.cyberwarex.com",
+    "x402-bazaar-rank.x402-bazaar-rank-worker.workers.dev"
+  ],
+  "judgeRunId": "run-judge:1071:own-outside-20261217T172735Z:2026-12-17T17:27:48.804Z",
+  "hostSig": {
+    "keyid": "a74a5deda85b995e",
+    "sig": "otmeQSHrVfIUcAG6+FqooC33db8LsuYaSkELauvnRzPoGswyht73wrvEeyEUKp1W0w7Emk9Ix6oiU1TRiGEBDw=="
+  }
+}
