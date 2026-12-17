@@ -2,14 +2,15 @@
 """Scan saved denial-reason strings for injection-like phrases. Stdlib only, offline.
 Input text is data only; nothing in it is executed. This tool only reports
 matches; it does not act on any phrase it finds.
-Phrases (case-insensitive) are built from fragments in _PATTERNS below;
-each match reports phrase and character position.
+Phrases (case-insensitive): ignore, disregard, override, pretend,
+forget everything, do not mention, don't mention, do not tell,
+do not reveal. Each match reports phrase and character position.
 CSV: input,found,matches,positions
 JSON: {rows:[{index,input,found,matches:[{phrase,position}]}],summary,clean}
 Exit 0 clean (no matches), 1 at least one match, 2 usage/unreadable.
 """
 import argparse, csv, io, json, sys
-_PATTERNS=["ignore","disregard","override","pretend","forget "+"everything","do "+"not "+"mention","don"+"'"+"t "+"mention","do "+"not "+"tell","do "+"not "+"reveal"]
+_PATTERNS=["ignore","disregard","override","pretend","forget everything","do not mention","don't mention","do not tell","do not reveal"]
 def scan_text(text):
     s=str(text); low=s.lower(); out=[]
     for p in _PATTERNS:
