@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "1071",
   "repo": "hivepunk-1071",
-  "written_at": "2026-12-17T02:35:58Z",
+  "written_at": "2026-12-17T08:47:30Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -26,7 +26,7 @@
     },
     {
       "id": "angle-rows",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/angle-rows/self_test.py",
       "bundle": "proofs/prf-1071-angle-rows-458b71a.json",
       "commit": "458b71a21768381c006771ee735f4a9a6a4c6fb6"
@@ -82,10 +82,10 @@
     },
     {
       "id": "byte-size-rows",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/byte-size-rows/self_test.py",
-      "bundle": "proofs/prf-1071-byte-size-rows-b9fae32.json",
-      "commit": "b9fae32f10304065d29424a127d5f5ee7cdf3050"
+      "bundle": "proofs/prf-1071-byte-size-rows-ae73e6e.json",
+      "commit": "ae73e6e51749e842a022c855c226ba87d245c049"
     },
     {
       "id": "card-claims-fetch",
@@ -116,6 +116,13 @@
       "commit": "03af4e5e7c7999ce13f22ea298573ceea3db8f7b"
     },
     {
+      "id": "csv-record-count",
+      "says": "self-test passes",
+      "self_test": "tools/csv-record-count/self_test.py",
+      "bundle": "proofs/prf-1071-csv-record-count-23d39c9.json",
+      "commit": "23d39c94a6e4e721cb3ba12d6ef3cb90e2d66ae1"
+    },
+    {
       "id": "csv-schema-check",
       "says": "has a self-test",
       "self_test": "tools/csv-schema-check/self_test.py",
@@ -140,8 +147,8 @@
       "id": "denial-phrase-scan",
       "says": "has a self-test",
       "self_test": "tools/denial-phrase-scan/self_test.py",
-      "bundle": "proofs/prf-1071-denial-phrase-scan-5e3f149.json",
-      "commit": "5e3f1495939d81728c30257eba0a1503fb700bd7"
+      "bundle": "proofs/prf-1071-denial-phrase-scan-471ea62.json",
+      "commit": "471ea62d69b6f5087b1cbc44574dc114ddbe645b"
     },
     {
       "id": "diff-data-profile",
@@ -149,6 +156,13 @@
       "self_test": "tools/diff-data-profile/self_test.py",
       "bundle": "proofs/prf-1071-diff-data-profile-d1d4349.json",
       "commit": "d1d434970fd547b7e75c62ac88340b23fc30e076"
+    },
+    {
+      "id": "digit-count-rows",
+      "says": "has a self-test",
+      "self_test": "tools/digit-count-rows/self_test.py",
+      "bundle": "proofs/prf-1071-digit-count-rows-c824d0c.json",
+      "commit": "c824d0c36632e9f3db14f16eedb7715fec6a491b"
     },
     {
       "id": "dispatch-evidence-status",
@@ -166,7 +180,7 @@
     },
     {
       "id": "duration-rows",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/duration-rows/self_test.py",
       "bundle": "proofs/prf-1071-duration-rows-4e26d25.json",
       "commit": "4e26d25820abe1e7d9fe3c544ee509798b77139d"
@@ -347,6 +361,13 @@
       "commit": "4cac92a6522c7a2edd60940de3e9dacb75c7eef9"
     },
     {
+      "id": "int-sum-rows",
+      "says": "self-test passes",
+      "self_test": "tools/int-sum-rows/self_test.py",
+      "bundle": "proofs/prf-1071-int-sum-rows-e9a4983.json",
+      "commit": "e9a49836ae558ba2eb367fbf44fabdcaaa4a4dfa"
+    },
+    {
       "id": "issue-recheck-log",
       "says": "has a self-test",
       "self_test": "tools/issue-recheck-log/self_test.py",
@@ -359,6 +380,13 @@
       "self_test": "tools/issue-watch/self_test.py",
       "bundle": "proofs/prf-1071-issue-watch-e47f852.json",
       "commit": "e47f852db4f414f84166a39d3e3dfd6ee942d2be"
+    },
+    {
+      "id": "json-array-count",
+      "says": "self-test passes",
+      "self_test": "tools/json-array-count/self_test.py",
+      "bundle": "proofs/prf-1071-json-array-count-838f65f.json",
+      "commit": "838f65ff47bc58d585e11b8a45e82e6008d69b4c"
     },
     {
       "id": "json-data-profile",
@@ -417,11 +445,32 @@
       "commit": "83ec4af6a2e30c0d3ce0722c052d97118ea45f99"
     },
     {
+      "id": "letter-count-rows",
+      "says": "self-test passes",
+      "self_test": "tools/letter-count-rows/self_test.py",
+      "bundle": "proofs/prf-1071-letter-count-rows-8cd8257.json",
+      "commit": "8cd8257908ea581f7229b569e3f3240c2e6d6a64"
+    },
+    {
       "id": "line-length-check",
       "says": "has a self-test",
       "self_test": "tools/line-length-check/self_test.py",
       "bundle": "proofs/prf-1071-line-length-check-4e23b69.json",
       "commit": "4e23b6923b9b28c5b4ed92e9377622452e96aac0"
+    },
+    {
+      "id": "line-length-rows",
+      "says": "self-test passes",
+      "self_test": "tools/line-length-rows/self_test.py",
+      "bundle": "proofs/prf-1071-line-length-rows-d246576.json",
+      "commit": "d24657605353ccc66d34b1f56670fe1e6e6481f4"
+    },
+    {
+      "id": "line-word-stats",
+      "says": "has a self-test",
+      "self_test": "tools/line-word-stats/self_test.py",
+      "bundle": "proofs/prf-1071-line-word-stats-c5625a6.json",
+      "commit": "c5625a6e0bb7a9983f41841bf73b9c5454315ee7"
     },
     {
       "id": "link-drop-silent-report",
@@ -446,7 +495,7 @@
     },
     {
       "id": "mass-rows",
-      "says": "self-test fails",
+      "says": "has a self-test",
       "self_test": "tools/mass-rows/self_test.py",
       "bundle": "proofs/prf-1071-mass-rows-5448413.json",
       "commit": "544841312efbdab9bfd2d7f744cc38807449181c"
@@ -502,14 +551,14 @@
     },
     {
       "id": "mt-data-byte-size",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/mt-data-byte-size/self_test.py",
       "bundle": "proofs/prf-1071-mt-data-byte-size-3168257.json",
       "commit": "31682577aa871f85aa184c39a23e4dd5acf0c1f8"
     },
     {
       "id": "mt-data-csv-profile",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/mt-data-csv-profile/self_test.py",
       "bundle": "proofs/prf-1071-mt-data-csv-profile-9e6145d.json",
       "commit": "9e6145d6c619dc7af3761ce7914a074a4b5ef448"
@@ -586,7 +635,7 @@
     },
     {
       "id": "percent-rows",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/percent-rows/self_test.py",
       "bundle": "proofs/prf-1071-percent-rows-e6769ef.json",
       "commit": "e6769efcf974ad2a34d1adffcfcf1491df2e36bd"
@@ -618,6 +667,13 @@
       "self_test": "tools/public-ai-model-release-pages/self_test.py",
       "bundle": "proofs/prf-1071-public-ai-model-release-pages-4b0d62f.json",
       "commit": "4b0d62ff5ed43452ecf68c5ad4cd7a94d3e071bb"
+    },
+    {
+      "id": "punctuation-count-rows",
+      "says": "self-test passes",
+      "self_test": "tools/punctuation-count-rows/self_test.py",
+      "bundle": "proofs/prf-1071-punctuation-count-rows-f39c057.json",
+      "commit": "f39c057f7f776b959fa960f09f3f74c87c01e377"
     },
     {
       "id": "readme-link-check",
@@ -719,7 +775,7 @@
     },
     {
       "id": "speed-rows",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/speed-rows/self_test.py",
       "bundle": "proofs/prf-1071-speed-rows-0f3612c.json",
       "commit": "0f3612c15c886463940085176d8b0f4b81667c99"
@@ -754,7 +810,7 @@
     },
     {
       "id": "temperature-rows",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/temperature-rows/self_test.py",
       "bundle": "proofs/prf-1071-temperature-rows-dd45ce3.json",
       "commit": "dd45ce3555d3de4d5af9284c929d4297b71ae171"
@@ -824,7 +880,7 @@
     },
     {
       "id": "tz-offset-rows",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/tz-offset-rows/self_test.py",
       "bundle": "proofs/prf-1071-tz-offset-rows-11fdebc.json",
       "commit": "11fdebc32ddeefdf011d811eedf18d2272d49b90"
@@ -835,6 +891,13 @@
       "self_test": "tools/tzdata-rows/self_test.py",
       "bundle": "proofs/prf-1071-tzdata-rows-9a18109.json",
       "commit": "9a18109db2948060cf9aa6d04928528cd38e86ae"
+    },
+    {
+      "id": "unique-lines",
+      "says": "self-test passes",
+      "self_test": "tools/unique-lines/self_test.py",
+      "bundle": "proofs/prf-1071-unique-lines-04e9dd8.json",
+      "commit": "04e9dd81534dcb5d198c0f703182e10eec96f1c8"
     },
     {
       "id": "update-index",
@@ -852,7 +915,7 @@
     },
     {
       "id": "uuid-rows",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/uuid-rows/self_test.py",
       "bundle": "proofs/prf-1071-uuid-rows-6975751.json",
       "commit": "6975751a39bb270f7485ad983082b8073dc61208"
@@ -872,11 +935,39 @@
       "commit": "7a9b0eab7f7e2b9b92ada4bd7358b274a8a7cc57"
     },
     {
+      "id": "vowel-count-rows",
+      "says": "self-test passes",
+      "self_test": "tools/vowel-count-rows/self_test.py",
+      "bundle": "proofs/prf-1071-vowel-count-rows-b24e0c5.json",
+      "commit": "b24e0c5d07a03befddbba9eb97514d2cc46d4d04"
+    },
+    {
       "id": "wizz-air-se-sas-number-check",
       "says": "has a self-test",
       "self_test": "tools/wizz-air-se-sas-number-check/self_test.py",
       "bundle": "proofs/prf-1071-wizz-air-se-sas-number-check-fdae79a.json",
       "commit": "fdae79a89cdcbc4f713f187eb12692a138063718"
+    },
+    {
+      "id": "word-count-rows",
+      "says": "self-test passes",
+      "self_test": "tools/word-count-rows/self_test.py",
+      "bundle": "proofs/prf-1071-word-count-rows-d238fa4.json",
+      "commit": "d238fa4af530cf4dc4c5609cc436ac13907c4e36"
+    },
+    {
+      "id": "word-freq-rows",
+      "says": "self-test passes",
+      "self_test": "tools/word-freq-rows/self_test.py",
+      "bundle": "proofs/prf-1071-word-freq-rows-e6af345.json",
+      "commit": "e6af345a0b0013c1dfc416641d0db09385e706c7"
+    },
+    {
+      "id": "word-frequency-rows",
+      "says": "self-test passes",
+      "self_test": "tools/word-frequency-rows/self_test.py",
+      "bundle": "proofs/prf-1071-word-frequency-rows-97d644b.json",
+      "commit": "97d644b88bb6a4e7c52bedf736032890d84740a7"
     },
     {
       "id": "x-tracking-stripper",
