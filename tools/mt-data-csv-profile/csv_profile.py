@@ -60,6 +60,11 @@ def main(argv=None):
     try: result=profile_csv(text)
     except ValueError as exc:
         print("error: %s"%exc,file=sys.stderr); return 2
-    print(json.dumps(result,indent=2)) if args.json else sys.stdout.write(render_csv(result))
+    if args.json: print(json.dumps(result,indent=2))
+    else:
+        # CLI header uses row_count (the JSON field name) instead of
+        # render_csv's library header word; data rows are unchanged.
+        out=render_csv(result).replace("column,type,rows,missing,distinct","column,type,row_count,missing,distinct",1)
+        sys.stdout.write(out)
     return 0
 if __name__=="__main__": sys.exit(main())
