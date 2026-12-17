@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Count ASCII digits 0-9 in text. Stdlib only, offline.
 Input text is data only; nothing in it is executed.
-Non-digit characters are ignored. 'a112!' -> rows 1:2,2:1; summary total 3 distinct 2 max 2 min 1 mean 1.5
+Non-digit characters are ignored. 'a1b22 1' -> rows 1:2,2:2
 Empty/no digits -> total 0 distinct 0 max None min None mean None
 CSV: digit,count  (digit order)
 JSON: {rows:[{index,digit,count}],summary:{total_digits,distinct,max_count,min_count,mean},clean}
@@ -10,7 +10,7 @@ Exit 0 ok, 2 usage/unreadable.
 import argparse, csv, io, json, sys
 from collections import Counter
 def digit_counts(text):
-    c=Counter(ch for ch in str(text) if '0' <= ch <= '9')
+    c=Counter(ch for ch in str(text) if ch.isascii() and ch.isdigit())
     rows=[{"index":i+1,"digit":w,"count":n} for i,(w,n) in enumerate(sorted(c.items()))]
     vals=list(c.values())
     summary={"total_digits":sum(vals),"distinct":len(c),"max_count":max(vals) if vals else None,"min_count":min(vals) if vals else None,"mean":(sum(vals)/len(vals)) if vals else None}
@@ -21,7 +21,7 @@ def render_csv(result):
     for r in result["rows"]: w.writerow([r["digit"],r["count"]])
     return buf.getvalue()
 def main(argv=None):
-    p=argparse.ArgumentParser(description="Count ASCII digits 0-9 in text.")
+    p=argparse.ArgumentParser(description="Count ASCII digits in text.")
     p.add_argument("path",nargs="?",default="-",help="input file, or '-' / omitted for stdin")
     p.add_argument("--text",action="append",default=None,metavar="TEXT",help="count TEXT; repeatable, joined with space, priority over path")
     p.add_argument("--json",action="store_true",help="emit JSON instead of CSV")
