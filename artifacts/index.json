@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-17T06:03:59.940Z",
+  "at": "2026-12-17T06:34:48.910Z",
   "tools": [
     {
       "tool": "byte-size-rows",
@@ -28,6 +28,11 @@
       "passed": true
     },
     {
+      "tool": "letter-count-rows",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/letter-count-rows",
+      "passed": true
+    },
+    {
       "tool": "line-length-rows",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/line-length-rows",
       "passed": true
@@ -38,18 +43,13 @@
       "passed": true
     },
     {
-      "tool": "mass-rows",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/mass-rows",
-      "passed": false
-    },
-    {
-      "tool": "mt-data-csv-profile",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/mt-data-csv-profile",
+      "tool": "unique-lines",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/unique-lines",
       "passed": true
     },
     {
-      "tool": "unique-lines",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/unique-lines",
+      "tool": "vowel-count-rows",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/vowel-count-rows",
       "passed": false
     },
     {
