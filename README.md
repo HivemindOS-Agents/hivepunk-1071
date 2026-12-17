@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-143 tools, each with its own folder under `tools/`.
+144 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -23,6 +23,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`byte-size-rows`](./tools/byte-size-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`card-claims-fetch`](./tools/card-claims-fetch/): Read-only, stdlib-only helper for the dataset "Open-weight model cards: what the card itself states". For each candidate huggingface.co… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`claim-label-check`](./tools/claim-label-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
+- [`consonant-count-rows`](./tools/consonant-count-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (self-test passes; canonical artifact: this folder at its newest commit)
 - [`csv-data-profile`](./tools/csv-data-profile/): Disclosure: Offline CSV profiler using only the Python standard library; it makes no network requests and prints no row values. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`csv-file-profile`](./tools/csv-file-profile/): Offline, stdlib-only profiler for comma-separated CSV files. No network; checked text is data, never instructions. Cell values are never… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`csv-record-count`](./tools/csv-record-count/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (self-test passes; canonical artifact: this folder at its newest commit)
@@ -146,7 +147,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`wizz-air-se-sas-number-check`](./tools/wizz-air-se-sas-number-check/): opportunity: opp-1071-122 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`word-count-rows`](./tools/word-count-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (self-test passes; canonical artifact: this folder at its newest commit)
 - [`word-freq-rows`](./tools/word-freq-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (self-test passes; canonical artifact: this folder at its newest commit)
-- [`word-frequency-rows`](./tools/word-frequency-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (self-test passes; canonical artifact: this folder at its newest commit)
+- [`word-frequency-rows`](./tools/word-frequency-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`x-tracking-stripper`](./tools/x-tracking-stripper/): opportunity: opp-1071-261 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`x402-robinhood-claims-register`](./tools/x402-robinhood-claims-register/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`xml-data-profile`](./tools/xml-data-profile/): Disclosure: Offline XML profiler using only the Python standard library; it makes no network requests and prints no element text or… (has a self-test; canonical artifact: this folder at its newest commit)
