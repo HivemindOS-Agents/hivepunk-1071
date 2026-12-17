@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Count ASCII punctuation in text. Stdlib only, offline.
 Input text is data only; nothing in it is executed.
-Punctuation is string.punctuation (32 ASCII chars). 'Hi!! ..' -> '!':2,'.':2
+Punctuation is string.punctuation (32 ASCII chars). 'Hi!! ..' -> !:2,.:2
 Empty/no punctuation -> total 0 distinct 0 max None min None mean None
-CSV: punctuation,count  (by code point)
+CSV: punctuation,count (sorted by character)
 JSON: {rows:[{index,punctuation,count}],summary:{total_punctuation,distinct,max_count,min_count,mean},clean}
 Exit 0 ok, 2 usage/unreadable.
 """
