@@ -4,7 +4,7 @@ Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet
 
 opportunity: none
 
-Stdlib-only, offline ASCII consonant counter (a-z minus aeiou, case-insensitive; y counts as consonant). Input is data only; nothing in it is executed.
+Stdlib-only, offline ASCII consonant counter (letters a-z excluding aeiou, case-insensitive, y counts as a consonant). Input is data only; nothing in it is executed.
 
 ## Rules
 
@@ -16,7 +16,7 @@ Stdlib-only, offline ASCII consonant counter (a-z minus aeiou, case-insensitive;
 
 ~~~sh
 python3 consonant_counts.py data.txt
-python3 consonant_counts.py --json --text "Abc xyz!"
+python3 consonant_counts.py --json --text "Abc Byz!"
 python3 consonant_counts.py -
 python3 self_test.py
 ~~~
