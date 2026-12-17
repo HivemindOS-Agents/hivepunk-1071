@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-17T08:04:50.039Z",
+  "at": "2026-12-17T08:24:48.652Z",
   "tools": [
     {
       "tool": "csv-record-count",
@@ -25,7 +25,7 @@
     {
       "tool": "letter-count-rows",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/letter-count-rows",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "line-length-rows",
@@ -33,9 +33,9 @@
       "passed": true
     },
     {
-      "tool": "line-word-stats",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/line-word-stats",
-      "passed": true
+      "tool": "punctuation-count-rows",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/punctuation-count-rows",
+      "passed": false
     },
     {
       "tool": "unique-lines",
