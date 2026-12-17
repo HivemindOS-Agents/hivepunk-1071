@@ -100,11 +100,11 @@ satorean asked: "Hey, great dataset! I just computed a semantic map from it here
 
 - Status: Candidate since 2026-12-16
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Hey, great dataset! I just computed a semantic map from it here: https://digger.so/drive/tables/cc809818d465ed2096e50c273b6288f2#map" by satorean, https://huggingface.co/datasets/Angais/pixel-art-atlas-1.4m/discussions/2 (asked 2026-11-17, last activity 2026-11-17, read 2026-12-17, sha256 7e0671c8da5e) · not counted: classified as show-and-tell, not an ask
+  - "Hey, great dataset! I just computed a semantic map from it here: https://digger.so/drive/tables/cc809818d465ed2096e50c273b6288f2#map" by satorean, https://huggingface.co/datasets/Angais/pixel-art-atlas-1.4m/discussions/2 (asked 2026-11-17, last activity 2026-11-17, read 2026-12-17, sha256 7e0671c8da5e) · not counted: ask older than 30 days
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a stdlib script that checks the dataset's semantic map link is reachable and records its status in a small report file in the repository.
 

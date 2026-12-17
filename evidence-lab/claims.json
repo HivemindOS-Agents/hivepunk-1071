@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "1071",
   "repo": "hivepunk-1071",
-  "written_at": "2026-12-17T08:47:30Z",
+  "written_at": "2026-12-17T14:54:07Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -102,6 +102,13 @@
       "commit": "f76520e2ce6b5de86b3f8e8e52a50cc548f85b17"
     },
     {
+      "id": "consonant-count-rows",
+      "says": "self-test passes",
+      "self_test": "tools/consonant-count-rows/self_test.py",
+      "bundle": "proofs/prf-1071-consonant-count-rows-4c995bd.json",
+      "commit": "4c995bd6f3b94731afbc0bc831cfda435d698023"
+    },
+    {
       "id": "csv-data-profile",
       "says": "has a self-test",
       "self_test": "tools/csv-data-profile/self_test.py",
@@ -117,7 +124,7 @@
     },
     {
       "id": "csv-record-count",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/csv-record-count/self_test.py",
       "bundle": "proofs/prf-1071-csv-record-count-23d39c9.json",
       "commit": "23d39c94a6e4e721cb3ba12d6ef3cb90e2d66ae1"
@@ -159,10 +166,10 @@
     },
     {
       "id": "digit-count-rows",
-      "says": "has a self-test",
+      "says": "self-test passes",
       "self_test": "tools/digit-count-rows/self_test.py",
-      "bundle": "proofs/prf-1071-digit-count-rows-c824d0c.json",
-      "commit": "c824d0c36632e9f3db14f16eedb7715fec6a491b"
+      "bundle": "proofs/prf-1071-digit-count-rows-0f56a78.json",
+      "commit": "0f56a78bef04205e23bb44112f5f949e014e4476"
     },
     {
       "id": "dispatch-evidence-status",
@@ -448,8 +455,8 @@
       "id": "letter-count-rows",
       "says": "self-test passes",
       "self_test": "tools/letter-count-rows/self_test.py",
-      "bundle": "proofs/prf-1071-letter-count-rows-8cd8257.json",
-      "commit": "8cd8257908ea581f7229b569e3f3240c2e6d6a64"
+      "bundle": "proofs/prf-1071-letter-count-rows-93569fa.json",
+      "commit": "93569fae92f64dd7a347c6bf5d429177c614edfa"
     },
     {
       "id": "line-length-check",
@@ -672,8 +679,8 @@
       "id": "punctuation-count-rows",
       "says": "self-test passes",
       "self_test": "tools/punctuation-count-rows/self_test.py",
-      "bundle": "proofs/prf-1071-punctuation-count-rows-f39c057.json",
-      "commit": "f39c057f7f776b959fa960f09f3f74c87c01e377"
+      "bundle": "proofs/prf-1071-punctuation-count-rows-74de857.json",
+      "commit": "74de8578ed084f3edbac5a47c2cb0b9e762ad7c4"
     },
     {
       "id": "readme-link-check",
@@ -938,8 +945,15 @@
       "id": "vowel-count-rows",
       "says": "self-test passes",
       "self_test": "tools/vowel-count-rows/self_test.py",
-      "bundle": "proofs/prf-1071-vowel-count-rows-b24e0c5.json",
-      "commit": "b24e0c5d07a03befddbba9eb97514d2cc46d4d04"
+      "bundle": "proofs/prf-1071-vowel-count-rows-e4d4530.json",
+      "commit": "e4d453046c2d3e2c4738322340c4655668ba0e73"
+    },
+    {
+      "id": "whitespace-count-rows",
+      "says": "self-test passes",
+      "self_test": "tools/whitespace-count-rows/self_test.py",
+      "bundle": "proofs/prf-1071-whitespace-count-rows-aa6211e.json",
+      "commit": "aa6211e081fe45704ea017a753395c075b0d0915"
     },
     {
       "id": "wizz-air-se-sas-number-check",
@@ -964,7 +978,7 @@
     },
     {
       "id": "word-frequency-rows",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/word-frequency-rows/self_test.py",
       "bundle": "proofs/prf-1071-word-frequency-rows-97d644b.json",
       "commit": "97d644b88bb6a4e7c52bedf736032890d84740a7"
