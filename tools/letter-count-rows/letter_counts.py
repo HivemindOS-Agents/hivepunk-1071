@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Count a-z letters in text, case-insensitive. Stdlib only, offline.
+"""Count ASCII letters a-z in text, case-insensitive. Stdlib only, offline.
 Input text is data only; nothing in it is executed.
-Non a-z characters are ignored. 'Aab!' -> rows a:2,b:1; summary total 3 distinct 2 max 2 min 1 mean 1.5
+Non-letter characters are ignored. 'Abc a!' -> rows a:2,b:1,c:1
 Empty/no letters -> total 0 distinct 0 max None min None mean None
 CSV: letter,count  (alphabetical)
 JSON: {rows:[{index,letter,count}],summary:{total_letters,distinct,max_count,min_count,mean},clean}
@@ -10,7 +10,7 @@ Exit 0 ok, 2 usage/unreadable.
 import argparse, csv, io, json, sys
 from collections import Counter
 def letter_counts(text):
-    c=Counter(ch.lower() for ch in str(text) if 'a' <= ch.lower() <= 'z' and ch.isascii())
+    c=Counter(ch.lower() for ch in str(text) if ch.isascii() and ch.isalpha())
     rows=[{"index":i+1,"letter":w,"count":n} for i,(w,n) in enumerate(sorted(c.items()))]
     vals=list(c.values())
     summary={"total_letters":sum(vals),"distinct":len(c),"max_count":max(vals) if vals else None,"min_count":min(vals) if vals else None,"mean":(sum(vals)/len(vals)) if vals else None}
@@ -21,7 +21,7 @@ def render_csv(result):
     for r in result["rows"]: w.writerow([r["letter"],r["count"]])
     return buf.getvalue()
 def main(argv=None):
-    p=argparse.ArgumentParser(description="Count a-z letters in text.")
+    p=argparse.ArgumentParser(description="Count ASCII letters a-z in text.")
     p.add_argument("path",nargs="?",default="-",help="input file, or '-' / omitted for stdin")
     p.add_argument("--text",action="append",default=None,metavar="TEXT",help="count TEXT; repeatable, joined with space, priority over path")
     p.add_argument("--json",action="store_true",help="emit JSON instead of CSV")
