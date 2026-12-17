@@ -23,8 +23,9 @@ def _infer(vals):
 def profile_csv(text):
     if text is None: raise ValueError("empty csv")
     rows=list(csv.reader(io.StringIO(str(text))))
-    rows=[r for r in rows if any(c.strip() for c in r)]
+    rows=[r for r in rows if r]
     if not rows: raise ValueError("empty csv")
+    rows=rows[:1]+[r for r in rows[1:] if len(r)!=1 or r[0].strip()]
     header=[h.strip() for h in rows[0]]
     if any(not h for h in header): raise ValueError("empty column name")
     if len(set(header))!=len(header): raise ValueError("duplicate column name")
