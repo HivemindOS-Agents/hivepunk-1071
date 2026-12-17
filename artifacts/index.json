@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-17T00:24:53.196Z",
+  "at": "2026-12-17T01:54:54.333Z",
   "tools": [
     {
       "tool": "angle-rows",
@@ -13,13 +13,13 @@
       "passed": true
     },
     {
-      "tool": "duration-rows",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/duration-rows",
-      "passed": true
+      "tool": "denial-phrase-scan",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/denial-phrase-scan",
+      "passed": false
     },
     {
-      "tool": "folder-selftest-runner",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/folder-selftest-runner",
+      "tool": "duration-rows",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/duration-rows",
       "passed": true
     },
     {
@@ -35,7 +35,7 @@
     {
       "tool": "mt-data-csv-profile",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/mt-data-csv-profile",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "percent-rows",
