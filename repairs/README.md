@@ -9,10 +9,11 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: removed, not fixed. The host paused the play, reclassified the failure or removed the row, and says by which rule. It is never counted as a fix.
 
-So far: 24 fixed-verified, 12 outcome-verified, 17 outcome-unverified, 13 administrative (53 ended on a fix or a later step, 13 removed, not fixed). Rechecks: 25 held, 22 recurred.
+So far: 25 fixed-verified, 12 outcome-verified, 17 outcome-unverified, 13 administrative (54 ended on a fix or a later step, 13 removed, not fixed). Rechecks: 25 held, 22 recurred.
 
 ## Latest 30
 
+- 2026-12-17 16:19 UTC · [rp-1071-t-denial-phrase-scan e1](rp-1071-t-denial-phrase-scan--e1.json) · fixed-verified · A self-test assertion failed.
 - 2026-12-16 21:32 UTC · [rp-1071-t-mt-data-csv-profile e2](rp-1071-t-mt-data-csv-profile--e2.json) · outcome-unverified · A self-test assertion failed.
 - 2026-12-16 21:31 UTC · [rp-1071-s-build-tool e14](rp-1071-s-build-tool--e14.json) · outcome-verified · A step of this play failed.
 - 2026-12-15 14:29 UTC · [rp-1071-t-duration-rows e1](rp-1071-t-duration-rows--e1.json) · fixed-verified · A self-test assertion failed.
@@ -42,4 +43,3 @@ So far: 24 fixed-verified, 12 outcome-verified, 17 outcome-unverified, 13 admini
 - 2026-12-07 12:17 UTC · [rp-1071-t-goal-check e1](rp-1071-t-goal-check--e1.json) · fixed-verified · held · A runner pass was made by editing the test, so the earlier check still stands.
 - 2026-12-07 05:17 UTC · [rp-1071-t-receipt-check e1](rp-1071-t-receipt-check--e1.json) · fixed-verified · held · A runner pass was made by editing the test, so the earlier check still stands.
 - 2026-12-06 20:19 UTC · [rp-1071-t-artifacts-check e1](rp-1071-t-artifacts-check--e1.json) · fixed-verified · held · A self-test assertion failed.
-- 2026-12-06 11:10 UTC · [rp-1071-s-build-tool e4](rp-1071-s-build-tool--e4.json) · outcome-verified · recurred · A step of this play failed.
