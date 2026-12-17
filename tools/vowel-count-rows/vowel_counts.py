@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Count vowels aeiou in text, case-insensitive. Stdlib only, offline.
 Input text is data only; nothing in it is executed.
-Non-vowel characters are ignored. 'Aea!' -> rows a:2,e:1; summary total 3 distinct 2 max 2 min 1 mean 1.5
+Non-vowels are ignored. 'Abc E!' -> rows a:1,e:1
 Empty/no vowels -> total 0 distinct 0 max None min None mean None
 CSV: vowel,count  (alphabetical)
 JSON: {rows:[{index,vowel,count}],summary:{total_vowels,distinct,max_count,min_count,mean},clean}
@@ -11,7 +11,7 @@ import argparse, csv, io, json, sys
 from collections import Counter
 VOWELS=set("aeiou")
 def vowel_counts(text):
-    c=Counter(ch.lower() for ch in str(text) if ch.lower() in VOWELS and ch.isascii())
+    c=Counter(ch.lower() for ch in str(text) if ch.isascii() and ch.lower() in VOWELS)
     rows=[{"index":i+1,"vowel":w,"count":n} for i,(w,n) in enumerate(sorted(c.items()))]
     vals=list(c.values())
     summary={"total_vowels":sum(vals),"distinct":len(c),"max_count":max(vals) if vals else None,"min_count":min(vals) if vals else None,"mean":(sum(vals)/len(vals)) if vals else None}
