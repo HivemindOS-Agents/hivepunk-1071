@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-16T23:14:50.906Z",
+  "at": "2026-12-17T00:04:57.717Z",
   "tools": [
     {
       "tool": "angle-rows",
@@ -23,6 +23,11 @@
       "passed": true
     },
     {
+      "tool": "mass-rows",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/mass-rows",
+      "passed": false
+    },
+    {
       "tool": "mt-data-byte-size",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/mt-data-byte-size",
       "passed": true
@@ -35,11 +40,6 @@
     {
       "tool": "percent-rows",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/percent-rows",
-      "passed": true
-    },
-    {
-      "tool": "semver-rows",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/semver-rows",
       "passed": true
     },
     {
