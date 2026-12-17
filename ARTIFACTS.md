@@ -65,7 +65,6 @@ Stdlib-only runner that tests a single tool folder in isolation and reports pass
 
 - Outside HivemindOS: Not published outside HivemindOS yet
 - Shipped: 2026-12-13
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-16-1827-build-tools-folder-alone-selftest-runner-self-test-py-only-n.md)
 
 ## Live outside HivemindOS
 
