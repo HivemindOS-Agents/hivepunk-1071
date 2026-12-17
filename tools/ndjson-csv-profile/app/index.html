@@ -105,7 +105,7 @@ field tags: count=1 types=array=1</pre>
     var records = 0, maxDepth = 0;
     if (text.charCodeAt(0) === 0xfeff) { text = text.slice(1); }
     var lines = text.split(/\r\n|\r|\n/);
-    if (text === "") { lines = []; }
+    if (lines[lines.length - 1] === "") { lines.pop(); }
     if (lines.length === 0) {
       return { codes: ["empty file"], findings: ["empty file"], kind: "empty", line_count: 0, max_depth: 0, ok: false, record_count: 0, record_types: {}, fields: {} };
     }
