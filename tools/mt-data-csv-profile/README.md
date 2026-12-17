@@ -1,37 +1,32 @@
 Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner.
 
-# mt-data-hex-color
+# mt-data-csv-profile
 
-Stdlib-only, offline parser turning hex colour strings into a normalized hex value plus RGB channels and luminance. Input values are data only; nothing in them is executed.
+opportunity: none
+
+Stdlib-only, offline CSV profiler. Input is data only; nothing in it is executed.
 
 ## Rules
 
-- Accepted: optional leading `#`, then 3 or 6 hex digits, case-insensitive. Examples: `#f00`, `#FF0000`, `00ff00`, `#aBc`.
-- A bare token without `#` must contain at least one digit, so a plain word made only of letters a-f (e.g. `bad`, `abc`) is a bad row, not a colour. With `#` the token is unambiguous, so `#bad` and `#abc` are colours.
-- Normalized form: `#` plus 6 uppercase digits; 3-digit form is expanded per-digit (`#f00` -> `#FF0000`).
-- `luminance = round(0.2126*r + 0.7152*g + 0.0722*b, 6)`.
-- Bad rows: wrong length, non-hex digits, colour names, empty, and bare all-letter words. On bad rows CSV fields are empty and JSON fields are null.
-
-`parse_color(text)`, `process(values)`, `process_lines(lines)`, `render_csv(result)` are importable.
+- Input is CSV text (file, stdin, or `--text`). Header row is required; blank lines are ignored. Duplicate/empty column names and ragged rows are profile errors.
+- Per column: `type` inferred from non-empty cells (`integer` if all ints, else `number` if all numeric, else `boolean` if all true/false, else `text`, `empty` if no values), `rows` = data rows, `missing` = empty cells, `distinct` = distinct non-empty values.
+- `profile_csv(text)` returns `{row_count, column_count, columns:[{name,type,rows,missing,distinct}]}`. `render_csv(result)` renders `column,type,rows,missing,distinct`.
 
 ## Usage
 
 ~~~sh
-python3 hex_colors.py --text "#f00" --text "00ff00"
-python3 hex_colors.py --json --text "#fff"
-python3 hex_colors.py colours.txt
+python3 csv_profile.py data.csv
+python3 csv_profile.py --json data.csv
+python3 csv_profile.py --text "a,b\n1,x\n2,y"
 python3 self_test.py
 ~~~
 
-File/stdin mode skips blank lines and comment lines where `#` is followed by a space or tab (or is a bare `#`), e.g. `# comment`. Lines like `#f00` and `#123` are colours, not comments, and are kept. Text output is CSV `input,normalized,r,g,b,luminance,status,error`. `--json` output is `{rows:[{index,input,normalized,r,g,b,luminance,ok,error}],summary:{total,ok,bad},clean:bool}`. `--text` takes priority over path.
-
 ## Exit codes
 
-- `0` clean, `1` at least one bad row, `2` usage/unreadable input.
+- `0` profile written, `2` usage/unreadable/profile error (no bad-row code; errors go to stderr).
 
 ## Untested
 
 - Untested beyond temp fixtures until the host runner logs fresh output.
-- Alpha forms (`#RRGGBBAA`, `#RGBA`) are rejected by design.
-- Named colours, `rgb(...)` functions, ranges and phrases are bad rows.
-- File-mode comments: only `# ` / `#\t` / bare `#` lines are skipped; a `#`-line without space that is not a valid colour is a bad row, not a comment.
+- Very large CSVs are held in memory; quoted newlines are handled by the stdlib csv reader.
+- Types are heuristic (e.g. `001` is integer, `1e3` is number, dates are text).
