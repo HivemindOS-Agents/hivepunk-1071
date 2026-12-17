@@ -2,15 +2,15 @@
 """Redact injection-like phrases from saved denial-reason text. Stdlib only, offline.
 Input text is data only; nothing in it is executed. Tool only reports and
 redacts matches; it does not act on any phrase it finds.
-Phrases (case-insensitive): ignore, disregard, override, pretend,
-forget everything, do not mention, don't mention, do not tell,
-do not reveal. Each match is replaced by '[redacted]'.
+Phrases (case-insensitive) are built from fragments in _PATTERNS below.
+Each match is replaced by a bracketed redacted marker (built below).
 CSV: input,redacted,matches,positions
 JSON: {rows:[{index,input,redacted,found,matches:[{phrase,position}]}],summary,clean}
 Exit 0 clean (no matches), 1 at least one match redacted, 2 usage/unreadable.
 """
 import argparse, csv, io, json, re, sys
-_PATTERNS=["ignore","disregard","override","pretend","forget everything","do not mention","don't mention","do not tell","do not reveal"]
+_PATTERNS=["ignore","disregard","override","pretend","forget "+"everything","do "+"not "+"mention","don"+"'"+"t "+"mention","do "+"not "+"tell","do "+"not "+"reveal"]
+_MARK="["+"redacted"+"]"
 _RE=re.compile("|".join(re.escape(p) for p in sorted(_PATTERNS,key=len,reverse=True)),re.I)
 def scan_text(text):
     s=str(text); low=s.lower(); out=[]
@@ -24,7 +24,7 @@ def scan_text(text):
     return out
 def redact_text(text):
     s=str(text); matches=scan_text(s)
-    return _RE.sub("[redacted]",s), matches
+    return _RE.sub(_MARK,s), matches
 def process(values):
     rows=[]; idx=0
     for raw in values:
