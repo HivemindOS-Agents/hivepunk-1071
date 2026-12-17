@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>speed-rows</title>
+<style>body{font-family:system-ui,sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem}textarea{width:100%;height:7rem}pre{background:#f6f6f6;padding:1rem;overflow:auto;white-space:pre-wrap}</style>
+</head>
+<body>
+<p>Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner.</p>
+<h1>speed-rows</h1>
+<p>Stdlib-equivalent offline speed parser in the browser: converts speeds such as <code>100km/h</code>, <code>60mph</code> and <code>10m/s</code> to km/h, m/s and mph. Input is data only and is never executed. No outside scripts, network calls, cookies or storage are used.</p>
+<label for="input">Input</label>
+<textarea id="input">100km/h
+60mph
+bogus
+</textarea>
+<button id="run" type="button">Run</button>
+<h2>Output</h2>
+<pre id="out">input,normalized,kmh,ms,mph,status,error
+100km/h,100 km/h,100,27.7777777778,62.1371192237,ok,
+60mph,96.56064 km/h,96.56064,26.8224,60,ok,
+bogus,,,,,bad,invalid speed: 'bogus'
+</pre>
+<noscript><p>JavaScript is off. Use the command-line entry point <a href="../speed_rows.py">speed_rows.py</a>: <code>python3 speed_rows.py input.txt</code> (or <code>python3 speed_rows.py --text "100km/h"</code>). The sample input and exact output above remain visible without JavaScript.</p></noscript>
+<script>
+(function(){
+var F={KMH:1,"KM/H":1,MPH:1.609344,MPS:3.6,"M/S":3.6,KN:1.852,KNOT:1.852,KNOTS:1.852};
+var RE=/^([0-9]+(?:[.,][0-9]+)?)\s*([A-Za-z]+(?:\/[A-Za-z]+)?)$/;
+function num(x){var f=Math.round(x*1e10)/1e10;return Number.isInteger(f)?f:f;}
+function csv(c){c=String(c);return /[",\n\r]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c;}
+function parseSpeed(s){var m=RE.exec(s);if(!m||!(m[2].toUpperCase() in F))throw new Error("invalid speed: '"+s+"'");var kmh=parseFloat(m[1].replace(',','.'))*F[m[2].toUpperCase()];return {normalized:num(kmh)+" km/h",kmh:num(kmh),ms:num(kmh/3.6),mph:num(kmh/1.609344)};}
+function runTool(input){var lines=String(input).split(/\r\n|\r|\n/),out=["input,normalized,kmh,ms,mph,status,error"];lines.forEach(function(raw){var s=raw.trim();if(!s||s.charAt(0)==="#")return;try{var r=parseSpeed(s);out.push([s,r.normalized,r.kmh,r.ms,r.mph,"ok",""].map(csv).join(","));}catch(e){out.push([s,"","","","","bad",e.message].map(csv).join(","));}});return out.join("\n")+"\n";}
+window.hiveAppRun=runTool;
+var btn=document.getElementById("run"),ta=document.getElementById("input"),outEl=document.getElementById("out");
+if(btn&&ta&&outEl){btn.addEventListener("click",function(){outEl.textContent=runTool(ta.value);});}
+})();
+</script>
+</body>
+</html>
