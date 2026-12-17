@@ -1,10 +1,10 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-17T08:24:48.652Z",
+  "at": "2026-12-17T12:44:49.337Z",
   "tools": [
     {
-      "tool": "csv-record-count",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/csv-record-count",
+      "tool": "consonant-count-rows",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/consonant-count-rows",
       "passed": true
     },
     {
@@ -35,7 +35,7 @@
     {
       "tool": "punctuation-count-rows",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/punctuation-count-rows",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "unique-lines",
@@ -48,6 +48,11 @@
       "passed": true
     },
     {
+      "tool": "whitespace-count-rows",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/whitespace-count-rows",
+      "passed": true
+    },
+    {
       "tool": "word-count-rows",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/word-count-rows",
       "passed": true
@@ -55,11 +60,6 @@
     {
       "tool": "word-freq-rows",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/word-freq-rows",
-      "passed": true
-    },
-    {
-      "tool": "word-frequency-rows",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/word-frequency-rows",
       "passed": true
     }
   ]
