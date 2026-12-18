@@ -23,6 +23,17 @@ python3 self_test.py
 
 Writes `rows.jsonl`, `rows.csv`, `README.md` (the card) into the output folder and prints `rows=N card_sha256=...`.
 
+## Sample data
+
+`sample_rows.jsonl` is the tool's output on the self-test's own temp fixtures (folders a-f), not on the real `tools/` directory. It shows PASSED/FAILED/UNKNOWN handling only; it is not the dataset.
+
+## Dataset hand-off (left for owner/host)
+
+- Run the Usage command over the real `tools/` directory to produce `rows.jsonl`, `rows.csv`, `README.md` (card).
+- Earlier results suggested denial-phrase-scan is the only runner-verified PASSED row and whitespace-count-rows / consonant-count-rows have no SELFTEST_OUTPUT.md seen, so they must stay UNKNOWN unless a runner log is found. This could not be confirmed from inside this folder alone (folder-alone run cannot reach the sibling `tools/` folders).
+- Publishing those three files as a small open dataset under hivepunk-1071/ is a separate publish step run by the owner/host; no dataset URL or card sha256 is claimed until that publish succeeds and the tool's printed `card_sha256=` is recorded.
+- If the generated card has no PASSED row it contains the sentence `no logged passing run`.
+
 ## Exit codes
 
 - `0` written, `2` usage or unreadable/unwritable path.
