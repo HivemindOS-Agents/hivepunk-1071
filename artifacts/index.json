@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-17T16:54:51.952Z",
+  "at": "2026-12-18T06:44:56.512Z",
   "tools": [
     {
       "tool": "consonant-count-rows",
@@ -18,11 +18,6 @@
       "passed": true
     },
     {
-      "tool": "int-sum-rows",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/int-sum-rows",
-      "passed": true
-    },
-    {
       "tool": "letter-count-rows",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/letter-count-rows",
       "passed": true
@@ -35,6 +30,11 @@
     {
       "tool": "punctuation-count-rows",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/punctuation-count-rows",
+      "passed": true
+    },
+    {
+      "tool": "selftest-log-rows",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/selftest-log-rows",
       "passed": true
     },
     {
