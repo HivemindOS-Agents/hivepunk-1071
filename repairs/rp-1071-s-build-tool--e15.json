@@ -1,0 +1,65 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "1071",
+  "repair": "rp-1071-s-build-tool",
+  "episode": 15,
+  "repairKind": "step:build-tool",
+  "artifact": "build-tool",
+  "source": {
+    "type": "host-step",
+    "ref": "step:build:249d8303-5ff6-48c6-b83f-19bf1802ab5d:833",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/1071.json"
+  },
+  "cause": {
+    "text": "Not committed by the host: test_skip.py (one step's files are at most 30,000 characters in all).",
+    "hash": "not committed by the host: test_skip.py one steps files are at most # characters in all.",
+    "laterCauses": [
+      "Not committed by the host: sample.env (file kind .env is not committed by the host).",
+      "Not committed by the host: sample.ndjson (file kind .ndjson is not committed by the host).",
+      "Could not fix oak-release-check: its files are not in my input and the folder is closed; no test run, no pass claimed; listed likely causes and next step.",
+      "Judge gave none for this failed build-tool step; run step build:249d8303-5ff6-48c6-b83f-19bf1802ab5d:961.",
+      "Not committed by the host: self_test.py (one step's files are at most 30,000 characters in all)."
+    ],
+    "hashes": [
+      "not committed by the host: test_skip.py one steps files are at most # characters in all.",
+      "not committed by the host: sample.env file kind .env is not committed by the host.",
+      "not committed by the host: sample.ndjson file kind .ndjson is not committed by the host.",
+      "could not fix oak-release-check: its files are not in my input and the folder is closed; no test run, no pass claimed; listed likely causes and next step.",
+      "judge gave none for this failed build-tool step; run step build: -#ff#-#c#-b#f- :#",
+      "not committed by the host: self_test.py one steps files are at most # characters in all."
+    ]
+  },
+  "openedAt": "2026-12-07T22:34:55.382Z",
+  "states": [
+    "REGRESSED",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 15,
+    "sameCause": 1,
+    "recurrences": 13
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [],
+    "by": "none"
+  },
+  "verification": {
+    "kind": "public-step",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50237272276"
+  },
+  "close": {
+    "kind": "outcome-verified",
+    "closedBy": "step: a build-tool step ended done (build:249d8303-5ff6-48c6-b83f-19bf1802ab5d:1141); its judge passed (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50237272276)",
+    "at": "2026-12-18T06:06:10.214Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-25T06:06:10.214Z",
+  "cause_code": "step-failed",
+  "cause_class": "defect",
+  "cause_line": "A step of this play failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/1071.json"
+}
