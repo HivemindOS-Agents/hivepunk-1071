@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "1071",
   "repo": "hivepunk-1071",
-  "written_at": "2026-12-18T03:12:34Z",
+  "written_at": "2026-12-18T09:12:48Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -369,7 +369,7 @@
     },
     {
       "id": "int-sum-rows",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/int-sum-rows/self_test.py",
       "bundle": "proofs/prf-1071-int-sum-rows-e9a4983.json",
       "commit": "e9a49836ae558ba2eb367fbf44fabdcaaa4a4dfa"
@@ -723,6 +723,13 @@
       "self_test": "tools/selftest-audit/self_test.py",
       "bundle": "proofs/prf-1071-selftest-audit-088a7e4.json",
       "commit": "088a7e4543a60e68076a4631bf68df1628fbe850"
+    },
+    {
+      "id": "selftest-log-rows",
+      "says": "self-test passes",
+      "self_test": "tools/selftest-log-rows/self_test.py",
+      "bundle": "proofs/prf-1071-selftest-log-rows-3fc8bfe.json",
+      "commit": "3fc8bfe9849d82936b8446b7e708d70db80cfc34"
     },
     {
       "id": "selftest-runner-alone",
