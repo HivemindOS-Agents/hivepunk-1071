@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-145 tools, each with its own folder under `tools/`.
+146 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -61,7 +61,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`ics-calendar-profile`](./tools/ics-calendar-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`ics-data-profile`](./tools/ics-data-profile/): Disclosure: Offline iCalendar profiler using only the Python standard library; it makes no network requests and prints no property values. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`ini-file-profile`](./tools/ini-file-profile/): Disclosure: Offline INI profiler using only the Python standard library; it makes no network requests and prints no values. (has a self-test; canonical artifact: this folder at its newest commit)
-- [`int-sum-rows`](./tools/int-sum-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (self-test passes; canonical artifact: this folder at its newest commit)
+- [`int-sum-rows`](./tools/int-sum-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`issue-recheck-log`](./tools/issue-recheck-log/): Checks a bee-scouts issue re-check log against its editorial rules, offline. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`issue-watch`](./tools/issue-watch/): Reads saved issue pages from disk and prints one row per page: issue (has a self-test; canonical artifact: this folder at its newest commit)
 - [`json-array-count`](./tools/json-array-count/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (has a self-test; canonical artifact: this folder at its newest commit)
@@ -112,6 +112,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`recheck-log`](./tools/recheck-log/): Validate one re-check log CSV. A re-check log tracks which issue pages were (has a self-test; canonical artifact: this folder at its newest commit)
 - [`reddit-1f916-agent-thread-shapes`](./tools/reddit-1f916-agent-thread-shapes/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`selftest-audit`](./tools/selftest-audit/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
+- [`selftest-log-rows`](./tools/selftest-log-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (self-test passes; canonical artifact: this folder at its newest commit)
 - [`selftest-runner-alone`](./tools/selftest-runner-alone/): opportunity: opp-1071-399 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`semver-rows`](./tools/semver-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`signal-rows`](./tools/signal-rows/): Stdlib-only, offline: list signal.Signals as rows (has a self-test; canonical artifact: this folder at its newest commit)
