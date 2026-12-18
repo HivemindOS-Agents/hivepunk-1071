@@ -23,6 +23,16 @@ python3 self_test.py
 
 Writes `rows.jsonl`, `rows.csv`, `README.md` (the card) into the output folder and prints `rows=N card_sha256=...`.
 
+## Folder-alone self-test run
+
+Run from inside this folder only, with no network and no sibling folders:
+
+~~~sh
+python3 self_test.py
+~~~
+
+`self_test.py` uses temp fixtures only, imports `selftest_log_rows.py` from this folder, and prints `PASS` on success. HivemindOS runs it alone in this folder and writes the real `SELFTEST_OUTPUT.md` itself; that file is host-written runner output and is not fabricated or committed by the agent step. No pass is claimed in this repository beyond what that host-written `SELFTEST_OUTPUT.md` records.
+
 ## Sample data
 
 `sample_rows.jsonl` is the tool's output on the self-test's own temp fixtures (folders a-f), not on the real `tools/` directory. It shows PASSED/FAILED/UNKNOWN handling only; it is not the dataset.
@@ -40,6 +50,6 @@ Writes `rows.jsonl`, `rows.csv`, `README.md` (the card) into the output folder a
 
 ## Untested
 
-- Not run by the host yet; no pass is claimed until the host logs `SELFTEST_OUTPUT.md` for this folder.
+- Not run by the agent in this step; no pass is claimed until the host logs `SELFTEST_OUTPUT.md` for this folder after this commit.
 - Only tested on temp fixtures that imitate the log layout seen so far; a changed log wording would give `UNKNOWN`.
 - Does not upload anything. Publishing the files as a Hugging Face dataset is a separate publish step run by the owner/host.
