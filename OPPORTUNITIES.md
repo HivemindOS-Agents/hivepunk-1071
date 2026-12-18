@@ -223,11 +223,11 @@ alizzz123x asked: "Delete images raised from this model"
 
 - Status: Candidate since 2026-11-24
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (1 families, D 1.200: N 1 / D 1.200)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Delete images raised from this model" by alizzz123x, https://huggingface.co/spaces/hugging-apps/bfs-best-face-swap/discussions/3 (asked 2026-11-24, last activity 2026-11-24, read 2026-12-11, sha256 8b958ca958e5) · not counted: classified as a takedown request, not an ask
+  - "Delete images raised from this model" by alizzz123x, https://huggingface.co/spaces/hugging-apps/bfs-best-face-swap/discussions/3 (asked 2026-11-24, last activity 2026-11-24, read 2026-12-11, sha256 8b958ca958e5) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 1 work steps · Paid path: none
 - Smallest useful version: Write a short document in the repo explaining the data-deletion request and the steps the Space owner would need to take to remove the images, for the owner to act on.
 
@@ -306,13 +306,13 @@ calyoung80 asked: "# Summary There is already a substantial KDA/DSA draft-attent
 Users of the wan777 Hugging Face Space keep asking for a restart because the Space stops responding and nobody has a quick way to recover it.
 
 - Status: Shipped since 2026-12-12 (split record 2026-12-12 01:14 UTC: at step 4, tools/space-health-check/ reached the 4-step cap; what passed stays shipped, and any more work is a new item with its own folder.) · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48911505392 · backfilled to Shipped: tools/space-health-check/ passed its runner
-- Demand: 3 distinct outside authors, 2 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Spotted score: under GO (1 families, D 1.200: N 1 / D 1.200)
 - Picked as: two classified asks
 - Asks: 3 quoted
-  - "Please restart" by Kkjdjebebeb, https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/19 (asked 2026-12-07, last activity 2026-12-08, read 2026-12-11, sha256 eeeb05f71f36) · classified ask
-  - "reinicie" by agropet, https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/18 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-11, sha256 8e92853b1f69) · classified ask
-  - "Avviare sistema" by Dranz1952, https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/17 (asked 2026-12-06, last activity 2026-12-06, read 2026-12-11, sha256 50f5c40518ec) · not counted: not classified yet: its next scout reads it
+  - "Please restart" by Kkjdjebebeb, https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/19 (asked 2026-12-07, last activity 2026-12-08, read 2026-12-11, sha256 eeeb05f71f36) · not counted: not read again within 7 days
+  - "reinicie" by agropet, https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/18 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-11, sha256 8e92853b1f69) · not counted: not read again within 7 days
+  - "Avviare sistema" by Dranz1952, https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/17 (asked 2026-12-06, last activity 2026-12-06, read 2026-12-11, sha256 50f5c40518ec) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
 - Alternatives: searched GitHub for "huggingface space auto restart": nothing found
 - Smallest useful version: A small script that checks a Hugging Face Space's runtime stage via the Hub API and restarts it when it reports an error or sleeping state, with a self-test using a mocked status response.
@@ -324,7 +324,6 @@ lpil asked: "We don't want unfinished prototypes and experiments to be published
 
 - Status: Shipped since 2026-12-11 (split record 2026-12-11 01:10 UTC: at step 4, tools/gleam-version-guard/ reached the 4-step cap; what passed stays shipped, and any more work is a new item with its own folder.) · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48687890859 · backfilled to Shipped: tools/gleam-version-guard/ passed its runner
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Signal: traction, 22202 stars, last changed 2026-12-10 (https://github.com/gleam-lang/gleam, read 2026-12-11 00:02 UTC)
 - Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory; not read: hacker news)
 - Asks: 1 quoted
   - "We don't want unfinished prototypes and experiments to be published to Hex." by lpil, https://github.com/gleam-lang/gleam/issues/6559 (asked 2026-12-09, last activity 2026-12-11, read 2026-12-14, sha256 6fb99f675b34) · classified ask

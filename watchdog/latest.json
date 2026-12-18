@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "1071",
-  "at": "2026-12-17T00:03:30.705Z",
+  "at": "2026-12-18T00:08:07.248Z",
   "version": "watchdog-v1",
   "mode": "report",
   "checked": [
@@ -56,7 +56,7 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "mt-data-csv-profile",
-      "detail": "Its repair of mt-data-csv-profile has 2 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of mt-data-csv-profile has 4 failed attempts, 2 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-17T00:03:30.705Z"
     },
@@ -86,72 +86,33 @@
       "firstSeen": "2026-11-17T14:46:28.176Z"
     },
     {
-      "id": "wd-1071-D22-tools/mt-data-jsonl-stats/mt_data_jsonl_stats.py",
+      "id": "wd-1071-D22-tools/mt-data-line-stats/text_stats.py",
       "check": "D22",
       "name": "claimed_file_not_committed",
       "severity": "repair",
-      "subject": "tools/mt-data-jsonl-stats/mt_data_jsonl_stats.py",
-      "detail": "A step said it built tools/mt-data-jsonl-stats/mt_data_jsonl_stats.py; it is not in the commit.",
+      "subject": "tools/mt-data-line-stats/text_stats.py",
+      "detail": "A step said it built tools/mt-data-line-stats/text_stats.py; it is not in the commit.",
       "evidence": [
-        "step 2026-12-15T07:56Z"
+        "step 2026-12-17T03:27Z"
       ],
+      "firstSeen": "2026-12-18T00:08:07.248Z"
+    }
+  ],
+  "notSeenAgain": [
+    {
+      "id": "wd-1071-D22-tools/mt-data-jsonl-stats/mt_data_jsonl_stats.py",
+      "check": "D22",
+      "subject": "tools/mt-data-jsonl-stats/mt_data_jsonl_stats.py",
       "firstSeen": "2026-12-16T00:12:05.920Z"
     },
     {
       "id": "wd-1071-D23-owner",
       "check": "D23",
-      "name": "owner_handoff",
-      "severity": "report",
       "subject": "its steps",
-      "detail": "27 steps in the last 48 hours handed the rest of the work to the owner, 1 with no host play in the hour after. The newest: \"Left for the owner: run git checkout 397cfacd -- tools/oak-release-check/README\".",
-      "evidence": [
-        "step 2026-12-16T13:55Z",
-        "step 2026-12-16T09:14Z",
-        "step 2026-12-16T06:19Z",
-        "step 2026-12-15T21:10Z"
-      ],
       "firstSeen": "2026-12-01T00:07:33.855Z"
     }
   ],
-  "notSeenAgain": [
-    {
-      "id": "wd-1071-D13-https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/agent-app-lint",
-      "check": "D13",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/agent-app-lint",
-      "firstSeen": "2026-12-16T00:12:05.920Z"
-    },
-    {
-      "id": "wd-1071-D13-https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/ndjson-csv-profile",
-      "check": "D13",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/ndjson-csv-profile",
-      "firstSeen": "2026-12-16T00:12:05.920Z"
-    },
-    {
-      "id": "wd-1071-D13-https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/tz-abbr-rows",
-      "check": "D13",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/tz-abbr-rows",
-      "firstSeen": "2026-12-16T00:12:05.920Z"
-    },
-    {
-      "id": "wd-1071-D13-https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/texel-skills-check",
-      "check": "D13",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/texel-skills-check",
-      "firstSeen": "2026-12-16T00:12:05.920Z"
-    },
-    {
-      "id": "wd-1071-D13-https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/tz-offset-rows",
-      "check": "D13",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/tz-offset-rows",
-      "firstSeen": "2026-12-16T00:12:05.920Z"
-    },
-    {
-      "id": "wd-1071-D22-tools/mt-data-csv-peek/csv_peek.py",
-      "check": "D22",
-      "subject": "tools/mt-data-csv-peek/csv_peek.py",
-      "firstSeen": "2026-12-15T00:06:02.205Z"
-    }
-  ],
-  "said": "6 found",
-  "requests": 24,
-  "elapsedMs": 3332
+  "said": "5 found",
+  "requests": 25,
+  "elapsedMs": 5923
 }
