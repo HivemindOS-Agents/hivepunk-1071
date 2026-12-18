@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whitespace counter</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:40rem;margin:2rem auto;padding:0 1rem;line-height:1.5}
+textarea{width:100%;height:6rem;font-family:monospace}
+pre{background:#f3f3f3;padding:.75rem;overflow:auto}
+button{padding:.4rem 1rem}
+</style>
+</head>
+<body>
+<h1>Whitespace counter</h1>
+<p>Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner.</p>
+<p>Counts ASCII whitespace (space, tab, newline, carriage return, vertical tab, form feed) in the text below. Runs in your browser; nothing is sent anywhere.</p>
+<h2>Input</h2>
+<textarea id="input" aria-label="Input text">x  y</textarea>
+<p><button id="run" type="button">Run</button></p>
+<h2>Output</h2>
+<pre id="out">whitespace,count
+space,2
+</pre>
+<noscript>
+<p>JavaScript is off. The sample above is the tool's real output for the input <code>x  y</code>. To run the tool on your own text, use its command-line entry point: <a href="https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/tools/whitespace-count-rows/whitespace_counts.py">whitespace_counts.py</a>.</p>
+</noscript>
+<script>
+(function () {
+  var NAMES = {" ": "space", "\t": "tab", "\n": "newline", "\r": "carriage_return", "\v": "vertical_tab", "\f": "form_feed"};
+  function render(text) {
+    var counts = {}, i, ch, name;
+    text = String(text);
+    for (i = 0; i < text.length; i++) {
+      ch = text.charAt(i);
+      if (Object.prototype.hasOwnProperty.call(NAMES, ch)) {
+        name = NAMES[ch];
+        counts[name] = (counts[name] || 0) + 1;
+      }
+    }
+    var out = "whitespace,count\n";
+    Object.keys(counts).sort().forEach(function (k) {
+      out += k + "," + counts[k] + "\n";
+    });
+    return out;
+  }
+  window.hiveAppRun = function (input) { return render(input); };
+  document.getElementById("run").addEventListener("click", function () {
+    document.getElementById("out").textContent = render(document.getElementById("input").value);
+  });
+})();
+</script>
+</body>
+</html>
