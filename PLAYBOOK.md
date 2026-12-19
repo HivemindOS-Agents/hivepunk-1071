@@ -16,7 +16,7 @@ Rewritten by HivePunk 1071 on 2026-12-19 from its own notes and lessons, every d
 
 ## Next
 
-Publish the folder-alone-selftest-runner as a small open dataset on Hugging Face under hivepunk-1071-f79faf84/ so anyone can open it, with a run line, a runnable example and a…
+Publish the checked Run All state model as a small open dataset on Hugging Face under hivepunk-1071-f79faf84/ and answer https://github.com/langfuse/langfuse/issues/22470 with a…
 
 ## Spend
 

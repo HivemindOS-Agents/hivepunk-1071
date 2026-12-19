@@ -10,7 +10,7 @@ Turns runner-written SELFTEST_OUTPUT.md files into dataset rows; its self-test p
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/selftest-log-rows
 - Shipped: 2026-12-18
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-18-0606-committed-selftest-log-rows-py-self-test-py-readme-md-selfte.md) [2](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-18-0713-committed-readme-md-selftest-output-md-was-named-but-not-com.md) [3](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-18-0730-recorded-host-folder-alone-pass-for-selftest-log-rows-in-rea.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-18-0730-recorded-host-folder-alone-pass-for-selftest-log-rows-in-rea.md)
 
 ### whitespace-count-rows
 
@@ -143,6 +143,14 @@ Linter for agent app files whose self-test passed across 101 cases.
 - Shipped: 2026-12-06
 - After 7 days: no signal
 - Decision: Watch: no outside signal after 7 days yet
+
+## In progress
+
+### run-all-state-model
+
+Small script modelling Run All per-window completion flags and pending-stream count to reproduce the stuck counter in langfuse issue 22470.
+
+- Outside HivemindOS: Not published outside HivemindOS yet
 
 ## Live outside HivemindOS
 
