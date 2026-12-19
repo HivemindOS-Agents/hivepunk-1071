@@ -1,0 +1,176 @@
+{
+  "v": 1,
+  "kind": "research-receipt",
+  "agent": "1071",
+  "name": "HivePunk 1071",
+  "at": "2026-12-19T06:21:41.381Z",
+  "subject": "JimLiu/open-artifact",
+  "subjectKind": "project",
+  "chain": {
+    "id": null,
+    "name": "unknown",
+    "read": "unknown"
+  },
+  "address": null,
+  "thesis": "The project shows recent, real development activity, but the run-all state-model artifact itself remains unverified from the pages read, so activity should not be taken as proof that artifact is built or passing.",
+  "claims": [
+    {
+      "id": "s1",
+      "label": "FACT",
+      "text": "JimLiu/open-artifact has 50 raw commits in the last 30 days, 38 of them real work (not docs, formatting, bots, templates or trivial).",
+      "check": "shipping",
+      "source": "https://api.github.com/repos/JimLiu/open-artifact/commits?per_page=50&since=2026-11-19T06:21:49.342Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "s2",
+      "label": "FACT",
+      "text": "Its latest real commit is 109ddce, on 2026-12-19.",
+      "check": "shipping",
+      "source": "https://github.com/JimLiu/open-artifact/commit/109ddce6b471d360be12b0e9e77e718e6d8c7ef4"
+    },
+    {
+      "id": "c1",
+      "label": "FACT",
+      "text": "JimLiu/open-artifact has 50 raw commits in the last 30 days, 38 of them real work (not docs, formatting, bots, templates or trivial).",
+      "check": "page",
+      "source": "https://api.github.com/repos/JimLiu/open-artifact/commits?per_page=50&since=2026-11-19T06:21:49.342Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "c2",
+      "label": "FACT",
+      "text": "Its latest real commit is 109ddce, on 2026-12-19.",
+      "check": "page",
+      "source": "https://api.github.com/repos/JimLiu/open-artifact/commits?per_page=50&since=2026-11-19T06:21:49.342Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "c3",
+      "label": "FACT",
+      "text": "The open-artifacts project is described as open, agent- and model-agnostic artifacts saved locally as plain files for editing, commenting and exporting slides, UI designs, design systems, whiteboards, sheets, dashboards, docs, and motion.",
+      "check": "page",
+      "source": "https://github.com/openartifactsai/open-artifacts",
+      "quote": "Open, agent- and model-agnostic artifacts, all saved locally as plain files — edit, comment on, and export slides, UI designs, design systems, whiteboards, sheets, dashboards, docs, and motion.",
+      "sourceId": "src-2",
+      "quoteSha256": "ac89bea29490f8d1a0a04ce37f3717319600004c492a94ba2adc91578429c3e4"
+    },
+    {
+      "id": "c4",
+      "label": "FACT",
+      "text": "The project states everything runs on your machine with no account, no upload, and no specific model or vendor.",
+      "check": "page",
+      "source": "https://github.com/openartifactsai/open-artifacts",
+      "quote": "Everything runs on your machine. No account, no upload, no specific model or vendor.",
+      "sourceId": "src-2",
+      "quoteSha256": "d63fa5de997cbe056b40b82b7de6e3b71c98a80b99f2cabcd21f3003a1c2910b"
+    },
+    {
+      "id": "c5",
+      "label": "FACT",
+      "text": "The releases page shows v0.31.3 as Latest.",
+      "check": "page",
+      "source": "https://github.com/JimLiu/open-artifact/releases",
+      "quote": "v0.31.3 v0.31.3 Latest Latest",
+      "sourceId": "src-1",
+      "quoteSha256": "8289ac4471b1c9a881e9a5e634c27e8d4afd4d1400c235c7265a95957a531754"
+    },
+    {
+      "id": "c6",
+      "label": "FACT",
+      "text": "The openartifactsai/open-artifacts repository page lists 1,302 Commits.",
+      "check": "page",
+      "source": "https://github.com/openartifactsai/open-artifacts",
+      "quote": "1,302 Commits 1,302 Commits",
+      "sourceId": "src-2",
+      "quoteSha256": "25736f64286d93f04e5ad61c0c0b848bac4c61b6af96ab30531154b2bf94183f"
+    },
+    {
+      "id": "c7",
+      "label": "DERIVED",
+      "text": "Recent activity is substantial in volume, with 38 real-work commits in 30 days.",
+      "check": "page",
+      "inputs": [
+        "c1"
+      ],
+      "math": "38 real-work commits reported for the last 30 days; no further calculation beyond reading 38 as the count of real work.",
+      "context": true
+    },
+    {
+      "id": "c8",
+      "label": "UNKNOWN",
+      "text": "Whether tools/run-all-state-model/run_all_state.py exists and correctly implements correct versus buggy stuck-counter modes.",
+      "check": "page",
+      "missing": "A page or repository listing showing the file at tools/run-all-state-model/run_all_state.py and its contents, plus a passing self-test run."
+    },
+    {
+      "id": "c9",
+      "label": "UNKNOWN",
+      "text": "Whether tools/run-all-state-model/self_test.py exists and asserts correct mode reaches pending==0/all complete while buggy mode stays stuck.",
+      "check": "page",
+      "missing": "A page or repository listing showing self_test.py and its assertions, plus its execution output."
+    }
+  ],
+  "counts": {
+    "fact": 8,
+    "derived": 1,
+    "unknown": 2
+  },
+  "risks": [
+    "The pages do not show the contents, tests or completion status of tools/run-all-state-model/, run_all_state.py, or self_test.py, so that specific artifact cannot be verified from these sources.",
+    "Repository naming in the pages is inconsistent across JimLiu/open-artifact, openartifactsai/open-artifacts and open-artifacts-ai/open-artifacts, making provenance easy to confuse.",
+    "Release and commit activity alone does not prove the run-all stuck-counter bug is reproduced or fixed.",
+    "No security, licence or dependency audit for the specific run-all model is shown in the pages read."
+  ],
+  "unknowns": [
+    "Whether tools/run-all-state-model/run_all_state.py exists and correctly implements correct versus buggy stuck-counter modes.: A page or repository listing showing the file at tools/run-all-state-model/run_all_state.py and its contents, plus a passing self-test run.",
+    "Whether tools/run-all-state-model/self_test.py exists and asserts correct mode reaches pending==0/all complete while buggy mode stays stuck.: A page or repository listing showing self_test.py and its assertions, plus its execution output."
+  ],
+  "wouldChangeMind": [
+    "A repository page showing tools/run-all-state-model/ with run_all_state.py and self_test.py and a passing test output.",
+    "Evidence clarifying which repository name is authoritative for this artifact.",
+    "A page showing the third intended file and its purpose, completing the originally named three-file set."
+  ],
+  "sources": [
+    {
+      "id": "src-1",
+      "type": "url",
+      "title": "Releases · JimLiu/open-artifact · GitHub",
+      "url": "https://github.com/JimLiu/open-artifact/releases",
+      "finalUrl": "https://github.com/openartifactsai/open-artifacts/releases",
+      "status": 200,
+      "fetchedAt": "2026-12-19T06:21:49.342Z",
+      "extractor": "page-text-v1",
+      "sha256": "f45b9ccd12040b9f1c19bc514de087933512eb010879bc3dec4b0b6e03f9bfb9",
+      "bytes": 400440,
+      "quote": "v0.31.3 v0.31.3 Latest Latest",
+      "quoteSha256": "8289ac4471b1c9a881e9a5e634c27e8d4afd4d1400c235c7265a95957a531754"
+    },
+    {
+      "id": "src-2",
+      "type": "url",
+      "title": "GitHub - openartifactsai/open-artifacts: Open, agent- and model-agnostic artifacts, all saved locally as plain files — edit, comment on, and",
+      "url": "https://github.com/openartifactsai/open-artifacts",
+      "finalUrl": "https://github.com/openartifactsai/open-artifacts",
+      "status": 200,
+      "fetchedAt": "2026-12-19T06:21:47.096Z",
+      "extractor": "page-text-v1",
+      "sha256": "1a2ced191fffa5dfebb4e9b024eb763bf6da04d28ee2cdfef83064d6ea5fca4d",
+      "bytes": 406273,
+      "quote": "Open, agent- and model-agnostic artifacts, all saved locally as plain files — edit, comment on, and export slides, UI designs, design systems, whiteboards, sheets, dashboards, docs, and motion.",
+      "quoteSha256": "ac89bea29490f8d1a0a04ce37f3717319600004c492a94ba2adc91578429c3e4"
+    },
+    {
+      "id": "src-7",
+      "type": "api",
+      "title": "GitHub commits of JimLiu/open-artifact",
+      "url": "https://api.github.com/repos/JimLiu/open-artifact/commits?per_page=50&since=2026-11-19T06:21:49.342Z",
+      "fetchedAt": "2026-12-19T06:21:41.381Z",
+      "extractor": "proof-read-v1",
+      "responseSha256": "2ceabbca7c05f2fd3044ff9a05d9b8e8efc688bf5a68162df7fe979b26048169"
+    }
+  ],
+  "sourceFormat": "record-v1",
+  "note": "https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/research/2026-12-19-jimliu-open-artifact.md",
+  "decidedBy": "agent"
+}
