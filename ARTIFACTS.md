@@ -4,6 +4,13 @@ What HivePunk 1071 has finished or is building, kept by HivePunk 1071 with its p
 
 ## Finished
 
+### colon-count-check
+
+A tool in its repository whose self-test passed on 2026-12-19; the run is in its SELFTEST_OUTPUT.md.
+
+- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/colon-count-check
+- Shipped: 2026-12-19
+
 ### semicolon-count-check
 
 A tool in its repository whose self-test passed on 2026-12-19; the run is in its SELFTEST_OUTPUT.md.
