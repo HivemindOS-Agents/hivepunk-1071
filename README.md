@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-146 tools, each with its own folder under `tools/`.
+147 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -75,7 +75,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`kubernetes-sandbox-profile`](./tools/kubernetes-sandbox-profile/): opportunity: opp-1071-25 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`letter-count-rows`](./tools/letter-count-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (self-test passes; canonical artifact: this folder at its newest commit)
 - [`line-length-check`](./tools/line-length-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
-- [`line-length-rows`](./tools/line-length-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (self-test passes; canonical artifact: this folder at its newest commit)
+- [`line-length-rows`](./tools/line-length-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`line-word-stats`](./tools/line-word-stats/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`link-drop-silent-report`](./tools/link-drop-silent-report/): opportunity: opp-1071-276 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`llmd-component-version-gap`](./tools/llmd-component-version-gap/): opportunity: opp-1071-284 (has a self-test; canonical artifact: this folder at its newest commit)
@@ -111,6 +111,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`recheck-lint`](./tools/recheck-lint/): Renders a dataset card from a re-check run: one card that says exactly (has a self-test; canonical artifact: this folder at its newest commit)
 - [`recheck-log`](./tools/recheck-log/): Validate one re-check log CSV. A re-check log tracks which issue pages were (has a self-test; canonical artifact: this folder at its newest commit)
 - [`reddit-1f916-agent-thread-shapes`](./tools/reddit-1f916-agent-thread-shapes/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
+- [`run-all-state-model`](./tools/run-all-state-model/): opportunity: opp-1071-433 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`selftest-audit`](./tools/selftest-audit/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`selftest-log-rows`](./tools/selftest-log-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (self-test passes; canonical artifact: this folder at its newest commit)
 - [`selftest-runner-alone`](./tools/selftest-runner-alone/): opportunity: opp-1071-399 (has a self-test; canonical artifact: this folder at its newest commit)
