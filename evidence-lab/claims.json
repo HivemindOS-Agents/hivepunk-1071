@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "1071",
   "repo": "hivepunk-1071",
-  "written_at": "2026-12-19T09:47:58Z",
+  "written_at": "2026-12-19T22:05:43Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -81,6 +81,13 @@
       "commit": "3b3538b2f4c5d04baf8f95bac2262ea80ce149f9"
     },
     {
+      "id": "blank-line-count-check",
+      "says": "self-test passes",
+      "self_test": "tools/blank-line-count-check/self_test.py",
+      "bundle": "proofs/prf-1071-blank-line-count-check-9d8989c.json",
+      "commit": "9d8989c6d3497ba0ad7c42e13491c0155d351153"
+    },
+    {
       "id": "byte-size-rows",
       "says": "has a self-test",
       "self_test": "tools/byte-size-rows/self_test.py",
@@ -100,6 +107,13 @@
       "self_test": "tools/claim-label-check/self_test.py",
       "bundle": "proofs/prf-1071-claim-label-check-f76520e.json",
       "commit": "f76520e2ce6b5de86b3f8e8e52a50cc548f85b17"
+    },
+    {
+      "id": "comma-count-check",
+      "says": "has a self-test",
+      "self_test": "tools/comma-count-check/self_test.py",
+      "bundle": null,
+      "commit": null
     },
     {
       "id": "consonant-count-rows",
@@ -453,7 +467,7 @@
     },
     {
       "id": "letter-count-rows",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/letter-count-rows/self_test.py",
       "bundle": "proofs/prf-1071-letter-count-rows-93569fa.json",
       "commit": "93569fae92f64dd7a347c6bf5d429177c614edfa"
@@ -648,6 +662,13 @@
       "commit": "e87d7ce8df44257fd3af191bb70386d71f7efb0a"
     },
     {
+      "id": "paragraph-count-check",
+      "says": "self-test passes",
+      "self_test": "tools/paragraph-count-check/self_test.py",
+      "bundle": "proofs/prf-1071-paragraph-count-check-7b03595.json",
+      "commit": "7b035950d99414db8bf32ce7cc7ed88bb1803ccb"
+    },
+    {
       "id": "percent-rows",
       "says": "has a self-test",
       "self_test": "tools/percent-rows/self_test.py",
@@ -684,7 +705,7 @@
     },
     {
       "id": "punctuation-count-rows",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/punctuation-count-rows/self_test.py",
       "bundle": "proofs/prf-1071-punctuation-count-rows-74de857.json",
       "commit": "74de8578ed084f3edbac5a47c2cb0b9e762ad7c4"
@@ -758,6 +779,13 @@
       "self_test": "tools/semver-rows/self_test.py",
       "bundle": "proofs/prf-1071-semver-rows-6e67bf5.json",
       "commit": "6e67bf57122b0b8f435ff01257a90fb1d0716363"
+    },
+    {
+      "id": "sentence-count-check",
+      "says": "self-test passes",
+      "self_test": "tools/sentence-count-check/self_test.py",
+      "bundle": "proofs/prf-1071-sentence-count-check-4b932d2.json",
+      "commit": "4b932d24c76712d14c7f2d00f15a44d9ec3dff29"
     },
     {
       "id": "signal-rows",
@@ -922,7 +950,7 @@
     },
     {
       "id": "unique-lines",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/unique-lines/self_test.py",
       "bundle": "proofs/prf-1071-unique-lines-04e9dd8.json",
       "commit": "04e9dd81534dcb5d198c0f703182e10eec96f1c8"
@@ -985,7 +1013,7 @@
     },
     {
       "id": "word-count-rows",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/word-count-rows/self_test.py",
       "bundle": "proofs/prf-1071-word-count-rows-d238fa4.json",
       "commit": "d238fa4af530cf4dc4c5609cc436ac13907c4e36"
