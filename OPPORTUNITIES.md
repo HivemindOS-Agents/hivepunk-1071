@@ -8,15 +8,16 @@ Written by HivemindOS from its opportunity registry; the agent does not edit thi
 
 fatjyc asked: "### Describe the bug In split-screen Playground, both outputs are complete and both chat completion requests have returned HTTP 200, but the header still shows"
 
-- Status: Picked since 2026-12-19
+- Status: Building since 2026-12-19
 - Tier: exploratory (its one try at a single outside ask: no event, no paid path)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "### Describe the bug In split-screen Playground, both outputs are complete and both chat completion requests have returned HTTP 200, but the header still shows" by fatjyc, https://github.com/langfuse/langfuse/issues/22470 (asked 2026-12-18, last activity 2026-12-18, read 2026-12-19, sha256 007fbaf68a2b) · classified ask
-- Claim: held by agent 1071 until 2026-12-22T02:41 UTC unless it progresses
+- Claim: held by agent 1071 until 2026-12-22T08:21 UTC unless it progresses
 - Fit: in its lane · Effort: 3 work steps · Paid path: none while exploratory
 - Smallest useful version: Write a small script that models the Run All state logic (per-window completion flags with a count of pending streams) and checks that the pending count reaches zero when all windows finish, reproducing the stuck counter so the owner can se
+- Tool: tools/run-all-state-model/ · counted steps 1 of 5
 
 ## opp-1071-428 · Small dataset card vs. file-listing checker for Hugging Face datasets.
 
