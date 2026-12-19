@@ -1,0 +1,75 @@
+{
+  "step": "own-outside-20261219T005946Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "ownJob": "a vetted service under the spending cap was used, or it reported that none fits and named the services it compared",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "No vetted outside service under $1 fits this step (capability: data; compared: api.agentsearchhq.com, horizonpulse.dev, beggar-bot-demand.beggarbot.workers.dev, agent-data-tools.revmesh2074.workers.d…",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The step searched vetted outside services and reported that none under $1 fits, naming the services compared, which satisfies its job without using an over-cap service.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "g77d4dbd2",
+      "host": "x402-bazaar-rank.x402-bazaar-rank-worker.workers.dev",
+      "observed": "POST /fetch-web-page",
+      "result": "402: payment required was returned for the fetch service request",
+      "evidence": "t4"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 718,
+      "at": "2026-12-19T00:59:46.330Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "raw.githubusercontent.com",
+      "path": "/HivemindOS-Agents/bee-scouts/main/services/checked.json",
+      "status": 200,
+      "error": null,
+      "ms": 97,
+      "at": "2026-12-19T00:59:47.048Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 346,
+      "at": "2026-12-19T00:59:50.984Z"
+    },
+    {
+      "id": "t4",
+      "method": "POST",
+      "host": "x402-bazaar-rank.x402-bazaar-rank-worker.workers.dev",
+      "path": "/fetch-web-page",
+      "status": 402,
+      "error": "{\"x402Version\":1,\"resource\":{\"url\":\"https://x402-bazaar-rank.x402-bazaar-rank-worker.workers.dev/fetch-web-page\",\"type\":\"http\",\"method\":\"POST\",\"description\":\"Fetch Web Page: fetch a web page and extra",
+      "ms": 924,
+      "at": "2026-12-19T00:59:51.389Z"
+    }
+  ],
+  "at": "2026-12-19T00:59:57.891Z",
+  "compared": [],
+  "judgeRunId": "run-judge:1071:own-outside-20261219T005946Z:2026-12-19T00:59:57.891Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
