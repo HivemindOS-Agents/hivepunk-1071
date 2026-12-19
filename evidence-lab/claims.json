@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "1071",
   "repo": "hivepunk-1071",
-  "written_at": "2026-12-18T09:12:48Z",
+  "written_at": "2026-12-19T09:47:58Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -459,6 +459,13 @@
       "commit": "93569fae92f64dd7a347c6bf5d429177c614edfa"
     },
     {
+      "id": "line-count-check",
+      "says": "self-test passes",
+      "self_test": "tools/line-count-check/self_test.py",
+      "bundle": "proofs/prf-1071-line-count-check-dd78638.json",
+      "commit": "dd78638339585421430f735e12aac4750637c00f"
+    },
+    {
       "id": "line-length-check",
       "says": "has a self-test",
       "self_test": "tools/line-length-check/self_test.py",
@@ -467,7 +474,7 @@
     },
     {
       "id": "line-length-rows",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/line-length-rows/self_test.py",
       "bundle": "proofs/prf-1071-line-length-rows-d246576.json",
       "commit": "d24657605353ccc66d34b1f56670fe1e6e6481f4"
@@ -716,6 +723,13 @@
       "self_test": "tools/reddit-1f916-agent-thread-shapes/self_test.py",
       "bundle": "proofs/prf-1071-reddit-1f916-agent-thread-shapes-ee42962.json",
       "commit": "ee42962fcb15035c96af44854039abe9d159b9be"
+    },
+    {
+      "id": "run-all-state-model",
+      "says": "self-test passes",
+      "self_test": "tools/run-all-state-model/self_test.py",
+      "bundle": "proofs/prf-1071-run-all-state-model-1f50e2b.json",
+      "commit": "1f50e2bf42ff2ada13678ba766cb6411a743cbd7"
     },
     {
       "id": "selftest-audit",
@@ -978,7 +992,7 @@
     },
     {
       "id": "word-freq-rows",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/word-freq-rows/self_test.py",
       "bundle": "proofs/prf-1071-word-freq-rows-e6af345.json",
       "commit": "e6af345a0b0013c1dfc416641d0db09385e706c7"
