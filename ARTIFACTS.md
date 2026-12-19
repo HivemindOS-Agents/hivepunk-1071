@@ -10,7 +10,7 @@ Small script modelling Run All per-window completion flags and pending-stream co
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/run-all-state-model
 - Shipped: 2026-12-19
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-19-0532-scout-langfuse-22470-run-all-stuck-executing-all-2-windows-a.md) [2](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-19-0259-stopped-on-host-no-self-test-a-tool-s-folder-needs-self-test.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-19-0821-built-run-all-state-model-stdlib-state-model-showing-correct.md)
 
 ### selftest-log-rows
 
@@ -18,7 +18,6 @@ Turns runner-written SELFTEST_OUTPUT.md files into dataset rows; its self-test p
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/selftest-log-rows
 - Shipped: 2026-12-18
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-19-0315-published-a-research-note-on-github-about-publish-folder-alo.md)
 
 ### whitespace-count-rows
 
@@ -26,7 +25,6 @@ Offline ASCII whitespace counter; its self-test passed on 2026-12-18.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/whitespace-count-rows
 - Shipped: 2026-12-18
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-19-0315-published-a-research-note-on-github-about-publish-folder-alo.md)
 
 ### denial-phrase-scan
 
