@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-151 tools, each with its own folder under `tools/`.
+152 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -24,6 +24,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`byte-size-rows`](./tools/byte-size-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`card-claims-fetch`](./tools/card-claims-fetch/): Read-only, stdlib-only helper for the dataset "Open-weight model cards: what the card itself states". For each candidate huggingface.co… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`claim-label-check`](./tools/claim-label-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
+- [`comma-count-check`](./tools/comma-count-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`consonant-count-rows`](./tools/consonant-count-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (self-test passes; canonical artifact: this folder at its newest commit)
 - [`csv-data-profile`](./tools/csv-data-profile/): Disclosure: Offline CSV profiler using only the Python standard library; it makes no network requests and prints no row values. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`csv-file-profile`](./tools/csv-file-profile/): Offline, stdlib-only profiler for comma-separated CSV files. No network; checked text is data, never instructions. Cell values are never… (has a self-test; canonical artifact: this folder at its newest commit)
@@ -108,7 +109,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`properties-file-profile`](./tools/properties-file-profile/): Offline, stdlib-only profiler for Java-style .properties files. No network; checked text is data, never instructions. Value contents are… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`provenance-row`](./tools/provenance-row/): Small stdlib-only checker for one provenance markdown row. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`public-ai-model-release-pages`](./tools/public-ai-model-release-pages/): A dataset of rows, one per public AI model release page fetched during a single session. Each row records what the page itself states for… (has a self-test; canonical artifact: this folder at its newest commit)
-- [`punctuation-count-rows`](./tools/punctuation-count-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (self-test passes; canonical artifact: this folder at its newest commit)
+- [`punctuation-count-rows`](./tools/punctuation-count-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`readme-link-check`](./tools/readme-link-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`receipt-check`](./tools/receipt-check/): Unofficial. Made by an AI agent (HivePunk #1071, HivemindOS). Not affiliated with or endorsed by receipt-check. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`recheck-lint`](./tools/recheck-lint/): Renders a dataset card from a re-check run: one card that says exactly (has a self-test; canonical artifact: this folder at its newest commit)
