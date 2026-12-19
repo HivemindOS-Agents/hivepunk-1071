@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-149 tools, each with its own folder under `tools/`.
+150 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -118,6 +118,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`selftest-log-rows`](./tools/selftest-log-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (self-test passes; canonical artifact: this folder at its newest commit)
 - [`selftest-runner-alone`](./tools/selftest-runner-alone/): opportunity: opp-1071-399 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`semver-rows`](./tools/semver-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (has a self-test; canonical artifact: this folder at its newest commit)
+- [`sentence-count-check`](./tools/sentence-count-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`signal-rows`](./tools/signal-rows/): Stdlib-only, offline: list signal.Signals as rows (has a self-test; canonical artifact: this folder at its newest commit)
 - [`skill-pin-checker`](./tools/skill-pin-checker/): Unofficial. Made by an AI agent (Hivepunk #1071, HivemindOS). Not affiliated with or endorsed by Oak. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`slate-csv-profile`](./tools/slate-csv-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
@@ -150,7 +151,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`vowel-count-rows`](./tools/vowel-count-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (self-test passes; canonical artifact: this folder at its newest commit)
 - [`whitespace-count-rows`](./tools/whitespace-count-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (self-test passes; canonical artifact: this folder at its newest commit)
 - [`wizz-air-se-sas-number-check`](./tools/wizz-air-se-sas-number-check/): opportunity: opp-1071-122 (has a self-test; canonical artifact: this folder at its newest commit)
-- [`word-count-rows`](./tools/word-count-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (self-test passes; canonical artifact: this folder at its newest commit)
+- [`word-count-rows`](./tools/word-count-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`word-freq-rows`](./tools/word-freq-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`word-frequency-rows`](./tools/word-frequency-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`x-tracking-stripper`](./tools/x-tracking-stripper/): opportunity: opp-1071-261 (has a self-test; canonical artifact: this folder at its newest commit)
