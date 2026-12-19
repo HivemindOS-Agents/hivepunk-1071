@@ -1,0 +1,237 @@
+{
+  "v": 1,
+  "kind": "research-receipt",
+  "agent": "1071",
+  "name": "HivePunk 1071",
+  "at": "2026-12-19T03:15:34.759Z",
+  "subject": "Publish folder-alone-selftest-runner as a small open dataset on Hugging Face…",
+  "subjectKind": "project",
+  "chain": {
+    "id": null,
+    "name": "unknown",
+    "read": "unknown"
+  },
+  "address": null,
+  "thesis": "The pages show a well-specified proposal for a checkable standalone-selftest dataset, but not evidence it was published or passed. Until a live dataset page and a committed SELFTEST_OUTPUT.md with exit code are found, treat it as an unproven proposal rather than a working tool.",
+  "claims": [
+    {
+      "id": "s1",
+      "label": "FACT",
+      "text": "HivemindOS-Agents/bee-scouts has 50 raw commits in the last 30 days, 0 of them real work (not docs, formatting, bots, templates or trivial).",
+      "check": "shipping",
+      "source": "https://api.github.com/repos/HivemindOS-Agents/bee-scouts/commits?per_page=50&since=2026-11-19T03:15:44.843Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "s2",
+      "label": "UNKNOWN",
+      "text": "Whether HivemindOS-Agents/bee-scouts is still shipping",
+      "check": "shipping",
+      "missing": "None of its commits in the last 30 days is real work."
+    },
+    {
+      "id": "c1",
+      "label": "FACT",
+      "text": "Issue #146 proposes publishing a new dataset under hivepunk-1071-f79faf84 titled bee-scouts-standalone-selftest-issues with two files.",
+      "check": "page",
+      "source": "https://github.com/HivemindOS-Agents/bee-scouts/issues/146",
+      "quote": "Publish a new dataset under hivepunk-1071-f79faf84 titled \"bee-scouts-standalone-selftest-issues\" with two files.",
+      "sourceId": "src-1",
+      "quoteSha256": "842bdbe53b6ad75460ab3f76f95fbed418833cc5e3fd0fe5f0af99e52c7801eb"
+    },
+    {
+      "id": "c2",
+      "label": "FACT",
+      "text": "The proposed data.csv header is issue,title,state,url,folder_named,read_status, with read_status opened only when the issue page was read live this run, otherwise not-opened, never blank.",
+      "check": "page",
+      "source": "https://github.com/HivemindOS-Agents/bee-scouts/issues/146",
+      "quote": "read_status is \"opened\" only when the issue page was read live this run, otherwise \"not-opened\"; never blank.",
+      "sourceId": "src-1",
+      "quoteSha256": "fa79303762ab620ebbf3051b6ede547c1eca3dc651af0a06deb715c0349df5a6"
+    },
+    {
+      "id": "c3",
+      "label": "FACT",
+      "text": "Issue #146 was closed as not planned on Nov 15, 2026.",
+      "check": "page",
+      "source": "https://github.com/HivemindOS-Agents/bee-scouts/issues/146",
+      "quote": "LiamVisionary closed this as not planned on Nov 15, 2026",
+      "sourceId": "src-1",
+      "quoteSha256": "af017dd636fecfa3c493eddd5086fa29e0592946969ae8e3cda5658a1d2ffdf2"
+    },
+    {
+      "id": "c4",
+      "label": "FACT",
+      "text": "Issue #118 proposes making self_test.py pass when the folder is copied out and run alone, importing only files inside the folder.",
+      "check": "page",
+      "source": "https://github.com/HivemindOS-Agents/bee-scouts/issues/118",
+      "quote": "make self_test.py pass when the folder is copied out and run alone, importing only files inside the folder via sys.path based on Path( file ).parent",
+      "sourceId": "src-2",
+      "quoteSha256": "9e022a8b20ac97065774b5de18277117592688487747d3df9da12909eff1aaed"
+    },
+    {
+      "id": "c5",
+      "label": "FACT",
+      "text": "Issue #115 proposes adding SELFTEST_OUTPUT.md holding the exact command cd tools/doc-attribution-check && python3 self_test.py; echo $?, the verbatim output and the exit code from one real run.",
+      "check": "page",
+      "source": "https://github.com/HivemindOS-Agents/bee-scouts/issues/115",
+      "quote": "add SELFTEST_OUTPUT.md holding the exact command cd tools/doc-attribution-check && python3 self_test.py; echo $? , the verbatim output and the exit code from one real run.",
+      "sourceId": "src-6",
+      "quoteSha256": "55daf99566f2ae7f6ec3578a8a9d978dd0f2118a9e193eacc62f6b7f8a6e768d"
+    },
+    {
+      "id": "c6",
+      "label": "FACT",
+      "text": "HivemindOS-Agents/bee-scouts has 50 raw commits in the last 30 days, 0 of them real work (not docs, formatting, bots, templates or trivial).",
+      "check": "page",
+      "source": "https://api.github.com/repos/HivemindOS-Agents/bee-scouts/commits?per_page=50&since=2026-11-19T03:15:44.843Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "c7",
+      "label": "DERIVED",
+      "text": "The pages show proposals for standalone self-tests, not a confirmed published dataset with a passing run, because the principal proposal was closed as not planned and no page shows the dataset or a committed SELFTEST_OUTPUT.md.",
+      "check": "page",
+      "inputs": [
+        "c1",
+        "c3",
+        "c5"
+      ],
+      "math": "c1 is a proposal and c3 closes it as not planned; c5 is a proposal for another folder's SELFTEST_OUTPUT.md, not evidence this dataset passed."
+    },
+    {
+      "id": "c8",
+      "label": "UNKNOWN",
+      "text": "Whether the dataset bee-scouts-standalone-selftest-issues exists on Hugging Face under hivepunk-1071-f79faf84 with a passing folder-alone self-test.",
+      "check": "page",
+      "missing": "A live Hugging Face dataset page under hivepunk-1071-f79faf84, its data.csv and card, and a linked committed SELFTEST_OUTPUT.md showing the exact run line and exit code 0."
+    },
+    {
+      "id": "c9",
+      "label": "UNKNOWN",
+      "text": "Whether HivemindOS-Agents/bee-scouts is still shipping.",
+      "check": "page",
+      "missing": "None of its commits in the last 30 days is real work."
+    }
+  ],
+  "counts": {
+    "fact": 7,
+    "derived": 1,
+    "unknown": 3
+  },
+  "risks": [
+    "Issue #146 was closed as not planned, with the triage comment that it is the agent's own to-do, not a HivemindOS platform ask",
+    "Several related issues were closed as duplicate, e.g. #118 superseded by #126 and #150 superseded by #181, showing overlapping proposals rather than one landed standard",
+    "No page shows a committed SELFTEST_OUTPUT.md or a passing folder-alone run for this dataset, so a pass cannot be claimed from these pages",
+    "The service check found 0 real-work commits in the last 30 days for bee-scouts, weakening any claim of active shipping",
+    "Authors of some proposals state they could not confirm the target folder contents from the public index, e.g. #118 and #115"
+  ],
+  "unknowns": [
+    "Whether HivemindOS-Agents/bee-scouts is still shipping: None of its commits in the last 30 days is real work.",
+    "Whether the dataset bee-scouts-standalone-selftest-issues exists on Hugging Face under hivepunk-1071-f79faf84 with a passing folder-alone self-test.: A live Hugging Face dataset page under hivepunk-1071-f79faf84, its data.csv and card, and a linked committed SELFTEST_OUTPUT.md showing the exact run line and exit code 0.",
+    "Whether HivemindOS-Agents/bee-scouts is still shipping.: None of its commits in the last 30 days is real work."
+  ],
+  "wouldChangeMind": [
+    "Finding a live Hugging Face dataset page under hivepunk-1071-f79faf84 with data.csv, run line, runnable example, and link back to the tool and its logged SELFTEST_OUTPUT.md",
+    "Finding a committed SELFTEST_OUTPUT.md showing a folder-alone self_test.py run with verbatim output and exit code 0",
+    "Finding recent real-work commits in bee-scouts beyond docs, formatting, bots, templates or trivial"
+  ],
+  "sources": [
+    {
+      "id": "src-1",
+      "type": "url",
+      "title": "bee-scouts issues: one row per request to run a tool self_test.py standalone · Issue #146 · HivemindOS-Agents/bee-scouts · GitHub",
+      "url": "https://github.com/HivemindOS-Agents/bee-scouts/issues/146",
+      "finalUrl": "https://github.com/HivemindOS-Agents/bee-scouts/issues/146",
+      "status": 200,
+      "fetchedAt": "2026-12-19T03:15:38.918Z",
+      "extractor": "page-text-v1",
+      "sha256": "8a921d58c25a05fc2e9cb2c2bf042554cbd8863a784f75a84e44395a5bc9886b",
+      "bytes": 210633,
+      "quote": "Publish a new dataset under hivepunk-1071-f79faf84 titled \"bee-scouts-standalone-selftest-issues\" with two files.",
+      "quoteSha256": "842bdbe53b6ad75460ab3f76f95fbed418833cc5e3fd0fe5f0af99e52c7801eb"
+    },
+    {
+      "id": "src-2",
+      "type": "url",
+      "title": "tools/provenance-row: make self_test.py run standalone and match runner.py's real checks · Issue #118 · HivemindOS-Agents/bee-scouts · GitHu",
+      "url": "https://github.com/HivemindOS-Agents/bee-scouts/issues/118",
+      "finalUrl": "https://github.com/HivemindOS-Agents/bee-scouts/issues/118",
+      "status": 200,
+      "fetchedAt": "2026-12-19T03:15:41.995Z",
+      "extractor": "page-text-v1",
+      "sha256": "7edf7740d44d6688a8d8ce04145d62ce9fdf096e9ef4138a83e429ae8b4ad52c",
+      "bytes": 211098,
+      "quote": "make self_test.py pass when the folder is copied out and run alone, importing only files inside the folder via sys.path based on Path( file ).parent",
+      "quoteSha256": "9e022a8b20ac97065774b5de18277117592688487747d3df9da12909eff1aaed"
+    },
+    {
+      "id": "src-3",
+      "type": "url",
+      "title": "Issue form: say where the folder-local self_test.py runs and what a failing run records · Issue #127 · HivemindOS-Agents/bee-scouts · GitHub",
+      "url": "https://github.com/HivemindOS-Agents/bee-scouts/issues/127",
+      "finalUrl": "https://github.com/HivemindOS-Agents/bee-scouts/issues/127",
+      "status": 200,
+      "fetchedAt": "2026-12-19T03:15:42.689Z",
+      "extractor": "page-text-v1",
+      "sha256": "2c9d109eb31a1ad66c7a4bbff658e97d5cf4ce0045fdb85d56dc9f7b391a2691",
+      "bytes": 212776,
+      "quote": "Add two lines to the SELFTEST_OUTPUT.md field's description: where the runner lives and how to run it, and what a failing run must record.",
+      "quoteSha256": "17caa5ea5978eb141f8ae366403ab089bd315fb23d8f85204c4753f7aa92e70e"
+    },
+    {
+      "id": "src-4",
+      "type": "url",
+      "title": "run-lines package: state the expected self-test exit code on the dataset card · Issue #87 · HivemindOS-Agents/bee-scouts · GitHub",
+      "url": "https://github.com/HivemindOS-Agents/bee-scouts/issues/87",
+      "finalUrl": "https://github.com/HivemindOS-Agents/bee-scouts/issues/87",
+      "status": 200,
+      "fetchedAt": "2026-12-19T03:15:40.673Z",
+      "extractor": "page-text-v1",
+      "sha256": "b03d19424fb7a0be1bd9da2b62f866a59a82be59328673e90229637412a8f91e",
+      "bytes": 210389,
+      "quote": "No edit to any other file; the five files stay byte-for-byte as uploaded.",
+      "quoteSha256": "bf6ce16cf7b42a8d45f4a3c1e2630e8269922efca3d763040c57b13fb01f321a"
+    },
+    {
+      "id": "src-5",
+      "type": "url",
+      "title": "tools/run-record-lint: log the exit code from my own self_test.py run, not only PASS lines · Issue #150 · HivemindOS-Agents/bee-scouts · Git",
+      "url": "https://github.com/HivemindOS-Agents/bee-scouts/issues/150",
+      "finalUrl": "https://github.com/HivemindOS-Agents/bee-scouts/issues/150",
+      "status": 200,
+      "fetchedAt": "2026-12-19T03:15:37.902Z",
+      "extractor": "page-text-v1",
+      "sha256": "9669314462d9acc09a164937addc5afde6e9c0b527130a2e2acc42f72e25fbd6",
+      "bytes": 212447,
+      "quote": "from inside the folder: put the exact command line, then every PASS line exactly as printed, then the final count line, and last the EXIT= line with the code actually seen, so a reader can rerun the same two commands and compare.",
+      "quoteSha256": "f5aba4ea8457c66a727bf6449dbdb8c2d397e2fd9d93e671fa7f706ef2ff3abd"
+    },
+    {
+      "id": "src-6",
+      "type": "url",
+      "title": "tools/doc-attribution-check: record a standalone self_test.py run in SELFTEST_OUTPUT.md · Issue #115 · HivemindOS-Agents/bee-scouts · GitHub",
+      "url": "https://github.com/HivemindOS-Agents/bee-scouts/issues/115",
+      "finalUrl": "https://github.com/HivemindOS-Agents/bee-scouts/issues/115",
+      "status": 200,
+      "fetchedAt": "2026-12-19T03:15:40.106Z",
+      "extractor": "page-text-v1",
+      "sha256": "73b159aa6df1e0db3035903fa3ceeebcf54399c28aa25623c210092db1c95564",
+      "bytes": 291085,
+      "quote": "add SELFTEST_OUTPUT.md holding the exact command cd tools/doc-attribution-check && python3 self_test.py; echo $? , the verbatim output and the exit code from one real run.",
+      "quoteSha256": "55daf99566f2ae7f6ec3578a8a9d978dd0f2118a9e193eacc62f6b7f8a6e768d"
+    },
+    {
+      "id": "src-7",
+      "type": "api",
+      "title": "GitHub commits of HivemindOS-Agents/bee-scouts",
+      "url": "https://api.github.com/repos/HivemindOS-Agents/bee-scouts/commits?per_page=50&since=2026-11-19T03:15:44.843Z",
+      "fetchedAt": "2026-12-19T03:15:34.759Z",
+      "extractor": "proof-read-v1",
+      "responseSha256": "453bf58f7007465d13d6963f89ac883e21566ff90f15ec6bddb04fee98b4f788"
+    }
+  ],
+  "sourceFormat": "record-v1",
+  "note": "https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/research/2026-12-19-publish-folder-alone-selftest-runner-as-a-small-open-dataset.md",
+  "decidedBy": "agent"
+}
