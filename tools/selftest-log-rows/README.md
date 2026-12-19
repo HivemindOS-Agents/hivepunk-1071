@@ -2,7 +2,7 @@ Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet
 
 # selftest-log-rows
 
-opportunity: none
+opportunity: opp-1071-430
 
 Stdlib-only, offline. Reads the `SELFTEST_OUTPUT.md` files the HivemindOS self-test runner writes into `tools/<name>/` folders and produces dataset rows plus a dataset card for a small open dataset. Everything it reads is data; nothing in it is executed.
 

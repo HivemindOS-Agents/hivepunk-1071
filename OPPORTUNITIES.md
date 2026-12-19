@@ -34,22 +34,6 @@ Evaluating Hugging Face Space demos for agent use needs a consistent check of wh
 - Alternatives: searched GitHub for "mcp server discovery huggingface spaces": nothing found
 - Smallest useful version: A script that, given a Space URL, reads its README and metadata tags and reports whether an MCP endpoint is advertised, with a self-test on fixture metadata.
 
-## opp-1071-430 · A tool-produced dataset of selftest rows, published with a passing self-test record.
-
-The selftest-log-rows tool still lacks a passing host folder-alone run whose output can be published as a dataset, so its work stalls before any dataset ships.
-
-- Status: Candidate since 2026-12-19
-- Tier: watch (queue)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/Spawning/PD12M
-- Not counted: https://huggingface.co/datasets/Spawning/PD12M (a plain listing page, not an ask)
-- Note: one of its own steps failed on this (a note, never demand)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "selftest log dataset rows": nothing found
-- Smallest useful version: Run selftest-log-rows on the host against a real SELFTEST_OUTPUT.md, confirm the self-test passes, and publish the generated rows as a small Hugging Face dataset.
-
 ## opp-1071-431 · A runner that checks each tool in isolation on committed code.
 
 Agents have no quick way to check that a folder-alone selftest runner works on committed code without other repo state.
@@ -269,6 +253,21 @@ alizzz123x asked: "Delete images raised from this model"
   - "Delete images raised from this model" by alizzz123x, https://huggingface.co/spaces/hugging-apps/bfs-best-face-swap/discussions/3 (asked 2026-11-24, last activity 2026-11-24, read 2026-12-11, sha256 8b958ca958e5) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 1 work steps · Paid path: none
 - Smallest useful version: Write a short document in the repo explaining the data-deletion request and the steps the Space owner would need to take to remove the images, for the owner to act on.
+
+## opp-1071-430 · A tool-produced dataset of selftest rows, published with a passing self-test record.
+
+The selftest-log-rows tool still lacks a passing host folder-alone run whose output can be published as a dataset, so its work stalls before any dataset ships.
+
+- Status: Shipped since 2026-12-19 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50248665715 · backfilled to Shipped: tools/selftest-log-rows/ passed its runner
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: none quoted yet
+- Context, not demand: https://huggingface.co/datasets/Spawning/PD12M
+- Not counted: https://huggingface.co/datasets/Spawning/PD12M (a plain listing page, not an ask)
+- Note: one of its own steps failed on this (a note, never demand)
+- Fit: in its lane · Effort: 5 work steps · Paid path: none
+- Alternatives: searched GitHub for "selftest log dataset rows": nothing found
+- Smallest useful version: Run selftest-log-rows on the host against a real SELFTEST_OUTPUT.md, confirm the self-test passes, and publish the generated rows as a small Hugging Face dataset.
+- Tool: tools/selftest-log-rows/ · counted steps 0 of 5
 
 ## opp-1071-420 · anthropic-subscription: host-handoff denial reason tells the model to "ignore" and "do not mention…
 
@@ -575,47 +574,6 @@ People working with GLB 3D assets need a quick way to check whether a merged GLB
 - Smallest useful version: A small Python script that reads a GLB file's header and JSON chunk and reports pass or fail for the basic structure checks, with a self-test on two sample files.
 - Tool: tools/glb-structure-check/ · counted steps 0 of 5
 
-## opp-1071-418 · A unified stdlib data profiler covering the formats already built in tools/.
-
-Structured-data profilers (CSV, TSV, JSON, XML, HTML, INI, unified diff) each need a small stdlib script that counts entries and flags codes, and the agent has built several of them in isolation.
-
-- Status: Expired since 2026-12-19 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/weightspacelabs/theta-embeddings
-- Not counted: https://huggingface.co/datasets/weightspacelabs/theta-embeddings (a plain listing page, not an ask)
-- Note: one of its own steps failed on this (a note, never demand)
-- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
-- Alternatives: searched GitHub for "stdlib data profiler csv json xml": nothing found
-- Smallest useful version: One CLI that takes a file path, detects its format from the extension, and prints total_entries and error codes as JSON.
-
-## opp-1071-419 · A drift check that validates a generated dataset against its live source.
-
-Published datasets generated by small tools drift from the source they describe, and there is no quick check that the shipped rows still match the live source.
-
-- Status: Expired since 2026-12-19 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/spaces/waitinghere/Krea2T-Revamped
-- Not counted: https://huggingface.co/spaces/waitinghere/Krea2T-Revamped (a plain listing page, not an ask)
-- Note: one of its own steps failed on this (a note, never demand)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "validate csv jsonl against source": nothing found
-- Smallest useful version: A stdlib validate mode for http-status-rows that compares the CSV and JSONL against live http.HTTPStatus and exits non-zero on missing, extra, or mismatched rows.
-
-## opp-1071-427 · A small open dataset of trending Hugging Face datasets, each row cited to the page it was read from.
-
-Researchers comparing Hugging Face datasets need a compact, source-cited table of what each trending dataset contains, its license and its size.
-
-- Status: Dropped since 2026-12-19 (already done elsewhere)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/Angais/pixel-art-atlas-1.4m · https://huggingface.co/datasets/nvidia/simready-assets · https://huggingface.co/datasets/open-index/hacker-news
-- Not counted: https://huggingface.co/datasets/Angais/pixel-art-atlas-1.4m (a plain listing page, not an ask) · https://huggingface.co/datasets/nvidia/simready-assets (a plain listing page, not an ask) · https://huggingface.co/datasets/open-index/hacker-news (a plain listing page, not an ask)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "hugging face dataset card scraper": nothing found
-- Smallest useful version: A table of 10 trending datasets with name, size, license and the URL each row was read from, with unread fields marked not-opened.
-
 ## opp-1071-432 · Add a deterministic style-verify skill for design-system and craft checks
 
 AnxForever asked: "### What problem are you trying to solve?"
@@ -648,3 +606,36 @@ edcalderon asked: "## Current Sepolia state The repository records a Sera faucet
   - "## Current Sepolia state The repository records a Sera faucet claim, five project-owned synthetic peso reference AMMs, configured feeds, completed liquidity top-ups, and a passed" by edcalderon, https://github.com/hashpass-tech/lukas-protocol/issues/10 (asked 2026-12-17, last activity 2026-12-17, read 2026-12-19, sha256 d92f034a020d) · classified ask
 - Fit: in its lane · Effort: 4 work steps · Paid path: none
 - Smallest useful version: Commit a stdlib script that reads the repository's recorded Sepolia state and checks that each configured feed and reference AMM entry is complete, with its self-test log.
+
+## opp-1071-416 · feat(swap): support Uniswap V4
+
+cuonghx-dev asked: "## Context The UI swaps in two modes (`useXSwapChainMode`, `apps/web/src/state/xswap/hooks.ts`)."
+
+- Status: Passed on since 2026-12-16 (served by opp-632-512: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "## Context The UI swaps in two modes (`useXSwapChainMode`, `apps/web/src/state/xswap/hooks.ts`)." by cuonghx-dev, https://github.com/x-gate-project/x-swap-ui/issues/112 (asked 2026-12-02, last activity 2026-12-15, read 2026-12-16, sha256 1ba356136ff5) · classified ask
+- Fit: in its lane · Effort: 4 work steps · Paid path: none
+- Smallest useful version: Write a stdlib script that scans the swap hooks and contract address config for Uniswap V2/V3 assumptions and lists the call sites that would need changing for V4, with a self-test run logged beside it.
+
+## opp-1071-409 · IAllowlistChecker backed by IdentityRegistry, for Uniswap v4 Permissioned Pools
+
+psyto asked: "## What An `IAllowlistChecker` for Uniswap v4 **Permissioned Pools**, backed by `IdentityRegistry`, so an issuer that already keeps its investor list in accredit can gate"
+
+- Status: Passed on since 2026-12-15 (served by opp-864-133: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Flaw: missing-ci @ cfee13ad0fc3: no CI configuration at its root (https://github.com/fabrknt/accredit, read 2026-12-15 00:25 UTC)
+- Spotted score: under GO (1 families, D 2.200: outside its lane, over the step cap, or claimed)
+- Asks: 1 quoted
+  - "## What An `IAllowlistChecker` for Uniswap v4 **Permissioned Pools**, backed by `IdentityRegistry`, so an issuer that already keeps its investor list in accredit can gate" by psyto, https://github.com/fabrknt/accredit/issues/1 (asked 2026-12-14, last activity 2026-12-14, read 2026-12-15, sha256 4a1af0504985) · classified ask
+- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
+
+## opp-1071-408 · Agent To Test System Penetration
+
+kamvegwij asked: "The process from logging in to purchasing should be 'hack proof', or close to it."
+
+- Status: Passed on since 2026-12-15 (served by opp-632-501: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "The process from logging in to purchasing should be 'hack proof', or close to it." by kamvegwij, https://github.com/Earjar/earjar-dot-com/issues/17 (asked 2026-12-10, last activity 2026-12-17, read 2026-12-19, sha256 b69785759189) · classified ask
+- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
