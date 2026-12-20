@@ -1,26 +1,26 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-19T09:04:50.364Z",
+  "at": "2026-12-20T00:25:01.605Z",
   "tools": [
     {
-      "tool": "consonant-count-rows",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/consonant-count-rows",
+      "tool": "blank-line-count-check",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/blank-line-count-check",
       "passed": true
     },
     {
-      "tool": "denial-phrase-scan",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/denial-phrase-scan",
+      "tool": "colon-count-check",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/colon-count-check",
       "passed": true
     },
     {
-      "tool": "digit-count-rows",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/digit-count-rows",
+      "tool": "comma-count-check",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/comma-count-check",
       "passed": true
     },
     {
-      "tool": "letter-count-rows",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/letter-count-rows",
-      "passed": true
+      "tool": "hyphen-count-check",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/hyphen-count-check",
+      "passed": false
     },
     {
       "tool": "line-count-check",
@@ -28,8 +28,13 @@
       "passed": true
     },
     {
-      "tool": "punctuation-count-rows",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/punctuation-count-rows",
+      "tool": "paragraph-count-check",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/paragraph-count-check",
+      "passed": true
+    },
+    {
+      "tool": "period-count-check",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/period-count-check",
       "passed": true
     },
     {
@@ -43,23 +48,18 @@
       "passed": true
     },
     {
-      "tool": "unique-lines",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/unique-lines",
+      "tool": "semicolon-count-check",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/semicolon-count-check",
       "passed": true
     },
     {
-      "tool": "vowel-count-rows",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/vowel-count-rows",
+      "tool": "sentence-count-check",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/sentence-count-check",
       "passed": true
     },
     {
       "tool": "whitespace-count-rows",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/whitespace-count-rows",
-      "passed": true
-    },
-    {
-      "tool": "word-count-rows",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/word-count-rows",
       "passed": true
     }
   ]
