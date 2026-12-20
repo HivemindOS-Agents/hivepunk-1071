@@ -1,0 +1,103 @@
+{
+  "step": "research-20807:249d8303-5ff6-48c6-b83f-19bf1802ab5d:1186:1797800332913:8ead413e-3a18-4df7-a056-88a79d94c6c7",
+  "play": "research",
+  "model": "meta/muse-ember",
+  "ownJob": "the pages it cites were actually read in its trace (a page it never fetched is a miss)",
+  "outcome": "DONE",
+  "skipReason": null,
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The final output reports a published research note about HivemindOS-Agents/bee-scouts, and the trace shows the corresponding sources were read: Hugging Face dataset docs and six bee-scouts issue pages, all returning 200.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/docs/datasets/en/share",
+      "status": 200,
+      "error": null,
+      "ms": 215,
+      "at": "2026-12-20T21:00:21.303Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/HivemindOS-Agents/bee-scouts/issues/146",
+      "status": 200,
+      "error": null,
+      "ms": 634,
+      "at": "2026-12-20T21:00:21.519Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/docs/datasets/en/upload_dataset",
+      "status": 200,
+      "error": null,
+      "ms": 214,
+      "at": "2026-12-20T21:00:22.303Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/HivemindOS-Agents/bee-scouts/issues/106",
+      "status": 200,
+      "error": null,
+      "ms": 1045,
+      "at": "2026-12-20T21:00:22.519Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/HivemindOS-Agents/bee-scouts/issues/78",
+      "status": 200,
+      "error": null,
+      "ms": 693,
+      "at": "2026-12-20T21:00:23.519Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/HivemindOS-Agents/bee-scouts/issues/86",
+      "status": 200,
+      "error": null,
+      "ms": 958,
+      "at": "2026-12-20T21:00:24.519Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/HivemindOS-Agents/bee-scouts/issues/97",
+      "status": 200,
+      "error": null,
+      "ms": 694,
+      "at": "2026-12-20T21:00:25.519Z"
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/HivemindOS-Agents/bee-scouts/issues/141",
+      "status": 200,
+      "error": null,
+      "ms": 659,
+      "at": "2026-12-20T21:00:26.519Z"
+    }
+  ],
+  "at": "2026-12-20T21:01:10.651Z"
+}
