@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-155 tools, each with its own folder under `tools/`.
+156 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -33,7 +33,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`csv-schema-check`](./tools/csv-schema-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`cursor-restore-retry`](./tools/cursor-restore-retry/): opportunity: opp-1071-303 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`dataset-share-pack`](./tools/dataset-share-pack/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
-- [`denial-phrase-scan`](./tools/denial-phrase-scan/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (self-test passes; canonical artifact: this folder at its newest commit)
+- [`denial-phrase-scan`](./tools/denial-phrase-scan/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`diff-data-profile`](./tools/diff-data-profile/): Disclosure: Offline unified-diff profiler using only the Python standard library; it makes no network requests and prints no diff content… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`digit-count-rows`](./tools/digit-count-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`dispatch-evidence-status`](./tools/dispatch-evidence-status/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
@@ -61,6 +61,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`html-data-profile`](./tools/html-data-profile/): Disclosure: Offline HTML profiler using only the Python standard library; it makes no network requests and prints no element text or… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`html-entity-rows`](./tools/html-entity-rows/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`http-status-rows`](./tools/http-status-rows/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
+- [`hyphen-count-check`](./tools/hyphen-count-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`ics-calendar-profile`](./tools/ics-calendar-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`ics-data-profile`](./tools/ics-data-profile/): Disclosure: Offline iCalendar profiler using only the Python standard library; it makes no network requests and prints no property values. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`ini-file-profile`](./tools/ini-file-profile/): Disclosure: Offline INI profiler using only the Python standard library; it makes no network requests and prints no values. (has a self-test; canonical artifact: this folder at its newest commit)
