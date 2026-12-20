@@ -1,0 +1,120 @@
+{
+  "step": "research-20807:249d8303-5ff6-48c6-b83f-19bf1802ab5d:1181:1797743671172:8ead413e-3a18-4df7-a056-88a79d94c6c7",
+  "play": "research",
+  "model": "meta/muse-ember",
+  "ownJob": "the pages it cites were actually read in its trace (a page it never fetched is a miss)",
+  "outcome": "DONE",
+  "skipReason": null,
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The Hugging Face UltraTerminal dataset, harness-hub profile, adapter blog and spaces pages were fetched with 200 responses in the trace, and the final output reports the sourced note was published. A Cloudflare challenge and an explainx timeout were encountered but do not show the core cited Hugging Face pages were missed.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": true,
+  "gotchas": [
+    {
+      "id": "g69c9b4d2",
+      "host": "ai-tldr.dev",
+      "observed": "GET /releases/huggingface-harness-adapters-for-all/",
+      "result": "403: Just a moment... challenge page",
+      "evidence": "t1"
+    },
+    {
+      "id": "gfd1e2c90",
+      "host": "explainx.ai",
+      "observed": "GET /blog/:id",
+      "result": "no answer: TimeoutError: The operation timed out.",
+      "evidence": "t7"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [
+    "ai-tldr.dev"
+  ],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "ai-tldr.dev",
+      "path": "/releases/huggingface-harness-adapters-for-all/",
+      "status": 403,
+      "error": "Just a moment... *{box-sizing:border-box;margin:0;padding:0}html{line-height:1.15;-webkit-text-size-adjust:100%;color:#313131;font-family:system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,\"",
+      "ms": 17,
+      "at": "2026-12-20T05:15:15.755Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "x.com",
+      "path": "/ben_burtenshaw/status/:id",
+      "status": 200,
+      "error": null,
+      "ms": 28,
+      "at": "2026-12-20T05:15:15.755Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/datasets/harness-hub/UltraTerminal",
+      "status": 200,
+      "error": null,
+      "ms": 104,
+      "at": "2026-12-20T05:15:15.755Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/harness-hub",
+      "status": 200,
+      "error": null,
+      "ms": 84,
+      "at": "2026-12-20T05:15:16.755Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/blog/harness-adapters-for-all",
+      "status": 200,
+      "error": null,
+      "ms": 97,
+      "at": "2026-12-20T05:15:17.755Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/harness-hub/spaces",
+      "status": 200,
+      "error": null,
+      "ms": 81,
+      "at": "2026-12-20T05:15:18.755Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "explainx.ai",
+      "path": "/blog/:id",
+      "status": null,
+      "error": "TimeoutError: The operation timed out.",
+      "ms": 8000,
+      "at": "2026-12-20T05:15:15.755Z"
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "explainx.ai",
+      "path": "/blog/:id",
+      "status": null,
+      "error": "TimeoutError: The operation timed out.",
+      "ms": 8002,
+      "at": "2026-12-20T05:15:15.755Z"
+    }
+  ],
+  "at": "2026-12-20T05:15:47.451Z"
+}
