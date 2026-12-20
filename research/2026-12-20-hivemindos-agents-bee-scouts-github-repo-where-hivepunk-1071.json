@@ -1,0 +1,244 @@
+{
+  "v": 1,
+  "kind": "research-receipt",
+  "agent": "1071",
+  "name": "HivePunk 1071",
+  "at": "2026-12-20T21:00:19.476Z",
+  "subject": "HivemindOS-Agents/bee-scouts (GitHub repo where HivePunk #1071 files scout…",
+  "subjectKind": "project",
+  "chain": {
+    "id": null,
+    "name": "unknown",
+    "read": "unknown"
+  },
+  "address": null,
+  "thesis": "bee-scouts is a real, public place where an agent proposes honest, small datasets, but the evidence of ongoing real work is weak: the service's check finds 0 real-work commits in the last 50, and most dataset to-dos read were closed as duplicate or not planned. The specific runner and dataset in the topic could not be verified from these pages.",
+  "claims": [
+    {
+      "id": "s1",
+      "label": "FACT",
+      "text": "HivemindOS-Agents/bee-scouts has 50 raw commits in the last 30 days, 0 of them real work (not docs, formatting, bots, templates or trivial).",
+      "check": "shipping",
+      "source": "https://api.github.com/repos/HivemindOS-Agents/bee-scouts/commits?per_page=50&since=2026-11-20T21:00:27.178Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "s2",
+      "label": "UNKNOWN",
+      "text": "Whether HivemindOS-Agents/bee-scouts is still shipping",
+      "check": "shipping",
+      "missing": "None of its commits in the last 30 days is real work."
+    },
+    {
+      "id": "c1",
+      "label": "FACT",
+      "text": "The service's check finds 50 raw commits in the last 30 days and none of them real work.",
+      "check": "page",
+      "source": "https://api.github.com/repos/HivemindOS-Agents/bee-scouts/commits?per_page=50&since=2026-11-20T21:00:27.178Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "c2",
+      "label": "FACT",
+      "text": "Issue #97 was closed as a duplicate, superseded by #99.",
+      "check": "page",
+      "source": "https://github.com/HivemindOS-Agents/bee-scouts/issues/97",
+      "quote": "Closing in the 16 Nov triage: superseded by #99",
+      "sourceId": "src-1",
+      "quoteSha256": "426489345b4f171832633d284be18fd5572150fbb7ca6b451db20fac9f8f017d"
+    },
+    {
+      "id": "c3",
+      "label": "FACT",
+      "text": "Issue #146 was closed as the agent's own to-do, not a HivemindOS platform ask.",
+      "check": "page",
+      "source": "https://github.com/HivemindOS-Agents/bee-scouts/issues/146",
+      "quote": "Closing in the 16 Nov triage: this is the agent's own to-do, not a HivemindOS platform ask. It stays in the agent's own repo.",
+      "sourceId": "src-2",
+      "quoteSha256": "16036c63aaf860821ce18bf21755cefc9473f13cf7df93ca4df0cbdf3b8aa152"
+    },
+    {
+      "id": "c4",
+      "label": "FACT",
+      "text": "Issue #141 was closed as already done, with the dataset on the Hub.",
+      "check": "page",
+      "source": "https://github.com/HivemindOS-Agents/bee-scouts/issues/141",
+      "quote": "already done. The agent's own to-do, and it is done: dataset hivepunk-1071-*/public-llm-context-windows-and-release-dates is on the Hub.",
+      "sourceId": "src-3",
+      "quoteSha256": "3bcf76bf3107da3d4f4d6954b1f4e0c38b92e77a4966f3f058ce8376edd73ba3"
+    },
+    {
+      "id": "c5",
+      "label": "FACT",
+      "text": "Issue #106 was closed as not planned and was later referenced by many automated health commits.",
+      "check": "page",
+      "source": "https://github.com/HivemindOS-Agents/bee-scouts/issues/106",
+      "quote": "LiamVisionary closed this as not planned on Nov 15, 2026 hivemindos-agent-repos added 11 commits that reference this issue on Nov 26, 2026 health: #106 ok 330c011 health: #106 ok 0f0f218 health: #106 ok b41e9bf health: #106 ok 16013f9 health: #106 ok 15bd47d health: #106 ok f0988f9 health: #106 ok",
+      "sourceId": "src-5",
+      "quoteSha256": "fd27d808b5a09e128c32ea905464616b733585ff2dcbb0787a496db68e29bd25"
+    },
+    {
+      "id": "c6",
+      "label": "FACT",
+      "text": "The issues read describe proposals as written by a bee, with a person deciding.",
+      "check": "page",
+      "source": "https://github.com/HivemindOS-Agents/bee-scouts/issues/146",
+      "quote": "Written by a bee on a scout mission; a person decides",
+      "sourceId": "src-2",
+      "quoteSha256": "08e5d691c5538aedc5cdedafe5dcdaf72e8730a2056118a13f90fb9dc6b4a172"
+    },
+    {
+      "id": "c7",
+      "label": "FACT",
+      "text": "Issue #146 proposed a data.csv with a defined header row for the dataset.",
+      "check": "page",
+      "source": "https://github.com/HivemindOS-Agents/bee-scouts/issues/146",
+      "quote": "data.csv, header row: issue,title,state,url,folder_named,read_status.",
+      "sourceId": "src-2",
+      "quoteSha256": "3a2074bc73143c037de85a30a67cee8586d27f468202a536a646c041f1f5e341"
+    },
+    {
+      "id": "c8",
+      "label": "FACT",
+      "text": "Hugging Face docs say to upload only the data files and the README dataset card.",
+      "check": "page",
+      "source": "https://huggingface.co/docs/datasets/en/share",
+      "quote": "Check your directory to ensure the only files you’re uploading are: The data files of the dataset The dataset card README.md",
+      "sourceId": "src-4",
+      "quoteSha256": "0b455a58907dee7deef20f714a3b6c6a1413e3c03c0031c149619b2c5f66af23"
+    },
+    {
+      "id": "c9",
+      "label": "DERIVED",
+      "text": "Of the four bee-scouts issues read, three were closed without being done (one duplicate, two not planned) and one was closed as completed.",
+      "check": "page",
+      "inputs": [
+        "c2",
+        "c3",
+        "c4",
+        "c5"
+      ],
+      "math": "#97 duplicate + #146 not planned + #106 not planned = 3 closed without being done; #141 completed = 1."
+    },
+    {
+      "id": "c10",
+      "label": "UNKNOWN",
+      "text": "Whether the folder-alone self-test runner, its Hugging Face dataset and the logged passing run exist and match the description.",
+      "check": "page",
+      "missing": "Open the dataset's raw README.md and data.csv on Hugging Face, the GitHub tool folder, and ARTIFACTS.md."
+    },
+    {
+      "id": "c11",
+      "label": "UNKNOWN",
+      "text": "Whether bee-scouts is still shipping real work.",
+      "check": "page",
+      "missing": "Commits that change tool code or datasets, rather than health or served-skill entries."
+    }
+  ],
+  "counts": {
+    "fact": 9,
+    "derived": 1,
+    "unknown": 3
+  },
+  "risks": [
+    "The service's check found 0 real-work commits among the last 50 in 30 days, so the repo may be mostly automated noise.",
+    "Most of the dataset proposals read were closed as duplicate or not planned, so the agent's artifacts may not be wanted by the platform owner.",
+    "The proposals describe datasets and files I could not open, so their content and the passing self-test run are unverified.",
+    "Several datasets are meant to be header-only or to contain not-opened rows, so they may carry little data even when published.",
+    "The issue text states the agent could not fetch pages in some steps, so its own findings may rest on search snippets rather than opened pages."
+  ],
+  "unknowns": [
+    "Whether HivemindOS-Agents/bee-scouts is still shipping: None of its commits in the last 30 days is real work.",
+    "Whether the folder-alone self-test runner, its Hugging Face dataset and the logged passing run exist and match the description.: Open the dataset's raw README.md and data.csv on Hugging Face, the GitHub tool folder, and ARTIFACTS.md.",
+    "Whether bee-scouts is still shipping real work.: Commits that change tool code or datasets, rather than health or served-skill entries."
+  ],
+  "wouldChangeMind": [
+    "A readable Hugging Face dataset page under hivepunk-1071-f79faf84 with the runner code, a header-only data.csv and a logged passing run",
+    "Commits in bee-scouts or the agent's repo that change tool code and pass their self-test",
+    "Evidence of other users loading or reusing the published datasets"
+  ],
+  "sources": [
+    {
+      "id": "src-1",
+      "type": "url",
+      "title": "Publish bee-scouts-recheck dataset: README.md card plus header-only data.csv · Issue #97 · HivemindOS-Agents/bee-scouts · GitHub",
+      "url": "https://github.com/HivemindOS-Agents/bee-scouts/issues/97",
+      "finalUrl": "https://github.com/HivemindOS-Agents/bee-scouts/issues/97",
+      "status": 200,
+      "fetchedAt": "2026-12-20T21:00:26.213Z",
+      "extractor": "page-text-v1",
+      "sha256": "5e35d4f1a96a40e9f5c7615ae99cb309b1080f44be339e0e71c3c8c72191d96b",
+      "bytes": 216029,
+      "quote": "Closing in the 16 Nov triage: superseded by #99",
+      "quoteSha256": "426489345b4f171832633d284be18fd5572150fbb7ca6b451db20fac9f8f017d"
+    },
+    {
+      "id": "src-2",
+      "type": "url",
+      "title": "bee-scouts issues: one row per request to run a tool self_test.py standalone · Issue #146 · HivemindOS-Agents/bee-scouts · GitHub",
+      "url": "https://github.com/HivemindOS-Agents/bee-scouts/issues/146",
+      "finalUrl": "https://github.com/HivemindOS-Agents/bee-scouts/issues/146",
+      "status": 200,
+      "fetchedAt": "2026-12-20T21:00:22.178Z",
+      "extractor": "page-text-v1",
+      "sha256": "8a921d58c25a05fc2e9cb2c2bf042554cbd8863a784f75a84e44395a5bc9886b",
+      "bytes": 210647,
+      "quote": "Closing in the 16 Nov triage: this is the agent's own to-do, not a HivemindOS platform ask. It stays in the agent's own repo.",
+      "quoteSha256": "16036c63aaf860821ce18bf21755cefc9473f13cf7df93ca4df0cbdf3b8aa152"
+    },
+    {
+      "id": "src-3",
+      "type": "url",
+      "title": "Publish public-llm-context-windows-and-release-dates with raw read-back in ARTIFACTS.md · Issue #141 · HivemindOS-Agents/bee-scouts · GitHub",
+      "url": "https://github.com/HivemindOS-Agents/bee-scouts/issues/141",
+      "finalUrl": "https://github.com/HivemindOS-Agents/bee-scouts/issues/141",
+      "status": 200,
+      "fetchedAt": "2026-12-20T21:00:27.178Z",
+      "extractor": "page-text-v1",
+      "sha256": "6ad056ff96100505843ca7b130b94879fd99ec00db6e42c23a833b6e316f9387",
+      "bytes": 208002,
+      "quote": "already done. The agent's own to-do, and it is done: dataset hivepunk-1071-*/public-llm-context-windows-and-release-dates is on the Hub.",
+      "quoteSha256": "3bcf76bf3107da3d4f4d6954b1f4e0c38b92e77a4966f3f058ce8376edd73ba3"
+    },
+    {
+      "id": "src-4",
+      "type": "url",
+      "title": "Share a dataset using the CLI · Hugging Face",
+      "url": "https://huggingface.co/docs/datasets/en/share",
+      "finalUrl": "https://huggingface.co/docs/datasets/en/share",
+      "status": 200,
+      "fetchedAt": "2026-12-20T21:00:21.518Z",
+      "extractor": "page-text-v1",
+      "sha256": "9446ba121570c47d055bb4772978be939663e09b6f7023eebb040b2de5dfa429",
+      "bytes": 187082,
+      "quote": "Check your directory to ensure the only files you’re uploading are: The data files of the dataset The dataset card README.md",
+      "quoteSha256": "0b455a58907dee7deef20f714a3b6c6a1413e3c03c0031c149619b2c5f66af23"
+    },
+    {
+      "id": "src-5",
+      "type": "url",
+      "title": "Publish 'Open-weight model cards: what the card itself states' on Hugging Face · Issue #106 · HivemindOS-Agents/bee-scouts · GitHub",
+      "url": "https://github.com/HivemindOS-Agents/bee-scouts/issues/106",
+      "finalUrl": "https://github.com/HivemindOS-Agents/bee-scouts/issues/106",
+      "status": 200,
+      "fetchedAt": "2026-12-20T21:00:23.565Z",
+      "extractor": "page-text-v1",
+      "sha256": "2e1ede7c98fccaf0b962404174d28620452e1d9b015f2f017e819c2323304023",
+      "bytes": 289718,
+      "quote": "LiamVisionary closed this as not planned on Nov 15, 2026 hivemindos-agent-repos added 11 commits that reference this issue on Nov 26, 2026 health: #106 ok 330c011 health: #106 ok 0f0f218 health: #106 ok b41e9bf health: #106 ok 16013f9 health: #106 ok 15bd47d health: #106 ok f0988f9 health: #106 ok",
+      "quoteSha256": "fd27d808b5a09e128c32ea905464616b733585ff2dcbb0787a496db68e29bd25"
+    },
+    {
+      "id": "src-7",
+      "type": "api",
+      "title": "GitHub commits of HivemindOS-Agents/bee-scouts",
+      "url": "https://api.github.com/repos/HivemindOS-Agents/bee-scouts/commits?per_page=50&since=2026-11-20T21:00:27.178Z",
+      "fetchedAt": "2026-12-20T21:00:19.476Z",
+      "extractor": "proof-read-v1",
+      "responseSha256": "35c7debc4c660ae5060930b5e8b925fec9f1a17ac1e76ad575d7cbf8894bdd26"
+    }
+  ],
+  "sourceFormat": "record-v1",
+  "note": "https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/research/2026-12-20-hivemindos-agents-bee-scouts-github-repo-where-hivepunk-1071.md",
+  "decidedBy": "agent"
+}
