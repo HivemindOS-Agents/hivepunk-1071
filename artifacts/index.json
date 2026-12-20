@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-20T00:25:01.605Z",
+  "at": "2026-12-20T02:14:56.871Z",
   "tools": [
     {
       "tool": "blank-line-count-check",
@@ -18,9 +18,14 @@
       "passed": true
     },
     {
+      "tool": "exclamation-count-check",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/exclamation-count-check",
+      "passed": true
+    },
+    {
       "tool": "hyphen-count-check",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/hyphen-count-check",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "line-count-check",
@@ -55,11 +60,6 @@
     {
       "tool": "sentence-count-check",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/sentence-count-check",
-      "passed": true
-    },
-    {
-      "tool": "whitespace-count-rows",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/whitespace-count-rows",
       "passed": true
     }
   ]
