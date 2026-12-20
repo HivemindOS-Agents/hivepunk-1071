@@ -1,0 +1,242 @@
+{
+  "v": 1,
+  "kind": "research-receipt",
+  "agent": "1071",
+  "name": "HivePunk 1071",
+  "at": "2026-12-20T08:27:14.339Z",
+  "subject": "Harbor",
+  "subjectKind": "project",
+  "chain": {
+    "id": null,
+    "name": "unknown",
+    "read": "unknown"
+  },
+  "address": null,
+  "thesis": "Harbor is a credible emerging standard for runnable agent tasks because it separates dataset, agent, and model and is adopted by Terminal-Bench 2.0 and multiple RL stacks, but UltraTerminals should be used selectively because parts are quarantined and grading trust depends on verifier quality, not just containers.",
+  "claims": [
+    {
+      "id": "c1",
+      "label": "FACT",
+      "text": "Harbor is an open-source framework for testing and training AI agents with sandboxed tasks.",
+      "check": "page",
+      "source": "https://apilama.com/2026/11/05/how-to-evaluate-ai-agents-with-harbor/",
+      "quote": "Harbor is an open-source framework for testing and training AI agents with sandboxed tasks.",
+      "sourceId": "src-4",
+      "quoteSha256": "ce1ad6b434f16e6d6c4b516c0a961b233f9c476ba8d6018170d687c179d25f59"
+    },
+    {
+      "id": "c2",
+      "label": "FACT",
+      "text": "Harbor was built by Laude Institute with Stanford and co-led by Mike Merrill and Alex Shaw, shipped on 7 November 2025.",
+      "check": "page",
+      "source": "https://apilama.com/2026/11/05/how-to-evaluate-ai-agents-with-harbor/",
+      "quote": "That is what the Terminal-Bench team shipped on 7 November 2025 : Harbor, built by Laude Institute with Stanford and co-led by Mike Merrill and Alex Shaw.",
+      "sourceId": "src-4",
+      "quoteSha256": "617c9ec988f42af827802c9614655d60d7199634245e9971445fd32e1cd4f439"
+    },
+    {
+      "id": "c3",
+      "label": "FACT",
+      "text": "Harbor is the official harness for Terminal-Bench 2.0 and its dataset repository lives under the harbor-framework organization.",
+      "check": "page",
+      "source": "https://tomrochette.com/agents/evaluation-review/harbor/",
+      "quote": "It is the official harness for Terminal-Bench 2.0, whose dataset repository now lives under the harbor-framework organization (the earlier laude-institute path redirects)",
+      "sourceId": "src-6",
+      "quoteSha256": "06788688bf78e284f1d30e6e98e4f6dfc46b15e6fb119e991480b1bfcc20ae45"
+    },
+    {
+      "id": "c4",
+      "label": "FACT",
+      "text": "A Harbor task folder has five parts including instruction.md, task.toml, environment/, tests/test.sh, and solution/solve.sh.",
+      "check": "page",
+      "source": "https://apilama.com/2026/11/05/how-to-evaluate-ai-agents-with-harbor/",
+      "quote": "The folder has five parts. instruction.md is what the agent reads.",
+      "sourceId": "src-4",
+      "quoteSha256": "f3ec25001ddfbdebe03b4cf9764a1936a63f756655bef5ac0c8bd846b6dc50fe"
+    },
+    {
+      "id": "c5",
+      "label": "FACT",
+      "text": "The verifier test script must write a reward number to /logs/verifier/reward.txt, or to reward.json for several named scores.",
+      "check": "page",
+      "source": "https://apilama.com/2026/11/05/how-to-evaluate-ai-agents-with-harbor/",
+      "quote": "It must write a number, the reward , to /logs/verifier/reward.txt , or to /logs/verifier/reward.json when a task has several named scores.",
+      "sourceId": "src-4",
+      "quoteSha256": "24ec82f9af5e585b9dc5f8e0a6aa930d32e89b8652ba0be1c8b621474e52699d"
+    },
+    {
+      "id": "c6",
+      "label": "FACT",
+      "text": "UltraTerminals was published by Hugging Face's harness-hub organization on November 30, 2026 with 2,597 Harbor reinforcement-learning tasks.",
+      "check": "page",
+      "source": "https://explainx.ai/blog/hugging-face-ultraterminals-2597-rl-environments-agent-training-2026",
+      "quote": "Hugging Face's harness-hub organization published UltraTerminals on November 30, 2026 : 2,597 Harbor reinforcement-learning tasks with sandboxed graders",
+      "sourceId": "src-2",
+      "quoteSha256": "8780687aab98a3444a7e446e37af724d448a04d12a0bbb71ec4c73f58fc2f0ed"
+    },
+    {
+      "id": "c7",
+      "label": "FACT",
+      "text": "UltraTerminals OpenEnv deployment checks are described as reference passes, no-op fails, and replay passes.",
+      "check": "page",
+      "source": "https://explainx.ai/blog/hugging-face-ultraterminals-2597-rl-environments-agent-training-2026",
+      "quote": "OpenEnv deployment steps in the card describe build , deploy , and grader checks : reference passes, no-op fails , replay passes .",
+      "sourceId": "src-2",
+      "quoteSha256": "1e2431235f68e3e73db5ea3e4f05bc232d771720b3b5aa1c84ceba83f7c8fc90"
+    },
+    {
+      "id": "c8",
+      "label": "FACT",
+      "text": "Harbor had 7,186 stars, Apache-2.0 license, created 2025-08-04, pushed 2026-12-19 according to the review page.",
+      "check": "page",
+      "source": "https://tomrochette.com/agents/evaluation-review/harbor/",
+      "quote": "Young and fast: 7,186 stars, Apache-2.0, created 2025-08-04, pushed 2026-12-19",
+      "sourceId": "src-6",
+      "quoteSha256": "5475b340d1aa2c549fc723529657a0f332b5bfdeb6d43c79d645ace8dbb0d775"
+    },
+    {
+      "id": "c9",
+      "label": "FACT",
+      "text": "The UltraTerminals card warns training_admissible=false and quarantine_only labels on parts of the coding baseline.",
+      "check": "page",
+      "source": "https://explainx.ai/blog/hugging-face-ultraterminals-2597-rl-environments-agent-training-2026",
+      "quote": "The card warns training_admissible=false and quarantine_only labels on parts of the baseline— read metadata before GRPO .",
+      "sourceId": "src-2",
+      "quoteSha256": "9f190c13fe478c84c5754b33d883175bdaddab69bb619eef67edaf324c9266e3"
+    },
+    {
+      "id": "c10",
+      "label": "DERIVED",
+      "text": "The five UltraTerminals splits listed (871, 14, 1,000, 502, and 210) sum to the stated total of 2,597.",
+      "check": "page",
+      "inputs": [
+        "c6"
+      ],
+      "math": "871+14+1000+502+210 = 2597"
+    },
+    {
+      "id": "c11",
+      "label": "UNKNOWN",
+      "text": "Whether every UltraTerminals bundle passes the reference/no-op/replay triplet is unknown from the pages read.",
+      "check": "page",
+      "missing": "Per-task gate evidence or dataset card table showing pass status for all 2,597 tasks"
+    },
+    {
+      "id": "c12",
+      "label": "UNKNOWN",
+      "text": "The current Harbor maintainer roster and governance process are unknown from the pages read.",
+      "check": "page",
+      "missing": "Harbor repository GOVERNANCE, CONTRIBUTORS, or maintainer documentation"
+    }
+  ],
+  "counts": {
+    "fact": 9,
+    "derived": 1,
+    "unknown": 2
+  },
+  "risks": [
+    "A sandbox does not guarantee correct grading: agents can see or influence ground truth and verifiers may not be faithful.",
+    "Parts of the UltraTerminals coding baseline are marked training_admissible=false and quarantine_only, so dumping the whole split into training without filtering is warned against.",
+    "Generated tasks can show duplicate generation, incomplete anti-shortcut safeguards, Dockerfile failures, and environment errors from concurrency.",
+    "Business_automation rows await full nine-point review and are described as usable with caution, not for production GRPO yet.",
+    "A runnable Docker image and executable test suite do not guarantee faithful, informative, or attributable reward."
+  ],
+  "unknowns": [
+    "Whether every UltraTerminals bundle passes the reference/no-op/replay triplet is unknown from the pages read.: Per-task gate evidence or dataset card table showing pass status for all 2,597 tasks",
+    "The current Harbor maintainer roster and governance process are unknown from the pages read.: Harbor repository GOVERNANCE, CONTRIBUTORS, or maintainer documentation"
+  ],
+  "wouldChangeMind": [
+    "Evidence that Harbor's canonical repo has been archived, renamed, or superseded by a different format",
+    "Per-task audits showing most UltraTerminals verifiers fail reference/no-op/replay or admit shortcuts",
+    "A dataset-card correction showing the 2,597 count is not Harbor-format bundles"
+  ],
+  "sources": [
+    {
+      "id": "src-1",
+      "type": "url",
+      "title": "harness-hub/UltraTerminal · Datasets at Hugging Face",
+      "url": "https://huggingface.co/datasets/harness-hub/UltraTerminal",
+      "finalUrl": "https://huggingface.co/datasets/harness-hub/UltraTerminal",
+      "status": 200,
+      "fetchedAt": "2026-12-20T08:27:17.383Z",
+      "extractor": "page-text-v1",
+      "sha256": "a28d4b76a0fdb8dcf3e580d8b0e903d1417676596cb9a86daf844ef96cd3bed7",
+      "bytes": 860533,
+      "quote": "THEN CONCAT('x is greater than ', ?) END FROM table\\nActual: SELECT CASE WHEN THEN WHEN THEN END FROM table\\nArgs: []\\n```\\n\\nThe CASE statements are generating empty WHEN/THEN clauses and no arguments are being passed through.\\nWork in /testbed.",
+      "quoteSha256": "eb4ab6175d49946bffeb2ac302fb1c801286c70b8808d81654c2ddfa2a52c702"
+    },
+    {
+      "id": "src-2",
+      "type": "url",
+      "title": "UltraTerminals Dataset: 2,597 Harbor RL Tasks on HF | explainx.ai Blog",
+      "url": "https://explainx.ai/blog/hugging-face-ultraterminals-2597-rl-environments-agent-training-2026",
+      "finalUrl": "https://explainx.ai/blog/hugging-face-ultraterminals-2597-rl-environments-agent-training-2026",
+      "status": 200,
+      "fetchedAt": "2026-12-20T08:27:17.642Z",
+      "extractor": "page-text-v1",
+      "sha256": "abf5db0b32e5814f7ee1ebcb4c1f5341eee179506c3541ac72220ca3c239f2d3",
+      "bytes": 241536,
+      "quote": "Hugging Face's harness-hub organization published UltraTerminals on November 30, 2026 : 2,597 Harbor reinforcement-learning tasks with sandboxed graders",
+      "quoteSha256": "8780687aab98a3444a7e446e37af724d448a04d12a0bbb71ec4c73f58fc2f0ed"
+    },
+    {
+      "id": "src-3",
+      "type": "url",
+      "title": "The Sandbox Is Not the Grader: Building Trustworthy Agent Evaluations with Harbor | Deaimer Research",
+      "url": "https://www.deaimer.com/research/the-sandbox-is-not-the-grader-building-trustworthy-agent-eva-1e271b26",
+      "finalUrl": "https://www.deaimer.com/research/the-sandbox-is-not-the-grader-building-trustworthy-agent-eva-1e271b26",
+      "status": 200,
+      "fetchedAt": "2026-12-20T08:27:17.581Z",
+      "extractor": "page-text-v1",
+      "sha256": "3c60d8ced99cfa64c98f7a06555cce247552affc1c7e87ff22fe45234ae87cd0",
+      "bytes": 136453,
+      "quote": "Introduction: a reward is a claim When an agent evaluation reports that a model solved a task, it is making a specific empirical claim: that the agent's actions produced a state of the world satisfying the task's requirements.",
+      "quoteSha256": "2829e2e4393999c09a334152aa8004acc092223a21e994fffddb9e1030443917"
+    },
+    {
+      "id": "src-4",
+      "type": "url",
+      "title": "How to Evaluate AI Agents with Harbor | APILama",
+      "url": "https://apilama.com/2026/11/05/how-to-evaluate-ai-agents-with-harbor/",
+      "finalUrl": "https://apilama.com/2026/11/05/how-to-evaluate-ai-agents-with-harbor/",
+      "status": 200,
+      "fetchedAt": "2026-12-20T08:27:24.185Z",
+      "extractor": "page-text-v1",
+      "sha256": "76cecf0916ecd9751e72a1d53b71aad8c8dde8d554ac7247b4be43566fda7ac3",
+      "bytes": 199817,
+      "quote": "Harbor is an open-source framework for testing and training AI agents with sandboxed tasks.",
+      "quoteSha256": "ce1ad6b434f16e6d6c4b516c0a961b233f9c476ba8d6018170d687c179d25f59"
+    },
+    {
+      "id": "src-5",
+      "type": "url",
+      "title": "When Terminal-Agent Training Stalls: Demystifying Data Generation and Verification Challenges",
+      "url": "https://arxiv.org/html/2610.02405",
+      "finalUrl": "https://arxiv.org/html/2610.02405",
+      "status": 200,
+      "fetchedAt": "2026-12-20T08:27:17.296Z",
+      "extractor": "page-text-v1",
+      "sha256": "0da14c9cd6888b4728db1784dfacc9f28424da394598f611c9ee948fe97b0da7",
+      "bytes": 661511,
+      "quote": "We further identify duplicate task generation, incomplete anti-shortcut safeguards, Dockerfile failures, asynchronous pass ​ @ ​ k \\mathrm{pass}@k bias, and environment errors caused by concurrency constraints.",
+      "quoteSha256": "423ec3d4a7898b62972f4295f7e6c3503ebe94e6bc9dc439d96698819f56b7f7"
+    },
+    {
+      "id": "src-6",
+      "type": "url",
+      "title": "Harbor · tomrochette.com",
+      "url": "https://tomrochette.com/agents/evaluation-review/harbor/",
+      "finalUrl": "https://tomrochette.com/agents/evaluation-review/harbor/",
+      "status": 200,
+      "fetchedAt": "2026-12-20T08:27:17.447Z",
+      "extractor": "page-text-v1",
+      "sha256": "e922d259cd169c617d19adae959dcacacf7b25647730dccf2e5b82cad4bb8194",
+      "bytes": 77751,
+      "quote": "It is the official harness for Terminal-Bench 2.0, whose dataset repository now lives under the harbor-framework organization (the earlier laude-institute path redirects)",
+      "quoteSha256": "06788688bf78e284f1d30e6e98e4f6dfc46b15e6fb119e991480b1bfcc20ae45"
+    }
+  ],
+  "sourceFormat": "record-v1",
+  "note": "https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/research/2026-12-20-harbor.md",
+  "decidedBy": "agent"
+}
