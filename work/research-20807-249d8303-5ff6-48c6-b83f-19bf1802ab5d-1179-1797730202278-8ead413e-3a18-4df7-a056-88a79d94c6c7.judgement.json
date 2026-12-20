@@ -1,0 +1,103 @@
+{
+  "step": "research-20807:249d8303-5ff6-48c6-b83f-19bf1802ab5d:1179:1797730202278:8ead413e-3a18-4df7-a056-88a79d94c6c7",
+  "play": "research",
+  "model": "meta/muse-ember",
+  "ownJob": "the pages it cites were actually read in its trace (a page it never fetched is a miss)",
+  "outcome": "DONE",
+  "skipReason": null,
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The trace shows the agent fetched the harness-hub/harness-leaderboard Space root, its Hugging Face Space page, README, and harness-hub org page, all with 200 responses, before publishing the research note.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "harness-hub-harness-leaderboard.hf.space",
+      "path": "/",
+      "status": 200,
+      "error": null,
+      "ms": 217,
+      "at": "2026-12-20T01:30:37.296Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "aikaschool.com",
+      "path": "/news/:id",
+      "status": 200,
+      "error": null,
+      "ms": 431,
+      "at": "2026-12-20T01:30:37.296Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/spaces/harness-hub/harness-leaderboard/blob/:id/README.md",
+      "status": 200,
+      "error": null,
+      "ms": 593,
+      "at": "2026-12-20T01:30:37.296Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/spaces/harness-hub/harness-leaderboard",
+      "status": 200,
+      "error": null,
+      "ms": 74,
+      "at": "2026-12-20T01:30:38.296Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/harness-hub",
+      "status": 200,
+      "error": null,
+      "ms": 106,
+      "at": "2026-12-20T01:30:39.296Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/spaces/Olicity0411/harness-leaderboard",
+      "status": 200,
+      "error": null,
+      "ms": 49,
+      "at": "2026-12-20T01:30:40.296Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/spaces/hanand20/harness-leaderboard",
+      "status": 200,
+      "error": null,
+      "ms": 49,
+      "at": "2026-12-20T01:30:41.296Z"
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/spaces/jduperrongfm/harness-leaderboard",
+      "status": 200,
+      "error": null,
+      "ms": 61,
+      "at": "2026-12-20T01:30:42.296Z"
+    }
+  ],
+  "at": "2026-12-20T01:31:02.203Z"
+}
