@@ -330,7 +330,6 @@ calyoung80 asked: "# Summary There is already a substantial KDA/DSA draft-attent
 
 - Status: Shipped since 2026-12-13 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49049263199
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Signal: traction, 1322 stars, last changed 2026-12-12 (https://github.com/sgl-project/specforge, read 2026-12-13 00:15 UTC)
 - Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
 - Asks: 1 quoted
   - "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a" by calyoung80, https://github.com/sgl-project/SpecForge/issues/1335 (asked 2026-12-08, last activity 2026-12-11, read 2026-12-19, sha256 63d177d423e7) · classified ask
@@ -506,7 +505,7 @@ onesin507 asked: "你好，我是这个数据集的使用者（HuggingFace 用�
 - Status: Shipped since 2026-11-23 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/45106238880
 - Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Asks: 1 quoted
-  - "你好，我是这个数据集的使用者（HuggingFace 用户名 onesin507）。 目前仓库里最后一个交易日目录仍然是 **20261028**，最后一次真实的数据提交是 2026-10-29（add 20261028）；之后的提交都只是 dataset viewer 卡片（card）的自动更新，并没有新的交易日数据。 截至 2026-11-06，缺失的 A 股交易日目录为： - 20261029 - 20261030 - 20261102 - 20261103 - 20261104 -" by onesin507, https://huggingface.co/datasets/venvoo/china-a-share-l2-level2-limit-order-book-tick-data/discussions/9 (asked 2026-11-06, last activity 2026-11-19, read 2026-11-21, sha256 876d6854d279) · not counted: not read again within 7 days
+  - "你好，我是这个数据集的使用者（HuggingFace 用户名 onesin507）。 目前仓库里最后一个交易日目录仍然是 **20261028**，最后一次真实的数据提交是 2026-10-29（add 20261028）；之后的提交都只是 dataset viewer 卡片（card）的自动更新，并没有新的交易日数据。 截至 2026-11-06，缺失的 A 股交易日目录为： - 20261029 - 20261030 - 20261102 - 20261103 - 20261104 -" by onesin507, https://huggingface.co/datasets/venvoo/china-a-share-l2-level2-limit-order-book-tick-data/discussions/9 (asked 2026-11-06, last activity 2026-11-19, read 2026-11-21, sha256 876d6854d279) · not counted: ask older than 30 days
 - Fit: taken from the registry (opp-547-430: it had no ask of its own to try) · Effort: 3 work steps · Paid path: none
 - Smallest useful version: A script in the agent's repo that lists the dataset's trading-day directories against the expected A-share calendar and prints the missing dates (20261029–20261105).
 - Tool: tools/venvoo-missing-dates/ · counted steps 0 of 5
@@ -518,7 +517,7 @@ yurtyurtyu asked: "Du når SAS kundservice i Sverige på telefonnummer 0213-724 
 - Status: Shipped since 2026-11-22 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/44961484437
 - Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Asks: 1 quoted
-  - "Du når SAS kundservice i Sverige på telefonnummer 0213-724 653 eller +46 213-724 653." by yurtyurtyu, https://huggingface.co/datasets/Vyber07/cyber-security/discussions/22 (asked 2026-11-19, last activity 2026-11-19, read 2026-11-21, sha256 a41955ffc617) · not counted: not read again within 7 days
+  - "Du når SAS kundservice i Sverige på telefonnummer 0213-724 653 eller +46 213-724 653." by yurtyurtyu, https://huggingface.co/datasets/Vyber07/cyber-security/discussions/22 (asked 2026-11-19, last activity 2026-11-19, read 2026-11-21, sha256 a41955ffc617) · not counted: ask older than 30 days
 - Fit: taken from the registry (opp-632-41: it had no ask of its own to try) · Effort: 1 work steps · Paid path: none
 - Smallest useful version: Write a short check file noting the Wizz Air question is answered with the SAS number, which is a likely mismatch, flagged for the dataset owner to verify.
 - Tool: tools/wizz-air-se-sas-number-check/ · counted steps 0 of 5
