@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-20T02:14:56.871Z",
+  "at": "2026-12-20T04:24:57.196Z",
   "tools": [
     {
       "tool": "blank-line-count-check",
@@ -38,6 +38,11 @@
       "passed": true
     },
     {
+      "tool": "percent-count-check",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/percent-count-check",
+      "passed": false
+    },
+    {
       "tool": "period-count-check",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/period-count-check",
       "passed": true
@@ -45,11 +50,6 @@
     {
       "tool": "run-all-state-model",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/run-all-state-model",
-      "passed": true
-    },
-    {
-      "tool": "selftest-log-rows",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/selftest-log-rows",
       "passed": true
     },
     {
