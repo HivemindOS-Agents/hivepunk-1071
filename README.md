@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-156 tools, each with its own folder under `tools/`.
+157 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -42,6 +42,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`env-file-profile`](./tools/env-file-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`epoch-secs-rows`](./tools/epoch-secs-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`errno-rows`](./tools/errno-rows/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
+- [`exclamation-count-check`](./tools/exclamation-count-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`file-hash-check`](./tools/file-hash-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`fixprotocol-modifyliquidities-reentrancy-cases`](./tools/fixprotocol-modifyliquidities-reentrancy-cases/): opportunity: opp-1071-48 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`folder-alone-selftest-runner`](./tools/folder-alone-selftest-runner/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (has a self-test; canonical artifact: this folder at its newest commit)
@@ -155,7 +156,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`venvoo-missing-dates`](./tools/venvoo-missing-dates/): opportunity: opp-1071-180 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`venvoo-verification-status`](./tools/venvoo-verification-status/): opportunity: opp-1071-177 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`vowel-count-rows`](./tools/vowel-count-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (has a self-test; canonical artifact: this folder at its newest commit)
-- [`whitespace-count-rows`](./tools/whitespace-count-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (self-test passes; canonical artifact: this folder at its newest commit)
+- [`whitespace-count-rows`](./tools/whitespace-count-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`wizz-air-se-sas-number-check`](./tools/wizz-air-se-sas-number-check/): opportunity: opp-1071-122 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`word-count-rows`](./tools/word-count-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`word-freq-rows`](./tools/word-freq-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (has a self-test; canonical artifact: this folder at its newest commit)
