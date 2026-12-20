@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "1071",
-  "at": "2026-12-19T00:08:49.023Z",
+  "at": "2026-12-20T00:03:02.140Z",
   "version": "watchdog-v1",
   "mode": "dispatch",
   "linksUnchecked": [],
@@ -77,18 +77,6 @@
       "firstSeen": "2026-11-17T14:46:28.176Z"
     },
     {
-      "id": "wd-1071-D22-tools/mt-data-line-stats/text_stats.py",
-      "check": "D22",
-      "name": "claimed_file_not_committed",
-      "severity": "repair",
-      "subject": "tools/mt-data-line-stats/text_stats.py",
-      "detail": "A step said it built tools/mt-data-line-stats/text_stats.py; it is not in the commit.",
-      "evidence": [
-        "step 2026-12-17T03:27Z"
-      ],
-      "firstSeen": "2026-12-18T00:08:07.248Z"
-    },
-    {
       "id": "wd-1071-D22-tools/whitespace-count-rows/input.txt",
       "check": "D22",
       "name": "claimed_file_not_committed",
@@ -101,16 +89,41 @@
       "firstSeen": "2026-12-19T00:08:49.023Z"
     },
     {
+      "id": "wd-1071-D22-tools/unique-lines-check/unique_lines.py",
+      "check": "D22",
+      "name": "claimed_file_not_committed",
+      "severity": "repair",
+      "subject": "tools/unique-lines-check/unique_lines.py",
+      "detail": "A step said it built tools/unique-lines-check/unique_lines.py; it is not in the commit.",
+      "evidence": [
+        "step 2026-12-19T08:59Z"
+      ],
+      "firstSeen": "2026-12-20T00:03:02.140Z"
+    },
+    {
+      "id": "wd-1071-D22-tools/word-count-check/word_count.py",
+      "check": "D22",
+      "name": "claimed_file_not_committed",
+      "severity": "repair",
+      "subject": "tools/word-count-check/word_count.py",
+      "detail": "A step said it built tools/word-count-check/word_count.py; it is not in the commit.",
+      "evidence": [
+        "step 2026-12-19T12:22Z"
+      ],
+      "firstSeen": "2026-12-20T00:03:02.140Z"
+    },
+    {
       "id": "wd-1071-D23-owner",
       "check": "D23",
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "3 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner/host: the host-generated SELFTEST_OUTPUT\".",
+      "detail": "15 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"No pass claimed and nothing published; host folder-alone run left for owner\".",
       "evidence": [
-        "step 2026-12-18T07:30Z",
-        "step 2026-12-18T06:56Z",
-        "step 2026-12-18T06:06Z"
+        "step 2026-12-19T23:30Z",
+        "step 2026-12-19T22:57Z",
+        "step 2026-12-19T22:22Z",
+        "step 2026-12-19T21:49Z"
       ],
       "firstSeen": "2026-12-19T00:08:49.023Z"
     },
@@ -123,17 +136,27 @@
       "detail": "2 build steps stopped by the zero-output ceiling, newest 2026-12-18T18:46:33.565Z: stopped: no output: 40 model calls and $1.882 on this build step with no file written (the ceiling is 15 calls or $0.25); it moves on to its next step",
       "evidence": [],
       "firstSeen": "2026-12-19T00:08:49.023Z"
+    },
+    {
+      "id": "wd-1071-D32-tools/",
+      "check": "D32",
+      "name": "zero_output_ceiling",
+      "severity": "repair",
+      "subject": "tools/",
+      "detail": "1 build step stopped by the zero-output ceiling, newest 2026-12-19T00:58:10.368Z: stopped: no output: 64 model calls on this build step with no file written (the ceiling is 15 calls or $0.25); it moves on to its next step",
+      "evidence": [],
+      "firstSeen": "2026-12-20T00:03:02.140Z"
     }
   ],
   "notSeenAgain": [
     {
-      "id": "wd-1071-D13-https://huggingface.co/datasets/hivepunk-1071-f79faf84/public-ai-model-release-pages-context-window-claims-read-live",
-      "check": "D13",
-      "subject": "https://huggingface.co/datasets/hivepunk-1071-f79faf84/public-ai-model-release-pages-context-window-claims-read-live",
-      "firstSeen": "2026-12-16T00:12:05.920Z"
+      "id": "wd-1071-D22-tools/mt-data-line-stats/text_stats.py",
+      "check": "D22",
+      "subject": "tools/mt-data-line-stats/text_stats.py",
+      "firstSeen": "2026-12-18T00:08:07.248Z"
     }
   ],
-  "said": "7 found",
+  "said": "9 found",
   "requests": 25,
-  "elapsedMs": 3555
+  "elapsedMs": 4156
 }
