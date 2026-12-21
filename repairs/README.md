@@ -9,7 +9,7 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: removed, not fixed. The host paused the play, reclassified the failure or removed the row, and says by which rule. It is never counted as a fix.
 
-So far: 25 fixed-verified, 13 outcome-verified, 17 outcome-unverified, 14 administrative (55 ended on a fix or a later step, 14 removed, not fixed). Rechecks: 28 held, 23 recurred.
+So far: 25 fixed-verified, 13 outcome-verified, 17 outcome-unverified, 14 administrative (55 ended on a fix or a later step, 14 removed, not fixed). Rechecks: 29 held, 23 recurred.
 
 ## Latest 30
 
@@ -22,7 +22,7 @@ So far: 25 fixed-verified, 13 outcome-verified, 17 outcome-unverified, 14 admini
 - 2026-12-15 04:47 UTC · [rp-1071-t-tz-offset-rows e1](rp-1071-t-tz-offset-rows--e1.json) · outcome-unverified · A self-test assertion failed.
 - 2026-12-15 01:35 UTC · [rp-1071-s-build-tool e13](rp-1071-s-build-tool--e13.json) · outcome-verified · A step of this play failed.
 - 2026-12-15 01:15 UTC · [rp-1071-l-errno-rows e1](rp-1071-l-errno-rows--e1.json) · administrative · removed, not fixed · The Evidence Lab's re-run or claim line does not match the tool's record.
-- 2026-12-14 08:50 UTC · [rp-1071-s-pay-outside e6](rp-1071-s-pay-outside--e6.json) · administrative · removed, not fixed · A step of this play failed.
+- 2026-12-14 08:50 UTC · [rp-1071-s-pay-outside e6](rp-1071-s-pay-outside--e6.json) · administrative · removed, not fixed · held · A step of this play failed.
 - 2026-12-13 04:52 UTC · [rp-1071-s-pay-outside e5](rp-1071-s-pay-outside--e5.json) · administrative · removed, not fixed · held · A step of this play failed.
 - 2026-12-13 00:14 UTC · [rp-1071-l-csv-data-profile e1](rp-1071-l-csv-data-profile--e1.json) · administrative · removed, not fixed · held · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-12 14:44 UTC · [rp-1071-s-build-tool e12](rp-1071-s-build-tool--e12.json) · outcome-verified · recurred · The host's record gave no reason for this failure; the gap is the host's.
