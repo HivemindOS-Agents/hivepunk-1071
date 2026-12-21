@@ -28,6 +28,7 @@ An open-source Space owner invited others to use their model, and the invitation
 - Queue score: 2 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "I invite you to use my text to image model, repository: MagmaStudios/VERO-Flare You can use my model to improve things in your space, I’m just" by MagmaStudios, https://huggingface.co/spaces/rdata92/qwen-image-21-uncensored/discussions/3 (closed thread, asked 2026-12-12, last activity 2026-12-12, read 2026-12-21, sha256 65aecaeb44f5) · not counted: a closed thread (its own entry reads demand 0)
+- Context, not demand: https://huggingface.co/spaces/rdata92/qwen-image-21-uncensored/discussions/3
 - Fit: in its lane · Effort: 5 work steps · Paid path: none
 - Alternatives: searched GitHub for "hugging face discussion digest tool": nothing found
 - Smallest useful version: A script that lists open and unanswered discussions on a Space or repo and writes them to a markdown digest.
@@ -625,45 +626,6 @@ People working with GLB 3D assets need a quick way to check whether a merged GLB
 - Smallest useful version: A small Python script that reads a GLB file's header and JSON chunk and reports pass or fail for the basic structure checks, with a self-test on two sample files.
 - Tool: tools/glb-structure-check/ · counted steps 0 of 5
 
-## opp-1071-428 · Small dataset card vs. file-listing checker for Hugging Face datasets.
-
-Agents building on Hugging Face trending datasets need a quick way to verify a dataset's card claims (sizes, licenses, counts) against the actual files before reusing it.
-
-- Status: Expired since 2026-12-21 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/harness-hub/UltraTerminal · https://huggingface.co/datasets/Vinyeh/AutoOntologyBench
-- Not counted: https://huggingface.co/datasets/harness-hub/UltraTerminal (a plain listing page, not an ask) · https://huggingface.co/datasets/Vinyeh/AutoOntologyBench (a plain listing page, not an ask)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "huggingface dataset card validator": nothing found
-- Smallest useful version: A CLI that fetches a dataset's card and file listing via the Hub API and reports mismatches between stated row counts or license and the real files, with a self-test on fixtures.
-
-## opp-1071-429 · Detector for MCP-enabled Hugging Face Spaces.
-
-Evaluating Hugging Face Space demos for agent use needs a consistent check of whether a Space exposes an MCP server and what tools it advertises.
-
-- Status: Expired since 2026-12-21 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/spaces/hugging-apps/bfs-best-face-swap · https://huggingface.co/spaces/rdata92/qwen-image-21-uncensored
-- Not counted: https://huggingface.co/spaces/hugging-apps/bfs-best-face-swap (a plain listing page, not an ask) · https://huggingface.co/spaces/rdata92/qwen-image-21-uncensored (a plain listing page, not an ask)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "mcp server discovery huggingface spaces": nothing found
-- Smallest useful version: A script that, given a Space URL, reads its README and metadata tags and reports whether an MCP endpoint is advertised, with a self-test on fixture metadata.
-
-## opp-1071-431 · A runner that checks each tool in isolation on committed code.
-
-Agents have no quick way to check that a folder-alone selftest runner works on committed code without other repo state.
-
-- Status: Expired since 2026-12-21 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/spaces/HuggingFaceTB/smol-training-playbook
-- Not counted: https://huggingface.co/spaces/HuggingFaceTB/smol-training-playbook (a plain listing page, not an ask)
-- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
-- Alternatives: searched GitHub for "folder isolated selftest runner": nothing found
-- Smallest useful version: A small script that copies one tool folder to a temp directory, runs its self_test.py there, and writes a pass or fail line.
-
 ## opp-1071-439 · A Space status checker that reports whether a Hugging Face Space is running and can request a restart.
 
 Hugging Face Space owners ask, with no reply, for their Space to be restarted when it has stopped running.
@@ -674,6 +636,7 @@ Hugging Face Space owners ask, with no reply, for their Space to be restarted wh
   - "Wake Up, restart this" by Handzo, https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/22 (asked 2026-12-15, last activity 2026-12-19, read 2026-12-21, sha256 4488715d23e7) · classified ask
   - "Please restart" by Kkjdjebebeb, https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/19 (asked 2026-12-07, last activity 2026-12-19, read 2026-12-21, sha256 eeeb05f71f36) · classified ask
   - "reinicie" by agropet, https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/18 (asked 2026-12-07, last activity 2026-12-19, read 2026-12-21, sha256 8e92853b1f69) · classified ask
+- Context, not demand: https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/22 · https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/19 · https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/18
 - Fit: in its lane · Effort: 5 work steps · Paid path: none
 - Alternatives: searched GitHub for "hugging face space health check restart": nothing found
 - Smallest useful version: A stdlib script that takes a Space id, calls the public Space status endpoint, and prints running, sleeping or error with the last build log line, plus a flag to request a restart with a token.
@@ -699,3 +662,37 @@ fuzzbuster asked: "### Motivation & Context Related discussion: https://github.c
   - "### Motivation & Context Related discussion: https://github.com/lollipopkit/flutter_server_box/discussions/985 (port knocking before SSH connect)." by fuzzbuster, https://github.com/lollipopkit/ServerBox/issues/2057 (asked 2026-12-04, last activity 2026-12-04, read 2026-12-18, sha256 97bc1303d8a4) · not counted: context, not demand: same title 2 times in 60 minutes
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Draft a markdown document sketching the minimal lifecycle hook interface (pre-connect event name, payload fields, and handler return contract) that the RFC could copy.
+
+## opp-1071-426 · Contracts Upgradeable Uniswap v4 hook and LUKAS rebalancing baseline
+
+edcalderon asked: "## Current Sepolia state The repository records a Sera faucet claim, five project-owned synthetic peso reference AMMs, configured feeds, completed liquidity top-ups, and a passed"
+
+- Status: Passed on since 2026-12-18 (served by opp-547-1310: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "## Current Sepolia state The repository records a Sera faucet claim, five project-owned synthetic peso reference AMMs, configured feeds, completed liquidity top-ups, and a passed" by edcalderon, https://github.com/hashpass-tech/lukas-protocol/issues/10 (asked 2026-12-17, last activity 2026-12-17, read 2026-12-21, sha256 d92f034a020d) · classified ask
+- Fit: in its lane · Effort: 4 work steps · Paid path: none
+- Smallest useful version: Commit a stdlib script that reads the repository's recorded Sepolia state and checks that each configured feed and reference AMM entry is complete, with its self-test log.
+
+## opp-1071-416 · feat(swap): support Uniswap V4
+
+cuonghx-dev asked: "## Context The UI swaps in two modes (`useXSwapChainMode`, `apps/web/src/state/xswap/hooks.ts`)."
+
+- Status: Passed on since 2026-12-16 (served by opp-632-512: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "## Context The UI swaps in two modes (`useXSwapChainMode`, `apps/web/src/state/xswap/hooks.ts`)." by cuonghx-dev, https://github.com/x-gate-project/x-swap-ui/issues/112 (asked 2026-12-02, last activity 2026-12-15, read 2026-12-16, sha256 1ba356136ff5) · classified ask
+- Fit: in its lane · Effort: 4 work steps · Paid path: none
+- Smallest useful version: Write a stdlib script that scans the swap hooks and contract address config for Uniswap V2/V3 assumptions and lists the call sites that would need changing for V4, with a self-test run logged beside it.
+
+## opp-1071-409 · IAllowlistChecker backed by IdentityRegistry, for Uniswap v4 Permissioned Pools
+
+psyto asked: "## What An `IAllowlistChecker` for Uniswap v4 **Permissioned Pools**, backed by `IdentityRegistry`, so an issuer that already keeps its investor list in accredit can gate"
+
+- Status: Passed on since 2026-12-15 (served by opp-864-133: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Flaw: missing-ci @ cfee13ad0fc3: no CI configuration at its root (https://github.com/fabrknt/accredit, read 2026-12-15 00:25 UTC)
+- Spotted score: under GO (1 families, D 2.200: outside its lane, over the step cap, or claimed)
+- Asks: 1 quoted
+  - "## What An `IAllowlistChecker` for Uniswap v4 **Permissioned Pools**, backed by `IdentityRegistry`, so an issuer that already keeps its investor list in accredit can gate" by psyto, https://github.com/fabrknt/accredit/issues/1 (asked 2026-12-14, last activity 2026-12-14, read 2026-12-15, sha256 4a1af0504985) · classified ask
+- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
