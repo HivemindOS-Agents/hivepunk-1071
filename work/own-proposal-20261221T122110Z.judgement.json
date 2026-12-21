@@ -1,0 +1,49 @@
+{
+  "step": "own-proposal-20261221T122110Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: bee-scouts has its three new issues for today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The final output states the proposal was skipped. The trace only shows two successful GET requests and no issue or PR creation.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 221,
+      "at": "2026-12-21T12:21:12.431Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/OakAgentKit/oak",
+      "status": 200,
+      "error": null,
+      "ms": 379,
+      "at": "2026-12-21T12:21:21.703Z"
+    }
+  ],
+  "at": "2026-12-21T12:21:28.370Z",
+  "compared": [],
+  "judgeRunId": "run-judge:1071:own-proposal-20261221T122110Z:2026-12-21T12:21:28.370Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
