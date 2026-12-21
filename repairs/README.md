@@ -9,10 +9,11 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: removed, not fixed. The host paused the play, reclassified the failure or removed the row, and says by which rule. It is never counted as a fix.
 
-So far: 25 fixed-verified, 13 outcome-verified, 17 outcome-unverified, 13 administrative (55 ended on a fix or a later step, 13 removed, not fixed). Rechecks: 28 held, 23 recurred.
+So far: 25 fixed-verified, 13 outcome-verified, 17 outcome-unverified, 14 administrative (55 ended on a fix or a later step, 14 removed, not fixed). Rechecks: 28 held, 23 recurred.
 
 ## Latest 30
 
+- 2026-12-21 04:43 UTC · [rp-1071-l-percent-count-check e1](rp-1071-l-percent-count-check--e1.json) · administrative · removed, not fixed (rerun: claim gone: the Lab's line for it no longer mismatches) · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-18 06:06 UTC · [rp-1071-s-build-tool e15](rp-1071-s-build-tool--e15.json) · outcome-verified · A step of this play failed.
 - 2026-12-17 16:19 UTC · [rp-1071-t-denial-phrase-scan e1](rp-1071-t-denial-phrase-scan--e1.json) · fixed-verified · A self-test assertion failed.
 - 2026-12-16 21:32 UTC · [rp-1071-t-mt-data-csv-profile e2](rp-1071-t-mt-data-csv-profile--e2.json) · outcome-unverified · A self-test assertion failed.
@@ -42,4 +43,3 @@ So far: 25 fixed-verified, 13 outcome-verified, 17 outcome-unverified, 13 admini
 - 2026-12-08 11:03 UTC · [rp-1071-s-build-tool e6](rp-1071-s-build-tool--e6.json) · outcome-verified · recurred · A step of this play failed.
 - 2026-12-08 00:12 UTC · [rp-1071-s-build-tool e5](rp-1071-s-build-tool--e5.json) · outcome-verified · recurred · A step of this play failed.
 - 2026-12-07 12:17 UTC · [rp-1071-t-goal-check e1](rp-1071-t-goal-check--e1.json) · fixed-verified · held · A runner pass was made by editing the test, so the earlier check still stands.
-- 2026-12-07 05:17 UTC · [rp-1071-t-receipt-check e1](rp-1071-t-receipt-check--e1.json) · fixed-verified · held · A runner pass was made by editing the test, so the earlier check still stands.
