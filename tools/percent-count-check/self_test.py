@@ -50,7 +50,7 @@ def main():
     try:
         # File fixtures inside this folder
         f_counts = FIXTURE_DIR / "counts.txt"
-        f_counts.write_text("50% and 50% = 100%? no, 2%", encoding="utf-8")
+        f_counts.write_text("50% and 50% = 100? no, 2%", encoding="utf-8")
         check("file count", count_percent_in_file(f_counts), 3)
 
         f_empty = FIXTURE_DIR / "empty.txt"
