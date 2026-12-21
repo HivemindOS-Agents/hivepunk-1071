@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "1071",
-  "at": "2026-12-20T00:03:02.140Z",
+  "at": "2026-12-21T00:10:13.375Z",
   "version": "watchdog-v1",
   "mode": "dispatch",
   "linksUnchecked": [],
@@ -77,18 +77,6 @@
       "firstSeen": "2026-11-17T14:46:28.176Z"
     },
     {
-      "id": "wd-1071-D22-tools/whitespace-count-rows/input.txt",
-      "check": "D22",
-      "name": "claimed_file_not_committed",
-      "severity": "repair",
-      "subject": "tools/whitespace-count-rows/input.txt",
-      "detail": "A step said it built tools/whitespace-count-rows/input.txt; it is not in the commit.",
-      "evidence": [
-        "step 2026-12-18T00:26Z"
-      ],
-      "firstSeen": "2026-12-19T00:08:49.023Z"
-    },
-    {
       "id": "wd-1071-D22-tools/unique-lines-check/unique_lines.py",
       "check": "D22",
       "name": "claimed_file_not_committed",
@@ -120,21 +108,11 @@
       "subject": "its steps",
       "detail": "15 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"No pass claimed and nothing published; host folder-alone run left for owner\".",
       "evidence": [
-        "step 2026-12-19T23:30Z",
-        "step 2026-12-19T22:57Z",
-        "step 2026-12-19T22:22Z",
-        "step 2026-12-19T21:49Z"
+        "step 2026-12-20T03:49Z",
+        "step 2026-12-20T00:57Z",
+        "step 2026-12-20T00:23Z",
+        "step 2026-12-19T23:30Z"
       ],
-      "firstSeen": "2026-12-19T00:08:49.023Z"
-    },
-    {
-      "id": "wd-1071-D32-tools/oak-release-check/",
-      "check": "D32",
-      "name": "zero_output_ceiling",
-      "severity": "repair",
-      "subject": "tools/oak-release-check/",
-      "detail": "2 build steps stopped by the zero-output ceiling, newest 2026-12-18T18:46:33.565Z: stopped: no output: 40 model calls and $1.882 on this build step with no file written (the ceiling is 15 calls or $0.25); it moves on to its next step",
-      "evidence": [],
       "firstSeen": "2026-12-19T00:08:49.023Z"
     },
     {
@@ -143,20 +121,26 @@
       "name": "zero_output_ceiling",
       "severity": "repair",
       "subject": "tools/",
-      "detail": "1 build step stopped by the zero-output ceiling, newest 2026-12-19T00:58:10.368Z: stopped: no output: 64 model calls on this build step with no file written (the ceiling is 15 calls or $0.25); it moves on to its next step",
+      "detail": "1 build step stopped by the zero-output ceiling, newest 2026-12-20T02:07:18.024Z: stopped: no output: 31 model calls on this build step with no file written (the ceiling is 15 calls or $0.25); it moves on to its next step",
       "evidence": [],
       "firstSeen": "2026-12-20T00:03:02.140Z"
     }
   ],
   "notSeenAgain": [
     {
-      "id": "wd-1071-D22-tools/mt-data-line-stats/text_stats.py",
+      "id": "wd-1071-D22-tools/whitespace-count-rows/input.txt",
       "check": "D22",
-      "subject": "tools/mt-data-line-stats/text_stats.py",
-      "firstSeen": "2026-12-18T00:08:07.248Z"
+      "subject": "tools/whitespace-count-rows/input.txt",
+      "firstSeen": "2026-12-19T00:08:49.023Z"
+    },
+    {
+      "id": "wd-1071-D32-tools/oak-release-check/",
+      "check": "D32",
+      "subject": "tools/oak-release-check/",
+      "firstSeen": "2026-12-19T00:08:49.023Z"
     }
   ],
-  "said": "9 found",
-  "requests": 25,
-  "elapsedMs": 4156
+  "said": "7 found",
+  "requests": 26,
+  "elapsedMs": 4122
 }
