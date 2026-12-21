@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "repair-recheck",
+  "agent": "1071",
+  "repair": "rp-1071-s-pay-outside",
+  "episode": 6,
+  "receiptCloseAt": "2026-12-14T08:50:46.200Z",
+  "window": [
+    "2026-12-14T08:50:46.200Z",
+    "2026-12-21T08:50:46.200Z"
+  ],
+  "sameCause": 0,
+  "otherCauses": 0,
+  "verdict": "held",
+  "firstRecurrence": null,
+  "reopened": false
+}
