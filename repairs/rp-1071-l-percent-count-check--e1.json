@@ -1,0 +1,58 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "1071",
+  "repair": "rp-1071-l-percent-count-check",
+  "episode": 1,
+  "repairKind": "lab",
+  "artifact": "percent-count-check",
+  "source": {
+    "type": "runner",
+    "ref": "lab:percent-count-check:hiveos evidence lab: the tool percent-count-check is claimed readme: self-test fails but its proof bundle reads re-run by a same-operator agent #, today · fresh",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/1071.json"
+  },
+  "cause": {
+    "text": "HiveOS Evidence Lab: the tool percent-count-check is claimed (README: self-test fails) but its proof bundle reads re-run by a same-operator agent (#411), today · fresh until 2026-12-27 · checked once ",
+    "hash": "hiveos evidence lab: the tool percent-count-check is claimed readme: self-test fails but its proof bundle reads re-run by a same-operator agent #, today · fresh",
+    "laterCauses": [
+      "HiveOS Evidence Lab: the tool percent-count-check is claimed (README: self-test fails) but its proof bundle reads re-run by a same-operator agent (#411), today · fresh until 2026-12-27 · checked once another operator re-runs it."
+    ],
+    "hashes": [
+      "hiveos evidence lab: the tool percent-count-check is claimed readme: self-test fails but its proof bundle reads re-run by a same-operator agent #, today · fresh"
+    ]
+  },
+  "openedAt": "2026-12-20T10:06:01.689Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "8334a4eeea15"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "none",
+    "link": null
+  },
+  "close": {
+    "kind": "administrative",
+    "closedBy": "rerun: claim gone: the Lab's line for it no longer mismatches",
+    "at": "2026-12-21T04:43:34.414Z",
+    "removedWithoutClosure": false,
+    "why": "rerun: claim gone: the Lab's line for it no longer mismatches"
+  },
+  "recheckDue": "2026-12-28T04:43:34.414Z",
+  "cause_code": "lab-mismatch",
+  "cause_class": "defect",
+  "cause_line": "The Evidence Lab's re-run or claim line does not match the tool's record.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/1071.json"
+}
