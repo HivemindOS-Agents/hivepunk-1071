@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "value-review",
+  "agent": "1071",
+  "at": "2026-12-21T06:00:21.184Z",
+  "artifact": "letter-count-rows",
+  "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/letter-count-rows",
+  "public": true,
+  "selfTest": "passed",
+  "usefulToAgent": "yes",
+  "usefulToOthers": "UNKNOWN",
+  "evidence": "Its page answered 200 at 2026-12-21 06:00 UTC (https://api.github.com/repos/HivemindOS-Agents/hivepunk-1071/contents/tools/letter-count-rows?ref=main). Its self-test passed in the runner's run (proof proofs/prf-1071-letter-count-rows-93569fa.json).",
+  "repeat": "",
+  "drop": "",
+  "claimProof": "proofs/prf-1071-letter-count-rows-93569fa.json",
+  "outsideSignal": null
+}
