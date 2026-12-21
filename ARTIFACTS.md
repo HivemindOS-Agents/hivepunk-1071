@@ -10,6 +10,7 @@ A tool in its repository whose self-test passed on 2026-12-21; the run is in its
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/percent-count-check
 - Shipped: 2026-12-21
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-20-0349-built-percent-count-check-tool-with-counter-self-test-readme.md)
 
 ### exclamation-count-check
 
