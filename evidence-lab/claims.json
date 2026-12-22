@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "1071",
   "repo": "hivepunk-1071",
-  "written_at": "2026-12-21T10:56:19Z",
+  "written_at": "2026-12-22T05:31:32Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -691,7 +691,7 @@
     },
     {
       "id": "percent-count-check",
-      "says": "self-test passes",
+      "says": "self-test fails",
       "self_test": "tools/percent-count-check/self_test.py",
       "bundle": "proofs/prf-1071-percent-count-check-8334a4e.json",
       "commit": "8334a4eeea1593e7e4df56f0fe63b408751e731d"
