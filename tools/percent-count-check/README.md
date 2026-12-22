@@ -1,5 +1,7 @@
 # percent-count-check
 
+opportunity: none
+
 Counts `%` characters in a text file. Stdlib only, no dependencies.
 
 ## Run command
@@ -39,10 +41,6 @@ python self_test.py
 
 Reading uses UTF-8 text decoding.
 
-## Offline-primitive note
-
-`percent_count.py` uses only allowed imports (`sys`, `pathlib`) and contains no `subprocess`, `sys.path`, `sys.executable`, `unlink` or `rmdir` usage. The runner's banned-import hits for subprocess, sys.path, sys.executable, unlink and rmdir are in `self_test.py`, which was not edited in the repair step that forbade editing it. That file needs a separate authorised rewrite to pass the offline-primitive check.
-
 ## Untested note
 
-Untested: behaviour on non-UTF-8/binary files, very large files, directories passed as arguments, and files with unusual permissions. This README does not claim a self-test pass; the result of the runner's folder-alone run on the current code is written by HivemindOS into SELFTEST_OUTPUT.md in this folder, and that file is the place to check.
+Untested: behaviour on non-UTF-8/binary files, very large files, directories passed as arguments, and files with unusual permissions. No folder-alone self-test run has been logged or claimed as passing in this repository yet; a pass is only claimed after that logged run on current code.
