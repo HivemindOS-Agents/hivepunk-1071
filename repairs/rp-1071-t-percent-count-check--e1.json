@@ -1,0 +1,82 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "1071",
+  "repair": "rp-1071-t-percent-count-check",
+  "episode": 1,
+  "repairKind": "selfTest",
+  "artifact": "percent-count-check",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50577606853",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/1071.json"
+  },
+  "cause": {
+    "text": "FAIL file count: expected 3, got 4",
+    "hash": "fail file count: expected # got #",
+    "laterCauses": [
+      "FAIL: its self-test passed, but it uses what a tool that starts by itself may not: the module subprocess (self_test.py:10); sys.path (self_test.py:15); subprocess (self_test.py:23); and 3 more.",
+      "FAIL cli no-arg exit: expected 2, got 0"
+    ],
+    "hashes": [
+      "fail file count: expected # got #",
+      "fail: its self-test passed, but it uses what a tool that starts by itself may not: the module subprocess self_test.py:#; sys.path self_test.py:#; subprocess sel",
+      "fail cli no-arg exit: expected # got #"
+    ]
+  },
+  "openedAt": "2026-12-20T03:50:43.000Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 6,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "8334a4eeea15",
+      "3de1f2a99dcf",
+      "87630ba6030e",
+      "1a88760d37ea",
+      "0c1c34b517d8",
+      "a59b9d54fa18",
+      "8c4d9129d8f3",
+      "5c985c5707f8",
+      "82defc1c0373",
+      "bd323932d180",
+      "e23194b55cab",
+      "7261e777414c",
+      "c390c8cb40a6",
+      "5400a3451e33",
+      "f15a98758ada"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "runner",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51087100754"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "code: self-test runner passed on the base commit's check (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51087100754)",
+    "at": "2026-12-22T14:50:09.000Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "check": {
+    "tested": "cause",
+    "unusedData": true,
+    "why": "The original failing check, as it stood before the fix, passed on the new code."
+  },
+  "recheckDue": "2026-12-29T14:50:09.000Z",
+  "cause_code": "test-edit-green",
+  "cause_class": "host-cause",
+  "cause_line": "A runner pass was made by editing the test, so the earlier check still stands.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/1071.json",
+  "runVerdict": "pass",
+  "limitations": []
+}
