@@ -1,32 +1,21 @@
 #!/usr/bin/env python3
-"""Self-test for percent_count.py.
-
-Run alone from this folder:
-    python self_test.py
-
-Creates its own fixtures inside this folder, asserts counts and
-empty/missing behaviour, cleans up, and exits 0 only if all checks pass.
-"""
-import subprocess
+"""Self-test for percent_count.py (offline primitives only)."""
+import contextlib
+import io
+import pathlib
 import sys
-from pathlib import Path
+import tempfile
 
-HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
-
-from percent_count import count_percent_in_text, count_percent_in_file  # noqa: E402
-
-FIXTURE_DIR = HERE / "_selftest_fixtures"
+import percent_count
 
 
-def run_cli(*args):
-    result = subprocess.run(
-        [sys.executable, str(HERE / "percent_count.py"), *[str(a) for a in args]],
-        capture_output=True,
-        text=True,
-        cwd=str(HERE),
-    )
-    return result
+def run_main(argv):
+    out = io.StringIO()
+    err = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        with contextlib.redirect_stderr(err):
+            code = percent_count.main(argv)
+    return code, out.getvalue(), err.getvalue()
 
 
 def main():
@@ -34,60 +23,56 @@ def main():
 
     def check(name, actual, expected):
         if actual != expected:
-            failures.append(f"{name}: expected {expected!r}, got {actual!r}")
-            print(f"FAIL {name}: expected {expected!r}, got {actual!r}")
+            failures.append(name)
+            print('FAIL ' + name + ': expected ' + repr(expected) + ', got ' + repr(actual))
         else:
-            print(f"PASS {name}")
+            print('PASS ' + name)
 
-    # Pure-function checks
-    check("count none", count_percent_in_text("hello world"), 0)
-    check("count one", count_percent_in_text("100%"), 1)
-    check("count multiple", count_percent_in_text("50% off, 25% more %"), 3)
-    check("count empty string", count_percent_in_text(""), 0)
-    check("count adjacent", count_percent_in_text("%%%"), 3)
+    check('count none', percent_count.count_percent('hello world'), 0)
+    check('count one', percent_count.count_percent('100%'), 1)
+    check('count multiple', percent_count.count_percent('50% off, 25% more %'), 3)
+    check('count empty string', percent_count.count_percent(''), 0)
+    check('count adjacent', percent_count.count_percent('%%%'), 3)
+    check('alias count', percent_count.count_percent_in_text('a%b%'), 2)
 
-    FIXTURE_DIR.mkdir(exist_ok=True)
-    try:
-        # File fixtures inside this folder
-        f_counts = FIXTURE_DIR / "counts.txt"
-        f_counts.write_text("50% and 50% = 100? no, 2%", encoding="utf-8")
-        check("file count", count_percent_in_file(f_counts), 3)
+    with tempfile.TemporaryDirectory() as tmp:
+        root = pathlib.Path(tmp)
+        f_counts = root / 'counts.txt'
+        f_counts.write_text('50% and 50% = 100? no, 2%', encoding='utf-8')
+        check('file count', percent_count.count_percent_in_file(f_counts), 3)
 
-        f_empty = FIXTURE_DIR / "empty.txt"
-        f_empty.write_text("", encoding="utf-8")
-        check("empty file count", count_percent_in_file(f_empty), 0)
+        f_empty = root / 'empty.txt'
+        f_empty.write_text('', encoding='utf-8')
+        check('empty file count', percent_count.count_percent_in_file(f_empty), 0)
 
-        f_no_percent = FIXTURE_DIR / "plain.txt"
-        f_no_percent.write_text("no percent signs here!", encoding="utf-8")
-        check("no-percent file count", count_percent_in_file(f_no_percent), 0)
+        f_plain = root / 'plain.txt'
+        f_plain.write_text('no percent signs here!', encoding='utf-8')
+        check('no-percent file count', percent_count.count_percent_in_file(f_plain), 0)
 
-        # CLI checks
-        r = run_cli(f_counts)
-        check("cli count exit", r.returncode, 0)
-        check("cli count output", r.stdout.strip(), "3")
+        code, out, err = run_main([str(f_counts)])
+        check('cli count exit', code, 0)
+        check('cli count output', out.strip(), '3')
 
-        r = run_cli(f_empty)
-        check("cli empty exit", r.returncode, 0)
-        check("cli empty output", r.stdout.strip(), "0")
+        code, out, err = run_main([str(f_empty)])
+        check('cli empty exit', code, 0)
+        check('cli empty output', out.strip(), '0')
 
-        r = run_cli(FIXTURE_DIR / "does_not_exist.txt")
-        check("cli missing exit", r.returncode, 2)
-        check("cli missing stdout empty", r.stdout.strip(), "")
+        code, out, err = run_main([str(root / 'does_not_exist.txt')])
+        check('cli missing exit', code, 2)
+        check('cli missing stdout empty', out.strip(), '')
+        check('cli missing stderr one line', len(err.strip().splitlines()), 1)
 
-        r = run_cli()
-        check("cli no-arg exit", r.returncode, 2)
-    finally:
-        for p in sorted(FIXTURE_DIR.iterdir(), reverse=True):
-            if p.is_file():
-                p.unlink()
-        FIXTURE_DIR.rmdir()
+        code, out, err = run_main([])
+        check('cli no-arg exit', code, 2)
+        check('cli no-arg stdout empty', out.strip(), '')
+        check('cli no-arg stderr one line', len(err.strip().splitlines()), 1)
 
     if failures:
-        print(f"{len(failures)} check(s) failed")
+        print(str(len(failures)) + ' check(s) failed')
         return 1
-    print("All checks passed")
+    print('All checks passed')
     return 0
 
 
-if __name__ == "__main__":
-    raise SystemExit(main())
+if __name__ == '__main__':
+    sys.exit(main())
