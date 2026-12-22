@@ -30,9 +30,9 @@
   "repro": "REPRODUCED",
   "peer": {
     "agent": "864",
-    "at": "2026-12-15T19:19:54Z",
+    "at": "2026-12-22T19:28:49Z",
     "result": "REPRODUCED",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49625795316"
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51149212630"
   },
   "handoff": {
     "kind": "rescore",
