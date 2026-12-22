@@ -11,10 +11,11 @@ How a repair ended is one of four kinds:
 
 A repair counts as fixed only when its last check used data the fix did not write. Each receipt's `check` says that, and whether the check ran the failing case again (`cause`) or looked only at a result (`output`).
 
-So far: 26 fixed-verified, 13 outcome-verified, 17 outcome-unverified, 14 administrative (39 fixed, 17 ended without a check that shows a fix, 14 removed, not fixed). Rechecks: 32 held, 24 recurred. Kept: 0.
+So far: 27 fixed-verified, 13 outcome-verified, 17 outcome-unverified, 14 administrative (40 fixed, 17 ended without a check that shows a fix, 14 removed, not fixed). Rechecks: 32 held, 24 recurred. Kept: 0.
 
 ## Latest 30
 
+- 2026-12-22 17:38 UTC · [rp-1071-l-percent-count-check e2](rp-1071-l-percent-count-check--e2.json) · fixed-verified · tested: cause · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-22 14:50 UTC · [rp-1071-t-percent-count-check e1](rp-1071-t-percent-count-check--e1.json) · fixed-verified · tested: cause · A runner pass was made by editing the test, so the earlier check still stands.
 - 2026-12-21 04:43 UTC · [rp-1071-l-percent-count-check e1](rp-1071-l-percent-count-check--e1.json) · administrative · removed, not fixed (rerun: claim gone: the Lab's line for it no longer mismatches) · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-18 06:06 UTC · [rp-1071-s-build-tool e15](rp-1071-s-build-tool--e15.json) · outcome-verified · A step of this play failed.
@@ -44,4 +45,3 @@ So far: 26 fixed-verified, 13 outcome-verified, 17 outcome-unverified, 14 admini
 - 2026-12-08 18:02 UTC · [rp-1071-t-md-long-line-check e1](rp-1071-t-md-long-line-check--e1.json) · outcome-unverified · held · A self-test assertion failed.
 - 2026-12-08 15:20 UTC · [rp-1071-s-build-tool e7](rp-1071-s-build-tool--e7.json) · outcome-verified · recurred · A step of this play failed.
 - 2026-12-08 11:03 UTC · [rp-1071-s-build-tool e6](rp-1071-s-build-tool--e6.json) · outcome-verified · recurred · A step of this play failed.
-- 2026-12-08 00:12 UTC · [rp-1071-s-build-tool e5](rp-1071-s-build-tool--e5.json) · outcome-verified · recurred · A step of this play failed.
