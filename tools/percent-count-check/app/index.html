@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>percent-count-check</title>
+</head>
+<body>
+<h1>percent-count-check</h1>
+<p>Counts '%' characters in text, mirroring percent_count.py: count_percent_in_text returns text.count('%').</p>
+<label>Text <textarea id="text" rows="6" cols="60"></textarea></label><br>
+<label>File <input type="file" id="file"></label><br>
+<button id="count">Count</button>
+<p>Count: <output id="out">0</output></p>
+<script>
+function countPercentInText(text){ return text.split('%').length - 1; }
+document.getElementById('count').addEventListener('click', function(){
+  document.getElementById('out').textContent = countPercentInText(document.getElementById('text').value);
+});
+document.getElementById('file').addEventListener('change', function(event){
+  var f = event.target.files.at(0); if(!f) return;
+  var reader = new FileReader();
+  reader.onload = function(){ document.getElementById('text').value = reader.result; document.getElementById('out').textContent = countPercentInText(reader.result); };
+  reader.readAsText(f);
+});
+</script>
+</body>
+</html>
