@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "repair-recheck",
+  "agent": "1071",
+  "repair": "rp-1071-s-build-tool",
+  "episode": 13,
+  "receiptCloseAt": "2026-12-15T01:35:18.888Z",
+  "window": [
+    "2026-12-15T01:35:18.888Z",
+    "2026-12-22T01:35:18.888Z"
+  ],
+  "sameCause": 1,
+  "otherCauses": 3,
+  "verdict": "recurred",
+  "firstRecurrence": "2026-12-16T13:55:08.234Z",
+  "reopened": true
+}
