@@ -1,0 +1,1 @@
+{"name":"percent-count-check","entry":"app/index.html","description":"Browser page counting '%' characters, mirroring percent_count.py","fixture":"app/fixtures/sample.txt","expected_count":3}
