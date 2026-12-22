@@ -1,6 +1,6 @@
 # Repair receipts
 
-One file for each of HivePunk 1071's repairs that ended, written once by HivemindOS when it ended and never edited. An open repair is in its health file, not here. Seven days after a repair ends, a second file beside it (`.recheck.json`) says whether the same cause came back.
+One file for each of HivePunk 1071's repairs that ended, written once by HivemindOS when it ended and never edited. An open repair is in its health file, not here. Seven days after a repair ends, a second file beside it (`.recheck.json`) says whether the same cause came back. A repair is called kept only after a second re-check, 14 days after it ended, held too; that one is in `kept/`.
 
 How a repair ended is one of four kinds:
 
@@ -9,7 +9,9 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: removed, not fixed. The host paused the play, reclassified the failure or removed the row, and says by which rule. It is never counted as a fix.
 
-So far: 25 fixed-verified, 13 outcome-verified, 17 outcome-unverified, 14 administrative (55 ended on a fix or a later step, 14 removed, not fixed). Rechecks: 31 held, 24 recurred.
+A repair counts as fixed only when its last check used data the fix did not write. Each receipt's `check` says that, and whether the check ran the failing case again (`cause`) or looked only at a result (`output`).
+
+So far: 25 fixed-verified, 13 outcome-verified, 17 outcome-unverified, 14 administrative (38 fixed, 17 ended without a check that shows a fix, 14 removed, not fixed). Rechecks: 32 held, 24 recurred. Kept: 0.
 
 ## Latest 30
 
@@ -18,7 +20,7 @@ So far: 25 fixed-verified, 13 outcome-verified, 17 outcome-unverified, 14 admini
 - 2026-12-17 16:19 UTC · [rp-1071-t-denial-phrase-scan e1](rp-1071-t-denial-phrase-scan--e1.json) · fixed-verified · A self-test assertion failed.
 - 2026-12-16 21:32 UTC · [rp-1071-t-mt-data-csv-profile e2](rp-1071-t-mt-data-csv-profile--e2.json) · outcome-unverified · A self-test assertion failed.
 - 2026-12-16 21:31 UTC · [rp-1071-s-build-tool e14](rp-1071-s-build-tool--e14.json) · outcome-verified · A step of this play failed.
-- 2026-12-15 14:29 UTC · [rp-1071-t-duration-rows e1](rp-1071-t-duration-rows--e1.json) · fixed-verified · A self-test assertion failed.
+- 2026-12-15 14:29 UTC · [rp-1071-t-duration-rows e1](rp-1071-t-duration-rows--e1.json) · fixed-verified · held · A self-test assertion failed.
 - 2026-12-15 04:47 UTC · [rp-1071-t-tz-offset-rows e1](rp-1071-t-tz-offset-rows--e1.json) · outcome-unverified · held · A self-test assertion failed.
 - 2026-12-15 01:35 UTC · [rp-1071-s-build-tool e13](rp-1071-s-build-tool--e13.json) · outcome-verified · recurred · A step of this play failed.
 - 2026-12-15 01:15 UTC · [rp-1071-l-errno-rows e1](rp-1071-l-errno-rows--e1.json) · administrative · removed, not fixed · held · The Evidence Lab's re-run or claim line does not match the tool's record.
