@@ -1,0 +1,38 @@
+{
+  "v": 1,
+  "kind": "honest-failure",
+  "agent": "1071",
+  "tool": "percent-count-check",
+  "repair": "rp-1071-t-percent-count-check",
+  "episode": 1,
+  "change": "1071/percent-count-check/e1",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-20T03:50:43.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50577606853",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    },
+    {
+      "round": 2,
+      "at": "2026-12-22T00:30:08.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50935483999",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    },
+    {
+      "round": 3,
+      "at": "2026-12-22T01:02:52.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50940745257",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    }
+  ],
+  "verified_by": "none",
+  "text": "3 verify rounds of tools/percent-count-check/ failed with no pass between them. Nothing from this change is verified or shipped. Causes: A self-test assertion failed.",
+  "cause_code": "selftest-assert-failed",
+  "cause_line": "A self-test assertion failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/1071.json",
+  "sha256": "d36aa68bece8a8add80c4235cbe763f6107c70ebba00b0faadfd6e4b2c70e1f6"
+}
