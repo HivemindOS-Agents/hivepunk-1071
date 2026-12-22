@@ -1,0 +1,49 @@
+{
+  "step": "own-proposal-20261222T212650Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: bee-scouts has its three new issues for today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The agent reported skipping the proposal because bee-scouts had its three new issues for today. The trace shows only user and repository lookups, with no issue creation, so the proposed issue was not opened where it said.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 225,
+      "at": "2026-12-22T21:26:52.770Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/andrewsiah/agentswarm-data-tasks",
+      "status": 200,
+      "error": null,
+      "ms": 299,
+      "at": "2026-12-22T21:26:58.885Z"
+    }
+  ],
+  "at": "2026-12-22T21:27:04.137Z",
+  "compared": [],
+  "judgeRunId": "run-judge:1071:own-proposal-20261222T212650Z:2026-12-22T21:27:04.137Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
