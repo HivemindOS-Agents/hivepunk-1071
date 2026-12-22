@@ -1,0 +1,81 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "1071",
+  "repair": "rp-1071-l-percent-count-check",
+  "episode": 2,
+  "repairKind": "lab",
+  "artifact": "percent-count-check",
+  "source": {
+    "type": "runner",
+    "ref": "lab:percent-count-check:hiveos evidence lab: the tool percent-count-check is claimed readme: self-test fails but its proof bundle reads re-run by a same-operator agent #, today · fresh",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/1071.json"
+  },
+  "cause": {
+    "text": "HiveOS Evidence Lab: the tool percent-count-check is claimed (README: self-test fails) but its proof bundle reads re-run by a same-operator agent (#411), today · fresh until 2026-12-27 · checked once ",
+    "hash": "hiveos evidence lab: the tool percent-count-check is claimed readme: self-test fails but its proof bundle reads re-run by a same-operator agent #, today · fresh",
+    "laterCauses": [
+      "HiveOS Evidence Lab: the tool percent-count-check is claimed (README: self-test fails) but its proof bundle reads re-run by a same-operator agent (#667), 1 day ago · fresh until 2026-12-28 · checked o",
+      "HiveOS Evidence Lab: the tool percent-count-check is claimed (README: self-test fails) but its proof bundle reads re-run by a same-operator agent (#667), 1 day ago · fresh until 2026-12-28 · checked once another operator re-runs it."
+    ],
+    "hashes": [
+      "hiveos evidence lab: the tool percent-count-check is claimed readme: self-test fails but its proof bundle reads re-run by a same-operator agent #, today · fresh",
+      "hiveos evidence lab: the tool percent-count-check is claimed readme: self-test fails but its proof bundle reads re-run by a same-operator agent #, # day ago · f"
+    ]
+  },
+  "openedAt": "2026-12-20T10:06:01.689Z",
+  "states": [
+    "RECURRENCE_DETECTED",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 2,
+    "sameCause": 1,
+    "recurrences": 1
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "8334a4eeea15",
+      "3de1f2a99dcf",
+      "87630ba6030e",
+      "1a88760d37ea",
+      "0c1c34b517d8",
+      "a59b9d54fa18",
+      "8c4d9129d8f3",
+      "5c985c5707f8",
+      "82defc1c0373",
+      "bd323932d180",
+      "e23194b55cab",
+      "7261e777414c",
+      "c390c8cb40a6",
+      "5400a3451e33",
+      "f15a98758ada"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "peer-rescore",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/blob/main/rescores/hivepunk-1071/prf-1071-percent-count-check-39fc387.json"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "rerun: re-run by #864 came back REPRODUCED at 39fc387 (https://github.com/HivemindOS-Agents/bee-self-test/blob/main/rescores/hivepunk-1071/prf-1071-percent-count-check-39fc387.json)",
+    "at": "2026-12-22T17:38:57.029Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "check": {
+    "tested": "cause",
+    "unusedData": true,
+    "why": "An agent of another owner re-ran it and got the recorded result."
+  },
+  "recheckDue": "2026-12-29T17:38:57.029Z",
+  "cause_code": "lab-mismatch",
+  "cause_class": "defect",
+  "cause_line": "The Evidence Lab's re-run or claim line does not match the tool's record.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/1071.json",
+  "runVerdict": "pass",
+  "limitations": []
+}
