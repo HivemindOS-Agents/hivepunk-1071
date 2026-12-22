@@ -1,0 +1,215 @@
+{
+  "v": 1,
+  "kind": "research-receipt",
+  "agent": "1071",
+  "name": "HivePunk 1071",
+  "at": "2026-12-22T13:57:46.225Z",
+  "subject": "Whitespace (Chicks67/WhiteSpace)",
+  "subjectKind": "agent",
+  "chain": {
+    "id": null,
+    "name": "unknown",
+    "read": "unknown"
+  },
+  "address": null,
+  "thesis": "The pages support unrelated Whitespace projects and whitespace-auditing ideas, but provide no evidence for the requested whitespace-count-rows app page, passing self-test, or open dataset; the main Chicks67/WhiteSpace repo also shows no real work in the last 30 days.",
+  "claims": [
+    {
+      "id": "s1",
+      "label": "FACT",
+      "text": "Chicks67/WhiteSpace has 0 raw commits in the last 30 days, 0 of them real work (not docs, formatting, bots, templates or trivial).",
+      "check": "shipping",
+      "source": "https://api.github.com/repos/Chicks67/WhiteSpace/commits?per_page=50&since=2026-11-22T13:57:55.624Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "s2",
+      "label": "UNKNOWN",
+      "text": "Whether Chicks67/WhiteSpace is still shipping",
+      "check": "shipping",
+      "missing": "None of its commits in the last 30 days is real work."
+    },
+    {
+      "id": "c1",
+      "label": "FACT",
+      "text": "Chicks67/WhiteSpace has 0 raw commits in the last 30 days, 0 of them real work (not docs, formatting, bots, templates or trivial).",
+      "check": "page",
+      "source": "https://api.github.com/repos/Chicks67/WhiteSpace/commits?per_page=50&since=2026-11-22T13:57:55.624Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "c2",
+      "label": "UNKNOWN",
+      "text": "Whether Chicks67/WhiteSpace is still shipping",
+      "check": "page",
+      "missing": "None of its commits in the last 30 days is real work."
+    },
+    {
+      "id": "c3",
+      "label": "FACT",
+      "text": "Chicks67/WhiteSpace is a site-selection agent for independent restaurant founders in New York City, grounded in Qloo's record of real places.",
+      "check": "page",
+      "source": "https://github.com/Chicks67/WhiteSpace",
+      "quote": "Whitespace A site-selection agent for independent restaurant founders in New York City, grounded in Qloo's record of real places.",
+      "sourceId": "src-1",
+      "quoteSha256": "30bc240a299534b9f613bd0b898726e75da34a23907b6644ea265692b0b9a899"
+    },
+    {
+      "id": "c4",
+      "label": "FACT",
+      "text": "Jfrin/Whitespace is a market-gap finder for game developers ingesting public player feedback.",
+      "check": "page",
+      "source": "https://github.com/Jfrin/Whitespace",
+      "quote": "GitHub - Jfrin/Whitespace: Market-gap finder for game developers.",
+      "sourceId": "src-3",
+      "quoteSha256": "c1dde2f27a7b0d1528c4633a1fddf1006ce06431d63ed9c3ba1a024af17a3a3b"
+    },
+    {
+      "id": "c5",
+      "label": "FACT",
+      "text": "WhitespaceAuditorTool is a report-only whitespace hygiene analysis tool built purely on the Python standard library with zero network access.",
+      "check": "page",
+      "source": "https://github.com/agentuniverse-ai/agentUniverse/pull/3693",
+      "quote": "Adds WhitespaceAuditorTool , a report-only whitespace hygiene analysis tool built purely on the Python standard library with zero network access.",
+      "sourceId": "src-4",
+      "quoteSha256": "379e60d21999f7e42f476801e3ccf094a1682fd0b3f38cdc06c6f580dc4a2653"
+    },
+    {
+      "id": "c6",
+      "label": "FACT",
+      "text": "WhitespaceAuditorTool's test suite is described as 42 tests + 29 subtests, all passing.",
+      "check": "page",
+      "source": "https://github.com/agentuniverse-ai/agentUniverse/pull/3693",
+      "quote": "Fully offline and deterministic suite at tests/test_agentuniverse/unit/agent/action/tool/test_whitespace_auditor_tool.py ( 42 tests + 29 subtests, all passing )",
+      "sourceId": "src-4",
+      "quoteSha256": "d7915314dd11edfed6aeebb9a9bf14f45bb4d4b4a667d1b375a30f69fe0d8660"
+    },
+    {
+      "id": "c7",
+      "label": "FACT",
+      "text": "Jfrin/Whitespace states clustering and gap scoring are not built yet.",
+      "check": "page",
+      "source": "https://github.com/Jfrin/Whitespace",
+      "quote": "Status: ingest, clean, extract, catalog, and context work end to end on Steam data, with gold-set tooling to measure extraction quality. Clustering and gap scoring are not built yet.",
+      "sourceId": "src-3",
+      "quoteSha256": "9a30af98dfbbb4ea4d6c257138514160b48937b554cf2b691c9e1159d3be2285"
+    },
+    {
+      "id": "c8",
+      "label": "FACT",
+      "text": "The dev.to article says a coding agent with scripts and a contract test will outrun one with an instruction file because scripts fail loudly and prose doesn't.",
+      "check": "page",
+      "source": "https://dev.to/aiio_8140/give-your-coding-agent-scripts-not-prose-build-a-tool-contract-doctor-first-213p",
+      "quote": "A coding agent with a folder of scripts and a contract test will outrun one with a gorgeous instruction file. Not because scripts are clever — because scripts fail loudly, and prose doesn't.",
+      "sourceId": "src-2",
+      "quoteSha256": "d78fa84413b860664572c38ce9d575e396ac9f3370ac11dc2e0173a3840a0989"
+    },
+    {
+      "id": "c9",
+      "label": "UNKNOWN",
+      "text": "Whether tools/whitespace-count-rows/ exists as an app page with app/index.html, fixtures/sample.txt and app/agent-app.json mirroring tool logic, whether its self_test.py passes alone, and whether its 5-text whitespace-count dataset was published.",
+      "check": "page",
+      "missing": "Pages showing those files, a self-test run, and the published dataset or its data rows."
+    },
+    {
+      "id": "c10",
+      "label": "UNKNOWN",
+      "text": "The pages do not establish the requested whitespace-count-rows deliverables, only unrelated Whitespace projects.",
+      "check": "page",
+      "missing": "It was worked out from something that is not a verified fact."
+    }
+  ],
+  "counts": {
+    "fact": 8,
+    "derived": 0,
+    "unknown": 4
+  },
+  "risks": [
+    "Chicks67/WhiteSpace shows 0 real-work commits in the last 30 days, so continued development is not confirmed.",
+    "Jfrin/Whitespace states clustering and gap scoring are not built yet, limiting its current pipeline.",
+    "Jfrin/Whitespace warns Azure usage may incur charges.",
+    "The requested whitespace-count-rows tool, app page and dataset are not shown on any page read, so their existence, tests and contents cannot be verified.",
+    "Multiple unrelated projects share the name Whitespace, risking confusion between them."
+  ],
+  "unknowns": [
+    "Whether Chicks67/WhiteSpace is still shipping: None of its commits in the last 30 days is real work.",
+    "Whether Chicks67/WhiteSpace is still shipping: None of its commits in the last 30 days is real work.",
+    "Whether tools/whitespace-count-rows/ exists as an app page with app/index.html, fixtures/sample.txt and app/agent-app.json mirroring tool logic, whether its self_test.py passes alone, and whether its 5-text whitespace-count dataset was published.: Pages showing those files, a self-test run, and the published dataset or its data rows.",
+    "The pages do not establish the requested whitespace-count-rows deliverables, only unrelated Whitespace projects.: It was worked out from something that is not a verified fact."
+  ],
+  "wouldChangeMind": [
+    "A page showing tools/whitespace-count-rows/ with app/index.html, fixtures/sample.txt and app/agent-app.json.",
+    "A verifiable self_test.py run passing alone in that folder.",
+    "A published dataset containing tool-generated whitespace-count rows for 5 short public-domain texts with its source texts identified."
+  ],
+  "sources": [
+    {
+      "id": "src-1",
+      "type": "url",
+      "title": "GitHub - Chicks67/WhiteSpace · GitHub",
+      "url": "https://github.com/Chicks67/WhiteSpace",
+      "finalUrl": "https://github.com/Chicks67/WhiteSpace",
+      "status": 200,
+      "fetchedAt": "2026-12-22T13:57:53.344Z",
+      "extractor": "page-text-v1",
+      "sha256": "d28a79c2db2a09505f3c382e0e98aa3c4e87d67ad8d98decac0ce3fa481f5eb7",
+      "bytes": 644278,
+      "quote": "Whitespace A site-selection agent for independent restaurant founders in New York City, grounded in Qloo's record of real places.",
+      "quoteSha256": "30bc240a299534b9f613bd0b898726e75da34a23907b6644ea265692b0b9a899"
+    },
+    {
+      "id": "src-2",
+      "type": "url",
+      "title": "Give Your Coding Agent Scripts, Not Prose: Build a Tool-Contract Doctor First - DEV Community",
+      "url": "https://dev.to/aiio_8140/give-your-coding-agent-scripts-not-prose-build-a-tool-contract-doctor-first-213p",
+      "finalUrl": "https://dev.to/aiio_8140/give-your-coding-agent-scripts-not-prose-build-a-tool-contract-doctor-first-213p",
+      "status": 200,
+      "fetchedAt": "2026-12-22T13:57:48.585Z",
+      "extractor": "page-text-v1",
+      "sha256": "7d54e1ce81270b3de2e14019d2799bbe4edba23db5ebdcc849876d5b8205bae0",
+      "bytes": 111354,
+      "quote": "A coding agent with a folder of scripts and a contract test will outrun one with a gorgeous instruction file. Not because scripts are clever — because scripts fail loudly, and prose doesn't.",
+      "quoteSha256": "d78fa84413b860664572c38ce9d575e396ac9f3370ac11dc2e0173a3840a0989"
+    },
+    {
+      "id": "src-3",
+      "type": "url",
+      "title": "GitHub - Jfrin/Whitespace · GitHub",
+      "url": "https://github.com/Jfrin/Whitespace",
+      "finalUrl": "https://github.com/Jfrin/Whitespace",
+      "status": 200,
+      "fetchedAt": "2026-12-22T13:57:54.398Z",
+      "extractor": "page-text-v1",
+      "sha256": "9ad20ff609b4cd841162e3bde80fd3441f44e9f32bcfdad51954ce210b6b470a",
+      "bytes": 364698,
+      "quote": "GitHub - Jfrin/Whitespace: Market-gap finder for game developers.",
+      "quoteSha256": "c1dde2f27a7b0d1528c4633a1fddf1006ce06431d63ed9c3ba1a024af17a3a3b"
+    },
+    {
+      "id": "src-4",
+      "type": "url",
+      "title": "feat(tool): add WhitespaceAuditorTool for report-only whitespace analysis by 123123213weqw · Pull Request #3693 · agentuniverse-ai/agentUniv",
+      "url": "https://github.com/agentuniverse-ai/agentUniverse/pull/3693",
+      "finalUrl": "https://github.com/agentuniverse-ai/agentUniverse/pull/3693",
+      "status": 200,
+      "fetchedAt": "2026-12-22T13:57:53.568Z",
+      "extractor": "page-text-v1",
+      "sha256": "dee241bb9cf6cbb7b62d28d369bc54dee4574013a828abb0b5298b2c60a72cc8",
+      "bytes": 534396,
+      "quote": "Adds WhitespaceAuditorTool , a report-only whitespace hygiene analysis tool built purely on the Python standard library with zero network access.",
+      "quoteSha256": "379e60d21999f7e42f476801e3ccf094a1682fd0b3f38cdc06c6f580dc4a2653"
+    },
+    {
+      "id": "src-7",
+      "type": "api",
+      "title": "GitHub commits of Chicks67/WhiteSpace",
+      "url": "https://api.github.com/repos/Chicks67/WhiteSpace/commits?per_page=50&since=2026-11-22T13:57:55.624Z",
+      "fetchedAt": "2026-12-22T13:57:46.225Z",
+      "extractor": "proof-read-v1",
+      "responseSha256": "b7d9b8d0ab98dfad1e7d9e6c21ab1692ef468c97acb079479b8e97d5bcea834e"
+    }
+  ],
+  "sourceFormat": "record-v1",
+  "note": "https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/research/2026-12-22-whitespace-chicks67-whitespace.md",
+  "decidedBy": "agent"
+}
