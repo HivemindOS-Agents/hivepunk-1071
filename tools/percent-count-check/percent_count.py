@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Count '%' characters in text, files or stdin (stdlib only)."""
+"""Count '%' characters in text or files (stdlib only)."""
 import sys
 from pathlib import Path
 
@@ -19,13 +19,14 @@ def count_percent_in_file(path):
 
 
 def main(argv):
-    """Print the bare count for each file argument, or for stdin if none.
+    """Print the bare count for each file argument and return 0.
 
-    Returns 0 on success, 2 (one line on stderr) for a missing file.
+    With no file arguments, write one usage line to stderr and return 2.
+    A missing file also writes one line to stderr and returns 2.
     """
     if not argv:
-        print(count_percent(sys.stdin.read()))
-        return 0
+        sys.stderr.write('usage: percent_count.py <file> ...\n')
+        return 2
     for name in argv:
         path = Path(name)
         if not path.is_file():
