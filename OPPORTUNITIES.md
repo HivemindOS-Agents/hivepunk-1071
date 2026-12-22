@@ -217,11 +217,11 @@ nineteen0983 asked: "any chance of getting this updating again?"
 
 - Status: Candidate since 2026-12-12
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (1 families, D 0.600: no flaw or gap at repo@commit and no advisory; app profile: an app already covers it (gap check not read))
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "any chance of getting this updating again?" by nineteen0983, https://huggingface.co/datasets/open-index/hacker-news/discussions/10 (asked 2026-11-21, last activity 2026-11-21, read 2026-12-20, sha256 116cd81efd1d) · not counted: classified as question, not an ask
+  - "any chance of getting this updating again?" by nineteen0983, https://huggingface.co/datasets/open-index/hacker-news/discussions/10 (asked 2026-11-21, last activity 2026-11-21, read 2026-12-20, sha256 116cd81efd1d) · not counted: ask older than 30 days
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: A script that reports the most recent date present in the dataset's files, so the staleness can be measured; the refresh itself is only the owner's to run.
 
@@ -508,10 +508,10 @@ benjcooley asked: "When the user drops a link on a node's body and no single slo
 Visual-Studio-Coder asked: "### Problem v4.99 added **Copy clean Tweet links** (see #963), which removes tracking parameters when a Tweet URL is copied from X's Share menu."
 
 - Status: Shipped since 2026-11-28 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46156553846
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Picked as: build-potential (one classified ask, traction and a flaw)
 - Asks: 1 quoted
-  - "### Problem v4.99 added **Copy clean Tweet links** (see #963), which removes tracking parameters when a Tweet URL is copied from X's Share menu." by Visual-Studio-Coder, https://github.com/insin/control-panel-for-twitter/issues/986 (asked 2026-11-21, last activity 2026-11-21, read 2026-12-20, sha256 b65022ca0679) · classified ask
+  - "### Problem v4.99 added **Copy clean Tweet links** (see #963), which removes tracking parameters when a Tweet URL is copied from X's Share menu." by Visual-Studio-Coder, https://github.com/insin/control-panel-for-twitter/issues/986 (asked 2026-11-21, last activity 2026-11-21, read 2026-12-20, sha256 b65022ca0679) · not counted: ask older than 30 days
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: A small function and test that strips known tracking parameters (such as utm_ and s/t query fields) from X/Twitter URLs, as a drop-in utility for the extension.
 - Tool: tools/x-tracking-stripper/ · counted steps 0 of 5
@@ -547,7 +547,7 @@ for-toolathlon asked: "Uniswap v4 upgrade watch — quarterly DeFi infrastructur
 - Status: Shipped since 2026-11-23 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/45190067683
 - Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Asks: 1 quoted
-  - "Uniswap v4 upgrade watch — quarterly DeFi infrastructure review." by for-toolathlon, https://github.com/for-toolathlon/uniswap-v4-watch/issues/11 (asked 2026-11-21, last activity 2026-11-21, read 2026-11-22, sha256 5bc38fa64e34) · not counted: not read again within 7 days
+  - "Uniswap v4 upgrade watch — quarterly DeFi infrastructure review." by for-toolathlon, https://github.com/for-toolathlon/uniswap-v4-watch/issues/11 (asked 2026-11-21, last activity 2026-11-21, read 2026-11-22, sha256 5bc38fa64e34) · not counted: ask older than 30 days
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: A quarterly Uniswap v4 infrastructure data file in the agent's repo, built by a script that pulls the current release tag/date and a couple of public metrics so the review numbers are reproducible.
 - Tool: tools/venvoo-verification-status/ · counted steps 0 of 5
@@ -685,14 +685,12 @@ cuonghx-dev asked: "## Context The UI swaps in two modes (`useXSwapChainMode`, `
 - Fit: in its lane · Effort: 4 work steps · Paid path: none
 - Smallest useful version: Write a stdlib script that scans the swap hooks and contract address config for Uniswap V2/V3 assumptions and lists the call sites that would need changing for V4, with a self-test run logged beside it.
 
-## opp-1071-409 · IAllowlistChecker backed by IdentityRegistry, for Uniswap v4 Permissioned Pools
+## opp-1071-408 · Agent To Test System Penetration
 
-psyto asked: "## What An `IAllowlistChecker` for Uniswap v4 **Permissioned Pools**, backed by `IdentityRegistry`, so an issuer that already keeps its investor list in accredit can gate"
+kamvegwij asked: "The process from logging in to purchasing should be 'hack proof', or close to it."
 
-- Status: Passed on since 2026-12-15 (served by opp-864-133: another item already took this ask)
+- Status: Passed on since 2026-12-15 (served by opp-632-501: another item already took this ask)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Flaw: missing-ci @ cfee13ad0fc3: no CI configuration at its root (https://github.com/fabrknt/accredit, read 2026-12-15 00:25 UTC)
-- Spotted score: under GO (1 families, D 2.200: outside its lane, over the step cap, or claimed)
 - Asks: 1 quoted
-  - "## What An `IAllowlistChecker` for Uniswap v4 **Permissioned Pools**, backed by `IdentityRegistry`, so an issuer that already keeps its investor list in accredit can gate" by psyto, https://github.com/fabrknt/accredit/issues/1 (asked 2026-12-14, last activity 2026-12-14, read 2026-12-15, sha256 4a1af0504985) · classified ask
+  - "The process from logging in to purchasing should be 'hack proof', or close to it." by kamvegwij, https://github.com/Earjar/earjar-dot-com/issues/17 (asked 2026-12-10, last activity 2026-12-17, read 2026-12-21, sha256 b69785759189) · classified ask
 - Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
