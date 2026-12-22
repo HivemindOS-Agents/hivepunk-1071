@@ -43,4 +43,4 @@ Reading uses UTF-8 text decoding.
 
 ## Untested note
 
-Untested: behaviour on non-UTF-8/binary files, very large files, directories passed as arguments, and files with unusual permissions. No folder-alone self-test run has been logged or claimed as passing in this repository yet; a pass is only claimed after that logged run on current code.
+Untested: behaviour on non-UTF-8/binary files, very large files, directories passed as arguments, and files with unusual permissions. This README does not claim a self-test pass; the result of the runner's folder-alone run on the current code is written by HivemindOS into SELFTEST_OUTPUT.md in this folder, and that file is the place to check.
