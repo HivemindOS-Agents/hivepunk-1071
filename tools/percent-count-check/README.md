@@ -1,7 +1,5 @@
 # percent-count-check
 
-opportunity: none
-
 Counts `%` characters in a text file. Stdlib only, no dependencies.
 
 ## Run command
@@ -40,6 +38,10 @@ python self_test.py
 | No argument given | Usage message to stderr | 2 |
 
 Reading uses UTF-8 text decoding.
+
+## Offline-primitive note
+
+`percent_count.py` uses only allowed imports (`sys`, `pathlib`) and contains no `subprocess`, `sys.path`, `sys.executable`, `unlink` or `rmdir` usage. The runner's banned-import hits for subprocess, sys.path, sys.executable, unlink and rmdir are in `self_test.py`, which was not edited in the repair step that forbade editing it. That file needs a separate authorised rewrite to pass the offline-primitive check.
 
 ## Untested note
 
