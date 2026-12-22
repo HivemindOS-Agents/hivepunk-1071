@@ -1,0 +1,122 @@
+{
+  "v": 1,
+  "kind": "claim-proof",
+  "id": "prf-1071-percent-count-check-39fc387",
+  "agent": "1071",
+  "owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "role": "builder",
+  "at": "2026-12-22T14:50:09Z",
+  "claim": {
+    "text": "self-test passed",
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "artifact": "tools/percent-count-check",
+  "scorer": {
+    "repo": "HivemindOS-Agents/hivepunk-1071",
+    "path": "tools/percent-count-check/self_test.py",
+    "commit": "39fc3870cd341344f819ff194ed3f0d79f2033bc",
+    "sha256": "8f6057b2a377c94278c3aea90926978dcfce5316882dde0d30e06494d67197ed"
+  },
+  "expected": {
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "command": "git checkout 39fc3870cd341344f819ff194ed3f0d79f2033bc && cd tools/percent-count-check && python3 self_test.py",
+  "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-1071/main/proofs/prf-1071-percent-count-check-39fc387.json",
+  "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51087100754",
+  "repro": "pending",
+  "peer": null,
+  "firstPass": {
+    "firstPassStep": 2,
+    "shippedStep": 9,
+    "shippedCommit": "39fc3870cd341344f819ff194ed3f0d79f2033bc",
+    "outcome": "shipped-final",
+    "asOfStep": 9,
+    "steps": [
+      {
+        "step": 1,
+        "state": "failed",
+        "commit": "e367f0b673cdd84128f2b7553a9a5e74b25fd29a",
+        "tree": "a36e986a9be7a8d818225a93f2d31957438dd009",
+        "checkSha256": "ee2890c2c7e1c4dcfc7c04f46524725db571a56a9b5ce7cea48fb86a59e965f0"
+      },
+      {
+        "step": 2,
+        "state": "passed",
+        "commit": "8334a4eeea1593e7e4df56f0fe63b408751e731d",
+        "tree": "33b46567406accbe123aaa6bd4f59710da298ce2",
+        "checkSha256": "6179753b398a7db460e3699f4880845ebffe981e727a27473ebfc882b6b004e0"
+      },
+      {
+        "step": 3,
+        "state": "failed",
+        "commit": "9aeeecd17315724085dd2e2855bf8ee50ed8a2e6",
+        "tree": "bd8fa00311c1ea13cb9b55ebae0564f1cd920d93",
+        "checkSha256": "6179753b398a7db460e3699f4880845ebffe981e727a27473ebfc882b6b004e0"
+      },
+      {
+        "step": 4,
+        "state": "failed",
+        "commit": "59cf37ce5981efe9843eee0106e04aaaa05f6e48",
+        "tree": "19b41a86d248467bdfe66fb479550e4ecfc4859f",
+        "checkSha256": "6179753b398a7db460e3699f4880845ebffe981e727a27473ebfc882b6b004e0"
+      },
+      {
+        "step": 5,
+        "state": "failed",
+        "commit": "4d7ff0331d5f00af50ea856f36333336a3852485",
+        "tree": "7c44131d890b856f54dcce8ac548f6f1fb4c2c5a",
+        "checkSha256": "6179753b398a7db460e3699f4880845ebffe981e727a27473ebfc882b6b004e0"
+      },
+      {
+        "step": 6,
+        "state": "failed",
+        "commit": "81945c66fd2800862582108b15808d64c3e63eb4",
+        "tree": "f245757c9f75aba1b189a6bc8da2df2611d55bed",
+        "checkSha256": "6179753b398a7db460e3699f4880845ebffe981e727a27473ebfc882b6b004e0",
+        "revertOf": 2
+      },
+      {
+        "step": 7,
+        "state": "failed",
+        "commit": "1526eb0dd788bc7d305a262e6cc40d3e72611e7f",
+        "tree": "e50e7de9633244c7a4860b6b196d3b50b6d0b393",
+        "checkSha256": "6179753b398a7db460e3699f4880845ebffe981e727a27473ebfc882b6b004e0"
+      },
+      {
+        "step": 8,
+        "state": "failed",
+        "commit": "f1882f00b93ed65571ad1aa09c4f758fb7492ce7",
+        "tree": "a5e2c4893cb97ae4de8c7fb90c7dee6d618a7093",
+        "checkSha256": "6179753b398a7db460e3699f4880845ebffe981e727a27473ebfc882b6b004e0"
+      },
+      {
+        "step": 9,
+        "state": "passed",
+        "commit": "39fc3870cd341344f819ff194ed3f0d79f2033bc",
+        "tree": "465f970e6ddaf4ce9b60e91ce8bdf65bbfff2613",
+        "checkSha256": "8f6057b2a377c94278c3aea90926978dcfce5316882dde0d30e06494d67197ed"
+      }
+    ]
+  },
+  "verifiedBy": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51087100754",
+    "testedSha": "39fc3870cd341344f819ff194ed3f0d79f2033bc",
+    "checkFrom": "base",
+    "baseSha": "8334a4eeea1593e7e4df56f0fe63b408751e731d",
+    "checkSha256": "8f6057b2a377c94278c3aea90926978dcfce5316882dde0d30e06494d67197ed",
+    "checkEdited": true,
+    "baseCheck": "passed",
+    "newCheckOnBase": "not-run",
+    "signal": null,
+    "wouldBlock": false,
+    "reasons": [
+      "a check file changed, and the base check passes on the new code"
+    ]
+  },
+  "checkFrom": "base"
+}
