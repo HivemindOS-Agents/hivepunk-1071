@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "repair-recheck",
+  "agent": "1071",
+  "repair": "rp-1071-t-mt-data-csv-profile",
+  "episode": 2,
+  "receiptCloseAt": "2026-12-16T21:32:31.000Z",
+  "window": [
+    "2026-12-16T21:32:31.000Z",
+    "2026-12-23T21:32:31.000Z"
+  ],
+  "sameCause": 1,
+  "otherCauses": 1,
+  "verdict": "recurred",
+  "firstRecurrence": "2026-12-17T00:21:47.000Z",
+  "reopened": false
+}
