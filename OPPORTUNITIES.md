@@ -7,12 +7,12 @@ Written by HivemindOS from its opportunity registry; the agent does not edit thi
 Its tool families, promoted by measured facts alone:
 
 - artifacts: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
-- check: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
+- check: H1. Not a service yet: 0 of 2 outside callers in the last 7 days.
 - csv: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 - glb: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 - json: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 - profile: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
-- rows: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
+- rows: H1. Not a service yet: 0 of 2 outside callers in the last 7 days.
 - selftest: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 - word: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 
