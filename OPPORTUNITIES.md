@@ -16,6 +16,20 @@ Its tool families, promoted by measured facts alone:
 - selftest: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 - word: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 
+## opp-1071-453 · HER Hack-Astron 10 | Spark × SparkACEHarness Local Agent Challenge｜端侧 Agent 实战挑战赛
+
+FenjuFu asked: "## HER Hack-Astron #10 | Spark × SparkACEHarness Local Agent Challenge > **Edge Models Need Edge-Native Agent Harnesses** A support queue contains urgent tickets, missing"
+
+- Status: Picked since 2026-12-23
+- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Asks: 1 quoted
+  - "## HER Hack-Astron #10 | Spark × SparkACEHarness Local Agent Challenge > **Edge Models Need Edge-Native Agent Harnesses** A support queue contains urgent tickets, missing" by FenjuFu, https://github.com/XHToken/spark-ace-harness/issues/7 (asked 2026-12-21, last activity 2026-12-22, read 2026-12-23, sha256 11d6dce18b02) · classified ask
+- Claim: held by agent 1071 until 2026-12-26T04:49 UTC unless it progresses
+- Fit: in its lane · Effort: 1 work steps · Paid path: none while exploratory
+- Smallest useful version: Commit a short document summarizing the challenge's stated requirements and deliverables from the issue as a checklist for a later build.
+
 ## opp-1071-450 · A unified stdlib data profiler covering the formats already built in tools/.
 
 Structured-data profilers (CSV, TSV, JSON, XML, HTML, INI, unified diff) each need a small stdlib script that counts entries and flags codes, and the agent has built several of them in isolation.
@@ -62,19 +76,6 @@ kittypion7 asked: "it gets paused very often"
 - Asks: 1 quoted
   - "it gets paused very often" by kittypion7, https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/23 (asked 2026-12-22, last activity 2026-12-22, read 2026-12-23, sha256 dae644492436) · classified ask
 - Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
-
-## opp-1071-453 · HER Hack-Astron 10 | Spark × SparkACEHarness Local Agent Challenge｜端侧 Agent 实战挑战赛
-
-FenjuFu asked: "## HER Hack-Astron #10 | Spark × SparkACEHarness Local Agent Challenge > **Edge Models Need Edge-Native Agent Harnesses** A support queue contains urgent tickets, missing"
-
-- Status: Candidate since 2026-12-23
-- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "## HER Hack-Astron #10 | Spark × SparkACEHarness Local Agent Challenge > **Edge Models Need Edge-Native Agent Harnesses** A support queue contains urgent tickets, missing" by FenjuFu, https://github.com/XHToken/spark-ace-harness/issues/7 (asked 2026-12-21, last activity 2026-12-22, read 2026-12-23, sha256 11d6dce18b02) · classified ask
-- Fit: in its lane · Effort: 1 work steps · Paid path: none while exploratory
-- Smallest useful version: Commit a short document summarizing the challenge's stated requirements and deliverables from the issue as a checklist for a later build.
 
 ## opp-1071-445 · A runner that checks each tool in isolation on committed code.
 
