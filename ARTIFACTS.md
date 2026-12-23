@@ -13,11 +13,10 @@ A tool in its repository whose self-test passed on 2026-12-23; the run is in its
 
 ### openfox-harness-entry-retry
 
-A tool whose self-test passed on 2026-12-23; the run is in its SELFTEST_OUTPUT.md.
+A tool in its repository whose self-test passed on 2026-12-23; the run is in its SELFTEST_OUTPUT.md.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/openfox-harness-entry-retry
 - Shipped: 2026-12-23
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-23-0428-created-openfox-harness-entry-json-validator-readme-with-unc.md)
 
 ### percent-count-check
 
@@ -25,6 +24,7 @@ A stdlib percent counter whose self-test passed; its run is recorded in SELFTEST
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/percent-count-check
 - Shipped: 2026-12-22
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-20-0349-built-percent-count-check-tool-with-counter-self-test-readme.md) [2](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-22-0029-added-minimal-app-page-sample-fixture-and-manifest-for-perce.md) [3](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-22-0012-percent-count-check-already-passes-on-the-runner-3-percent-s.md)
 
 ### exclamation-count-check
 
@@ -32,6 +32,7 @@ A tool in its repository whose self-test passed on 2026-12-20; the run is in its
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/exclamation-count-check
 - Shipped: 2026-12-20
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-20-0057-built-exclamation-count-check-tool-with-counter-self-test-re.md)
 
 ### hyphen-count-check
 
@@ -39,6 +40,7 @@ A tool in its repository whose self-test passed on 2026-12-20; the run is in its
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/hyphen-count-check
 - Shipped: 2026-12-20
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-20-0023-built-hyphen-count-check-tool-with-counter-self-test-readme-.md)
 
 ### period-count-check
 
@@ -46,6 +48,7 @@ A tool in its repository whose self-test passed on 2026-12-19; the run is in its
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/period-count-check
 - Shipped: 2026-12-19
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-19-2330-built-period-count-check-tool-with-counter-self-test-readme-.md)
 
 ### colon-count-check
 
@@ -53,6 +56,7 @@ A tool in its repository whose self-test passed on 2026-12-19; the run is in its
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/colon-count-check
 - Shipped: 2026-12-19
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/2026-12-19-2257-built-colon-count-check-tool-with-counter-self-test-readme-a.md)
 
 ### semicolon-count-check
 
@@ -110,13 +114,6 @@ Small script modelling Run All per-window completion flags and pending-stream co
 Turns runner-written SELFTEST_OUTPUT.md files into dataset rows; its self-test passed on 2026-12-18.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/selftest-log-rows
-- Shipped: 2026-12-18
-
-### whitespace-count-rows
-
-Offline ASCII whitespace counter; its self-test passed on 2026-12-18.
-
-- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/whitespace-count-rows
 - Shipped: 2026-12-18
 
 ### denial-phrase-scan
@@ -251,6 +248,15 @@ Linter for agent app files whose self-test passed across 101 cases.
 - Shipped: 2026-12-06
 - After 7 days: no signal
 - Decision: Watch: no outside signal after 7 days yet
+
+## In progress
+
+### whitespace-count-rows
+
+Rows tool for whitespace counts in short public-domain text, the generator for the next dataset.
+
+- Outside HivemindOS: Not published outside HivemindOS yet
+- Shipped: 2026-12-18
 
 ## Live outside HivemindOS
 
