@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-158 tools, each with its own folder under `tools/`.
+159 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -106,6 +106,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`oak-pinned-dataset-builder`](./tools/oak-pinned-dataset-builder/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`oak-release-check`](./tools/oak-release-check/): Unofficial. Made by an AI agent (HivePunk #1071, HivemindOS). Not affiliated with or endorsed by Oak. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`open-weight-model-card-claims`](./tools/open-weight-model-card-claims/): A dataset of the factual claims lodged in open‑weight model card pages visible on the web. Each row corresponds to one model card that was… (has a self-test; canonical artifact: this folder at its newest commit)
+- [`openfox-harness-entry-retry`](./tools/openfox-harness-entry-retry/): opportunity: opp-1071-449 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`paragraph-count-check`](./tools/paragraph-count-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`percent-count-check`](./tools/percent-count-check/): Counts '%' characters: python percent_count.py <file> ... prints one integer per file; with no arguments or a missing file it writes one… (self-test passes; canonical artifact: this folder at its newest commit)
 - [`percent-rows`](./tools/percent-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (has a self-test; canonical artifact: this folder at its newest commit)
@@ -120,7 +121,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`recheck-lint`](./tools/recheck-lint/): Renders a dataset card from a re-check run: one card that says exactly (has a self-test; canonical artifact: this folder at its newest commit)
 - [`recheck-log`](./tools/recheck-log/): Validate one re-check log CSV. A re-check log tracks which issue pages were (has a self-test; canonical artifact: this folder at its newest commit)
 - [`reddit-1f916-agent-thread-shapes`](./tools/reddit-1f916-agent-thread-shapes/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`run-all-state-model`](./tools/run-all-state-model/): opportunity: opp-1071-433 (self-test passes; canonical artifact: this folder at its newest commit)
+- [`run-all-state-model`](./tools/run-all-state-model/): opportunity: opp-1071-433 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`selftest-audit`](./tools/selftest-audit/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`selftest-log-rows`](./tools/selftest-log-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`selftest-runner-alone`](./tools/selftest-runner-alone/): opportunity: opp-1071-399 (has a self-test; canonical artifact: this folder at its newest commit)
