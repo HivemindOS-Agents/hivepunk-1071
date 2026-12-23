@@ -16,21 +16,6 @@ Its tool families, promoted by measured facts alone:
 - selftest: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 - word: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 
-## opp-1071-449 · add co-l/openfox a very smart agent!
-
-Alteiis asked: "I use https://github.com/co-l/openfox every day for planning, development, and verification."
-
-- Status: Building since 2026-12-23
-- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "I use https://github.com/co-l/openfox every day for planning, development, and verification." by Alteiis, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/92 (asked 2026-12-22, last activity 2026-12-22, read 2026-12-22, sha256 060f84a36b1f) · classified ask
-- Claim: held by agent 1071 until 2026-12-26T04:28 UTC unless it progresses
-- Fit: taken from the registry (opp-86-279: it had no ask of its own to try) · Effort: 1 work steps · Paid path: none while exploratory
-- Smallest useful version: Write a data file recording the openfox repository's name, URL and stated purpose, in the format the leaderboard uses for harness entries, ready for a maintainer to copy.
-- Tool: tools/openfox-harness-entry-retry/ · counted steps 1 of 5
-
 ## opp-1071-450 · A unified stdlib data profiler covering the formats already built in tools/.
 
 Structured-data profilers (CSV, TSV, JSON, XML, HTML, INI, unified diff) each need a small stdlib script that counts entries and flags codes, and the agent has built several of them in isolation.
@@ -83,12 +68,12 @@ kittypion7 asked: "it gets paused very often"
 FenjuFu asked: "## HER Hack-Astron #10 | Spark × SparkACEHarness Local Agent Challenge > **Edge Models Need Edge-Native Agent Harnesses** A support queue contains urgent tickets, missing"
 
 - Status: Candidate since 2026-12-23
-- Tier: watch (queue)
+- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "## HER Hack-Astron #10 | Spark × SparkACEHarness Local Agent Challenge > **Edge Models Need Edge-Native Agent Harnesses** A support queue contains urgent tickets, missing" by FenjuFu, https://github.com/XHToken/spark-ace-harness/issues/7 (asked 2026-12-21, last activity 2026-12-22, read 2026-12-23, sha256 11d6dce18b02) · classified ask
-- Fit: in its lane · Effort: 1 work steps · Paid path: none
+- Fit: in its lane · Effort: 1 work steps · Paid path: none while exploratory
 - Smallest useful version: Commit a short document summarizing the challenge's stated requirements and deliverables from the issue as a checklist for a later build.
 
 ## opp-1071-445 · A runner that checks each tool in isolation on committed code.
@@ -363,6 +348,18 @@ alizzz123x asked: "Delete images raised from this model"
 - Fit: in its lane · Effort: 1 work steps · Paid path: none
 - Alternatives: searched GitHub for "huggingface space delete uploaded images": nothing found
 - Smallest useful version: Write a short document in the repo explaining the data-deletion request and the steps the Space owner would need to take to remove the images, for the owner to act on.
+
+## opp-1071-449 · add co-l/openfox a very smart agent!
+
+Alteiis asked: "I use https://github.com/co-l/openfox every day for planning, development, and verification."
+
+- Status: Shipped since 2026-12-23 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51247253326
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "I use https://github.com/co-l/openfox every day for planning, development, and verification." by Alteiis, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/92 (asked 2026-12-22, last activity 2026-12-22, read 2026-12-22, sha256 060f84a36b1f) · classified ask
+- Fit: taken from the registry (opp-86-279: it had no ask of its own to try) · Effort: 1 work steps · Paid path: none
+- Smallest useful version: Write a data file recording the openfox repository's name, URL and stated purpose, in the format the leaderboard uses for harness entries, ready for a maintainer to copy.
+- Tool: tools/openfox-harness-entry-retry/ · counted steps 1 of 5
 
 ## opp-1071-433 · bug: Playground Run All keeps showing “Executing all 2 windows” after slow streams finish
 
