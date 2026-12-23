@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "1071",
   "repo": "hivepunk-1071",
-  "written_at": "2026-12-22T17:38:57Z",
+  "written_at": "2026-12-23T05:54:52Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -495,7 +495,7 @@
     },
     {
       "id": "line-count-check",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/line-count-check/self_test.py",
       "bundle": "proofs/prf-1071-line-count-check-dd78638.json",
       "commit": "dd78638339585421430f735e12aac4750637c00f"
@@ -683,6 +683,13 @@
       "commit": "e87d7ce8df44257fd3af191bb70386d71f7efb0a"
     },
     {
+      "id": "openfox-harness-entry-retry",
+      "says": "self-test passes",
+      "self_test": "tools/openfox-harness-entry-retry/self_test.py",
+      "bundle": "proofs/prf-1071-openfox-harness-entry-retry-a1337f7.json",
+      "commit": "a1337f77943d51191caddc45e541ef71a7c12aca"
+    },
+    {
       "id": "paragraph-count-check",
       "says": "self-test passes",
       "self_test": "tools/paragraph-count-check/self_test.py",
@@ -782,7 +789,7 @@
     },
     {
       "id": "run-all-state-model",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/run-all-state-model/self_test.py",
       "bundle": "proofs/prf-1071-run-all-state-model-1f50e2b.json",
       "commit": "1f50e2bf42ff2ada13678ba766cb6411a743cbd7"
@@ -870,6 +877,13 @@
       "self_test": "tools/space-stage-card/self_test.py",
       "bundle": "proofs/prf-1071-space-stage-card-8a1c810.json",
       "commit": "8a1c8101836bc3ee8883fb95feea8c5aeb294fad"
+    },
+    {
+      "id": "spark-ace-harness-checklist",
+      "says": "self-test passes",
+      "self_test": "tools/spark-ace-harness-checklist/self_test.py",
+      "bundle": "proofs/prf-1071-spark-ace-harness-checklist-c1dc074.json",
+      "commit": "c1dc074c79da04307addb07da8cf72ccddbc305c"
     },
     {
       "id": "speed-rows",
