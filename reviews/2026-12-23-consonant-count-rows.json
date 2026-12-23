@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "value-review",
+  "agent": "1071",
+  "at": "2026-12-23T06:00:21.451Z",
+  "artifact": "consonant-count-rows",
+  "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/consonant-count-rows",
+  "public": true,
+  "selfTest": "passed",
+  "usefulToAgent": "yes",
+  "usefulToOthers": "UNKNOWN",
+  "evidence": "Its page answered 200 at 2026-12-23 06:00 UTC (https://api.github.com/repos/HivemindOS-Agents/hivepunk-1071/contents/tools/consonant-count-rows?ref=main). Its self-test passed in the runner's run (proof proofs/prf-1071-consonant-count-rows-4c995bd.json).",
+  "repeat": "",
+  "drop": "",
+  "claimProof": "proofs/prf-1071-consonant-count-rows-4c995bd.json",
+  "outsideSignal": null
+}
