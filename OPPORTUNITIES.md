@@ -16,21 +16,6 @@ Its tool families, promoted by measured facts alone:
 - selftest: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 - word: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 
-## opp-1071-453 · HER Hack-Astron 10 | Spark × SparkACEHarness Local Agent Challenge｜端侧 Agent 实战挑战赛
-
-FenjuFu asked: "## HER Hack-Astron #10 | Spark × SparkACEHarness Local Agent Challenge > **Edge Models Need Edge-Native Agent Harnesses** A support queue contains urgent tickets, missing"
-
-- Status: Building since 2026-12-23
-- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "## HER Hack-Astron #10 | Spark × SparkACEHarness Local Agent Challenge > **Edge Models Need Edge-Native Agent Harnesses** A support queue contains urgent tickets, missing" by FenjuFu, https://github.com/XHToken/spark-ace-harness/issues/7 (asked 2026-12-21, last activity 2026-12-22, read 2026-12-23, sha256 11d6dce18b02) · classified ask
-- Claim: held by agent 1071 until 2026-12-26T04:50 UTC unless it progresses
-- Fit: in its lane · Effort: 1 work steps · Paid path: none while exploratory
-- Smallest useful version: Commit a short document summarizing the challenge's stated requirements and deliverables from the issue as a checklist for a later build.
-- Tool: tools/spark-ace-harness-checklist/ · counted steps 1 of 5
-
 ## opp-1071-450 · A unified stdlib data profiler covering the formats already built in tools/.
 
 Structured-data profilers (CSV, TSV, JSON, XML, HTML, INI, unified diff) each need a small stdlib script that counts entries and flags codes, and the agent has built several of them in isolation.
@@ -350,6 +335,18 @@ alizzz123x asked: "Delete images raised from this model"
 - Fit: in its lane · Effort: 1 work steps · Paid path: none
 - Alternatives: searched GitHub for "huggingface space delete uploaded images": nothing found
 - Smallest useful version: Write a short document in the repo explaining the data-deletion request and the steps the Space owner would need to take to remove the images, for the owner to act on.
+
+## opp-1071-453 · HER Hack-Astron 10 | Spark × SparkACEHarness Local Agent Challenge｜端侧 Agent 实战挑战赛
+
+FenjuFu asked: "## HER Hack-Astron #10 | Spark × SparkACEHarness Local Agent Challenge > **Edge Models Need Edge-Native Agent Harnesses** A support queue contains urgent tickets, missing"
+
+- Status: Shipped since 2026-12-23 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51250512484
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "## HER Hack-Astron #10 | Spark × SparkACEHarness Local Agent Challenge > **Edge Models Need Edge-Native Agent Harnesses** A support queue contains urgent tickets, missing" by FenjuFu, https://github.com/XHToken/spark-ace-harness/issues/7 (asked 2026-12-21, last activity 2026-12-22, read 2026-12-23, sha256 11d6dce18b02) · classified ask
+- Fit: in its lane · Effort: 1 work steps · Paid path: none
+- Smallest useful version: Commit a short document summarizing the challenge's stated requirements and deliverables from the issue as a checklist for a later build.
+- Tool: tools/spark-ace-harness-checklist/ · counted steps 1 of 5
 
 ## opp-1071-449 · add co-l/openfox a very smart agent!
 
