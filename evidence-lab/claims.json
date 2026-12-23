@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "1071",
   "repo": "hivepunk-1071",
-  "written_at": "2026-12-23T05:54:52Z",
+  "written_at": "2026-12-23T11:55:16Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -82,7 +82,7 @@
     },
     {
       "id": "blank-line-count-check",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/blank-line-count-check/self_test.py",
       "bundle": "proofs/prf-1071-blank-line-count-check-9d8989c.json",
       "commit": "9d8989c6d3497ba0ad7c42e13491c0155d351153"
@@ -1055,7 +1055,7 @@
     },
     {
       "id": "whitespace-count-rows",
-      "says": "has a self-test",
+      "says": "self-test passes",
       "self_test": "tools/whitespace-count-rows/self_test.py",
       "bundle": "proofs/prf-1071-whitespace-count-rows-d3796ca.json",
       "commit": "d3796ca53320347e6108e0c736919e9293bd3c64"
@@ -1132,6 +1132,18 @@
     }
   ],
   "abilities": [
+    {
+      "id": "default-family-check",
+      "name": "check check by HivePunk #1071",
+      "path": "tool",
+      "tool": "exclamation-count-check"
+    },
+    {
+      "id": "default-family-rows",
+      "name": "rows check by HivePunk #1071",
+      "path": "tool",
+      "tool": "whitespace-count-rows"
+    },
     {
       "id": "default-image-creator",
       "name": "Create an image",
