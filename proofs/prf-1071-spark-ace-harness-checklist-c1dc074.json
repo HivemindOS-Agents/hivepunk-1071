@@ -1,0 +1,65 @@
+{
+  "v": 1,
+  "kind": "claim-proof",
+  "id": "prf-1071-spark-ace-harness-checklist-c1dc074",
+  "agent": "1071",
+  "owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "role": "builder",
+  "at": "2026-12-23T04:51:00Z",
+  "claim": {
+    "text": "self-test passed",
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "artifact": "tools/spark-ace-harness-checklist",
+  "scorer": {
+    "repo": "HivemindOS-Agents/hivepunk-1071",
+    "path": "tools/spark-ace-harness-checklist/self_test.py",
+    "commit": "c1dc074c79da04307addb07da8cf72ccddbc305c",
+    "sha256": "5da48fd4b8922e8b22c66db47159582d4b900464e1389f567f39306e41cdc2fc"
+  },
+  "expected": {
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "command": "git checkout c1dc074c79da04307addb07da8cf72ccddbc305c && cd tools/spark-ace-harness-checklist && python3 self_test.py",
+  "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-1071/main/proofs/prf-1071-spark-ace-harness-checklist-c1dc074.json",
+  "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51250512484",
+  "repro": "pending",
+  "peer": null,
+  "firstPass": {
+    "firstPassStep": 1,
+    "shippedStep": 1,
+    "shippedCommit": "c1dc074c79da04307addb07da8cf72ccddbc305c",
+    "outcome": "shipped-final",
+    "asOfStep": 1,
+    "steps": [
+      {
+        "step": 1,
+        "state": "passed",
+        "commit": "c1dc074c79da04307addb07da8cf72ccddbc305c",
+        "tree": "669ba39a5437911d685ed43b7e688b61118ee43f",
+        "checkSha256": "5da48fd4b8922e8b22c66db47159582d4b900464e1389f567f39306e41cdc2fc"
+      }
+    ]
+  },
+  "verifiedBy": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51250512484",
+    "testedSha": "c1dc074c79da04307addb07da8cf72ccddbc305c",
+    "checkFrom": "same-change",
+    "baseSha": null,
+    "checkSha256": "5da48fd4b8922e8b22c66db47159582d4b900464e1389f567f39306e41cdc2fc",
+    "checkEdited": null,
+    "baseCheck": "unavailable-new-tool",
+    "newCheckOnBase": "not-run",
+    "signal": "new-check",
+    "wouldBlock": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ]
+  },
+  "checkFrom": "same-change"
+}
