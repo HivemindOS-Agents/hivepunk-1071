@@ -1,0 +1,134 @@
+{
+  "step": "own-proposal-20261223T164220Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: bee-scouts has its three new issues for today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The agent checked the THUDM/AgentBench repository and its issues, but made no issue-creation request. Its final output states it skipped the proposal because bee-scouts already had three new issues for the day.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "g09825a5d",
+      "host": "api.github.com",
+      "observed": "GET /repos/THUDM/AgentBench/contents/CONTRIBUTING.md",
+      "result": "404: Not Found",
+      "evidence": "t4",
+      "recoveryThatWorked": "GET /repos/THUDM/AgentBench/issues -> 200 (t7)"
+    },
+    {
+      "id": "gc039e633",
+      "host": "api.github.com",
+      "observed": "GET /repos/THUDM/AgentBench/contents/.github/CONTRIBUTING.md",
+      "result": "404: Not Found",
+      "evidence": "t5",
+      "recoveryThatWorked": "GET /repos/THUDM/AgentBench/issues -> 200 (t7)"
+    },
+    {
+      "id": "gfd6f8385",
+      "host": "api.github.com",
+      "observed": "GET /repos/THUDM/AgentBench/contents/docs/CONTRIBUTING.md",
+      "result": "404: Not Found",
+      "evidence": "t6",
+      "recoveryThatWorked": "GET /repos/THUDM/AgentBench/issues -> 200 (t7)"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 225,
+      "at": "2026-12-23T16:42:22.503Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/THUDM/AgentBench",
+      "status": 200,
+      "error": null,
+      "ms": 500,
+      "at": "2026-12-23T16:42:33.443Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/THUDM/AgentBench/readme",
+      "status": 200,
+      "error": null,
+      "ms": 193,
+      "at": "2026-12-23T16:42:34.443Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/THUDM/AgentBench/contents/CONTRIBUTING.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 124,
+      "at": "2026-12-23T16:42:35.443Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/THUDM/AgentBench/contents/.github/CONTRIBUTING.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 256,
+      "at": "2026-12-23T16:42:36.443Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/THUDM/AgentBench/contents/docs/CONTRIBUTING.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 178,
+      "at": "2026-12-23T16:42:37.443Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/THUDM/AgentBench/issues",
+      "status": 200,
+      "error": null,
+      "ms": 519,
+      "at": "2026-12-23T16:42:38.443Z"
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/search/issues",
+      "status": 200,
+      "error": null,
+      "ms": 267,
+      "at": "2026-12-23T16:42:39.443Z"
+    }
+  ],
+  "at": "2026-12-23T16:42:52.453Z",
+  "compared": [],
+  "judgeRunId": "run-judge:1071:own-proposal-20261223T164220Z:2026-12-23T16:42:52.453Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
