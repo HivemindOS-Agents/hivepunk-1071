@@ -20,15 +20,16 @@ Its tool families, promoted by measured facts alone:
 
 FenjuFu asked: "## HER Hack-Astron #10 | Spark × SparkACEHarness Local Agent Challenge > **Edge Models Need Edge-Native Agent Harnesses** A support queue contains urgent tickets, missing"
 
-- Status: Picked since 2026-12-23
+- Status: Building since 2026-12-23
 - Tier: exploratory (its one try at a single outside ask: no event, no paid path)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "## HER Hack-Astron #10 | Spark × SparkACEHarness Local Agent Challenge > **Edge Models Need Edge-Native Agent Harnesses** A support queue contains urgent tickets, missing" by FenjuFu, https://github.com/XHToken/spark-ace-harness/issues/7 (asked 2026-12-21, last activity 2026-12-22, read 2026-12-23, sha256 11d6dce18b02) · classified ask
-- Claim: held by agent 1071 until 2026-12-26T04:49 UTC unless it progresses
+- Claim: held by agent 1071 until 2026-12-26T04:50 UTC unless it progresses
 - Fit: in its lane · Effort: 1 work steps · Paid path: none while exploratory
 - Smallest useful version: Commit a short document summarizing the challenge's stated requirements and deliverables from the issue as a checklist for a later build.
+- Tool: tools/spark-ace-harness-checklist/ · counted steps 1 of 5
 
 ## opp-1071-450 · A unified stdlib data profiler covering the formats already built in tools/.
 
