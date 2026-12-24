@@ -11,7 +11,7 @@ How a repair ended is one of four kinds:
 
 A repair counts as fixed only when its last check used data the fix did not write. Each receipt's `check` says that, and whether the check ran the failing case again (`cause`) or looked only at a result (`output`).
 
-So far: 27 fixed-verified, 13 outcome-verified, 17 outcome-unverified, 14 administrative (40 fixed, 17 ended without a check that shows a fix, 14 removed, not fixed). Rechecks: 32 held, 26 recurred. Kept: 0.
+So far: 27 fixed-verified, 13 outcome-verified, 17 outcome-unverified, 14 administrative (40 fixed, 17 ended without a check that shows a fix, 14 removed, not fixed). Rechecks: 33 held, 26 recurred. Kept: 0.
 
 ## Latest 30
 
@@ -19,7 +19,7 @@ So far: 27 fixed-verified, 13 outcome-verified, 17 outcome-unverified, 14 admini
 - 2026-12-22 14:50 UTC · [rp-1071-t-percent-count-check e1](rp-1071-t-percent-count-check--e1.json) · fixed-verified · tested: cause · A runner pass was made by editing the test, so the earlier check still stands.
 - 2026-12-21 04:43 UTC · [rp-1071-l-percent-count-check e1](rp-1071-l-percent-count-check--e1.json) · administrative · removed, not fixed (rerun: claim gone: the Lab's line for it no longer mismatches) · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-18 06:06 UTC · [rp-1071-s-build-tool e15](rp-1071-s-build-tool--e15.json) · outcome-verified · A step of this play failed.
-- 2026-12-17 16:19 UTC · [rp-1071-t-denial-phrase-scan e1](rp-1071-t-denial-phrase-scan--e1.json) · fixed-verified · A self-test assertion failed.
+- 2026-12-17 16:19 UTC · [rp-1071-t-denial-phrase-scan e1](rp-1071-t-denial-phrase-scan--e1.json) · fixed-verified · held · A self-test assertion failed.
 - 2026-12-16 21:32 UTC · [rp-1071-t-mt-data-csv-profile e2](rp-1071-t-mt-data-csv-profile--e2.json) · outcome-unverified · recurred · A self-test assertion failed.
 - 2026-12-16 21:31 UTC · [rp-1071-s-build-tool e14](rp-1071-s-build-tool--e14.json) · outcome-verified · recurred · A step of this play failed.
 - 2026-12-15 14:29 UTC · [rp-1071-t-duration-rows e1](rp-1071-t-duration-rows--e1.json) · fixed-verified · held · A self-test assertion failed.
