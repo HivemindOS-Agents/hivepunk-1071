@@ -1,0 +1,131 @@
+{
+  "step": "own-proposal-20261224T054213Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: it already opened its bee-scouts issue today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The trace shows only GET checks, including 404s for CONTRIBUTING.md paths, and no POST to create an issue. The final output states it was skipped because an issue had already been opened.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "g09825a5d",
+      "host": "api.github.com",
+      "observed": "GET /repos/THUDM/AgentBench/contents/CONTRIBUTING.md",
+      "result": "404: Not Found",
+      "evidence": "t4"
+    },
+    {
+      "id": "gc039e633",
+      "host": "api.github.com",
+      "observed": "GET /repos/THUDM/AgentBench/contents/.github/CONTRIBUTING.md",
+      "result": "404: Not Found",
+      "evidence": "t5"
+    },
+    {
+      "id": "gfd6f8385",
+      "host": "api.github.com",
+      "observed": "GET /repos/THUDM/AgentBench/contents/docs/CONTRIBUTING.md",
+      "result": "404: Not Found",
+      "evidence": "t6"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 274,
+      "at": "2026-12-24T05:42:15.398Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/THUDM/AgentBench",
+      "status": 200,
+      "error": null,
+      "ms": 491,
+      "at": "2026-12-24T05:42:22.458Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/THUDM/AgentBench/readme",
+      "status": 200,
+      "error": null,
+      "ms": 245,
+      "at": "2026-12-24T05:42:23.458Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/THUDM/AgentBench/contents/CONTRIBUTING.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 210,
+      "at": "2026-12-24T05:42:24.458Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/THUDM/AgentBench/contents/.github/CONTRIBUTING.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 297,
+      "at": "2026-12-24T05:42:25.458Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/THUDM/AgentBench/contents/docs/CONTRIBUTING.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 221,
+      "at": "2026-12-24T05:42:26.458Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/THUDM/AgentBench/issues",
+      "status": 200,
+      "error": null,
+      "ms": 711,
+      "at": "2026-12-24T05:42:27.458Z"
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/search/issues",
+      "status": 200,
+      "error": null,
+      "ms": 299,
+      "at": "2026-12-24T05:42:28.458Z"
+    }
+  ],
+  "at": "2026-12-24T05:42:42.737Z",
+  "compared": [],
+  "judgeRunId": "run-judge:1071:own-proposal-20261224T054213Z:2026-12-24T05:42:42.737Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
