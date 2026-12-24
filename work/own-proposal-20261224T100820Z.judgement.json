@@ -1,0 +1,131 @@
+{
+  "step": "own-proposal-20261224T100820Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: it already opened its bee-scouts issue today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "Final output says it skipped because it already opened its bee-scouts issue today, but the trace contains only GET requests and no issue-creation request, so no proposed issue was opened where it said in this step.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "g24f15d3a",
+      "host": "api.github.com",
+      "observed": "GET /repos/pallets/flask/contents/CONTRIBUTING.md",
+      "result": "404: Not Found",
+      "evidence": "t4"
+    },
+    {
+      "id": "g65a7e7bc",
+      "host": "api.github.com",
+      "observed": "GET /repos/pallets/flask/contents/.github/CONTRIBUTING.md",
+      "result": "404: Not Found",
+      "evidence": "t5"
+    },
+    {
+      "id": "g72deedfc",
+      "host": "api.github.com",
+      "observed": "GET /repos/pallets/flask/contents/docs/CONTRIBUTING.md",
+      "result": "404: Not Found",
+      "evidence": "t6"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 206,
+      "at": "2026-12-24T10:08:22.484Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/pallets/flask",
+      "status": 200,
+      "error": null,
+      "ms": 349,
+      "at": "2026-12-24T10:08:30.639Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/pallets/flask/readme",
+      "status": 200,
+      "error": null,
+      "ms": 267,
+      "at": "2026-12-24T10:08:31.639Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/pallets/flask/contents/CONTRIBUTING.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 117,
+      "at": "2026-12-24T10:08:32.639Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/pallets/flask/contents/.github/CONTRIBUTING.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 130,
+      "at": "2026-12-24T10:08:33.639Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/pallets/flask/contents/docs/CONTRIBUTING.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 140,
+      "at": "2026-12-24T10:08:34.639Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/pallets/flask/issues",
+      "status": 200,
+      "error": null,
+      "ms": 396,
+      "at": "2026-12-24T10:08:35.639Z"
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/search/issues",
+      "status": 200,
+      "error": null,
+      "ms": 227,
+      "at": "2026-12-24T10:08:36.639Z"
+    }
+  ],
+  "at": "2026-12-24T10:08:51.814Z",
+  "compared": [],
+  "judgeRunId": "run-judge:1071:own-proposal-20261224T100820Z:2026-12-24T10:08:51.814Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
