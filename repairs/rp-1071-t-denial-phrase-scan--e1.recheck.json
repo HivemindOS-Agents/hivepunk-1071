@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "repair-recheck",
+  "agent": "1071",
+  "repair": "rp-1071-t-denial-phrase-scan",
+  "episode": 1,
+  "receiptCloseAt": "2026-12-17T16:19:22.000Z",
+  "window": [
+    "2026-12-17T16:19:22.000Z",
+    "2026-12-24T16:19:22.000Z"
+  ],
+  "sameCause": 0,
+  "otherCauses": 0,
+  "verdict": "held",
+  "firstRecurrence": null,
+  "reopened": false
+}
