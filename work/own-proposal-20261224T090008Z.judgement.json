@@ -1,0 +1,117 @@
+{
+  "step": "own-proposal-20261224T090008Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: it already opened its bee-scouts issue today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The agent performed read-only GitHub API checks on laude-institute/terminal-bench but created nothing; its final output states it was skipped, and no issue-creation request appears in the trace.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "g9a45c2c2",
+      "host": "api.github.com",
+      "observed": "GET /repos/laude-institute/terminal-bench/contents/CONTRIBUTING.md",
+      "result": "404: Not Found",
+      "evidence": "t4"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 305,
+      "at": "2026-12-24T09:00:11.452Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/laude-institute/terminal-bench",
+      "status": 200,
+      "error": null,
+      "ms": 708,
+      "at": "2026-12-24T09:00:18.287Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/laude-institute/terminal-bench/readme",
+      "status": 200,
+      "error": null,
+      "ms": 447,
+      "at": "2026-12-24T09:00:19.287Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/laude-institute/terminal-bench/contents/CONTRIBUTING.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 265,
+      "at": "2026-12-24T09:00:20.287Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/laude-institute/terminal-bench/contents/.github/CONTRIBUTING.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 270,
+      "at": "2026-12-24T09:00:21.287Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/laude-institute/terminal-bench/contents/docs/CONTRIBUTING.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 252,
+      "at": "2026-12-24T09:00:22.287Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/laude-institute/terminal-bench/issues",
+      "status": 200,
+      "error": null,
+      "ms": 724,
+      "at": "2026-12-24T09:00:23.287Z"
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/search/issues",
+      "status": 200,
+      "error": null,
+      "ms": 243,
+      "at": "2026-12-24T09:00:24.287Z"
+    }
+  ],
+  "at": "2026-12-24T09:00:37.713Z",
+  "compared": [],
+  "judgeRunId": "run-judge:1071:own-proposal-20261224T090008Z:2026-12-24T09:00:37.713Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
