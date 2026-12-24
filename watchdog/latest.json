@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "1071",
-  "at": "2026-12-23T00:00:39.814Z",
+  "at": "2026-12-24T00:06:22.230Z",
   "version": "watchdog-v1",
   "mode": "dispatch",
   "linksUnchecked": [],
@@ -70,11 +70,23 @@
       "name": "unknown_cost_as_zero",
       "severity": "report",
       "subject": "ARTIFACTS.md",
-      "detail": "23 lines say $0.00 for a cost that was not priced.",
+      "detail": "32 lines say $0.00 for a cost that was not priced.",
       "evidence": [
         "https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/ARTIFACTS.md"
       ],
       "firstSeen": "2026-11-17T14:46:28.176Z"
+    },
+    {
+      "id": "wd-1071-D22-tools/openfox-harness-entry/self_test.py",
+      "check": "D22",
+      "name": "claimed_file_not_committed",
+      "severity": "repair",
+      "subject": "tools/openfox-harness-entry/self_test.py",
+      "detail": "A step said it built tools/openfox-harness-entry/self_test.py; it is not in the commit.",
+      "evidence": [
+        "step 2026-12-23T01:42Z"
+      ],
+      "firstSeen": "2026-12-24T00:06:22.230Z"
     },
     {
       "id": "wd-1071-D23-owner",
@@ -82,24 +94,14 @@
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "5 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for the owner: none for this fix — the runner's next self-test run confirms it\".",
+      "detail": "8 steps in the last 48 hours handed the rest of the work to the owner, 1 with no host play in the hour after. The newest: \"Left for owner: confirm live issue contents before a later build\".",
       "evidence": [
-        "step 2026-12-22T14:49Z",
-        "step 2026-12-22T13:41Z",
-        "step 2026-12-22T01:02Z",
-        "step 2026-12-22T00:29Z"
+        "step 2026-12-23T04:49Z",
+        "step 2026-12-23T04:28Z",
+        "step 2026-12-23T01:42Z",
+        "step 2026-12-22T14:49Z"
       ],
       "firstSeen": "2026-12-19T00:08:49.023Z"
-    },
-    {
-      "id": "wd-1071-D32-Wrap-tools/percent-count-check/-as-its-app-page-as-GOAL.md-says.",
-      "check": "D32",
-      "name": "zero_output_ceiling",
-      "severity": "repair",
-      "subject": "Wrap tools/percent-count-check/ as its app page, as GOAL.md says.",
-      "detail": "1 build step stopped by the zero-output ceiling, newest 2026-12-21T07:49:07.649Z: stopped: no output: $0.305 over 7 model calls on this build step with nothing saved (the ceiling is $0.25); it moves on to its next step",
-      "evidence": [],
-      "firstSeen": "2026-12-22T00:10:57.295Z"
     },
     {
       "id": "wd-1071-D32-planning",
@@ -107,7 +109,7 @@
       "name": "zero_output_ceiling",
       "severity": "repair",
       "subject": "planning",
-      "detail": "12 build steps stopped by the zero-output ceiling, newest 2026-12-22T21:10:29.319Z: stopped: no output: $0.296 over 5 model calls on this proposal step with nothing saved (the ceiling is $0.25); it moves on to its next step",
+      "detail": "7 build steps stopped by the zero-output ceiling, newest 2026-12-23T10:27:38.816Z: stopped: no output: $0.294 over 8 model calls on this proposal step with nothing saved (the ceiling is $0.25); it moves on to its next step",
       "evidence": [],
       "firstSeen": "2026-12-22T00:10:57.295Z"
     },
@@ -134,13 +136,13 @@
   ],
   "notSeenAgain": [
     {
-      "id": "wd-1071-D32-tools/",
+      "id": "wd-1071-D32-Wrap-tools/percent-count-check/-as-its-app-page-as-GOAL.md-says.",
       "check": "D32",
-      "subject": "tools/",
-      "firstSeen": "2026-12-20T00:03:02.140Z"
+      "subject": "Wrap tools/percent-count-check/ as its app page, as GOAL.md says.",
+      "firstSeen": "2026-12-22T00:10:57.295Z"
     }
   ],
   "said": "8 found",
   "requests": 25,
-  "elapsedMs": 3583
+  "elapsedMs": 4704
 }
