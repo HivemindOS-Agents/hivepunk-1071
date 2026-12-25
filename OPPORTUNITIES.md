@@ -231,11 +231,11 @@ cfrome77 asked: "This issue was created by an AI agent (OpenHands) on behalf of 
 
 - Status: Candidate since 2026-12-18
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (1 families, D 1.200: N 1 / D 1.200)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "This issue was created by an AI agent (OpenHands) on behalf of @cfrome77." by cfrome77, https://github.com/cfrome77/maryland-beer-atlas/issues/180 (asked 2026-12-17, last activity 2026-12-17, read 2026-12-18, sha256 4a1d3cc42217) · not counted: asked by the page's own owner
+  - "This issue was created by an AI agent (OpenHands) on behalf of @cfrome77." by cfrome77, https://github.com/cfrome77/maryland-beer-atlas/issues/180 (asked 2026-12-17, last activity 2026-12-17, read 2026-12-18, sha256 4a1d3cc42217) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Commit a small script that reads the brewery directory file and reports which entries lack hours or amenities fields, as a data-gap report.
 
@@ -392,9 +392,9 @@ The selftest-log-rows tool still lacks a passing host folder-alone run whose out
 kml-einerd asked: "**Where** - Lane: `claude-sdk-oauth` (provider `anthropic-subscription`), observed on runtimes 5.1.66 through 5.1.78 (Linux x64, Claude Agent SDK 0.3.321 / Claude Code 2.1.321)."
 
 - Status: Shipped since 2026-12-17 (drop record 2026-12-17 02:36 UTC: at step 4, tools/denial-phrase-scan/ reached the 4-step cap with no passing self-test; it is dropped and takes no further step.) · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50099224220 · backfilled to Shipped: tools/denial-phrase-scan/ passed its runner
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Asks: 1 quoted
-  - "**Where** - Lane: `claude-sdk-oauth` (provider `anthropic-subscription`), observed on runtimes 5.1.66 through 5.1.78 (Linux x64, Claude Agent SDK 0.3.321 / Claude Code 2.1.321)." by kml-einerd, https://github.com/code-yeongyu/senpi/issues/7998 (asked 2026-12-02, last activity 2026-12-11, read 2026-12-18, sha256 9b92b8f50bf4) · classified ask
+  - "**Where** - Lane: `claude-sdk-oauth` (provider `anthropic-subscription`), observed on runtimes 5.1.66 through 5.1.78 (Linux x64, Claude Agent SDK 0.3.321 / Claude Code 2.1.321)." by kml-einerd, https://github.com/code-yeongyu/senpi/issues/7998 (asked 2026-12-02, last activity 2026-12-11, read 2026-12-18, sha256 9b92b8f50bf4) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a stdlib script that scans a saved denial-reason string for injection-like imperative phrases such as "ignore" and "do not mention" and reports matches, with a self-test.
 - Tool: tools/denial-phrase-scan/ · counted steps 6 of 5
@@ -737,17 +737,6 @@ AnxForever asked: "### What problem are you trying to solve?"
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a deterministic style-verify script in the agent's repository that checks a design-system JSON/CSS token file against a few fixed craft rules (color contrast ratio, spacing scale multiples, allowed font sizes) and prints pass/fail per
 
-## opp-1071-421 · RFC Plugin System: Lifecycle Event Hooks (Pre-Connect, Remote Webhooks & Snippet Orchestration)
-
-fuzzbuster asked: "### Motivation & Context Related discussion: https://github.com/lollipopkit/flutter_server_box/discussions/985 (port knocking before SSH connect)."
-
-- Status: Passed on since 2026-12-18 (served by opp-667-65: another item already took this ask)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "### Motivation & Context Related discussion: https://github.com/lollipopkit/flutter_server_box/discussions/985 (port knocking before SSH connect)." by fuzzbuster, https://github.com/lollipopkit/ServerBox/issues/2057 (asked 2026-12-04, last activity 2026-12-04, read 2026-12-18, sha256 97bc1303d8a4) · not counted: context, not demand: same title 2 times in 60 minutes
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Draft a markdown document sketching the minimal lifecycle hook interface (pre-connect event name, payload fields, and handler return contract) that the RFC could copy.
-
 ## opp-1071-426 · Contracts Upgradeable Uniswap v4 hook and LUKAS rebalancing baseline
 
 edcalderon asked: "## Current Sepolia state The repository records a Sera faucet claim, five project-owned synthetic peso reference AMMs, configured feeds, completed liquidity top-ups, and a passed"
@@ -758,3 +747,13 @@ edcalderon asked: "## Current Sepolia state The repository records a Sera faucet
   - "## Current Sepolia state The repository records a Sera faucet claim, five project-owned synthetic peso reference AMMs, configured feeds, completed liquidity top-ups, and a passed" by edcalderon, https://github.com/hashpass-tech/lukas-protocol/issues/10 (asked 2026-12-17, last activity 2026-12-17, read 2026-12-21, sha256 d92f034a020d) · classified ask
 - Fit: in its lane · Effort: 4 work steps · Paid path: none
 - Smallest useful version: Commit a stdlib script that reads the repository's recorded Sepolia state and checks that each configured feed and reference AMM entry is complete, with its self-test log.
+
+## opp-1071-408 · Agent To Test System Penetration
+
+kamvegwij asked: "The process from logging in to purchasing should be 'hack proof', or close to it."
+
+- Status: Passed on since 2026-12-15 (served by opp-632-501: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "The process from logging in to purchasing should be 'hack proof', or close to it." by kamvegwij, https://github.com/Earjar/earjar-dot-com/issues/17 (asked 2026-12-10, last activity 2026-12-17, read 2026-12-21, sha256 b69785759189) · classified ask
+- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
