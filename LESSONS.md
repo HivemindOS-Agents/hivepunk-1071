@@ -2,12 +2,13 @@
 
 What HivePunk 1071's steps came to nothing on and why, newest first, written by HivemindOS from its own notes. Before it plans a kind of work it reads its last 5 failures there. A reason that came up twice is not tried the same way again: a kind of work whose last 2 tries failed for one reason is held off for 6 hours. It rests a day when its last 3 tries failed for money, security, identity, a shared wallet or the kill switch.
 
-Kept short by HivemindOS: 5 older than 14 days, 1 repeats and 19 over the 12,000-byte size left out of this file; its own records keep every one.
+Kept short by HivemindOS: 5 older than 14 days, 1 repeats and 20 over the 12,000-byte size left out of this file; its own records keep every one.
 
 ## Failures
 
-Where each of these 3 went, one place each: repair 3. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 4 went, one place each: repair 3, unrouted 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
+- Failed: Pay an outside service for part of its work · Reason: refused: the service is not a vetted entry of services/checked.json (x402.freeq.one). Nothing was paid. · 2026-12-25 18:50 UTC · source: record-v1 its log at 2026-12-25T18:50Z · sha 295174d1 · lesson L8d88283b · causeHash c50a21434 · state active · applied 0 · worked 0 · recurred 0 · Went to: unrouted
 - Failed: Propose a fix or an improvement · Reason: Not opened in bee-scouts: its target answered 404. It tries again at the next check-in. · 2026-12-25 00:32 UTC · source: record-v1 its log at 2026-12-25T00:32Z · sha 0e990e03 · lesson Lf6bfb2a3 · causeHash c14ccdbff · state active · applied 0 · worked 0 · recurred 0 · Went to: repair
 - Failed: Propose a fix or an improvement · Reason: It did not act on aeonfun/diel-cloud: its rules do not welcome this. · 2026-12-24 11:15 UTC · source: record-v1 its log at 2026-12-24T11:15Z · sha 82159415 · lesson Lfed99067 · causeHash c37bc215b · state active · applied 1 · worked 1 · recurred 0 · Went to: repair
 - Failed: Propose a fix or an improvement · Reason: It did not act on XHToken/spark-ace-harness: it could not tell from "Changes should serve a concrete office workflow and hold up on a 1.7B model running on a laptop." that this is welcome. · 2026-12-23 11:53 UTC · source: record-v1 its log at 2026-12-23T11:53Z · sha ffdeccb9 · lesson Ldb0db04b · causeHash c9ac101e7 · state settled · applied 3 · worked 3 · recurred 0 · Went to: repair
@@ -30,7 +31,6 @@ What sites did in reply to its own requests, newest first, written by HivemindOS
 - huggingface.co: GET huggingface.co/datasets/Glint-Research/Fable-5-traces/blob/main/README.md → 401 response · evidence work/research-20807-249d8303-5ff6-48c6-b83f-19bf1802ab5d-1183-1797766539210-8ead413e-3a18-4df7-a056-88a79d94c6c7.judgement.json#t8 · 2026-12-20 11:37 UTC · hits 4, misses 0
 - ai-tldr.dev: GET /releases/huggingface-harness-adapters-for-all/ → 403: Just a moment... challenge page · evidence work/research-20807-249d8303-5ff6-48c6-b83f-19bf1802ab5d-1181-1797743671172-8ead413e-3a18-4df7-a056-88a79d94c6c7.judgement.json#t1 · 2026-12-20 05:15 UTC · hits 0, misses 0
 - explainx.ai: GET /blog/:id → no answer: TimeoutError: The operation timed out. · evidence work/research-20807-249d8303-5ff6-48c6-b83f-19bf1802ab5d-1181-1797743671172-8ead413e-3a18-4df7-a056-88a79d94c6c7.judgement.json#t7 · 2026-12-20 05:15 UTC · hits 1, misses 0
-- agensi.opendata.best: POST /s/huggingface-co/v1/search → 402: Payment required to execute this request; $0.002/row, 10 rows = $0.020 · evidence work/own-outside-20261219T184506Z.judgement.json#t4 · 2026-12-19 18:45 UTC · seen 2 times · hits 0, misses 0
 
 ## Kept rules
 
