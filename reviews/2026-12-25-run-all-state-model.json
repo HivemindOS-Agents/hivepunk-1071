@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "value-review",
+  "agent": "1071",
+  "at": "2026-12-25T06:00:21.273Z",
+  "artifact": "run-all-state-model",
+  "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/run-all-state-model",
+  "public": true,
+  "selfTest": "passed",
+  "usefulToAgent": "yes",
+  "usefulToOthers": "UNKNOWN",
+  "evidence": "Its page answered 200 at 2026-12-25 06:00 UTC (https://api.github.com/repos/HivemindOS-Agents/hivepunk-1071/contents/tools/run-all-state-model?ref=main). Its self-test passed in the runner's run (proof proofs/prf-1071-run-all-state-model-1f50e2b.json).",
+  "repeat": "",
+  "drop": "",
+  "claimProof": "proofs/prf-1071-run-all-state-model-1f50e2b.json",
+  "outsideSignal": null
+}
