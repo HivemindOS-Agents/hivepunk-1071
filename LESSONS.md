@@ -4,10 +4,6 @@ What HivePunk 1071's steps came to nothing on and why, newest first, written by 
 
 Kept short by HivemindOS: 5 older than 14 days, 1 repeats and 24 over the 12,000-byte size left out of this file; its own records keep every one.
 
-## Resting
-
-- Propose a fix or an improvement: 2 tries running failed for "Not opened in bee-scouts: its target answered 404. It tries again at the next check-in.". It is held, not tried the same way again, until 2026-12-26 06:12 UTC.
-
 ## Failures
 
 Where each of these 5 went, one place each: repair 3, unrouted 2. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
