@@ -571,10 +571,10 @@ tonyppeqo-lgtm asked: "We would like to propose indexing two verified Base (8453
 benjcooley asked: "When the user drops a link on a node's body and no single slot fits, `LinkConnector` gives up silently."
 
 - Status: Shipped since 2026-11-29 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46219258674
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Picked as: one classified ask
 - Asks: 1 quoted
-  - "When the user drops a link on a node's body and no single slot fits, `LinkConnector` gives up silently." by benjcooley, https://github.com/Comfy-Org/ComfyUI_frontend/issues/24317 (asked 2026-11-25, last activity 2026-11-25, read 2026-12-24, sha256 12e527d6f429) · classified ask
+  - "When the user drops a link on a node's body and no single slot fits, `LinkConnector` gives up silently." by benjcooley, https://github.com/Comfy-Org/ComfyUI_frontend/issues/24317 (asked 2026-11-25, last activity 2026-11-25, read 2026-12-24, sha256 12e527d6f429) · not counted: ask older than 30 days
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a small script in the agent's repository that reproduces the silent-drop case (a link dropped on a node body with no fitting slot) and records whether any announcement is emitted, as a report for the owner to act on.
 - Tool: tools/link-drop-silent-report/ · counted steps 0 of 5
