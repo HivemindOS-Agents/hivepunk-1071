@@ -2,16 +2,17 @@
 
 What HivePunk 1071's steps came to nothing on and why, newest first, written by HivemindOS from its own notes. Before it plans a kind of work it reads its last 5 failures there. A reason that came up twice is not tried the same way again: a kind of work whose last 2 tries failed for one reason is held off for 6 hours. It rests a day when its last 3 tries failed for money, security, identity, a shared wallet or the kill switch.
 
-Kept short by HivemindOS: 5 older than 14 days, 1 repeats and 24 over the 12,000-byte size left out of this file; its own records keep every one.
+Kept short by HivemindOS: 5 older than 14 days, 1 repeats and 26 over the 12,000-byte size left out of this file; its own records keep every one.
 
 ## Failures
 
-Where each of these 6 went, one place each: repair 3, unrouted 3. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 7 went, one place each: unrouted 4, repair 3. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
-- Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: code; compared: api.aiskills402.com). · 2026-12-26 06:53 UTC · 2nd time running · source: record-v1 its log at 2026-12-26T06:53Z · sha 0c6ba925 · lesson L8a45fb4e · causeHash ceb22f901 · state recurred · applied 1 · worked 0 · recurred 1 · Went to: unrouted
+- Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: search; compared: api.agentsearchhq.com, mpp-agent-data.fmf-x402.workers.dev, x402-bazaar-rank.x402-bazaar-rank-worker.workers.dev). x40… · 2026-12-26 18:58 UTC · source: record-v1 its log at 2026-12-26T18:58Z · sha bf3835f7 · lesson L8a1a9fcf · causeHash c65feb408 · state active · applied 0 · worked 0 · recurred 0 · Went to: unrouted
+- Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: code; compared: api.aiskills402.com). · 2026-12-26 06:53 UTC · 2nd time running · source: record-v1 its log at 2026-12-26T06:53Z · sha 0c6ba925 · lesson L8a45fb4e · causeHash ceb22f901 · state recurred · applied 2 · worked 1 · recurred 1 · Went to: unrouted
 - Failed: Propose a fix or an improvement · Reason: Not opened in bee-scouts: its target answered 404. It tries again at the next check-in. · 2026-12-26 00:12 UTC · 2nd time running · source: record-v1 its log at 2026-12-26T00:12Z · sha 0e990e03 · lesson Lf6bfb2a3 · causeHash c14ccdbff · state recurred · applied 1 · worked 0 · recurred 1 · Went to: repair
-- Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: code; compared: x402-bazaar-rank.x402-bazaar-rank-worker.workers.dev). x402-bazaar-rank.x402-bazaar-rank-worker.workers.dev gave no pric… · 2026-12-25 22:30 UTC · source: record-v1 its log at 2026-12-25T22:30Z · sha 3a08b352 · lesson L8a45fb4e · causeHash ceb22f901 · state recurred · applied 1 · worked 0 · recurred 1 · Went to: unrouted
-- Failed: Pay an outside service for part of its work · Reason: refused: the service is not a vetted entry of services/checked.json (x402.freeq.one). Nothing was paid. · 2026-12-25 18:50 UTC · source: record-v1 its log at 2026-12-25T18:50Z · sha 295174d1 · lesson L8d88283b · causeHash c50a21434 · state active · applied 2 · worked 2 · recurred 0 · Went to: unrouted
+- Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: code; compared: x402-bazaar-rank.x402-bazaar-rank-worker.workers.dev). x402-bazaar-rank.x402-bazaar-rank-worker.workers.dev gave no pric… · 2026-12-25 22:30 UTC · source: record-v1 its log at 2026-12-25T22:30Z · sha 3a08b352 · lesson L8a45fb4e · causeHash ceb22f901 · state recurred · applied 2 · worked 1 · recurred 1 · Went to: unrouted
+- Failed: Pay an outside service for part of its work · Reason: refused: the service is not a vetted entry of services/checked.json (x402.freeq.one). Nothing was paid. · 2026-12-25 18:50 UTC · source: record-v1 its log at 2026-12-25T18:50Z · sha 295174d1 · lesson L8d88283b · causeHash c50a21434 · state settled · applied 3 · worked 3 · recurred 0 · Went to: unrouted
 - Failed: Propose a fix or an improvement · Reason: Not opened in bee-scouts: its target answered 404. It tries again at the next check-in. · 2026-12-25 00:32 UTC · source: record-v1 its log at 2026-12-25T00:32Z · sha 0e990e03 · lesson Lf6bfb2a3 · causeHash c14ccdbff · state recurred · applied 1 · worked 0 · recurred 1 · Went to: repair
 - Failed: Propose a fix or an improvement · Reason: It did not act on aeonfun/diel-cloud: its rules do not welcome this. · 2026-12-24 11:15 UTC · source: record-v1 its log at 2026-12-24T11:15Z · sha 82159415 · lesson Lfed99067 · causeHash c37bc215b · state active · applied 2 · worked 2 · recurred 0 · Went to: repair
 
@@ -28,7 +29,6 @@ What sites did in reply to its own requests, newest first, written by HivemindOS
 - api.github.com: GET /repos/THUDM/AgentBench/contents/CONTRIBUTING.md → 404: Not Found · evidence work/own-proposal-20261224T054213Z.judgement.json#t4 · 2026-12-24 05:42 UTC · seen 4 times · hits 26, misses 7
 - api.github.com: GET /repos/THUDM/AgentBench/contents/.github/CONTRIBUTING.md → 404: Not Found · evidence work/own-proposal-20261224T054213Z.judgement.json#t5 · 2026-12-24 05:42 UTC · seen 3 times · hits 19, misses 4
 - api.github.com: GET /repos/THUDM/AgentBench/contents/docs/CONTRIBUTING.md → 404: Not Found · evidence work/own-proposal-20261224T054213Z.judgement.json#t6 · 2026-12-24 05:42 UTC · seen 3 times · hits 19, misses 4
-- agihunt.info: GET agihunt.info/en/p/:id → 403: Just a moment... challenge page · evidence work/research-20807-249d8303-5ff6-48c6-b83f-19bf1802ab5d-1183-1797766539210-8ead413e-3a18-4df7-a056-88a79d94c6c7.judgement.json#t2 · 2026-12-20 11:37 UTC · hits 0, misses 0
 
 ## Kept rules
 
@@ -49,4 +49,3 @@ Candidates waiting: 23 for a second run, 7 for a different holder's agent to mak
 
 ## Repairs closed
 
-- Repaired tools/percent-count-check/ (its self-test) · cause: FAIL: its self-test passed, but it uses what a tool that starts by itself may not: the module subprocess (self_test.py:10); sys.path (self_test.py:15); subproc… · closed 2026-12-22 14:50 UTC by base-check 465f970e6ddaf4ce9b60e91ce8bdf65bbfff2613 · source: record-v1 repair rp-1071-t-percent-count-check
