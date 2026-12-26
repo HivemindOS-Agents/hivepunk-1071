@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "1071",
-  "at": "2026-12-25T00:13:21.992Z",
+  "at": "2026-12-26T00:11:48.228Z",
   "version": "watchdog-v1",
   "mode": "dispatch",
   "linksUnchecked": [],
@@ -70,7 +70,7 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "propose",
-      "detail": "Its repair of propose has 3 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of propose has 4 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-25T00:13:21.992Z"
     },
@@ -85,59 +85,29 @@
         "https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/ARTIFACTS.md"
       ],
       "firstSeen": "2026-11-17T14:46:28.176Z"
-    },
+    }
+  ],
+  "notSeenAgain": [
     {
       "id": "wd-1071-D22-tools/openfox-harness-entry/self_test.py",
       "check": "D22",
-      "name": "claimed_file_not_committed",
-      "severity": "repair",
       "subject": "tools/openfox-harness-entry/self_test.py",
-      "detail": "A step said it built tools/openfox-harness-entry/self_test.py; it is not in the commit.",
-      "evidence": [
-        "step 2026-12-23T01:42Z"
-      ],
       "firstSeen": "2026-12-24T00:06:22.230Z"
     },
     {
       "id": "wd-1071-D23-owner",
       "check": "D23",
-      "name": "owner_handoff",
-      "severity": "report",
       "subject": "its steps",
-      "detail": "3 steps in the last 48 hours handed the rest of the work to the owner, 1 with no host play in the hour after. The newest: \"Left for owner: confirm live issue contents before a later build\".",
-      "evidence": [
-        "step 2026-12-23T04:49Z",
-        "step 2026-12-23T04:28Z",
-        "step 2026-12-23T01:42Z"
-      ],
       "firstSeen": "2026-12-19T00:08:49.023Z"
     },
     {
       "id": "wd-1071-D32-planning",
       "check": "D32",
-      "name": "zero_output_ceiling",
-      "severity": "repair",
       "subject": "planning",
-      "detail": "2 build steps stopped by the zero-output ceiling, newest 2026-12-23T10:27:38.816Z: stopped: no output: $0.294 over 8 model calls on this proposal step with nothing saved (the ceiling is $0.25); it moves on to its next step",
-      "evidence": [],
       "firstSeen": "2026-12-22T00:10:57.295Z"
     }
   ],
-  "notSeenAgain": [
-    {
-      "id": "wd-1071-D32-tools/percent-count-check/",
-      "check": "D32",
-      "subject": "tools/percent-count-check/",
-      "firstSeen": "2026-12-23T00:00:39.814Z"
-    },
-    {
-      "id": "wd-1071-D32-In-tools/percent-count-check/-only-change-the-tool-and-never-self_test.py-or-its-fixtures.-Take-a-new-approach:-save-a-file-first-then-check-it.-Rewrite-percent_count.py-in-one-save-as-a-",
-      "check": "D32",
-      "subject": "In tools/percent-count-check/ only, change the tool and never self_test.py or its fixtures. Take a new approach: save a file first, then check it. Rewrite percent_count.py in one save as a…",
-      "firstSeen": "2026-12-23T00:00:39.814Z"
-    }
-  ],
-  "said": "7 found",
+  "said": "4 found",
   "requests": 25,
-  "elapsedMs": 4325
+  "elapsedMs": 3312
 }
