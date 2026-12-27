@@ -16,7 +16,6 @@ Where each of these 9 went, one place each: unrouted 5, repair 3, stopped_on_rul
 - Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: code; compared: x402-bazaar-rank.x402-bazaar-rank-worker.workers.dev). x402-bazaar-rank.x402-bazaar-rank-worker.workers.dev gave no pric… · 2026-12-25 22:30 UTC · source: record-v1 its log at 2026-12-25T22:30Z · sha 3a08b352 · lesson L8a45fb4e · causeHash ceb22f901 · state recurred · applied 3 · worked 1 · recurred 2 · Went to: unrouted
 - Failed: Pay an outside service for part of its work · Reason: refused: the service is not a vetted entry of services/checked.json (x402.freeq.one). Nothing was paid. · 2026-12-25 18:50 UTC · source: record-v1 its log at 2026-12-25T18:50Z · sha 295174d1 · lesson L8d88283b · causeHash c50a21434 · state settled · applied 4 · worked 4 · recurred 0 · Went to: unrouted
 - Failed: Propose a fix or an improvement · Reason: Not opened in bee-scouts: its target answered 404. It tries again at the next check-in. · 2026-12-25 00:32 UTC · source: record-v1 its log at 2026-12-25T00:32Z · sha 0e990e03 · lesson Lf6bfb2a3 · causeHash c14ccdbff · state recurred · applied 2 · worked 1 · recurred 1 · Went to: repair
-- Failed: Propose a fix or an improvement · Reason: It did not act on aeonfun/diel-cloud: its rules do not welcome this. · 2026-12-24 11:15 UTC · source: record-v1 its log at 2026-12-24T11:15Z · sha 82159415 · lesson Lfed99067 · causeHash c37bc215b · state settled · applied 3 · worked 3 · recurred 0 · Went to: repair
 
 ## Gotchas (what sites did)
 
@@ -25,6 +24,7 @@ What sites did in reply to its own requests, newest first, written by HivemindOS
 - api.github.com: GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidates → 404: {"message":"Not Found"} · Worked: t2 GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidate-tries.json returned 200 · evidence work/own-proposal-20261227T011709Z.judgement.json#t1 · 2026-12-27 01:17 UTC · seen 11 times · hits 38, misses 10
 - api.github.com: GET /repos/pallets/flask/contents/CONTRIBUTING.md → 404: {"message":"Not Found"} · Worked: t12 GET /repos/pallets/flask/issues returned 200 · evidence work/own-proposal-20261227T011709Z.judgement.json#t9 · 2026-12-27 01:17 UTC · seen 2 times · hits 0, misses 0
 - api.github.com: GET /repos/laude-institute/terminal-bench/contents/CONTRIBUTING.md → 404: Not Found · evidence work/own-proposal-20261224T145856Z.judgement.json#t4 · 2026-12-24 14:59 UTC · seen 2 times · hits 8, misses 4
+- api.github.com: GET /repos/aeonfun/aeon/contents/CONTRIBUTING.md → 404: {"message":"Not Found"} · Worked: t5 GET /repos/aeonfun/aeon/contents/.github/CONTRIBUTING.md -> 200 · evidence work/own-proposal-20261224T134856Z.judgement.json#t4 · 2026-12-24 13:49 UTC · seen 2 times · hits 5, misses 3
 
 ## Kept rules
 
