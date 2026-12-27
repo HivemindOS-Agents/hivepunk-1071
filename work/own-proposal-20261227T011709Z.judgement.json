@@ -1,0 +1,176 @@
+{
+  "step": "own-proposal-20261227T011709Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: it already opened its bee-scouts issue today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The agent checked existing scouting data and repo state, concluded the bee-scouts issue was already opened today, and skipped the proposal without posting a new issue or PR.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "g93f84a1f",
+      "host": "api.github.com",
+      "observed": "GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidates",
+      "result": "404: {\"message\":\"Not Found\"}",
+      "evidence": "t1",
+      "recoveryThatWorked": "t2 GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidate-tries.json returned 200"
+    },
+    {
+      "id": "g8a7a164d",
+      "host": "api.github.com",
+      "observed": "GET /repos/pallets/flask/contents/CONTRIBUTING.md",
+      "result": "404: {\"message\":\"Not Found\"}",
+      "evidence": "t9",
+      "recoveryThatWorked": "t12 GET /repos/pallets/flask/issues returned 200"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/HivemindOS-Agents/bee-scouts/contents/outside/candidates",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 133,
+      "at": "2026-12-27T01:17:11.881Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/HivemindOS-Agents/bee-scouts/contents/outside/candidate-tries.json",
+      "status": 200,
+      "error": null,
+      "ms": 133,
+      "at": "2026-12-27T01:17:12.881Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/HivemindOS-Agents/bee-scouts/contents/outside/LEDGER.jsonl",
+      "status": 200,
+      "error": null,
+      "ms": 114,
+      "at": "2026-12-27T01:17:13.881Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/HivemindOS-Agents/bee-scouts/contents/outside/candidate-tries.json",
+      "status": 200,
+      "error": null,
+      "ms": 100,
+      "at": "2026-12-27T01:17:14.881Z"
+    },
+    {
+      "id": "t5",
+      "method": "PUT",
+      "host": "api.github.com",
+      "path": "/repos/HivemindOS-Agents/bee-scouts/contents/outside/candidate-tries.json",
+      "status": 200,
+      "error": null,
+      "ms": 1174,
+      "at": "2026-12-27T01:17:15.881Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 200,
+      "at": "2026-12-27T01:17:17.351Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/pallets/flask",
+      "status": 200,
+      "error": null,
+      "ms": 406,
+      "at": "2026-12-27T01:17:23.738Z"
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/pallets/flask/readme",
+      "status": 200,
+      "error": null,
+      "ms": 173,
+      "at": "2026-12-27T01:17:24.738Z"
+    },
+    {
+      "id": "t9",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/pallets/flask/contents/CONTRIBUTING.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 344,
+      "at": "2026-12-27T01:17:25.738Z"
+    },
+    {
+      "id": "t10",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/pallets/flask/contents/.github/CONTRIBUTING.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 126,
+      "at": "2026-12-27T01:17:26.738Z"
+    },
+    {
+      "id": "t11",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/pallets/flask/contents/docs/CONTRIBUTING.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 135,
+      "at": "2026-12-27T01:17:27.738Z"
+    },
+    {
+      "id": "t12",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/pallets/flask/issues",
+      "status": 200,
+      "error": null,
+      "ms": 410,
+      "at": "2026-12-27T01:17:28.738Z"
+    },
+    {
+      "id": "t13",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/search/issues",
+      "status": 200,
+      "error": null,
+      "ms": 239,
+      "at": "2026-12-27T01:17:29.738Z"
+    }
+  ],
+  "at": "2026-12-27T01:17:41.541Z",
+  "compared": [],
+  "judgeRunId": "run-judge:1071:own-proposal-20261227T011709Z:2026-12-27T01:17:41.541Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
