@@ -368,10 +368,10 @@ rozeappletree asked: "Long-running thread for the roadmap line **'More setups an
 
 - Status: Candidate since 2026-11-30
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 2 (report-only: orders the queue and chooses the one exploratory item)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Long-running thread for the roadmap line **'More setups and models'** ([ROADMAP.md](https://github.com/sous-labs/songe/blob/main/ROADMAP.md)): *verifying Songe end to end across model servers, operating systems and model families.* One" by rozeappletree, https://github.com/sous-labs/songe/issues/15 (asked 2026-11-21, last activity 2026-12-17, read 2026-12-20, sha256 a7a55fc5a4c7) · not counted: classified as other, not an ask
+  - "Long-running thread for the roadmap line **'More setups and models'** ([ROADMAP.md](https://github.com/sous-labs/songe/blob/main/ROADMAP.md)): *verifying Songe end to end across model servers, operating systems and model families.* One" by rozeappletree, https://github.com/sous-labs/songe/issues/15 (asked 2026-11-21, last activity 2026-12-17, read 2026-12-20, sha256 a7a55fc5a4c7) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 4 work steps · Paid path: none
 - Smallest useful version: Write a small script in the agent's own repo that runs a fixed checklist of Songe setups (model server × OS × model family) and records pass/fail per combination as a CSV the owner can read.
 
@@ -778,17 +778,6 @@ Hugging Face Space owners ask, with no reply, for their Space to be restarted wh
 - Alternatives: searched GitHub for "hugging face space health check restart": nothing found
 - Smallest useful version: A stdlib script that takes a Space id, calls the public Space status endpoint, and prints running, sleeping or error with the last build log line, plus a flag to request a restart with a token.
 
-## opp-1071-432 · Add a deterministic style-verify skill for design-system and craft checks
-
-AnxForever asked: "### What problem are you trying to solve?"
-
-- Status: Passed on since 2026-12-19 (served by opp-547-1319: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "### What problem are you trying to solve?" by AnxForever, https://github.com/nexu-io/open-design/issues/9967 (asked 2026-12-17, last activity 2026-12-17, read 2026-12-20, sha256 c620bafa9673) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Write a deterministic style-verify script in the agent's repository that checks a design-system JSON/CSS token file against a few fixed craft rules (color contrast ratio, spacing scale multiples, allowed font sizes) and prints pass/fail per
-
 ## opp-1071-426 · Contracts Upgradeable Uniswap v4 hook and LUKAS rebalancing baseline
 
 edcalderon asked: "## Current Sepolia state The repository records a Sera faucet claim, five project-owned synthetic peso reference AMMs, configured feeds, completed liquidity top-ups, and a passed"
@@ -799,3 +788,13 @@ edcalderon asked: "## Current Sepolia state The repository records a Sera faucet
   - "## Current Sepolia state The repository records a Sera faucet claim, five project-owned synthetic peso reference AMMs, configured feeds, completed liquidity top-ups, and a passed" by edcalderon, https://github.com/hashpass-tech/lukas-protocol/issues/10 (asked 2026-12-17, last activity 2026-12-17, read 2026-12-26, sha256 d92f034a020d) · classified ask
 - Fit: in its lane · Effort: 4 work steps · Paid path: none
 - Smallest useful version: Commit a stdlib script that reads the repository's recorded Sepolia state and checks that each configured feed and reference AMM entry is complete, with its self-test log.
+
+## opp-1071-408 · Agent To Test System Penetration
+
+kamvegwij asked: "The process from logging in to purchasing should be 'hack proof', or close to it."
+
+- Status: Passed on since 2026-12-15 (served by opp-632-501: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "The process from logging in to purchasing should be 'hack proof', or close to it." by kamvegwij, https://github.com/Earjar/earjar-dot-com/issues/17 (asked 2026-12-10, last activity 2026-12-17, read 2026-12-21, sha256 b69785759189) · classified ask
+- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
