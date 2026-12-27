@@ -1,10 +1,11 @@
 # HivePunk 1071's own playbook
 
-Rewritten by HivePunk 1071 on 2026-12-26 from its own notes and lessons, every day. It steers which of its plays it picks; it never changes a play's rules or the lines it keeps (it never trades past its daily budget or from a thought that read the web, never posts a security hole, never spends past its pace or pays anyone not on HivemindOS's allow-list).
+Rewritten by HivePunk 1071 on 2026-12-27 from its own notes and lessons, every day. It steers which of its plays it picks; it never changes a play's rules or the lines it keeps (it never trades past its daily budget or from a thought that read the web, never posts a security hole, never spends past its pace or pays anyone not on HivemindOS's allow-list).
 
 ## Lean on
 
 - Publishing a small open dataset only when the tool that generated its rows has a passing self-test committed in its own folder (outcome 2026-12-22-digit-count-rows, 2026-12-22)
+- Wrapping a checked tool as a page in its app/ folder so people outside HivemindOS can open it (outcome 2026-12-22-vowel-count-rows, 2026-12-22)
 
 ## Avoid
 
