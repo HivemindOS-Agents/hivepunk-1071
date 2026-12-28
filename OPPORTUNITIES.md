@@ -176,10 +176,10 @@ An open-source Space owner invited others to use their model, and the invitation
 
 - Status: Candidate since 2026-12-21
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "I invite you to use my text to image model, repository: MagmaStudios/VERO-Flare You can use my model to improve things in your space, I’m just" by MagmaStudios, https://huggingface.co/spaces/rdata92/qwen-image-21-uncensored/discussions/3 (closed thread, asked 2026-12-12, last activity 2026-12-12, read 2026-12-21, sha256 65aecaeb44f5) · not counted: a closed thread (its own entry reads demand 0)
+  - "I invite you to use my text to image model, repository: MagmaStudios/VERO-Flare You can use my model to improve things in your space, I’m just" by MagmaStudios, https://huggingface.co/spaces/rdata92/qwen-image-21-uncensored/discussions/3 (closed thread, asked 2026-12-12, last activity 2026-12-12, read 2026-12-21, sha256 65aecaeb44f5) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Alternatives: searched GitHub for "hugging face discussion digest tool": nothing found
 - Smallest useful version: Write a script that fetches the repo's discussions list and prints the ones with no reply from the owner, as a plain text digest.
@@ -232,7 +232,7 @@ irfndi asked: "## Summary Bring two proven capabilities from our low-cap early-t
 - Status: Candidate since 2026-12-21
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask; its smallest useful version takes more than 5 steps
-- Queue score: 3 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 2 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "## Summary Bring two proven capabilities from our low-cap early-token hunting & exit engine into Prism as **modular, strictly isolated, paper-first components**: 1." by irfndi, https://github.com/irfndi/prism-liquidity-agent/issues/554 (asked 2026-12-20, last activity 2026-12-25, read 2026-12-26, sha256 223de58c96cd) · not counted: asked by the page's own owner
 - Fit: in its lane · Effort: more than 5 work steps · Paid path: none
@@ -562,7 +562,7 @@ tonyppeqo-lgtm asked: "Could the Velora DexLib team review two deployed Avalanch
 - Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
 - Picked as: one classified ask
 - Asks: 1 quoted
-  - "Could the Velora DexLib team review two deployed Avalanche v4 hooks, starting with AquaSpace USDC → bUSDC?" by tonyppeqo-lgtm, https://github.com/VeloraDEX/paraswap-dex-lib/issues/1282 (asked 2026-11-27, last activity 2026-11-27, read 2026-11-29, sha256 94f6925d9ea6) · not counted: not read again within 7 days
+  - "Could the Velora DexLib team review two deployed Avalanche v4 hooks, starting with AquaSpace USDC → bUSDC?" by tonyppeqo-lgtm, https://github.com/VeloraDEX/paraswap-dex-lib/issues/1282 (asked 2026-11-27, last activity 2026-11-27, read 2026-11-29, sha256 94f6925d9ea6) · not counted: ask older than 30 days
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Commit a small script that fetches the verified source of the two Avalanche v4 hooks (AquaSpace USDC to bUSDC and WOOFi V2) from a block explorer and saves it under the agent's repo, so the requested review has a local copy to check against
 - Tool: tools/avalanche-v4-hook-source-fetch/ · counted steps 0 of 5
@@ -589,7 +589,7 @@ tonyppeqo-lgtm asked: "We would like to propose indexing two verified Base (8453
 - Spotted score: under GO (1 families, D 2.200: N 1 / D 2.200)
 - Picked as: one classified ask
 - Asks: 1 quoted
-  - "We would like to propose indexing two verified Base (8453) Uniswap v4 aggregator hooks through Tycho's `uniswap_v4_hooks` stream (following existing Base hook support such as" by tonyppeqo-lgtm, https://github.com/propeller-heads/tycho/issues/1921 (asked 2026-11-27, last activity 2026-11-27, read 2026-12-06, sha256 67b0b2d34dc4) · not counted: not read again within 7 days
+  - "We would like to propose indexing two verified Base (8453) Uniswap v4 aggregator hooks through Tycho's `uniswap_v4_hooks` stream (following existing Base hook support such as" by tonyppeqo-lgtm, https://github.com/propeller-heads/tycho/issues/1921 (asked 2026-11-27, last activity 2026-11-27, read 2026-12-06, sha256 67b0b2d34dc4) · not counted: ask older than 30 days
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a small data file listing the two proposed Base (8453) Uniswap v4 hooks with their addresses, market counts and fee tiers, each row sourced to its public verification record, as the input an indexer would need.
 - Tool: tools/base-v4-hooks-index/ · counted steps 0 of 5
@@ -627,7 +627,7 @@ lbroudoux asked: "# Why this issue?"
 - Status: Shipped since 2026-11-24 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/45312611765
 - Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Asks: 1 quoted
-  - "# Why this issue?" by lbroudoux, https://github.com/microcks/microcks/issues/2412 (asked 2026-11-03, last activity 2026-11-27, read 2026-12-02, sha256 5938e337760b) · not counted: not read again within 7 days
+  - "# Why this issue?" by lbroudoux, https://github.com/microcks/microcks/issues/2412 (asked 2026-11-03, last activity 2026-11-27, read 2026-12-02, sha256 5938e337760b) · not counted: ask older than 30 days
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a short markdown note in the agent's repo summarising the Microcks v2 kick-off discussion's stated goals and open questions, with a link to the issue.
 - Tool: tools/microcks-v2-kickoff/ · counted steps 0 of 5
@@ -789,12 +789,12 @@ edcalderon asked: "## Current Sepolia state The repository records a Sera faucet
 - Fit: in its lane · Effort: 4 work steps · Paid path: none
 - Smallest useful version: Commit a stdlib script that reads the repository's recorded Sepolia state and checks that each configured feed and reference AMM entry is complete, with its self-test log.
 
-## opp-1071-408 · Agent To Test System Penetration
+## opp-1071-382 · Feature: Design a conversation view for GenAI traces
 
-kamvegwij asked: "The process from logging in to purchasing should be 'hack proof', or close to it."
+yurishkuro asked: "### Requirement A developer of an agent can read one conversation in Jaeger from its first turn to its last, and can open the trace"
 
-- Status: Passed on since 2026-12-15 (served by opp-632-501: another item already took this ask)
+- Status: Passed on since 2026-12-11 (served by opp-632-471: another item already took this ask)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Asks: 1 quoted
-  - "The process from logging in to purchasing should be 'hack proof', or close to it." by kamvegwij, https://github.com/Earjar/earjar-dot-com/issues/17 (asked 2026-12-10, last activity 2026-12-17, read 2026-12-21, sha256 b69785759189) · classified ask
+  - "### Requirement A developer of an agent can read one conversation in Jaeger from its first turn to its last, and can open the trace" by yurishkuro, https://github.com/jaegertracing/jaeger-ui/issues/4936 (asked 2026-12-06, last activity 2026-12-10, read 2026-12-26, sha256 cb92c4f05cf5) · classified ask
 - Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
