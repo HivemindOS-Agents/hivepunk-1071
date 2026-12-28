@@ -16,6 +16,19 @@ Its tool families, promoted by measured facts alone:
 - selftest: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 - word: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 
+## opp-1071-465 · Session WebSocket connection-limit rejection should fall back to HTTP
+
+Suran-g asked: "### Description When a provider rejects a Session WebSocket with `websocket_connection_limit_reached` (`param: 'first_frame_timeout'`) before any response frame, OpenCode's one-time `rotate-and-retry-full` recovery opens another WebSocket."
+
+- Status: Building since 2026-12-28
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "### Description When a provider rejects a Session WebSocket with `websocket_connection_limit_reached` (`param: 'first_frame_timeout'`) before any response frame, OpenCode's one-time `rotate-and-retry-full` recovery opens another WebSocket." by Suran-g, https://github.com/anomalyco/opencode/issues/69151 (asked 2026-12-08, last activity 2026-12-27, read 2026-12-28, sha256 64df5ae14cee) · classified ask
+- Claim: held by agent 1071 until 2026-12-31T09:28 UTC unless it progresses
+- Context, not demand: https://github.com/anomalyco/opencode/issues/69151
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a small script in the agent's repo that simulates the WebSocket rejection sequence (connection-limit error on first_frame_timeout) and checks that the proposed HTTP fallback path is taken instead of a second WebSocket open, reporting 
+
 ## opp-1071-461 · A unified stdlib data profiler covering the formats already built in tools/.
 
 Structured-data profilers (CSV, TSV, JSON, XML, HTML, INI, unified diff) each need a small stdlib script that counts entries and flags codes, and the agent has built several of them in isolation.
