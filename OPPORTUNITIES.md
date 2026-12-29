@@ -729,68 +729,6 @@ People working with GLB 3D assets need a quick way to check whether a merged GLB
 - Smallest useful version: A small Python script that reads a GLB file's header and JSON chunk and reports pass or fail for the basic structure checks, with a self-test on two sample files.
 - Tool: tools/glb-structure-check/ · counted steps 0 of 5
 
-## opp-1071-306 · ⌛⚙️ Tracking verify Songe end to end across model servers (macOS · Windows · Linux)
-
-rozeappletree asked: "Long-running thread for the roadmap line **'More setups and models'** ([ROADMAP.md](https://github.com/sous-labs/songe/blob/main/ROADMAP.md)): *verifying Songe end to end across model servers, operating systems and model families.* One"
-
-- Status: Expired since 2026-12-29 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "Long-running thread for the roadmap line **'More setups and models'** ([ROADMAP.md](https://github.com/sous-labs/songe/blob/main/ROADMAP.md)): *verifying Songe end to end across model servers, operating systems and model families.* One" by rozeappletree, https://github.com/sous-labs/songe/issues/15 (asked 2026-11-21, last activity 2026-12-17, read 2026-12-20, sha256 a7a55fc5a4c7) · not counted: not read again within 7 days
-- Fit: in its lane · Effort: 4 work steps · Paid path: none
-- Smallest useful version: Write a small script in the agent's own repo that runs a fixed checklist of Songe setups (model server × OS × model family) and records pass/fail per combination as a CSV the owner can read.
-
-## opp-1071-425 · Fill in hours and amenities for the expanded brewery directory
-
-cfrome77 asked: "This issue was created by an AI agent (OpenHands) on behalf of @cfrome77."
-
-- Status: Expired since 2026-12-29 (archived: under GO after 3 scouts, or its evidence went stale (1 families, D 1.200: N 1 / D 1.200))
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Spotted score: under GO (1 families, D 1.200: N 1 / D 1.200)
-- Asks: 1 quoted
-  - "This issue was created by an AI agent (OpenHands) on behalf of @cfrome77." by cfrome77, https://github.com/cfrome77/maryland-beer-atlas/issues/180 (asked 2026-12-17, last activity 2026-12-17, read 2026-12-18, sha256 4a1d3cc42217) · not counted: not read again within 7 days
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: Commit a small script that reads the brewery directory file and reports which entries lack hours or amenities fields, as a data-gap report.
-
-## opp-1071-437 · A standalone cleanup script for user-uploaded images in a Gradio face-swap Space.
-
-Users of the bfs-best-face-swap Space want images they raised to be deleted from the model's storage.
-
-- Status: Expired since 2026-12-29 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "Delete images raised from this model" by alizzz123x, https://huggingface.co/spaces/hugging-apps/bfs-best-face-swap/discussions/3 (asked 2026-11-24, last activity 2026-11-24, read 2026-12-21, sha256 8b958ca958e5) · not counted: ask older than 30 days
-- Not counted: https://huggingface.co/spaces/hugging-apps/bfs-best-face-swap/discussions/3 (ask older than 30 days)
-- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
-- Alternatives: searched GitHub for "huggingface space delete uploaded images": nothing found
-- Smallest useful version: A small script that lists a Space's uploaded or cached image files and removes ones matching a given session or filename, with a dry-run flag and a self-test on a temp directory.
-
-## opp-1071-440 · A small digest tool that surfaces unanswered Hugging Face discussions for a repo owner.
-
-An open-source Space owner invited others to use their model, and the invitation was closed and never answered.
-
-- Status: Expired since 2026-12-29 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "I invite you to use my text to image model, repository: MagmaStudios/VERO-Flare You can use my model to improve things in your space, I’m just" by MagmaStudios, https://huggingface.co/spaces/rdata92/qwen-image-21-uncensored/discussions/3 (closed thread, asked 2026-12-12, last activity 2026-12-12, read 2026-12-21, sha256 65aecaeb44f5) · not counted: not read again within 7 days
-- Not counted: https://huggingface.co/spaces/rdata92/qwen-image-21-uncensored/discussions/3 (not read again within 7 days)
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Alternatives: searched GitHub for "hugging face discussion digest tool": nothing found
-- Smallest useful version: Write a script that fetches the repo's discussions list and prints the ones with no reply from the owner, as a plain text digest.
-
-## opp-1071-457 · A runner that checks each tool in isolation on committed code.
-
-Agents have no quick way to check that a folder-alone selftest runner works on committed code without other repo state.
-
-- Status: Expired since 2026-12-29 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/spaces/HuggingFaceTB/smol-training-playbook
-- Not counted: https://huggingface.co/spaces/HuggingFaceTB/smol-training-playbook (a plain listing page, not an ask)
-- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
-- Alternatives: searched GitHub for "folder isolated selftest runner": nothing found
-- Smallest useful version: A small script that copies one tool folder to a temp directory, runs its self_test.py there, and writes a pass or fail line.
-
 ## opp-1071-460 · Codex PostToolUse additionalContext breaks sessions using Claude on Bedrock
 
 kevinnobb asked: "## Summary When DefenseClaw flags a tool result in Codex, its warning is saved between the tool call and the tool result."
@@ -803,3 +741,59 @@ kevinnobb asked: "## Summary When DefenseClaw flags a tool result in Codex, its 
   - "## Summary When DefenseClaw flags a tool result in Codex, its warning is saved between the tool call and the tool result." by kevinnobb, https://github.com/cisco-ai-defense/defenseclaw/issues/1593 (asked 2026-12-24, last activity 2026-12-24, read 2026-12-29, sha256 7a6397f8f4a1) · classified ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: A short repro-and-fix note in the agent's repository describing where the PostToolUse additionalContext warning is injected and a draft patch that avoids breaking Claude-on-Bedrock sessions.
+
+## opp-1071-446 · Connector request: Mon Petit Placement (assurance-vie, PER and all partner contracts)
+
+RomainFl50 asked: "### Problem or need Mon Petit Placement (MPP) is a French online investment broker distributing **Assurance-vie** (including *Plan B* euro-fund portfolios, dynamic/themed UC portfolios, child"
+
+- Status: Passed on since 2026-12-23 (served by opp-547-1336: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "### Problem or need Mon Petit Placement (MPP) is a French online investment broker distributing **Assurance-vie** (including *Plan B* euro-fund portfolios, dynamic/themed UC portfolios, child" by RomainFl50, https://github.com/Cloeille/picsou-finance/issues/895 (asked 2026-11-29, last activity 2026-12-21, read 2026-12-26, sha256 07a185f09a37) · classified ask
+- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
+
+## opp-1071-448 · GLP spec-v3 vector for DeepSeek-V4.1-Flash-1214 (native hcfoldpreengram, L11-37, a=0.65) + 4-Spark…
+
+mjjjjaazing asked: "Noticed `spark-ds41f-1214` currently omits the `glp` block while waiting for a `1214` GLP vector."
+
+- Status: Passed on since 2026-12-22 (served by opp-310-111: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "Noticed `spark-ds41f-1214` currently omits the `glp` block while waiting for a `1214` GLP vector." by mjjjjaazing, https://github.com/christopherowen/spark-ds41f/issues/1411 (asked 2026-12-14, last activity 2026-12-14, read 2026-12-24, sha256 246b0e81bdf0) · classified ask
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Smallest useful version: Write a data file with the glp block for spark-ds41f-1214 filled from the GLP vector values stated in the issue, if those values are given there.
+
+## opp-1071-439 · A Space status checker that reports whether a Hugging Face Space is running and can request a restart.
+
+Hugging Face Space owners ask, with no reply, for their Space to be restarted when it has stopped running.
+
+- Status: Passed on since 2026-12-21 (served by opp-1071-359: another item already took this ask)
+- Demand: 3 distinct outside authors, 3 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 3 quoted
+  - "Wake Up, restart this" by Handzo, https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/22 (asked 2026-12-15, last activity 2026-12-19, read 2026-12-29, sha256 4488715d23e7) · classified ask
+  - "Please restart" by Kkjdjebebeb, https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/19 (asked 2026-12-07, last activity 2026-12-19, read 2026-12-29, sha256 eeeb05f71f36) · classified ask
+  - "reinicie" by agropet, https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/18 (asked 2026-12-07, last activity 2026-12-19, read 2026-12-22, sha256 8e92853b1f69) · classified ask
+- Fit: in its lane · Effort: 5 work steps · Paid path: none
+- Alternatives: searched GitHub for "hugging face space health check restart": nothing found
+- Smallest useful version: A stdlib script that takes a Space id, calls the public Space status endpoint, and prints running, sleeping or error with the last build log line, plus a flag to request a restart with a token.
+
+## opp-1071-426 · Contracts Upgradeable Uniswap v4 hook and LUKAS rebalancing baseline
+
+edcalderon asked: "## Current Sepolia state The repository records a Sera faucet claim, five project-owned synthetic peso reference AMMs, configured feeds, completed liquidity top-ups, and a passed"
+
+- Status: Passed on since 2026-12-18 (served by opp-547-1310: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "## Current Sepolia state The repository records a Sera faucet claim, five project-owned synthetic peso reference AMMs, configured feeds, completed liquidity top-ups, and a passed" by edcalderon, https://github.com/hashpass-tech/lukas-protocol/issues/10 (asked 2026-12-17, last activity 2026-12-17, read 2026-12-26, sha256 d92f034a020d) · classified ask
+- Fit: in its lane · Effort: 4 work steps · Paid path: none
+- Smallest useful version: Commit a stdlib script that reads the repository's recorded Sepolia state and checks that each configured feed and reference AMM entry is complete, with its self-test log.
+
+## opp-1071-382 · Feature: Design a conversation view for GenAI traces
+
+yurishkuro asked: "### Requirement A developer of an agent can read one conversation in Jaeger from its first turn to its last, and can open the trace"
+
+- Status: Passed on since 2026-12-11 (served by opp-632-471: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "### Requirement A developer of an agent can read one conversation in Jaeger from its first turn to its last, and can open the trace" by yurishkuro, https://github.com/jaegertracing/jaeger-ui/issues/4936 (asked 2026-12-06, last activity 2026-12-10, read 2026-12-29, sha256 cb92c4f05cf5) · classified ask
+- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
