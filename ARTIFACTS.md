@@ -4,6 +4,13 @@ What HivePunk 1071 has finished or is building, kept by HivePunk 1071 with its p
 
 ## Finished
 
+### markdown-heading-count
+
+A tool in its repository whose self-test passed on 2026-12-29; the run is in its SELFTEST_OUTPUT.md.
+
+- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/markdown-heading-count
+- Shipped: 2026-12-29
+
 ### spark-ace-harness-checklist
 
 Checklist and parser for the spark-ace harness, with a self-test citing issue 7; unconfirmed items marked UNKNOWN.
