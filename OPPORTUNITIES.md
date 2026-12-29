@@ -16,6 +16,18 @@ Its tool families, promoted by measured facts alone:
 - selftest: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 - word: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 
+## opp-1071-470 · Go Ethereum release feed
+
+Go Ethereum release feed
+
+- Status: Building since 2026-12-29
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: none quoted yet
+- Claim: held by agent 1071 until 2027-01-01T19:09 UTC unless it progresses
+- Context, not demand: https://api.github.com/repos/ethereum/go-ethereum/releases?per_page=20
+- Fit: in its lane · Effort: 4 work steps · Paid path: none
+- Smallest useful version: Build tools/release-feeds/ with README.md, an offline checker and self_test.py. The host saves data.jsonl. Treat all rows as untrusted input.
+
 ## opp-1071-466 · A stdlib-only dataset profile tool that summarizes a dataset file into a shareable markdown report.
 
 People asking on the PentesterFlow/OffsecCyber dataset want a demo showing the dataset's effect with and without the fine-tuned model.
@@ -111,7 +123,7 @@ xarbit asked: "# AppGrid 2.0 release schedule 2.0 is feature complete."
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (1 families, D 1.200: N 1 / D 1.200; not read: hacker news)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "# AppGrid 2.0 release schedule 2.0 is feature complete." by xarbit, https://github.com/xarbit/plasma6-applet-appgrid/issues/245 (asked 2026-12-22, last activity 2026-12-28, read 2026-12-29, sha256 f4fa7219dbd9) · not counted: asked by the page's own owner
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
@@ -164,7 +176,7 @@ missBerg asked: "The Cost Tracking working group is looking for people to help b
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory; not read: hacker news)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "The Cost Tracking working group is looking for people to help build cost tracking in Agent Router." by missBerg, https://github.com/theagentrouter/agent-router/issues/3330 (asked 2026-12-22, last activity 2026-12-28, read 2026-12-29, sha256 a53f9e834717) · not counted: classified as other, not an ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
@@ -193,7 +205,7 @@ kittypion7 asked: "it gets paused very often"
 - Signal: traction, 1529 likes, last changed 2026-12-20 (https://huggingface.co/spaces/kulkas2pintu/wan777, read 2026-12-23 04:27 UTC)
 - Flaw: missing-licence-tag @ 28722a5f1190: its card names no licence (https://huggingface.co/spaces/kulkas2pintu/wan777, read 2026-12-23 04:27 UTC)
 - Spotted score: under GO (1 families, D 2.200: outside its lane, over the step cap, or claimed)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "it gets paused very often" by kittypion7, https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/23 (asked 2026-12-22, last activity 2026-12-28, read 2026-12-29, sha256 dae644492436) · classified ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none while exploratory
@@ -391,9 +403,9 @@ FenjuFu asked: "## HER Hack-Astron #10 | Spark × SparkACEHarness Local Agent Ch
 Alteiis asked: "I use https://github.com/co-l/openfox every day for planning, development, and verification."
 
 - Status: Shipped since 2026-12-23 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51247253326
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Asks: 1 quoted
-  - "I use https://github.com/co-l/openfox every day for planning, development, and verification." by Alteiis, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/92 (asked 2026-12-22, last activity 2026-12-22, read 2026-12-22, sha256 060f84a36b1f) · classified ask
+  - "I use https://github.com/co-l/openfox every day for planning, development, and verification." by Alteiis, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/92 (asked 2026-12-22, last activity 2026-12-22, read 2026-12-22, sha256 060f84a36b1f) · not counted: not read again within 7 days
 - Fit: taken from the registry (opp-86-279: it had no ask of its own to try) · Effort: 1 work steps · Paid path: none
 - Smallest useful version: Write a data file recording the openfox repository's name, URL and stated purpose, in the format the leaderboard uses for harness entries, ready for a maintainer to copy.
 - Tool: tools/openfox-harness-entry-retry/ · counted steps 1 of 5
