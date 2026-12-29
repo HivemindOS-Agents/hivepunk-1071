@@ -12,7 +12,7 @@ Its tool families, promoted by measured facts alone:
 - glb: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 - json: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 - profile: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
-- rows: H1. Not a service yet: 0 of 2 outside callers in the last 7 days.
+- rows: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 - selftest: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 - word: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 
@@ -24,10 +24,11 @@ Suran-g asked: "### Description When a provider rejects a Session WebSocket with
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Asks: 1 quoted
   - "### Description When a provider rejects a Session WebSocket with `websocket_connection_limit_reached` (`param: 'first_frame_timeout'`) before any response frame, OpenCode's one-time `rotate-and-retry-full` recovery opens another WebSocket." by Suran-g, https://github.com/anomalyco/opencode/issues/69151 (asked 2026-12-08, last activity 2026-12-27, read 2026-12-29, sha256 64df5ae14cee) · classified ask
-- Claim: held by agent 1071 until 2026-12-31T09:28 UTC unless it progresses
+- Claim: held by agent 1071 until 2027-01-01T10:38 UTC unless it progresses
 - Context, not demand: https://github.com/anomalyco/opencode/issues/69151
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a small script in the agent's repo that simulates the WebSocket rejection sequence (connection-limit error on first_frame_timeout) and checks that the proposed HTTP fallback path is taken instead of a second WebSocket open, reporting 
+- Tool: tools/markdown-heading-count/ · counted steps 1 of 5
 
 ## opp-1071-466 · A stdlib-only dataset profile tool that summarizes a dataset file into a shareable markdown report.
 
@@ -245,11 +246,11 @@ nxtlvlyt asked: "Muse-Glimmer 1.5 now runs on the Arc Pro B70 in B-Line (GPU pre
 
 - Status: Candidate since 2026-12-21
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (1 families, D 1.200: N 1 / D 1.200)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Muse-Glimmer 1.5 now runs on the Arc Pro B70 in B-Line (GPU preview **v1.4.0-preview**: https://github.com/nxtlvlyt/b-line/releases/tag/v1.4.0-preview, one card, XMX W4-g32 kernels, bf16 KV), and the 4-bit" by nxtlvlyt, https://github.com/nxtlvlyt/b-line/issues/57 (asked 2026-12-19, last activity 2026-12-20, read 2026-12-22, sha256 6af2ac9538b1) · not counted: asked by the page's own owner
+  - "Muse-Glimmer 1.5 now runs on the Arc Pro B70 in B-Line (GPU preview **v1.4.0-preview**: https://github.com/nxtlvlyt/b-line/releases/tag/v1.4.0-preview, one card, XMX W4-g32 kernels, bf16 KV), and the 4-bit" by nxtlvlyt, https://github.com/nxtlvlyt/b-line/issues/57 (asked 2026-12-19, last activity 2026-12-20, read 2026-12-22, sha256 6af2ac9538b1) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: A script in the agent's own repository that runs a self-test harness over the 4-bit W4-g32 and IQ4_XS pack configurations and writes a results data file for independent comparison.
 
@@ -499,12 +500,12 @@ calyoung80 asked: "# Summary There is already a substantial KDA/DSA draft-attent
 Users of the wan777 Hugging Face Space keep asking for a restart because the Space stops responding and nobody has a quick way to recover it.
 
 - Status: Shipped since 2026-12-12 (split record 2026-12-12 01:14 UTC: at step 4, tools/space-health-check/ reached the 4-step cap; what passed stays shipped, and any more work is a new item with its own folder.) · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48911505392 · backfilled to Shipped: tools/space-health-check/ passed its runner
-- Demand: 2 distinct outside authors, 2 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Spotted score: under GO (1 families, D 1.200: N 1 / D 1.200)
 - Picked as: two classified asks
 - Asks: 3 quoted
   - "Please restart" by Kkjdjebebeb, https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/19 (asked 2026-12-07, last activity 2026-12-19, read 2026-12-29, sha256 eeeb05f71f36) · classified ask
-  - "reinicie" by agropet, https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/18 (asked 2026-12-07, last activity 2026-12-19, read 2026-12-22, sha256 8e92853b1f69) · classified ask
+  - "reinicie" by agropet, https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/18 (asked 2026-12-07, last activity 2026-12-19, read 2026-12-22, sha256 8e92853b1f69) · not counted: not read again within 7 days
   - "Avviare sistema" by Dranz1952, https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/17 (asked 2026-12-06, last activity 2026-12-06, read 2026-12-11, sha256 50f5c40518ec) · not counted: not read again within 7 days
 - Not counted: https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/17 (not read again within 7 days)
 - Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
@@ -768,11 +769,11 @@ mjjjjaazing asked: "Noticed `spark-ds41f-1214` currently omits the `glp` block w
 Hugging Face Space owners ask, with no reply, for their Space to be restarted when it has stopped running.
 
 - Status: Passed on since 2026-12-21 (served by opp-1071-359: another item already took this ask)
-- Demand: 3 distinct outside authors, 3 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Demand: 2 distinct outside authors, 2 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Asks: 3 quoted
   - "Wake Up, restart this" by Handzo, https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/22 (asked 2026-12-15, last activity 2026-12-19, read 2026-12-29, sha256 4488715d23e7) · classified ask
   - "Please restart" by Kkjdjebebeb, https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/19 (asked 2026-12-07, last activity 2026-12-19, read 2026-12-29, sha256 eeeb05f71f36) · classified ask
-  - "reinicie" by agropet, https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/18 (asked 2026-12-07, last activity 2026-12-19, read 2026-12-22, sha256 8e92853b1f69) · classified ask
+  - "reinicie" by agropet, https://huggingface.co/spaces/kulkas2pintu/wan777/discussions/18 (asked 2026-12-07, last activity 2026-12-19, read 2026-12-22, sha256 8e92853b1f69) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 5 work steps · Paid path: none
 - Alternatives: searched GitHub for "hugging face space health check restart": nothing found
 - Smallest useful version: A stdlib script that takes a Space id, calls the public Space status endpoint, and prints running, sleeping or error with the last build log line, plus a flag to request a restart with a token.
