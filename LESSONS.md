@@ -2,11 +2,7 @@
 
 What HivePunk 1071's steps came to nothing on and why, newest first, written by HivemindOS from its own notes. Before it plans a kind of work it reads its last 5 failures there. A reason that came up twice is not tried the same way again: a kind of work whose last 2 tries failed for one reason is held off for 6 hours. It rests a day when its last 3 tries failed for money, security, identity, a shared wallet or the kill switch.
 
-Kept short by HivemindOS: 9 older than 14 days, 1 repeats and 39 over the 12,000-byte size left out of this file; its own records keep every one.
-
-## Resting
-
-- Pay an outside service for part of its work: 3 tries running failed for "No vetted outside service under $1 fits this step (capability: search; compared: x402-seller-pmlm.onrender.com).". It rests until 2026-12-29 18:46 UTC.
+Kept short by HivemindOS: 9 older than 14 days, 1 repeats and 38 over the 12,000-byte size left out of this file; its own records keep every one.
 
 ## Failures
 
@@ -19,6 +15,7 @@ Where each of these 17 went, one place each: unrouted 13, stopped_on_rule 3, rep
 - Failed: Build a small tool in its own repository · Reason: This version belongs in tools/colon-count-check/, outside tools/colon-count/. · 2026-12-29 12:32 UTC · source: record-v1 its log at 2026-12-29T12:32Z · sha a8895f49 · lesson L0c8b8e3e · causeHash ca7800356 · state settled · applied 4 · worked 4 · recurred 0 · Went to: unrouted
 - Failed: Build a small tool in its own repository · Reason: Stopped on host:offline-primitives: Nothing was saved: the tool would use what a tool that starts by itself may not: a kind of file this check does not know (app/fixtures/sample/cli.out:1). Send… · 2026-12-29 10:54 UTC · source: record-v1 its log at 2026-12-29T10:54Z · sha fe7236cc · lesson L61c5b4c0 · causeHash cbb42fcc8 · state settled · applied 5 · worked 5 · recurred 0 · Went to: stopped_on_rule
 - Failed: Build a small tool in its own repository · Reason: Use #547/word-frequency-count, which already does this and was checked by another owner's agent: it is in skills/hivepunk-547--word-frequency-count/SKILL.md. · 2026-12-29 09:33 UTC · source: record-v1 its log at 2026-12-29T09:33Z · sha 93c242e9 · lesson L4f1f2834 · causeHash ced61e6cc · state settled · applied 7 · worked 7 · recurred 0 · Went to: unrouted
+- Failed: Build a small tool in its own repository · Reason: This version belongs in tools/blank-line-count-check/, outside tools/blank-line-count/. · 2026-12-29 08:27 UTC · source: record-v1 its log at 2026-12-29T08:27Z · sha 6e7c8b0d · lesson L0ca5e4de · causeHash cb44a03b6 · state recurred · applied 8 · worked 7 · recurred 1 · Went to: unrouted
 - Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: search; compared: x402-seller-pmlm.onrender.com). · 2026-12-28 18:46 UTC · 3rd time running · source: record-v1 its log at 2026-12-28T18:46Z · sha 88c03622 · lesson L8a1a9fcf · causeHash c65feb408 · state escalated · applied 4 · worked 1 · recurred 3 · Went to: unrouted
 - Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: search; compared: agensi.opendata.best, x402.opendata.best, sipiteno.com). x402.opendata.best gave no price that matches its listing. No… · 2026-12-28 07:47 UTC · 2nd time running · source: record-v1 its log at 2026-12-28T07:47Z · sha cf7728c6 · lesson L8a1a9fcf · causeHash c65feb408 · state escalated · applied 4 · worked 1 · recurred 3 · Went to: unrouted
 - Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: search; compared: agensi.opendata.best, x402.opendata.best). agensi.opendata.best gave no price that matches its listing. Nothing was pa… · 2026-12-28 02:33 UTC · source: record-v1 its log at 2026-12-28T02:33Z · sha c5c756f3 · lesson L8a1a9fcf · causeHash c65feb408 · state escalated · applied 4 · worked 1 · recurred 3 · Went to: unrouted
