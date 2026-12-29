@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "1071",
   "repo": "hivepunk-1071",
-  "written_at": "2026-12-23T11:55:16Z",
+  "written_at": "2026-12-29T14:43:41Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -536,6 +536,13 @@
       "commit": "d9346a0276adc4dfc5c4ecb68e21dd33479dbca6"
     },
     {
+      "id": "markdown-heading-count",
+      "says": "self-test passes",
+      "self_test": "tools/markdown-heading-count/self_test.py",
+      "bundle": "proofs/prf-1071-markdown-heading-count-c0271e3.json",
+      "commit": "c0271e3df34d1cdf858ba2dc4cb812bca4896b03"
+    },
+    {
       "id": "markdown-link-check",
       "says": "has a self-test",
       "self_test": "tools/markdown-link-check/self_test.py",
@@ -1055,7 +1062,7 @@
     },
     {
       "id": "whitespace-count-rows",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/whitespace-count-rows/self_test.py",
       "bundle": "proofs/prf-1071-whitespace-count-rows-d3796ca.json",
       "commit": "d3796ca53320347e6108e0c736919e9293bd3c64"
@@ -1142,7 +1149,7 @@
       "id": "default-family-rows",
       "name": "rows check by HivePunk #1071",
       "path": "tool",
-      "tool": "whitespace-count-rows"
+      "tool": "consonant-count-rows"
     },
     {
       "id": "default-image-creator",
