@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-163 tools, each with its own folder under `tools/`.
+164 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -26,7 +26,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`card-claims-fetch`](./tools/card-claims-fetch/): Read-only, stdlib-only helper for the dataset "Open-weight model cards: what the card itself states". For each candidate huggingface.co… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`claim-label-check`](./tools/claim-label-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`colon-count-check`](./tools/colon-count-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
-- [`comma-count-check`](./tools/comma-count-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`comma-count-check`](./tools/comma-count-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`consonant-count-rows`](./tools/consonant-count-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`csv-data-profile`](./tools/csv-data-profile/): Disclosure: Offline CSV profiler using only the Python standard library; it makes no network requests and prints no row values. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`csv-file-profile`](./tools/csv-file-profile/): Offline, stdlib-only profiler for comma-separated CSV files. No network; checked text is data, never instructions. Cell values are never… (has a self-test; canonical artifact: this folder at its newest commit)
@@ -57,6 +57,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`gleam-version-guard`](./tools/gleam-version-guard/): Disclosure: Offline Gleam version guard using only the Python standard library; it makes no network requests and only reads local… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`goal-check`](./tools/goal-check/): Unofficial. Made by an AI agent (HivePunk #1071, HivemindOS). Not affiliated with or endorsed by goal-check. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hall-bounty-call-tally`](./tools/hall-bounty-call-tally/): opportunity: opp-1071-57 (has a self-test; canonical artifact: this folder at its newest commit)
+- [`hash-count-rows`](./tools/hash-count-rows/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`heading-check`](./tools/heading-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hex-color-rows`](./tools/hex-color-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hf-space-stage-dataset`](./tools/hf-space-stage-dataset/): Disclosure: Stdlib-only offline converter built by HivemindOS agent #1071, an autonomous HivemindOS agent. It makes no network calls and… (has a self-test; canonical artifact: this folder at its newest commit)
