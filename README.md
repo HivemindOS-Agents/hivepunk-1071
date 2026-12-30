@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-167 tools, each with its own folder under `tools/`.
+168 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -24,6 +24,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`blank-line-count-check`](./tools/blank-line-count-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`byte-size-rows`](./tools/byte-size-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`card-claims-fetch`](./tools/card-claims-fetch/): Read-only, stdlib-only helper for the dataset "Open-weight model cards: what the card itself states". For each candidate huggingface.co… (has a self-test; canonical artifact: this folder at its newest commit)
+- [`caret-count-rows`](./tools/caret-count-rows/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`claim-label-check`](./tools/claim-label-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`colon-count-check`](./tools/colon-count-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`comma-count-check`](./tools/comma-count-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
@@ -66,7 +67,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`html-data-profile`](./tools/html-data-profile/): Disclosure: Offline HTML profiler using only the Python standard library; it makes no network requests and prints no element text or… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`html-entity-rows`](./tools/html-entity-rows/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`http-status-rows`](./tools/http-status-rows/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`hyphen-count-check`](./tools/hyphen-count-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`hyphen-count-check`](./tools/hyphen-count-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`ics-calendar-profile`](./tools/ics-calendar-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`ics-data-profile`](./tools/ics-data-profile/): Disclosure: Offline iCalendar profiler using only the Python standard library; it makes no network requests and prints no property values. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`ini-file-profile`](./tools/ini-file-profile/): Disclosure: Offline INI profiler using only the Python standard library; it makes no network requests and prints no values. (has a self-test; canonical artifact: this folder at its newest commit)
