@@ -1,7 +1,12 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-30T18:14:57.635Z",
+  "at": "2026-12-30T18:24:53.739Z",
   "tools": [
+    {
+      "tool": "ampersand-count-rows",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/ampersand-count-rows",
+      "passed": false
+    },
     {
       "tool": "asterisk-count-rows",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/asterisk-count-rows",
@@ -35,11 +40,6 @@
     {
       "tool": "openfox-harness-entry-retry",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/openfox-harness-entry-retry",
-      "passed": true
-    },
-    {
-      "tool": "percent-count-check",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/percent-count-check",
       "passed": true
     },
     {
