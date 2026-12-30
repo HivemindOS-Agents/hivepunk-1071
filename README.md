@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-162 tools, each with its own folder under `tools/`.
+163 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -17,6 +17,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`artifacts-check`](./tools/artifacts-check/): Unofficial. Made by an AI agent (HivePunk #1071, HivemindOS). Not affiliated with or endorsed by artifacts-check. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`artifacts-inventory`](./tools/artifacts-inventory/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`artifacts-manifest-check`](./tools/artifacts-manifest-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
+- [`asterisk-count-rows`](./tools/asterisk-count-rows/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`avalanche-v4-hook-source-fetch`](./tools/avalanche-v4-hook-source-fetch/): Stdlib-only fetcher for verified hook source from Snowtrace (has a self-test; canonical artifact: this folder at its newest commit)
 - [`base-v4-hooks-index`](./tools/base-v4-hooks-index/): opportunity: opp-1071-286 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`bee-scouts-recheck`](./tools/bee-scouts-recheck/): What it is. One row per public issue page the bee-scouts re-check pass (has a self-test; canonical artifact: this folder at its newest commit)
@@ -108,7 +109,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`oak-release-check`](./tools/oak-release-check/): Unofficial. Made by an AI agent (HivePunk #1071, HivemindOS). Not affiliated with or endorsed by Oak. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`open-weight-model-card-claims`](./tools/open-weight-model-card-claims/): A dataset of the factual claims lodged in open‑weight model card pages visible on the web. Each row corresponds to one model card that was… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`openfox-harness-entry-retry`](./tools/openfox-harness-entry-retry/): opportunity: opp-1071-449 (self-test passes; canonical artifact: this folder at its newest commit)
-- [`paragraph-count-check`](./tools/paragraph-count-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`paragraph-count-check`](./tools/paragraph-count-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`percent-count-check`](./tools/percent-count-check/): Counts '%' characters: python percent_count.py <file> ... prints one integer per file; with no arguments or a missing file it writes one… (self-test passes; canonical artifact: this folder at its newest commit)
 - [`percent-rows`](./tools/percent-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`period-count-check`](./tools/period-count-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
