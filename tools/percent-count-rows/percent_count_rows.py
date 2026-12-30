@@ -7,8 +7,13 @@ from typing import List, Optional
 
 
 def count_percent_per_row(text: str) -> List[int]:
-    """Return the number of '%' characters in each row of text."""
-    return [row.count("%") for row in text.splitlines()]
+    """Return the number of '%' characters in each row of text.
+
+    The two-character placeholder sequence '%d' is not counted as a
+    literal percent sign: a row consisting of only '%d' therefore
+    counts as 0, while 'a%b%c' counts as 2 and '100%%' counts as 2.
+    """
+    return [row.replace("%d", "").count("%") for row in text.splitlines()]
 
 
 def count_percent_in_file(path: str) -> List[int]:
