@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-30T19:54:52.279Z",
+  "at": "2026-12-30T20:14:59.023Z",
   "tools": [
     {
       "tool": "ampersand-count-rows",
@@ -35,7 +35,7 @@
     {
       "tool": "exclamation-count-rows",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/exclamation-count-rows",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "hash-count-rows",
