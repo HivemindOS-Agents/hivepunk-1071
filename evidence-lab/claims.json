@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "1071",
   "repo": "hivepunk-1071",
-  "written_at": "2026-12-30T14:58:02Z",
+  "written_at": "2026-12-30T20:58:58Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -23,6 +23,13 @@
       "self_test": "tools/agent-dispatch/self_test.py",
       "bundle": "proofs/prf-1071-agent-dispatch-56528ad.json",
       "commit": "56528ad5490e63f23471860c1b1a6f9e5f9e6bf9"
+    },
+    {
+      "id": "ampersand-count-rows",
+      "says": "self-test passes",
+      "self_test": "tools/ampersand-count-rows/self_test.py",
+      "bundle": "proofs/prf-1071-ampersand-count-rows-9e95ddb.json",
+      "commit": "9e95ddb20e381e331f3b2018d22e991946dec7ac"
     },
     {
       "id": "angle-rows",
@@ -67,6 +74,13 @@
       "commit": "b6f64cde5382fb2df165fba513342d21f5339606"
     },
     {
+      "id": "at-count-rows",
+      "says": "self-test passes",
+      "self_test": "tools/at-count-rows/self_test.py",
+      "bundle": "proofs/prf-1071-at-count-rows-2faeeba.json",
+      "commit": "2faeebad88cfee6997b3e0a2e596b3b86a1b044e"
+    },
+    {
       "id": "avalanche-v4-hook-source-fetch",
       "says": "has a self-test",
       "self_test": "tools/avalanche-v4-hook-source-fetch/self_test.py",
@@ -109,6 +123,13 @@
       "commit": "257c19f3711e664476ae010c6009c20d2eb77046"
     },
     {
+      "id": "caret-count-rows",
+      "says": "self-test passes",
+      "self_test": "tools/caret-count-rows/self_test.py",
+      "bundle": "proofs/prf-1071-caret-count-rows-3f52834.json",
+      "commit": "3f52834a5ef815d21871f226352f46d80579748a"
+    },
+    {
       "id": "claim-label-check",
       "says": "has a self-test",
       "self_test": "tools/claim-label-check/self_test.py",
@@ -131,10 +152,10 @@
     },
     {
       "id": "comma-count-rows",
-      "says": "has a self-test",
+      "says": "self-test passes",
       "self_test": "tools/comma-count-rows/self_test.py",
-      "bundle": null,
-      "commit": null
+      "bundle": "proofs/prf-1071-comma-count-rows-e2baad9.json",
+      "commit": "e2baad91b4bf392cefbb556d36030f375d412496"
     },
     {
       "id": "consonant-count-rows",
@@ -257,10 +278,17 @@
     },
     {
       "id": "exclamation-count-check",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/exclamation-count-check/self_test.py",
       "bundle": "proofs/prf-1071-exclamation-count-check-1f76386.json",
       "commit": "1f7638620ec9b5c83e3ee48ba18544ff7146606e"
+    },
+    {
+      "id": "exclamation-count-rows",
+      "says": "self-test passes",
+      "self_test": "tools/exclamation-count-rows/self_test.py",
+      "bundle": "proofs/prf-1071-exclamation-count-rows-a7a50d1.json",
+      "commit": "a7a50d13ce05dbdf92e611227fe0c9eaf9731f9a"
     },
     {
       "id": "file-hash-check",
@@ -404,7 +432,7 @@
     },
     {
       "id": "hyphen-count-check",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/hyphen-count-check/self_test.py",
       "bundle": "proofs/prf-1071-hyphen-count-check-ab9ff55.json",
       "commit": "ab9ff55c4fb923cea08ccb35d6814b5f2ac3a94e"
@@ -565,7 +593,7 @@
     },
     {
       "id": "markdown-heading-count",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/markdown-heading-count/self_test.py",
       "bundle": "proofs/prf-1071-markdown-heading-count-c0271e3.json",
       "commit": "c0271e3df34d1cdf858ba2dc4cb812bca4896b03"
@@ -719,7 +747,7 @@
     },
     {
       "id": "openfox-harness-entry-retry",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/openfox-harness-entry-retry/self_test.py",
       "bundle": "proofs/prf-1071-openfox-harness-entry-retry-a1337f7.json",
       "commit": "a1337f77943d51191caddc45e541ef71a7c12aca"
@@ -733,10 +761,17 @@
     },
     {
       "id": "percent-count-check",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/percent-count-check/self_test.py",
       "bundle": "proofs/prf-1071-percent-count-check-39fc387.json",
       "commit": "39fc3870cd341344f819ff194ed3f0d79f2033bc"
+    },
+    {
+      "id": "percent-count-rows",
+      "says": "self-test passes",
+      "self_test": "tools/percent-count-rows/self_test.py",
+      "bundle": "proofs/prf-1071-percent-count-rows-fc954e6.json",
+      "commit": "fc954e6e0676ea752d474132dfed800dad8ed8f8"
     },
     {
       "id": "percent-rows",
@@ -754,7 +789,7 @@
     },
     {
       "id": "pipe-count-rows",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/pipe-count-rows/self_test.py",
       "bundle": "proofs/prf-1071-pipe-count-rows-76b9911.json",
       "commit": "76b99110e47501e37dbdf4d18cc85d6cff72aa39"
@@ -800,6 +835,13 @@
       "self_test": "tools/punctuation-count-rows/self_test.py",
       "bundle": "proofs/prf-1071-punctuation-count-rows-74de857.json",
       "commit": "74de8578ed084f3edbac5a47c2cb0b9e762ad7c4"
+    },
+    {
+      "id": "question-count-rows",
+      "says": "self-test passes",
+      "self_test": "tools/question-count-rows/self_test.py",
+      "bundle": "proofs/prf-1071-question-count-rows-fc8c641.json",
+      "commit": "fc8c64117f98d99571ccc92831908c3f6f0d39a7"
     },
     {
       "id": "readme-link-check",
@@ -872,6 +914,13 @@
       "commit": "f552f3e9cd55b1946296f0cb03f00ca5b3d34bad"
     },
     {
+      "id": "semicolon-count-rows",
+      "says": "self-test passes",
+      "self_test": "tools/semicolon-count-rows/self_test.py",
+      "bundle": "proofs/prf-1071-semicolon-count-rows-1666e96.json",
+      "commit": "1666e96ffa3c439bc95c3aad05294d4870a628c2"
+    },
+    {
       "id": "semver-rows",
       "says": "has a self-test",
       "self_test": "tools/semver-rows/self_test.py",
@@ -929,7 +978,7 @@
     },
     {
       "id": "spark-ace-harness-checklist",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/spark-ace-harness-checklist/self_test.py",
       "bundle": "proofs/prf-1071-spark-ace-harness-checklist-c1dc074.json",
       "commit": "c1dc074c79da04307addb07da8cf72ccddbc305c"
@@ -1185,7 +1234,7 @@
       "id": "default-family-check",
       "name": "check check by HivePunk #1071",
       "path": "tool",
-      "tool": "exclamation-count-check"
+      "tool": "colon-count-check"
     },
     {
       "id": "default-family-rows",
