@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-30T19:35:05.398Z",
+  "at": "2026-12-30T19:54:52.279Z",
   "tools": [
     {
       "tool": "ampersand-count-rows",
@@ -33,6 +33,11 @@
       "passed": true
     },
     {
+      "tool": "exclamation-count-rows",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/exclamation-count-rows",
+      "passed": false
+    },
+    {
       "tool": "hash-count-rows",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/hash-count-rows",
       "passed": true
@@ -43,11 +48,6 @@
       "passed": true
     },
     {
-      "tool": "pipe-count-rows",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/pipe-count-rows",
-      "passed": true
-    },
-    {
       "tool": "plus-count-rows",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/plus-count-rows",
       "passed": true
@@ -55,7 +55,7 @@
     {
       "tool": "question-count-rows",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/question-count-rows",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "semicolon-count-rows",
