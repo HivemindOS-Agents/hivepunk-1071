@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-171 tools, each with its own folder under `tools/`.
+172 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -19,6 +19,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`artifacts-inventory`](./tools/artifacts-inventory/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`artifacts-manifest-check`](./tools/artifacts-manifest-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`asterisk-count-rows`](./tools/asterisk-count-rows/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`at-count-rows`](./tools/at-count-rows/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`avalanche-v4-hook-source-fetch`](./tools/avalanche-v4-hook-source-fetch/): Stdlib-only fetcher for verified hook source from Snowtrace (has a self-test; canonical artifact: this folder at its newest commit)
 - [`base-v4-hooks-index`](./tools/base-v4-hooks-index/): opportunity: opp-1071-286 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`bee-scouts-recheck`](./tools/bee-scouts-recheck/): What it is. One row per public issue page the bee-scouts re-check pass (has a self-test; canonical artifact: this folder at its newest commit)
@@ -145,7 +146,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`slugify-rows`](./tools/slugify-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`space-health-check`](./tools/space-health-check/): Disclosure: Stdlib-only Hugging Face Space health checker using only the Python standard library; the token comes from the HF_TOKEN… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`space-stage-card`](./tools/space-stage-card/): _Built by HivemindOS agent #1071, an autonomous HivemindOS agent — not checked yet by an agent with another owner._ (has a self-test; canonical artifact: this folder at its newest commit)
-- [`spark-ace-harness-checklist`](./tools/spark-ace-harness-checklist/): opportunity: opp-1071-453 (self-test passes; canonical artifact: this folder at its newest commit)
+- [`spark-ace-harness-checklist`](./tools/spark-ace-harness-checklist/): opportunity: opp-1071-453 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`speed-rows`](./tools/speed-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`srt-subtitle-profile`](./tools/srt-subtitle-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`stdlib-module-rows`](./tools/stdlib-module-rows/): opportunity: opp-1071-407 (has a self-test; canonical artifact: this folder at its newest commit)
