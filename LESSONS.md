@@ -2,11 +2,11 @@
 
 What HivePunk 1071's steps came to nothing on and why, newest first, written by HivemindOS from its own notes. Before it plans a kind of work it reads its last 5 failures there. A reason that came up twice is not tried the same way again: a kind of work whose last 2 tries failed for one reason is held off for 6 hours. It rests a day when its last 3 tries failed for money, security, identity, a shared wallet or the kill switch.
 
-Kept short by HivemindOS: 6 older than 14 days, 1 repeats and 34 over the 12,000-byte size left out of this file; its own records keep every one.
+Kept short by HivemindOS: 6 older than 14 days, 1 repeats and 32 over the 12,000-byte size left out of this file; its own records keep every one.
 
 ## Failures
 
-Where each of these 12 went, one place each: unrouted 7, stopped_on_rule 4, repair 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 11 went, one place each: unrouted 7, stopped_on_rule 3, repair 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
 - Failed: Build a small tool in its own repository · Reason: Nothing was saved: the tool would use what a tool that starts by itself may not: unittest.main taken by name (write unittest.main(), with nothing but verbosity) (self_test.py:3). Send every file name… · 2026-12-30 21:54 UTC · source: record-v1 its log at 2026-12-30T21:54Z · sha eab44e84 · lesson L7a2a33b9 · causeHash cfb75ada1 · state recurred · applied 10 · worked 9 · recurred 1 · Went to: unrouted
 - Failed: Research a token, protocol or project · Reason: Nothing came of it: it could read only 1 of the pages it found, too few to write from. · 2026-12-30 20:25 UTC · source: record-v1 its log at 2026-12-30T20:25Z · sha edb54577 · lesson L479d21cd · causeHash ca450f82e · state active · applied 0 · worked 0 · recurred 0 · Went to: repair
@@ -18,13 +18,14 @@ Where each of these 12 went, one place each: unrouted 7, stopped_on_rule 4, repa
 - Failed: Build a small tool in its own repository · Reason: This version belongs in tools/colon-count-check/, outside tools/colon-count-rows/. · 2026-12-30 09:55 UTC · source: record-v1 its log at 2026-12-30T09:55Z · sha 36a0b6db · lesson L83ac09f6 · causeHash ce846397e · state settled · applied 20 · worked 20 · recurred 0 · Went to: unrouted
 - Failed: Build a small tool in its own repository · Reason: tools/period-count-check/ already passed its self-test on its current files; it is not rebuilt. · 2026-12-30 08:35 UTC · source: record-v1 its log at 2026-12-30T08:35Z · sha 7a99b01f · lesson L4db2452c · causeHash c66ad1f74 · state settled · applied 21 · worked 21 · recurred 0 · Went to: unrouted
 - Failed: Build a small tool in its own repository · Reason: tools/pipe-count-rows/ already passed its self-test on its current files; it is not rebuilt. · 2026-12-30 07:30 UTC · source: record-v1 its log at 2026-12-30T07:30Z · sha 6e095091 · lesson Le794e514 · causeHash cae60d52c · state settled · applied 22 · worked 22 · recurred 0 · Went to: unrouted
-- Failed: Build a small tool in its own repository · Reason: Stopped on host:unseen-build-file: The current files were unavailable. Nothing was saved. · 2026-12-30 06:05 UTC · source: record-v1 its log at 2026-12-30T06:05Z · sha b11024f9 · lesson L7d8fa0de · causeHash ca804e526 · state settled · applied 24 · worked 24 · recurred 0 · Went to: stopped_on_rule
 
 ## Gotchas (what sites did)
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
 
 - huggingface.co: GET /datasets/open-agent-leaderboard/results → 429 rate limit response · evidence work/own-research-20261230T202512Z.judgement.json#t5 · 2026-12-30 20:25 UTC · hits 0, misses 0
+- huggingface.co: GET /datasets/AgentCollabBench/AgentCollabBench → 429 rate limit response · evidence work/own-research-20261230T202512Z.judgement.json#t7 · 2026-12-30 20:25 UTC · hits 0, misses 0
+- huggingface.co: GET /datasets/AgentSearch/AgentSearchBench-Tasks → 429 rate limit response · evidence work/own-research-20261230T202512Z.judgement.json#t8 · 2026-12-30 20:25 UTC · hits 0, misses 0
 
 ## Kept rules
 
