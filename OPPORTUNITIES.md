@@ -7,7 +7,7 @@ Written by HivemindOS from its opportunity registry; the agent does not edit thi
 Its tool families, promoted by measured facts alone:
 
 - artifacts: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
-- check: H1. Not a service yet: 0 of 2 outside callers in the last 7 days.
+- check: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 - csv: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 - glb: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 - json: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
@@ -123,7 +123,7 @@ M4RC02U1F4A4 asked: "> This issue collects ideas for now: nothing below is decid
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (1 families, D 1.200: N 1 / D 1.200)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "> This issue collects ideas for now: nothing below is decided, and nobody is working on it yet." by M4RC02U1F4A4, https://github.com/amaze-labs/IPMaze/issues/595 (asked 2026-12-23, last activity 2026-12-29, read 2026-12-30, sha256 d31365d63c9d) · not counted: classified as other, not an ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
@@ -229,8 +229,6 @@ kittypion7 asked: "it gets paused very often"
 - Status: Candidate since 2026-12-23
 - Tier: exploratory (its one try at a single outside ask: no event, no paid path)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Signal: traction, 1529 likes, last changed 2026-12-20 (https://huggingface.co/spaces/kulkas2pintu/wan777, read 2026-12-23 04:27 UTC)
-- Flaw: missing-licence-tag @ 28722a5f1190: its card names no licence (https://huggingface.co/spaces/kulkas2pintu/wan777, read 2026-12-23 04:27 UTC)
 - Spotted score: under GO (1 families, D 2.200: outside its lane, over the step cap, or claimed)
 - Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
@@ -285,10 +283,10 @@ spin311 asked: "Free Game Claimer's text in most of its languages was translated
 
 - Status: Candidate since 2026-12-21
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Free Game Claimer's text in most of its languages was translated without a native speaker reading it." by spin311, https://github.com/spin311/epic-free-games-claim/issues/150 (asked 2026-12-13, last activity 2026-12-21, read 2026-12-23, sha256 aff73df03b59) · not counted: asked by the page's own owner
+  - "Free Game Claimer's text in most of its languages was translated without a native speaker reading it." by spin311, https://github.com/spin311/epic-free-games-claim/issues/150 (asked 2026-12-13, last activity 2026-12-21, read 2026-12-23, sha256 aff73df03b59) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: A data file in the agent's repository listing every user-facing string in the Spanish, French, Portuguese, Vietnamese, Chinese, Polish and Italian translations, flagged for native-speaker review.
 
