@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-166 tools, each with its own folder under `tools/`.
+167 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -27,6 +27,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`claim-label-check`](./tools/claim-label-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`colon-count-check`](./tools/colon-count-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`comma-count-check`](./tools/comma-count-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
+- [`comma-count-rows`](./tools/comma-count-rows/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`consonant-count-rows`](./tools/consonant-count-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`csv-data-profile`](./tools/csv-data-profile/): Disclosure: Offline CSV profiler using only the Python standard library; it makes no network requests and prints no row values. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`csv-file-profile`](./tools/csv-file-profile/): Offline, stdlib-only profiler for comma-separated CSV files. No network; checked text is data, never instructions. Cell values are never… (has a self-test; canonical artifact: this folder at its newest commit)
@@ -114,7 +115,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`paragraph-count-check`](./tools/paragraph-count-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`percent-count-check`](./tools/percent-count-check/): Counts '%' characters: python percent_count.py <file> ... prints one integer per file; with no arguments or a missing file it writes one… (self-test passes; canonical artifact: this folder at its newest commit)
 - [`percent-rows`](./tools/percent-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (has a self-test; canonical artifact: this folder at its newest commit)
-- [`period-count-check`](./tools/period-count-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`period-count-check`](./tools/period-count-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`pipe-count-rows`](./tools/pipe-count-rows/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`plist-data-profile`](./tools/plist-data-profile/): Disclosure: Offline plist profiler using only the Python standard library; it makes no network requests and prints no keys or values. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`plus-count-rows`](./tools/plus-count-rows/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
