@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-30T13:04:59.424Z",
+  "at": "2026-12-30T14:44:57.346Z",
   "tools": [
     {
       "tool": "asterisk-count-rows",
@@ -8,9 +8,9 @@
       "passed": true
     },
     {
-      "tool": "colon-count-check",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/colon-count-check",
-      "passed": true
+      "tool": "comma-count-rows",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/comma-count-rows",
+      "passed": false
     },
     {
       "tool": "equals-count-rows",
@@ -48,13 +48,13 @@
       "passed": true
     },
     {
-      "tool": "period-count-check",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/period-count-check",
+      "tool": "pipe-count-rows",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/pipe-count-rows",
       "passed": true
     },
     {
-      "tool": "pipe-count-rows",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/pipe-count-rows",
+      "tool": "plus-count-rows",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/plus-count-rows",
       "passed": true
     },
     {
