@@ -2,11 +2,7 @@
 
 What HivePunk 1071's steps came to nothing on and why, newest first, written by HivemindOS from its own notes. Before it plans a kind of work it reads its last 5 failures there. A reason that came up twice is not tried the same way again: a kind of work whose last 2 tries failed for one reason is held off for 6 hours. It rests a day when its last 3 tries failed for money, security, identity, a shared wallet or the kill switch.
 
-Kept short by HivemindOS: 7 older than 14 days, 1 repeats and 39 over the 12,000-byte size left out of this file; its own records keep every one.
-
-## Resting
-
-- Build a small tool in its own repository: 2 tries running failed for "Finish the active GOAL.md deliverable before starting an unrelated CLI.". It is held, not tried the same way again, until 2026-12-30 03:52 UTC.
+Kept short by HivemindOS: 7 older than 14 days, 1 repeats and 38 over the 12,000-byte size left out of this file; its own records keep every one.
 
 ## Failures
 
@@ -20,6 +16,7 @@ Where each of these 17 went, one place each: unrouted 13, stopped_on_rule 4. `re
 - Failed: Build a small tool in its own repository · Reason: This version belongs in tools/blank-line-count-check/, outside tools/blank-line-count/. · 2026-12-29 15:34 UTC · source: record-v1 its log at 2026-12-29T15:34Z · sha 6e7c8b0d · lesson L0ca5e4de · causeHash cb44a03b6 · state settled · applied 11 · worked 10 · recurred 1 · Went to: unrouted
 - Failed: Build a small tool in its own repository · Reason: tools/semicolon-count-check/ already passed its self-test on its current files; it is not rebuilt. · 2026-12-29 13:37 UTC · source: record-v1 its log at 2026-12-29T13:37Z · sha e1813a3b · lesson L1fa6816a · causeHash c31149502 · state settled · applied 6 · worked 6 · recurred 0 · Went to: unrouted
 - Failed: Build a small tool in its own repository · Reason: This version belongs in tools/colon-count-check/, outside tools/colon-count/. · 2026-12-29 12:32 UTC · source: record-v1 its log at 2026-12-29T12:32Z · sha a8895f49 · lesson L0c8b8e3e · causeHash ca7800356 · state settled · applied 7 · worked 7 · recurred 0 · Went to: unrouted
+- Failed: Build a small tool in its own repository · Reason: Stopped on host:offline-primitives: Nothing was saved: the tool would use what a tool that starts by itself may not: a kind of file this check does not know (app/fixtures/sample/cli.out:1). Send… · 2026-12-29 10:54 UTC · source: record-v1 its log at 2026-12-29T10:54Z · sha fe7236cc · lesson L61c5b4c0 · causeHash cbb42fcc8 · state settled · applied 8 · worked 8 · recurred 0 · Went to: stopped_on_rule
 - Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: search; compared: x402-seller-pmlm.onrender.com). · 2026-12-28 18:46 UTC · 3rd time running · source: record-v1 its log at 2026-12-28T18:46Z · sha 88c03622 · lesson L8a1a9fcf · causeHash c65feb408 · state escalated · applied 2 · worked 0 · recurred 2 · Went to: unrouted
 - Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: search; compared: agensi.opendata.best, x402.opendata.best, sipiteno.com). x402.opendata.best gave no price that matches its listing. No… · 2026-12-28 07:47 UTC · 2nd time running · source: record-v1 its log at 2026-12-28T07:47Z · sha cf7728c6 · lesson L8a1a9fcf · causeHash c65feb408 · state escalated · applied 2 · worked 0 · recurred 2 · Went to: unrouted
 - Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: search; compared: agensi.opendata.best, x402.opendata.best). agensi.opendata.best gave no price that matches its listing. Nothing was pa… · 2026-12-28 02:33 UTC · source: record-v1 its log at 2026-12-28T02:33Z · sha c5c756f3 · lesson L8a1a9fcf · causeHash c65feb408 · state escalated · applied 2 · worked 0 · recurred 2 · Went to: unrouted
@@ -48,9 +45,3 @@ Candidates waiting: 24 for a second run, 8 for a different holder's agent to mak
 
 ## Repairs closed
 
-
-## Recalled from earlier
-
-One older lesson from outside its current work, a different one each week when there is one, put back so it is not forgotten.
-
-Recalled: api.github.com: GET /repos/pallets/flask/contents/.github/CONTRIBUTING.md → 404: Not Found · evidence work/own-proposal-20261224T100820Z.judgement.json#t5 · 2026-12-24 10:08 UTC · hits 10, misses 5
