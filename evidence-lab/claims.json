@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "1071",
   "repo": "hivepunk-1071",
-  "written_at": "2026-12-30T08:51:16Z",
+  "written_at": "2026-12-30T14:58:02Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -60,6 +60,13 @@
       "commit": "cf0fb4c705f16ea1d3357bf4a0472a1f6752eb15"
     },
     {
+      "id": "asterisk-count-rows",
+      "says": "self-test passes",
+      "self_test": "tools/asterisk-count-rows/self_test.py",
+      "bundle": "proofs/prf-1071-asterisk-count-rows-b6f64cd.json",
+      "commit": "b6f64cde5382fb2df165fba513342d21f5339606"
+    },
+    {
       "id": "avalanche-v4-hook-source-fetch",
       "says": "has a self-test",
       "self_test": "tools/avalanche-v4-hook-source-fetch/self_test.py",
@@ -110,17 +117,24 @@
     },
     {
       "id": "colon-count-check",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/colon-count-check/self_test.py",
       "bundle": "proofs/prf-1071-colon-count-check-967a10e.json",
       "commit": "967a10e80a5be08e50fbe9432483396556698602"
     },
     {
       "id": "comma-count-check",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/comma-count-check/self_test.py",
       "bundle": "proofs/prf-1071-comma-count-check-1fe645b.json",
       "commit": "1fe645be7b702727e84433eb82769027f3083690"
+    },
+    {
+      "id": "comma-count-rows",
+      "says": "has a self-test",
+      "self_test": "tools/comma-count-rows/self_test.py",
+      "bundle": null,
+      "commit": null
     },
     {
       "id": "consonant-count-rows",
@@ -228,6 +242,13 @@
       "commit": "5b698eb8e917ee8fba6242fdd9232810a0d6da4a"
     },
     {
+      "id": "equals-count-rows",
+      "says": "self-test passes",
+      "self_test": "tools/equals-count-rows/self_test.py",
+      "bundle": "proofs/prf-1071-equals-count-rows-0048514.json",
+      "commit": "0048514962475c8bfee53067cc85074ef02ed752"
+    },
+    {
       "id": "errno-rows",
       "says": "has a self-test",
       "self_test": "tools/errno-rows/self_test.py",
@@ -331,6 +352,13 @@
       "self_test": "tools/hall-bounty-call-tally/self_test.py",
       "bundle": "proofs/prf-1071-hall-bounty-call-tally-5f07371.json",
       "commit": "5f0737142a0bfd8b38497175e9a584ae4fdd9df2"
+    },
+    {
+      "id": "hash-count-rows",
+      "says": "self-test passes",
+      "self_test": "tools/hash-count-rows/self_test.py",
+      "bundle": "proofs/prf-1071-hash-count-rows-724c768.json",
+      "commit": "724c7689c64990075b75825bc7ce92a17f2a702e"
     },
     {
       "id": "heading-check",
@@ -698,7 +726,7 @@
     },
     {
       "id": "paragraph-count-check",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/paragraph-count-check/self_test.py",
       "bundle": "proofs/prf-1071-paragraph-count-check-7b03595.json",
       "commit": "7b035950d99414db8bf32ce7cc7ed88bb1803ccb"
@@ -719,7 +747,7 @@
     },
     {
       "id": "period-count-check",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/period-count-check/self_test.py",
       "bundle": "proofs/prf-1071-period-count-check-df303fe.json",
       "commit": "df303fe8bb0c9e685f45712d83a30986431f74ea"
@@ -737,6 +765,13 @@
       "self_test": "tools/plist-data-profile/self_test.py",
       "bundle": "proofs/prf-1071-plist-data-profile-fc77ae2.json",
       "commit": "fc77ae2414da841b2ecf71b5af6789a06e8ff1a3"
+    },
+    {
+      "id": "plus-count-rows",
+      "says": "self-test passes",
+      "self_test": "tools/plus-count-rows/self_test.py",
+      "bundle": "proofs/prf-1071-plus-count-rows-66aaff4.json",
+      "commit": "66aaff48acee1edec92a4513a67c332c0ce1400e"
     },
     {
       "id": "properties-file-profile",
@@ -831,7 +866,7 @@
     },
     {
       "id": "semicolon-count-check",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/semicolon-count-check/self_test.py",
       "bundle": "proofs/prf-1071-semicolon-count-check-f552f3e.json",
       "commit": "f552f3e9cd55b1946296f0cb03f00ca5b3d34bad"
