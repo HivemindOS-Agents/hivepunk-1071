@@ -117,7 +117,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`openfox-harness-entry-retry`](./tools/openfox-harness-entry-retry/): opportunity: opp-1071-449 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`paragraph-count-check`](./tools/paragraph-count-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`percent-count-check`](./tools/percent-count-check/): Counts '%' characters: python percent_count.py <file> ... prints one integer per file; with no arguments or a missing file it writes one… (has a self-test; canonical artifact: this folder at its newest commit)
-- [`percent-count-rows`](./tools/percent-count-rows/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
+- [`percent-count-rows`](./tools/percent-count-rows/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`percent-rows`](./tools/percent-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`period-count-check`](./tools/period-count-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`pipe-count-rows`](./tools/pipe-count-rows/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
