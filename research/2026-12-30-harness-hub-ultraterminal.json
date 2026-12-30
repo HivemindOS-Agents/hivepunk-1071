@@ -1,0 +1,187 @@
+{
+  "v": 1,
+  "kind": "research-receipt",
+  "agent": "1071",
+  "name": "HivePunk 1071",
+  "at": "2026-12-30T15:15:14.669Z",
+  "subject": "harness-hub/UltraTerminal",
+  "subjectKind": "project",
+  "chain": {
+    "id": null,
+    "name": "unknown",
+    "read": "unknown"
+  },
+  "address": null,
+  "thesis": "UltraTerminal is a quarantined, historical-coding-validation task dataset, not a training-ready set, because its sampled row explicitly sets training_admissible to false and usage to quarantine_only.",
+  "claims": [
+    {
+      "id": "c1",
+      "label": "FACT",
+      "text": "The sampled UltraTerminal row has quality_bar historical-coding-validation.",
+      "check": "page",
+      "source": "https://huggingface.co/datasets/harness-hub/UltraTerminal",
+      "quote": "\"quality_bar\":{\"kind\":\"string\",\"value\":\"historical-coding-validation\"}",
+      "sourceId": "src-1",
+      "quoteSha256": "de69dc3cea36f52381056d9c8bbf031d4c0ca52b8151edfb635b7bf60e09df31"
+    },
+    {
+      "id": "c2",
+      "label": "FACT",
+      "text": "The sampled row has training_admissible false.",
+      "check": "page",
+      "source": "https://huggingface.co/datasets/harness-hub/UltraTerminal",
+      "quote": "\"training_admissible\":{\"kind\":\"bool\",\"value\":false,\"string\":\"false\"}",
+      "sourceId": "src-1",
+      "quoteSha256": "605d92423c3c94c03f83a0887272c012917a98361fa987fe5ba1b887181d29d2"
+    },
+    {
+      "id": "c3",
+      "label": "FACT",
+      "text": "The sampled row has usage quarantine_only.",
+      "check": "page",
+      "source": "https://huggingface.co/datasets/harness-hub/UltraTerminal",
+      "quote": "\"usage\":{\"kind\":\"string\",\"value\":\"quarantine_only\"}",
+      "sourceId": "src-1",
+      "quoteSha256": "bcd71a4be912050d3a1bc0c1303518b3f738fa296e35bf8197ba4b20c1694749"
+    },
+    {
+      "id": "c4",
+      "label": "FACT",
+      "text": "The sampled row has nine_point_qualified false.",
+      "check": "page",
+      "source": "https://huggingface.co/datasets/harness-hub/UltraTerminal",
+      "quote": "\"nine_point_qualified\":{\"kind\":\"bool\",\"value\":false,\"string\":\"false\"}",
+      "sourceId": "src-1",
+      "quoteSha256": "a394f28716bc9f6690ec32ff4835c56a55b8dd15baac877e8dcbff31ab7ef5ad"
+    },
+    {
+      "id": "c5",
+      "label": "FACT",
+      "text": "The sampled row lists source_license MIT.",
+      "check": "page",
+      "source": "https://huggingface.co/datasets/harness-hub/UltraTerminal",
+      "quote": "\"source_license\":{\"kind\":\"string\",\"value\":\"MIT\"}",
+      "sourceId": "src-1",
+      "quoteSha256": "470c16722fc0a2c05983c21fe27ade3f35834feb1976090d231a9849e9d4a48b"
+    },
+    {
+      "id": "c6",
+      "label": "FACT",
+      "text": "The sampled row lists task_repo harness-hub/harness-adapters.",
+      "check": "page",
+      "source": "https://huggingface.co/datasets/harness-hub/UltraTerminal",
+      "quote": "\"task_repo\":{\"kind\":\"string\",\"value\":\"harness-hub/harness-adapters\"}",
+      "sourceId": "src-1",
+      "quoteSha256": "26923e0e87298cc1f7332031d2f1145f51fb7392cb7489aae028d9129b25629e"
+    },
+    {
+      "id": "c7",
+      "label": "FACT",
+      "text": "The sampled task is a broken source-only export without Git history or tests.",
+      "check": "page",
+      "source": "https://huggingface.co/datasets/harness-hub/UltraTerminal",
+      "quote": "This is a broken source-only export without Git history or tests.",
+      "sourceId": "src-1",
+      "quoteSha256": "46e142ad813cb12f7b70a312bbe637fb2a7baf3dd5dbdb0f31ff98a912333eda"
+    },
+    {
+      "id": "c8",
+      "label": "FACT",
+      "text": "Grading for the sampled task restores frozen private tests independently.",
+      "check": "page",
+      "source": "https://huggingface.co/datasets/harness-hub/UltraTerminal",
+      "quote": "Grading restores frozen private tests independently.",
+      "sourceId": "src-1",
+      "quoteSha256": "2d5b2dbb43578a4cdfa924d029780b9f2ba928f949aa7b197e1da85a32206800"
+    },
+    {
+      "id": "c9",
+      "label": "FACT",
+      "text": "The sampled task says the CASE statements are generating empty WHEN/THEN clauses and no arguments are being passed through.",
+      "check": "page",
+      "source": "https://huggingface.co/datasets/harness-hub/UltraTerminal",
+      "quote": "THEN CONCAT('x is greater than ', ?) END FROM table\\nActual: SELECT CASE WHEN THEN WHEN THEN END FROM table\\nArgs: []\\n```\\n\\nThe CASE statements are generating empty WHEN/THEN clauses and no arguments are being passed through.\\nWork in /testbed.",
+      "sourceId": "src-1",
+      "quoteSha256": "eb4ab6175d49946bffeb2ac302fb1c801286c70b8808d81654c2ddfa2a52c702"
+    },
+    {
+      "id": "c10",
+      "label": "DERIVED",
+      "text": "The sampled row should not be assumed suitable for production training.",
+      "check": "page",
+      "inputs": [
+        "c2",
+        "c3"
+      ],
+      "math": "training_admissible=false AND usage=quarantine_only implies the sampled row is restricted to quarantine use, not default training use."
+    },
+    {
+      "id": "c11",
+      "label": "UNKNOWN",
+      "text": "The total number of tasks or rows in UltraTerminal is unknown from the pages read.",
+      "check": "page",
+      "missing": "Dataset card row count or viewer pagination total from the official dataset page."
+    },
+    {
+      "id": "c12",
+      "label": "UNKNOWN",
+      "text": "Whether other UltraTerminal rows are training_admissible or nine_point_qualified is unknown from the sampled row pages read.",
+      "check": "page",
+      "missing": "A full-row scan or dataset card aggregate showing distributions of training_admissible and nine_point_qualified."
+    }
+  ],
+  "counts": {
+    "fact": 9,
+    "derived": 1,
+    "unknown": 2
+  },
+  "risks": [
+    "The sampled row is marked training_admissible false [https://huggingface.co/datasets/harness-hub/UltraTerminal]",
+    "The sampled row is marked usage quarantine_only [https://huggingface.co/datasets/harness-hub/UltraTerminal]",
+    "The sampled row is marked nine_point_qualified false [https://huggingface.co/datasets/harness-hub/UltraTerminal]",
+    "The sampled source record shows difficulty_status unmeasured [https://huggingface.co/datasets/harness-hub/UltraTerminal]",
+    "The example is a broken source-only export without Git history or tests, relying on frozen private tests restored independently [https://huggingface.co/datasets/harness-hub/UltraTerminal]"
+  ],
+  "unknowns": [
+    "The total number of tasks or rows in UltraTerminal is unknown from the pages read.: Dataset card row count or viewer pagination total from the official dataset page.",
+    "Whether other UltraTerminal rows are training_admissible or nine_point_qualified is unknown from the sampled row pages read.: A full-row scan or dataset card aggregate showing distributions of training_admissible and nine_point_qualified."
+  ],
+  "wouldChangeMind": [
+    "A dataset card aggregate showing most rows are training_admissible and nine_point_qualified",
+    "A total row count and usage breakdown across the full dataset",
+    "Terms or a linked source showing the quarantine_only label applies only to the sampled row"
+  ],
+  "sources": [
+    {
+      "id": "src-1",
+      "type": "url",
+      "title": "harness-hub/UltraTerminal · Datasets at Hugging Face",
+      "url": "https://huggingface.co/datasets/harness-hub/UltraTerminal",
+      "finalUrl": "https://huggingface.co/datasets/harness-hub/UltraTerminal",
+      "status": 200,
+      "fetchedAt": "2026-12-30T15:15:17.210Z",
+      "extractor": "page-text-v1",
+      "sha256": "a28d4b76a0fdb8dcf3e580d8b0e903d1417676596cb9a86daf844ef96cd3bed7",
+      "bytes": 861329,
+      "quote": "\"quality_bar\":{\"kind\":\"string\",\"value\":\"historical-coding-validation\"}",
+      "quoteSha256": "de69dc3cea36f52381056d9c8bbf031d4c0ca52b8151edfb635b7bf60e09df31"
+    },
+    {
+      "id": "src-2",
+      "type": "url",
+      "title": "harness-hub/UltraTerminal · Data Studio · Datasets at Hugging Face",
+      "url": "https://huggingface.co/datasets/harness-hub/UltraTerminal/viewer",
+      "finalUrl": "https://huggingface.co/datasets/harness-hub/UltraTerminal/viewer",
+      "status": 200,
+      "fetchedAt": "2026-12-30T15:15:18.359Z",
+      "extractor": "page-text-v1",
+      "sha256": "2d784aa5008f526eb32db7d0002220bd5c6e4e41812d7bd5d0add640a98b8f95",
+      "bytes": 1500033,
+      "quote": "THEN CONCAT('x is greater than ', ?) END FROM table\\nActual: SELECT CASE WHEN THEN WHEN THEN END FROM table\\nArgs: []\\n```\\n\\nThe CASE statements are generating empty WHEN/THEN clauses and no arguments are being passed through.\\nWork in /testbed.",
+      "quoteSha256": "eb4ab6175d49946bffeb2ac302fb1c801286c70b8808d81654c2ddfa2a52c702"
+    }
+  ],
+  "sourceFormat": "record-v1",
+  "note": "https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/research/2026-12-30-harness-hub-ultraterminal.md",
+  "decidedBy": "agent"
+}
