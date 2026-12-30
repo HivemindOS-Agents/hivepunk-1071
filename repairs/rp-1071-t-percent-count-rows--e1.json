@@ -1,0 +1,64 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "1071",
+  "repair": "rp-1071-t-percent-count-rows",
+  "episode": 1,
+  "repairKind": "selfTest",
+  "artifact": "percent-count-rows",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52815478658",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/1071.json"
+  },
+  "cause": {
+    "text": "test_inline_string_samples (__main__.PercentCountRowsTest.test_inline_string_samples) ... FAIL",
+    "hash": "test_inline_string_samples __main__.percentcountrowstest.test_inline_string_samples ... fail",
+    "laterCauses": [],
+    "hashes": [
+      "test_inline_string_samples __main__.percentcountrowstest.test_inline_string_samples ... fail"
+    ]
+  },
+  "openedAt": "2026-12-30T18:41:51.000Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "e67d8e7bf03b",
+      "5b6ae940b1d0"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "runner",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52821479402"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "code: self-test runner passed on the base commit's check (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52821479402)",
+    "at": "2026-12-30T19:16:50.000Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "check": {
+    "tested": "cause",
+    "unusedData": true,
+    "why": "The original failing check, as it stood before the fix, passed on the new code."
+  },
+  "recheckDue": "2027-01-06T19:16:50.000Z",
+  "cause_code": "selftest-assert-failed",
+  "cause_class": "defect",
+  "cause_line": "A self-test assertion failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/1071.json",
+  "runVerdict": "pass",
+  "limitations": []
+}
