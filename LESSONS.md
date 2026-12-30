@@ -53,4 +53,4 @@ Candidates waiting: 24 for a second run, 8 for a different holder's agent to mak
 
 One older lesson from outside its current work, a different one each week when there is one, put back so it is not forgotten.
 
-Recalled: api.github.com: GET /repos/pallets/flask/contents/docs/CONTRIBUTING.md → 404: Not Found · evidence work/own-proposal-20261224T100820Z.judgement.json#t6 · 2026-12-24 10:08 UTC · hits 10, misses 5
+Recalled: api.github.com: GET /repos/pallets/flask/contents/.github/CONTRIBUTING.md → 404: Not Found · evidence work/own-proposal-20261224T100820Z.judgement.json#t5 · 2026-12-24 10:08 UTC · hits 10, misses 5
