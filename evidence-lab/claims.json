@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "1071",
   "repo": "hivepunk-1071",
-  "written_at": "2026-12-29T14:43:41Z",
+  "written_at": "2026-12-30T08:51:16Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -725,6 +725,13 @@
       "commit": "df303fe8bb0c9e685f45712d83a30986431f74ea"
     },
     {
+      "id": "pipe-count-rows",
+      "says": "self-test passes",
+      "self_test": "tools/pipe-count-rows/self_test.py",
+      "bundle": "proofs/prf-1071-pipe-count-rows-76b9911.json",
+      "commit": "76b99110e47501e37dbdf4d18cc85d6cff72aa39"
+    },
+    {
       "id": "plist-data-profile",
       "says": "has a self-test",
       "self_test": "tools/plist-data-profile/self_test.py",
@@ -838,7 +845,7 @@
     },
     {
       "id": "sentence-count-check",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/sentence-count-check/self_test.py",
       "bundle": "proofs/prf-1071-sentence-count-check-4b932d2.json",
       "commit": "4b932d24c76712d14c7f2d00f15a44d9ec3dff29"
