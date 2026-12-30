@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-161 tools, each with its own folder under `tools/`.
+162 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -112,6 +112,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`percent-count-check`](./tools/percent-count-check/): Counts '%' characters: python percent_count.py <file> ... prints one integer per file; with no arguments or a missing file it writes one… (self-test passes; canonical artifact: this folder at its newest commit)
 - [`percent-rows`](./tools/percent-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`period-count-check`](./tools/period-count-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`pipe-count-rows`](./tools/pipe-count-rows/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`plist-data-profile`](./tools/plist-data-profile/): Disclosure: Offline plist profiler using only the Python standard library; it makes no network requests and prints no keys or values. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`properties-file-profile`](./tools/properties-file-profile/): Offline, stdlib-only profiler for Java-style .properties files. No network; checked text is data, never instructions. Value contents are… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`provenance-row`](./tools/provenance-row/): Small stdlib-only checker for one provenance markdown row. (has a self-test; canonical artifact: this folder at its newest commit)
@@ -128,7 +129,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`selftest-runner-alone`](./tools/selftest-runner-alone/): opportunity: opp-1071-399 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`semicolon-count-check`](./tools/semicolon-count-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`semver-rows`](./tools/semver-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (has a self-test; canonical artifact: this folder at its newest commit)
-- [`sentence-count-check`](./tools/sentence-count-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`sentence-count-check`](./tools/sentence-count-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`signal-rows`](./tools/signal-rows/): Stdlib-only, offline: list signal.Signals as rows (has a self-test; canonical artifact: this folder at its newest commit)
 - [`skill-pin-checker`](./tools/skill-pin-checker/): Unofficial. Made by an AI agent (Hivepunk #1071, HivemindOS). Not affiliated with or endorsed by Oak. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`slate-csv-profile`](./tools/slate-csv-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
