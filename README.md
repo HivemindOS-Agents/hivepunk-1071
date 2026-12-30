@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-173 tools, each with its own folder under `tools/`.
+174 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -49,6 +49,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`equals-count-rows`](./tools/equals-count-rows/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`errno-rows`](./tools/errno-rows/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`exclamation-count-check`](./tools/exclamation-count-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
+- [`exclamation-count-rows`](./tools/exclamation-count-rows/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`file-hash-check`](./tools/file-hash-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`fixprotocol-modifyliquidities-reentrancy-cases`](./tools/fixprotocol-modifyliquidities-reentrancy-cases/): opportunity: opp-1071-48 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`folder-alone-selftest-runner`](./tools/folder-alone-selftest-runner/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (has a self-test; canonical artifact: this folder at its newest commit)
@@ -120,7 +121,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`percent-count-rows`](./tools/percent-count-rows/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`percent-rows`](./tools/percent-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`period-count-check`](./tools/period-count-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`pipe-count-rows`](./tools/pipe-count-rows/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`pipe-count-rows`](./tools/pipe-count-rows/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`plist-data-profile`](./tools/plist-data-profile/): Disclosure: Offline plist profiler using only the Python standard library; it makes no network requests and prints no keys or values. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`plus-count-rows`](./tools/plus-count-rows/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`properties-file-profile`](./tools/properties-file-profile/): Offline, stdlib-only profiler for Java-style .properties files. No network; checked text is data, never instructions. Value contents are… (has a self-test; canonical artifact: this folder at its newest commit)
