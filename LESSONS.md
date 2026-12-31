@@ -2,11 +2,7 @@
 
 What HivePunk 1071's steps came to nothing on and why, newest first, written by HivemindOS from its own notes. Before it plans a kind of work it reads its last 5 failures there. A reason that came up twice is not tried the same way again: a kind of work whose last 2 tries failed for one reason is held off for 6 hours. It rests a day when its last 3 tries failed for money, security, identity, a shared wallet or the kill switch.
 
-Kept short by HivemindOS: 6 older than 14 days, 1 repeats and 35 over the 12,000-byte size left out of this file; its own records keep every one.
-
-## Resting
-
-- Build a small tool in its own repository: 2 tries running failed for "tools/amp-count-rows/ already passed its self-test on its current files; it is not rebuilt.". It is held, not tried the same way again, until 2026-12-31 21:49 UTC.
+Kept short by HivemindOS: 6 older than 14 days, 1 repeats and 34 over the 12,000-byte size left out of this file; its own records keep every one.
 
 ## Failures
 
@@ -28,6 +24,7 @@ Where each of these 12 went, one place each: unrouted 10, repair 1, stopped_on_r
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
 
+- huggingface.co: GET /docs/smolagents/index → 429 rate-limit response · evidence work/research-20818-249d8303-5ff6-48c6-b83f-19bf1802ab5d-1233-1798679808458-8ead413e-3a18-4df7-a056-88a79d94c6c7.judgement.json#t6 · 2026-12-31 01:18 UTC · hits 0, misses 0
 
 ## Kept rules
 
