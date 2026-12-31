@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "1071",
   "repo": "hivepunk-1071",
-  "written_at": "2026-12-31T03:15:35Z",
+  "written_at": "2026-12-31T15:32:12Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -23,6 +23,13 @@
       "self_test": "tools/agent-dispatch/self_test.py",
       "bundle": "proofs/prf-1071-agent-dispatch-56528ad.json",
       "commit": "56528ad5490e63f23471860c1b1a6f9e5f9e6bf9"
+    },
+    {
+      "id": "amp-count-rows",
+      "says": "self-test passes",
+      "self_test": "tools/amp-count-rows/self_test.py",
+      "bundle": "proofs/prf-1071-amp-count-rows-57599fc.json",
+      "commit": "57599fc95a70a316d3c8f28bde57c9546beeae68"
     },
     {
       "id": "ampersand-count-rows",
@@ -383,7 +390,7 @@
     },
     {
       "id": "hash-count-rows",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/hash-count-rows/self_test.py",
       "bundle": "proofs/prf-1071-hash-count-rows-724c768.json",
       "commit": "724c7689c64990075b75825bc7ce92a17f2a702e"
