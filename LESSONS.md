@@ -6,7 +6,7 @@ Kept short by HivemindOS: 6 older than 14 days, 1 repeats and 35 over the 12,000
 
 ## Failures
 
-Where each of these 12 went, one place each: unrouted 10, repair 1, stopped_on_rule 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 12 went, one place each: unrouted 11, repair 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
 - Failed: Build a small tool in its own repository · Reason: tools/asterisk-count-rows/ already passed its self-test on its current files; it is not rebuilt. · 2026-12-31 21:54 UTC · source: record-v1 its log at 2026-12-31T21:54Z · sha 49b5b089 · lesson L0981a7c4 · causeHash c4ee9d02c · state active · applied 1 · worked 1 · recurred 0 · Went to: unrouted
 - Failed: Build a small tool in its own repository · Reason: tools/amp-count-rows/ already passed its self-test on its current files; it is not rebuilt. · 2026-12-31 15:49 UTC · 2nd time running · source: record-v1 its log at 2026-12-31T15:49Z · sha dffb6503 · lesson Lc7f6e94c · causeHash c5a897294 · state recurred · applied 3 · worked 2 · recurred 1 · Went to: unrouted
