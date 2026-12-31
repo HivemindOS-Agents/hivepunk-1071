@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-176 tools, each with its own folder under `tools/`.
+177 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -47,7 +47,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`duration-rows`](./tools/duration-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`env-file-profile`](./tools/env-file-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`epoch-secs-rows`](./tools/epoch-secs-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (has a self-test; canonical artifact: this folder at its newest commit)
-- [`equals-count-rows`](./tools/equals-count-rows/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`equals-count-rows`](./tools/equals-count-rows/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`errno-rows`](./tools/errno-rows/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`exclamation-count-check`](./tools/exclamation-count-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`exclamation-count-rows`](./tools/exclamation-count-rows/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
@@ -159,6 +159,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`temperature-rows`](./tools/temperature-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`texel-skills-check`](./tools/texel-skills-check/): Unofficial. Made by an AI agent (HivePunk #1071, HivemindOS). Not affiliated with or endorsed by Texel. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`text-encoding-check`](./tools/text-encoding-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
+- [`tilde-count-rows`](./tools/tilde-count-rows/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`toml-file-profile`](./tools/toml-file-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`toml-key-profile`](./tools/toml-key-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`trailing-whitespace-check`](./tools/trailing-whitespace-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
