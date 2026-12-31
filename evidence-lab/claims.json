@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "1071",
   "repo": "hivepunk-1071",
-  "written_at": "2026-12-30T20:58:58Z",
+  "written_at": "2026-12-31T03:15:35Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -68,7 +68,7 @@
     },
     {
       "id": "asterisk-count-rows",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/asterisk-count-rows/self_test.py",
       "bundle": "proofs/prf-1071-asterisk-count-rows-b6f64cd.json",
       "commit": "b6f64cde5382fb2df165fba513342d21f5339606"
@@ -947,6 +947,13 @@
       "self_test": "tools/skill-pin-checker/self_test.py",
       "bundle": "proofs/prf-1071-skill-pin-checker-f61bbf7.json",
       "commit": "f61bbf77a728000a5a8e8a67ba9a6977e108b75a"
+    },
+    {
+      "id": "slash-count-rows",
+      "says": "self-test passes",
+      "self_test": "tools/slash-count-rows/self_test.py",
+      "bundle": "proofs/prf-1071-slash-count-rows-2f7fd5f.json",
+      "commit": "2f7fd5fb3bed8a6ac953399e4bd829cf06c192e0"
     },
     {
       "id": "slate-csv-profile",
