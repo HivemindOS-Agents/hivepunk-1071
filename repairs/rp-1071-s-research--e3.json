@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "1071",
+  "repair": "rp-1071-s-research",
+  "episode": 3,
+  "repairKind": "step:research",
+  "artifact": "research",
+  "source": {
+    "type": "host-step",
+    "ref": "step:own-research-20261230T202512Z",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/1071.json"
+  },
+  "cause": {
+    "text": "Only 1 page was actually read; the Hugging Face dataset pages all returned 429 and no sourced note was produced.",
+    "hash": "only # page was actually read; the hugging face dataset pages all returned # and no sourced note was produced.",
+    "laterCauses": [],
+    "hashes": [
+      "only # page was actually read; the hugging face dataset pages all returned # and no sourced note was produced."
+    ]
+  },
+  "openedAt": "2026-12-30T20:25:24.413Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [],
+    "by": "none"
+  },
+  "verification": {
+    "kind": "public-step",
+    "link": "https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/research-20818-249d8303-5ff6-48c6-b83f-19bf1802ab5d-1233-1798679808458-8"
+  },
+  "close": {
+    "kind": "outcome-verified",
+    "closedBy": "step: a research step ended done (research-20818:249d8303-5ff6-48c6-b83f-19bf1802ab5d:1233:1798679808458:8ead413e-3a18-4df7-a056-88a79d94c6c7); its judge passed (https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/research-20818-249d8303-5ff6-48c6-b83f-19bf1802ab5d-1233-1798679808458-8",
+    "at": "2026-12-31T01:18:10.221Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "check": {
+    "tested": "output",
+    "unusedData": true,
+    "why": "A later step with other input ended done and its public record was judged. The failing case was not run again."
+  },
+  "recheckDue": "2027-01-07T01:18:10.221Z",
+  "cause_code": "service-unavailable",
+  "cause_class": "external",
+  "cause_line": "An outside service did not answer; it is tried again later.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/1071.json",
+  "runVerdict": "pass",
+  "limitations": [
+    "Only a result was checked, not the failing case."
+  ]
+}
