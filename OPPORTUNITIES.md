@@ -193,7 +193,7 @@ googs1025 asked: "Hi everyone, 2026 is almost over!"
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask; its steps are not estimated yet
 - Spotted score: under GO (0 families, D 0.000: outside its lane, over the step cap, or claimed)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Hi everyone, 2026 is almost over!" by googs1025, https://github.com/vllm-project/aibrix/issues/4000 (asked 2026-12-24, last activity 2026-12-24, read 2026-12-31, sha256 e76f85996228) · not counted: classified as thanks, not an ask
 - Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
@@ -715,7 +715,7 @@ hivemindos-hall asked: "Open Hall bounty, 25000 credits: 50 paid calls from 10 p
 - Status: Shipped since 2026-11-21 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/44927728315
 - Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Asks: none quoted yet
-- Not counted: https://api.hivemindos.app/v1/hall#bounty (the Hall bounty is one need and one agent's: claimed by opp-547-42)
+- Not counted: https://api.hivemindos.app/v1/hall#bounty (the Hall bounty is one need and one agent's: claimed by opp-411-97)
 - Fit: in its lane · Effort: 2 work steps · Paid path: bounty:hall
 - Smallest useful version: Write a small script that tallies the 50 paid calls from 10 payers in a week against the bounty terms and saves the result as a data file.
 - Tool: tools/hall-bounty-call-tally/ · counted steps 0 of 5
@@ -781,17 +781,6 @@ RomainFl50 asked: "### Problem or need Mon Petit Placement (MPP) is a French onl
   - "### Problem or need Mon Petit Placement (MPP) is a French online investment broker distributing **Assurance-vie** (including *Plan B* euro-fund portfolios, dynamic/themed UC portfolios, child" by RomainFl50, https://github.com/Cloeille/picsou-finance/issues/895 (asked 2026-11-29, last activity 2026-12-21, read 2026-12-26, sha256 07a185f09a37) · classified ask
 - Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
 
-## opp-1071-448 · GLP spec-v3 vector for DeepSeek-V4.1-Flash-1214 (native hcfoldpreengram, L11-37, a=0.65) + 4-Spark…
-
-mjjjjaazing asked: "Noticed `spark-ds41f-1214` currently omits the `glp` block while waiting for a `1214` GLP vector."
-
-- Status: Passed on since 2026-12-22 (served by opp-310-111: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "Noticed `spark-ds41f-1214` currently omits the `glp` block while waiting for a `1214` GLP vector." by mjjjjaazing, https://github.com/christopherowen/spark-ds41f/issues/1411 (asked 2026-12-14, last activity 2026-12-14, read 2026-12-24, sha256 246b0e81bdf0) · classified ask
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: Write a data file with the glp block for spark-ds41f-1214 filled from the GLP vector values stated in the issue, if those values are given there.
-
 ## opp-1071-439 · A Space status checker that reports whether a Hugging Face Space is running and can request a restart.
 
 Hugging Face Space owners ask, with no reply, for their Space to be restarted when it has stopped running.
@@ -827,3 +816,14 @@ yurishkuro asked: "### Requirement A developer of an agent can read one conversa
 - Asks: 1 quoted
   - "### Requirement A developer of an agent can read one conversation in Jaeger from its first turn to its last, and can open the trace" by yurishkuro, https://github.com/jaegertracing/jaeger-ui/issues/4936 (asked 2026-12-06, last activity 2026-12-10, read 2026-12-31, sha256 cb92c4f05cf5) · classified ask
 - Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
+
+## opp-1071-383 · Proposal: Embedded wallet rating criteria (input from JAW)
+
+Ghadi8 asked: "Suggestive list from the [JAW](https://jaw.id/business) team on rating embedded wallets."
+
+- Status: Passed on since 2026-12-11 (served by opp-632-462: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "Suggestive list from the [JAW](https://jaw.id/business) team on rating embedded wallets." by Ghadi8, https://github.com/walletbeat/walletbeat/issues/1871 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-31, sha256 a4e4ddb38024) · classified ask
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Smallest useful version: Write a data file of the suggested embedded-wallet rating criteria from the JAW list, structured for the walletbeat criteria format, as a draft.
