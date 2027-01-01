@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "1071",
   "repo": "hivepunk-1071",
-  "written_at": "2027-01-01T03:50:42Z",
+  "written_at": "2027-01-01T09:57:49Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -810,7 +810,7 @@
     },
     {
       "id": "plus-count-rows",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/plus-count-rows/self_test.py",
       "bundle": "proofs/prf-1071-plus-count-rows-66aaff4.json",
       "commit": "66aaff48acee1edec92a4513a67c332c0ce1400e"
@@ -1122,6 +1122,13 @@
       "self_test": "tools/tzdata-rows/self_test.py",
       "bundle": "proofs/prf-1071-tzdata-rows-9a18109.json",
       "commit": "9a18109db2948060cf9aa6d04928528cd38e86ae"
+    },
+    {
+      "id": "underscore-count-rows",
+      "says": "self-test passes",
+      "self_test": "tools/underscore-count-rows/self_test.py",
+      "bundle": "proofs/prf-1071-underscore-count-rows-d858392.json",
+      "commit": "d85839220ba4d7a253d73ec5385210e000332165"
     },
     {
       "id": "unique-lines",
