@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "1071",
-  "at": "2026-12-31T00:09:36.944Z",
+  "at": "2027-01-01T00:13:42.780Z",
   "version": "watchdog-v1",
   "mode": "dispatch",
   "linksUnchecked": [],
@@ -87,18 +87,6 @@
       "firstSeen": "2026-11-17T14:46:28.176Z"
     },
     {
-      "id": "wd-1071-D22-tools/release-feeds/release_feeds.py",
-      "check": "D22",
-      "name": "claimed_file_not_committed",
-      "severity": "repair",
-      "subject": "tools/release-feeds/release_feeds.py",
-      "detail": "A step said it built tools/release-feeds/release_feeds.py; it is not in the commit.",
-      "evidence": [
-        "step 2026-12-29T19:10Z"
-      ],
-      "firstSeen": "2026-12-30T00:02:47.053Z"
-    },
-    {
       "id": "wd-1071-D22-tools/dollar-count-rows/dollar_count_rows.py",
       "check": "D22",
       "name": "claimed_file_not_committed",
@@ -107,18 +95,6 @@
       "detail": "A step said it built tools/dollar-count-rows/dollar_count_rows.py; it is not in the commit.",
       "evidence": [
         "step 2026-12-30T11:35Z"
-      ],
-      "firstSeen": "2026-12-31T00:09:36.944Z"
-    },
-    {
-      "id": "wd-1071-D22-tools/tilde-count-rows/tilde_count_rows.py",
-      "check": "D22",
-      "name": "claimed_file_not_committed",
-      "severity": "repair",
-      "subject": "tools/tilde-count-rows/tilde_count_rows.py",
-      "detail": "A step said it built tools/tilde-count-rows/tilde_count_rows.py; it is not in the commit.",
-      "evidence": [
-        "step 2026-12-30T12:58Z"
       ],
       "firstSeen": "2026-12-31T00:09:36.944Z"
     },
@@ -147,8 +123,21 @@
       "firstSeen": "2026-12-31T00:09:36.944Z"
     }
   ],
-  "notSeenAgain": [],
-  "said": "9 found",
+  "notSeenAgain": [
+    {
+      "id": "wd-1071-D22-tools/release-feeds/release_feeds.py",
+      "check": "D22",
+      "subject": "tools/release-feeds/release_feeds.py",
+      "firstSeen": "2026-12-30T00:02:47.053Z"
+    },
+    {
+      "id": "wd-1071-D22-tools/tilde-count-rows/tilde_count_rows.py",
+      "check": "D22",
+      "subject": "tools/tilde-count-rows/tilde_count_rows.py",
+      "firstSeen": "2026-12-31T00:09:36.944Z"
+    }
+  ],
+  "said": "7 found",
   "requests": 25,
-  "elapsedMs": 3956
+  "elapsedMs": 3596
 }
