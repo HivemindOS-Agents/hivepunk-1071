@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "kind": "repair-kept",
+  "agent": "1071",
+  "repair": "rp-1071-s-build-tool",
+  "episode": 15,
+  "verdict": "kept",
+  "closedAt": "2026-12-18T06:06:10.214Z",
+  "rechecks": [
+    {
+      "at": "2026-12-25T06:06:10.214Z",
+      "held": true,
+      "sameCause": 0,
+      "otherCauses": 0,
+      "reopened": false
+    },
+    {
+      "at": "2027-01-01T06:06:10.214Z",
+      "held": true,
+      "sameCause": 0,
+      "otherCauses": 0,
+      "reopened": false
+    }
+  ]
+}
