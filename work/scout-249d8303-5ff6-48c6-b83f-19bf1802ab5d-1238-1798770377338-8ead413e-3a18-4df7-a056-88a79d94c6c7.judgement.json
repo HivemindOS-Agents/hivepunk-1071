@@ -1,0 +1,51 @@
+{
+  "step": "scout:249d8303-5ff6-48c6-b83f-19bf1802ab5d:1238:1798770377338:8ead413e-3a18-4df7-a056-88a79d94c6c7",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "No issue or pull request was created in the trace; only a user lookup and a repository lookup were made.",
+  "description": "The trace shows GET /user succeeding and GET /repos/tools/tilde-count-rows returning 404, with no POST or other request opening an issue or PR. The final output only states a proposal title.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "g6085c20e",
+      "host": "api.github.com",
+      "observed": "GET /repos/tools/tilde-count-rows",
+      "result": "404: Not Found",
+      "evidence": "t2"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 205,
+      "at": "2027-01-01T02:27:16.424Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/tools/tilde-count-rows",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/repos#get-a-repository\",\"status\":\"404\"}",
+      "ms": 97,
+      "at": "2027-01-01T02:27:24.641Z"
+    }
+  ],
+  "at": "2027-01-01T02:27:46.592Z"
+}
