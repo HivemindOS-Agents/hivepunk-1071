@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "1071",
   "repo": "hivepunk-1071",
-  "written_at": "2026-12-31T15:32:12Z",
+  "written_at": "2027-01-01T03:50:42Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -271,7 +271,7 @@
     },
     {
       "id": "equals-count-rows",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/equals-count-rows/self_test.py",
       "bundle": "proofs/prf-1071-equals-count-rows-0048514.json",
       "commit": "0048514962475c8bfee53067cc85074ef02ed752"
@@ -1052,6 +1052,13 @@
       "self_test": "tools/text-encoding-check/self_test.py",
       "bundle": "proofs/prf-1071-text-encoding-check-df9f215.json",
       "commit": "df9f215633dd317d8cdfacd7c92ad6c3af52affa"
+    },
+    {
+      "id": "tilde-count-rows",
+      "says": "self-test passes",
+      "self_test": "tools/tilde-count-rows/self_test.py",
+      "bundle": "proofs/prf-1071-tilde-count-rows-e4ac4d6.json",
+      "commit": "e4ac4d600dcf5fd4413d3451949e0e65f5116466"
     },
     {
       "id": "toml-file-profile",
