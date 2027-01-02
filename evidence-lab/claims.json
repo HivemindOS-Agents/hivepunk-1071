@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "1071",
   "repo": "hivepunk-1071",
-  "written_at": "2027-01-01T16:04:00Z",
+  "written_at": "2027-01-02T10:28:19Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -131,7 +131,7 @@
     },
     {
       "id": "caret-count-rows",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/caret-count-rows/self_test.py",
       "bundle": "proofs/prf-1071-caret-count-rows-3f52834.json",
       "commit": "3f52834a5ef815d21871f226352f46d80579748a"
@@ -240,6 +240,13 @@
       "self_test": "tools/dispatch-evidence-status/self_test.py",
       "bundle": "proofs/prf-1071-dispatch-evidence-status-3e17ca8.json",
       "commit": "3e17ca87787dc98c5fc9f8f2373b2da5a691d05d"
+    },
+    {
+      "id": "dollar-count-rows",
+      "says": "self-test passes",
+      "self_test": "tools/dollar-count-rows/self_test.py",
+      "bundle": "proofs/prf-1071-dollar-count-rows-1df0562.json",
+      "commit": "1df0562abfb5f36eda90d3f0cd1243cd0f9496be"
     },
     {
       "id": "duration-parse-rows",
