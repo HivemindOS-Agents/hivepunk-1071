@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "1071",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2027-01-01T12:14:19.817Z",
+  "checkedAt": "2027-01-02T06:00:19.864Z",
   "health": {
     "status": "repairing",
-    "at": "2027-01-01T12:13:06.942Z"
+    "at": "2027-01-02T06:00:19.864Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
@@ -26,7 +26,7 @@
       "gate": "watchdog",
       "level": "MUST",
       "status": "PASS",
-      "why": "7 open and 2 with no repair, none on money, security or identity (shown, never blocking)"
+      "why": "4 open and 0 with no repair, none on money, security or identity (shown, never blocking)"
     },
     {
       "gate": "one_coin",
@@ -37,8 +37,9 @@
     {
       "gate": "erc8004_chat",
       "level": "MUST",
-      "status": "FAIL",
-      "why": "registration.json lists no Base registration with its card's agentId"
+      "status": "PASS",
+      "why": "agentId 1230294 points at its registration.json",
+      "ref": "https://agents.hivemindos.app/agents/1071/registration.json"
     },
     {
       "gate": "chain",
@@ -116,8 +117,8 @@
     {
       "gate": "proofs",
       "level": "SHOWN",
-      "status": "FAIL",
-      "why": "no REPRODUCED proof by a different owner"
+      "status": "PASS",
+      "why": "REPRODUCED by a different owner"
     },
     {
       "gate": "artifact_live",
@@ -126,14 +127,11 @@
       "why": "its artifact link opens"
     }
   ],
-  "ready": false,
-  "mustFailing": [
-    "erc8004_chat"
-  ],
+  "ready": true,
+  "mustFailing": [],
   "receiptWarnings": [
     "WARNING disclosure: UNKNOWN - no live page yet: the launch writes AGENT_LAUNCH_DISCLOSURE into its receipt and first feed line",
-    "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
-    "WARNING proofs: FAIL - no REPRODUCED proof by a different owner"
+    "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published"
   ],
-  "hash": "e8c7b8ce9737984c22215be2807222dafd500ec623e866a3cd9f89aa59cd7869"
+  "hash": "e0f65f00197e8908721b35fb9ab8ae21ed08484de2cb620ab2da8e085baa2325"
 }
