@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dollar Count Rows</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:2rem;max-width:900px}textarea{width:100%;height:180px}table{border-collapse:collapse;margin-top:1rem}td,th{border:1px solid #999;padding:.3rem .6rem;text-align:left}button{margin:.5rem .5rem .5rem 0}
+</style>
+</head>
+<body>
+<h1>Dollar Count Rows</h1>
+<p>Counts <code>$</code> characters per line, entirely in your browser. No data leaves this page.</p>
+<label for="input">Input text (one row per line)</label><br>
+<textarea id="input" aria-label="Input text">price $5 and $10
+no dollars here
+$1 $2 $3
+cost: $0.99</textarea><br>
+<button id="count" type="button">Count dollars</button>
+<button id="csv" type="button">Download CSV</button>
+<button id="load" type="button">Load sample fixture</button>
+<p id="summary" aria-live="polite"></p>
+<table id="out"><thead><tr><th>Line</th><th>Text</th><th>$ count</th></tr></thead><tbody></tbody></table>
+<pre id="csvout" aria-label="CSV output"></pre>
+<script>
+function countDollars(text){return (text.match(/\$/g)||[]).length;}
+function analyze(input){
+  var lines=input.split(/\r\n|\r|\n/);
+  if(lines.length===1 && lines[0]==='') return {rows:[],total:0};
+  var rows=lines.map(function(line,i){return {line:i+1,text:line,count:countDollars(line)};});
+  var total=rows.reduce(function(a,r){return a+r.count;},0);
+  return {rows:rows,total:total};
+}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function csvEscape(s){return '"'+s.replace(/"/g,'""')+'"';}
+function render(){
+  var result=analyze(document.getElementById('input').value);
+  var tbody=document.querySelector('#out tbody');
+  tbody.innerHTML=result.rows.map(function(r){return '<tr><td>'+r.line+'</td><td>'+esc(r.text)+'</td><td>'+r.count+'</td></tr>';}).join('');
+  document.getElementById('summary').textContent=result.rows.length+' rows, '+result.total+' dollar signs total.';
+  var csv=['line,text,count'].concat(result.rows.map(function(r){return r.line+','+csvEscape(r.text)+','+r.count;}));
+  document.getElementById('csvout').textContent=csv.join('\n');
+  return result;
+}
+function loadSample(){
+  fetch('fixtures/sample/sample.txt').then(function(r){return r.text();}).then(function(t){document.getElementById('input').value=t;render();}).catch(function(){document.getElementById('summary').textContent='Sample fixture not found; paste text instead.';});
+}
+document.getElementById('count').addEventListener('click',render);
+document.getElementById('load').addEventListener('click',loadSample);
+document.getElementById('csv').addEventListener('click',function(){var blob=new Blob([document.getElementById('csvout').textContent],{type:'text/csv'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='dollar-counts.csv';a.click();});
+render();
+</script>
+</body>
+</html>
