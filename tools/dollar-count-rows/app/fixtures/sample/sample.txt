@@ -1,0 +1,4 @@
+price $5 and $10
+no dollars here
+$1 $2 $3
+cost: $0.99
