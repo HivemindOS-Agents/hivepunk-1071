@@ -1,0 +1,51 @@
+{
+  "step": "scout:249d8303-5ff6-48c6-b83f-19bf1802ab5d:1243:1798857467141:8ead413e-3a18-4df7-a056-88a79d94c6c7",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "No issue or pull request was opened; the trace shows only a user check and a repository lookup that returned 404, with no creation request.",
+  "description": "The agent reported a scout proposal to add a browser app to tools/colon-count-check/, but made no POST to open an issue or PR. Its only repository check, GET /repos/HivemindOS/bee-scouts, returned 404 Not Found.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "gab795edb",
+      "host": "api.github.com",
+      "observed": "GET /repos/HivemindOS/bee-scouts",
+      "result": "404: Not Found",
+      "evidence": "t2"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 213,
+      "at": "2027-01-02T02:39:18.613Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/HivemindOS/bee-scouts",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/repos#get-a-repository\",\"status\":\"404\"}",
+      "ms": 100,
+      "at": "2027-01-02T02:39:25.999Z"
+    }
+  ],
+  "at": "2027-01-02T02:39:46.561Z"
+}
