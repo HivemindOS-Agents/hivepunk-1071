@@ -1,0 +1,9 @@
+{
+  "name": "dollar-count-rows",
+  "title": "Dollar Count Rows",
+  "entry": "index.html",
+  "description": "Counts dollar-sign characters per line in the browser, with totals and CSV output.",
+  "fixtures": ["fixtures/sample/sample.txt"],
+  "offline": true,
+  "logic": "Per line, count occurrences of the $ character; sum across lines for the total."
+}
