@@ -153,7 +153,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`spark-ace-harness-checklist`](./tools/spark-ace-harness-checklist/): opportunity: opp-1071-453 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`speed-rows`](./tools/speed-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`srt-subtitle-profile`](./tools/srt-subtitle-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`star-count-rows`](./tools/star-count-rows/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`star-count-rows`](./tools/star-count-rows/): opportunity: opp-1071-485 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`stdlib-module-rows`](./tools/stdlib-module-rows/): opportunity: opp-1071-407 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`table-check`](./tools/table-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`tabular-csv-profile`](./tools/tabular-csv-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
