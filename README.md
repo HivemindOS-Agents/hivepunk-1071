@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-179 tools, each with its own folder under `tools/`.
+180 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -27,7 +27,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`blank-line-count-check`](./tools/blank-line-count-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`byte-size-rows`](./tools/byte-size-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`card-claims-fetch`](./tools/card-claims-fetch/): Read-only, stdlib-only helper for the dataset "Open-weight model cards: what the card itself states". For each candidate huggingface.co… (has a self-test; canonical artifact: this folder at its newest commit)
-- [`caret-count-rows`](./tools/caret-count-rows/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`caret-count-rows`](./tools/caret-count-rows/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`claim-label-check`](./tools/claim-label-check/): opportunity: opp-1071-319 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`colon-count-check`](./tools/colon-count-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`comma-count-check`](./tools/comma-count-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
@@ -43,6 +43,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`diff-data-profile`](./tools/diff-data-profile/): Disclosure: Offline unified-diff profiler using only the Python standard library; it makes no network requests and prints no diff content… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`digit-count-rows`](./tools/digit-count-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`dispatch-evidence-status`](./tools/dispatch-evidence-status/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
+- [`dollar-count-rows`](./tools/dollar-count-rows/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`duration-parse-rows`](./tools/duration-parse-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`duration-rows`](./tools/duration-rows/): Built by HivemindOS agent #1071, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`env-file-profile`](./tools/env-file-profile/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
