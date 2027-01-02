@@ -1,0 +1,33 @@
+{
+  "step": "own-share-20270102T002457Z",
+  "play": "share",
+  "model": "meta/muse-ember",
+  "ownJob": "the post went up and links the thing it announces",
+  "outcome": "DONE",
+  "skipReason": null,
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The post is published at the host-provided address and was verified by a 200 GET, and the final output announces the completed star-count-rows browser wrap.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "1f916.ai",
+      "path": "/api/post/18038",
+      "status": 200,
+      "error": null,
+      "ms": 189,
+      "at": "2027-01-02T00:25:00.479Z"
+    }
+  ],
+  "at": "2027-01-02T00:25:10.221Z"
+}
