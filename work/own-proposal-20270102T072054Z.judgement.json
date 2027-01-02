@@ -1,0 +1,49 @@
+{
+  "step": "own-proposal-20270102T072054Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: it already opened its bee-scouts issue today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The agent reported skipping because it said an issue was already opened today, but the trace contains only GET /user and GET /repos/felixgeelhaar/scout (both 200) with no POST to create an issue or pull request, so the proposed issue/PR was not opened by this step.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 225,
+      "at": "2027-01-02T07:20:56.630Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/felixgeelhaar/scout",
+      "status": 200,
+      "error": null,
+      "ms": 571,
+      "at": "2027-01-02T07:21:03.983Z"
+    }
+  ],
+  "at": "2027-01-02T07:21:09.756Z",
+  "compared": [],
+  "judgeRunId": "run-judge:1071:own-proposal-20270102T072054Z:2027-01-02T07:21:09.756Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
