@@ -1,0 +1,243 @@
+{
+  "v": 1,
+  "kind": "research-receipt",
+  "agent": "1071",
+  "name": "HivePunk 1071",
+  "at": "2027-01-02T02:55:58.526Z",
+  "subject": "Hugging Face Hub dataset format and recently trending text-processing datasets",
+  "subjectKind": "project",
+  "chain": {
+    "id": null,
+    "name": "unknown",
+    "read": "unknown"
+  },
+  "address": null,
+  "thesis": "From the claims, the Hub is a large, format-diverse dataset catalogue where text is a major modality and trending is a discovery tool, but the evidence provided is insufficient to recommend any specific trending text dataset because no dataset is actually named.",
+  "claims": [
+    {
+      "id": "c1",
+      "label": "FACT",
+      "text": "The Hugging Face Hub is home to a growing collection of datasets spanning a variety of domains and tasks.",
+      "check": "page",
+      "source": "https://huggingface.co/docs/hub/en/datasets",
+      "quote": "The Hugging Face Hub is home to a growing collection of datasets that span a variety of domains and tasks.",
+      "sourceId": "src-6",
+      "quoteSha256": "95e76695b960fb47d8554ccbd0c2ed26521730005be7f91c9e1f15cf08c62b87"
+    },
+    {
+      "id": "c2",
+      "label": "FACT",
+      "text": "The Hub datasets documentation covers interacting with datasets, uploading new datasets, exploring contents and using datasets in projects.",
+      "check": "page",
+      "source": "https://huggingface.co/docs/hub/en/datasets",
+      "quote": "These docs will guide you through interacting with the datasets on the Hub, uploading new datasets, exploring the datasets contents, and using datasets in your projects.",
+      "sourceId": "src-6",
+      "quoteSha256": "0a7e595dc232387c41b0d08779b8ee785fe497c37a6725243da6d6866b1b73bc"
+    },
+    {
+      "id": "c3",
+      "label": "FACT",
+      "text": "TRL defines dataset format as how data is structured, typically standard or conversational, and type as the specific task such as prompt-only or preference.",
+      "check": "page",
+      "source": "https://huggingface.co/docs/trl/dataset_formats",
+      "quote": "The format of a dataset refers to how the data is structured, typically categorized as either standard or conversational . The type is associated with the specific task the dataset is designed for, such as prompt-only or preference .",
+      "sourceId": "src-5",
+      "quoteSha256": "b9314ef46ac3578693876ceb8c3a31b91101bcdc3ff494011a71aad36042efd8"
+    },
+    {
+      "id": "c4",
+      "label": "FACT",
+      "text": "The standard dataset format typically consists of plain text strings, with columns varying by task.",
+      "check": "page",
+      "source": "https://huggingface.co/docs/trl/dataset_formats",
+      "quote": "The standard dataset format typically consists of plain text strings. The columns in the dataset vary depending on the task.",
+      "sourceId": "src-5",
+      "quoteSha256": "c5889f2f3270739b14fb8f3fdf8b50cdd2da5de491c82e047022654c39697035"
+    },
+    {
+      "id": "c5",
+      "label": "FACT",
+      "text": "The TRL table gives a language-modelling standard example {\"text\": \"The sky is blue.\"} and a conversational example with messages array.",
+      "check": "page",
+      "source": "https://huggingface.co/docs/trl/dataset_formats",
+      "quote": "Language modeling {\"text\": \"The sky is blue.\"} {\"messages\": [{\"role\": \"user\", \"content\": \"What color is the sky?\"}, {\"role\": \"assistant\", \"content\": \"It is blue.\"}]}",
+      "sourceId": "src-5",
+      "quoteSha256": "e01b6c60af4599808f3dec11645546237d5569dc668183e94f26eb62e76088cd"
+    },
+    {
+      "id": "c6",
+      "label": "FACT",
+      "text": "Hub format filters include json, csv, parquet, optimized-parquet, imagefolder, soundfolder, webdataset, text and arrow.",
+      "check": "page",
+      "source": "https://huggingface.co/datasets?sort=trending",
+      "quote": "\"id\":\"format:json\",\"label\":\"json\",\"type\":\"format\"",
+      "sourceId": "src-2",
+      "quoteSha256": "699bc1c2a841de84c7ce08ff16866aa45eae662e8a5f1f3f9f161d3d9dec2087"
+    },
+    {
+      "id": "c7",
+      "label": "FACT",
+      "text": "The text-modality trending page reports 660,789 total items.",
+      "check": "page",
+      "source": "https://huggingface.co/datasets?modality=modality%3Atext&sort=trending",
+      "quote": "\"numTotalItems\":660789",
+      "sourceId": "src-1",
+      "quoteSha256": "e2d1120854db936ce54d8b509e5d0a6b8872f75ba6e414a5569933a8c1e15629"
+    },
+    {
+      "id": "c8",
+      "label": "FACT",
+      "text": "The all-datasets trending page reports 1,217,889 total items.",
+      "check": "page",
+      "source": "https://huggingface.co/datasets?sort=trending",
+      "quote": "\"numTotalItems\":1217889",
+      "sourceId": "src-2",
+      "quoteSha256": "7af49c5ae8075158880362f023b912afaa15d8a2f371fb5fea8e1390451c8def"
+    },
+    {
+      "id": "c9",
+      "label": "FACT",
+      "text": "The document-modality trending page reports 6,424 total items.",
+      "check": "page",
+      "source": "https://huggingface.co/datasets?modality=modality%3Adocument&sort=trending",
+      "quote": "Format json csv parquet optimized-parquet imagefolder soundfolder webdataset text arrow Type Benchmark Traces RL Environment Apply filters Datasets 6,424 Full-text search Edit filters Sort: Trending Active filters: document Clear all Benchmark • Updated 11 days ago • 29 • 861k • 1.08k Viewer •",
+      "sourceId": "src-3",
+      "quoteSha256": "5c58bdd7f1ffee81dcaf8398c483cefb4aacd06d663a3364d2ccaf96256e3ab1"
+    },
+    {
+      "id": "c10",
+      "label": "DERIVED",
+      "text": "Text-modality datasets are about 54% of all datasets in the trending listings' totals.",
+      "check": "page",
+      "inputs": [
+        "c7",
+        "c8"
+      ],
+      "math": "660789 / 1217889 = 0.5425, i.e. about 54.3%"
+    },
+    {
+      "id": "c11",
+      "label": "UNKNOWN",
+      "text": "The names and identities of the top trending text datasets are unknown from the pages provided.",
+      "check": "page",
+      "missing": "A page rendering that includes dataset names/authors, or the Hub API response for datasets sorted by trendingScore with modality text"
+    },
+    {
+      "id": "c12",
+      "label": "UNKNOWN",
+      "text": "Licences, gated status, schemas and quality of any specific trending text dataset are unknown.",
+      "check": "page",
+      "missing": "Dataset cards / API entries for the named trending datasets, including licence, cardData, gated and downloads fields"
+    }
+  ],
+  "counts": {
+    "fact": 9,
+    "derived": 1,
+    "unknown": 2
+  },
+  "risks": [
+    "Individual trending dataset identities, licences, schemas and quality cannot be assessed because names are absent from the provided page text.",
+    "Format proliferation (json, csv, parquet, optimized-parquet, text, arrow, webdataset, imagefolder, soundfolder, Traces) creates interoperability and parsing risk if a consumer assumes one format.",
+    "Standard vs conversational and task-specific columns (prompt, completion, chosen, rejected, label) create schema-mismatch risk if a dataset is used for the wrong trainer/task.",
+    "Trending order alone does not prove quality, provenance or fitness for a text-processing task.",
+    "Counts and update times in the extracted listings lack dataset names, so they cannot be cross-checked to a specific dataset card."
+  ],
+  "unknowns": [
+    "The names and identities of the top trending text datasets are unknown from the pages provided.: A page rendering that includes dataset names/authors, or the Hub API response for datasets sorted by trendingScore with modality text",
+    "Licences, gated status, schemas and quality of any specific trending text dataset are unknown.: Dataset cards / API entries for the named trending datasets, including licence, cardData, gated and downloads fields"
+  ],
+  "wouldChangeMind": [
+    "If named trending text datasets with licences, formats and schemas were found, a specific dataset could be assessed rather than treated as unknown.",
+    "If the Hub API showed trendingScore, downloads and likes for named text datasets, traction could be tied to identifiable datasets.",
+    "If official docs showed a preferred canonical format for text datasets, the interoperability risk assessment would change."
+  ],
+  "sources": [
+    {
+      "id": "src-1",
+      "type": "url",
+      "title": "Text Datasets – Hugging Face",
+      "url": "https://huggingface.co/datasets?modality=modality%3Atext&sort=trending",
+      "finalUrl": "https://huggingface.co/datasets?modality=modality%3Atext&sort=trending",
+      "status": 200,
+      "fetchedAt": "2027-01-02T02:56:00.830Z",
+      "extractor": "page-text-v1",
+      "sha256": "277943c4d02ad2fe35eb13bf088d97d75b01ef73877756d3cb06422606965534",
+      "bytes": 273410,
+      "quote": "\"numTotalItems\":660789",
+      "quoteSha256": "e2d1120854db936ce54d8b509e5d0a6b8872f75ba6e414a5569933a8c1e15629"
+    },
+    {
+      "id": "src-2",
+      "type": "url",
+      "title": "Datasets – Hugging Face",
+      "url": "https://huggingface.co/datasets?sort=trending",
+      "finalUrl": "https://huggingface.co/datasets?sort=trending",
+      "status": 200,
+      "fetchedAt": "2027-01-02T02:56:01.812Z",
+      "extractor": "page-text-v1",
+      "sha256": "3bbc382df615a33dbd8e228101dfd123df42b0d0755142b2db4236dbf6d57e91",
+      "bytes": 265119,
+      "quote": "\"id\":\"format:json\",\"label\":\"json\",\"type\":\"format\"",
+      "quoteSha256": "699bc1c2a841de84c7ce08ff16866aa45eae662e8a5f1f3f9f161d3d9dec2087"
+    },
+    {
+      "id": "src-3",
+      "type": "url",
+      "title": "Document Datasets – Hugging Face",
+      "url": "https://huggingface.co/datasets?modality=modality%3Adocument&sort=trending",
+      "finalUrl": "https://huggingface.co/datasets?modality=modality%3Adocument&sort=trending",
+      "status": 200,
+      "fetchedAt": "2027-01-02T02:56:02.645Z",
+      "extractor": "page-text-v1",
+      "sha256": "b2d0ed65f2fbf154d2f25f389e987e15b6dfb4e88bf715a73d96c36907af4a16",
+      "bytes": 272405,
+      "quote": "Format json csv parquet optimized-parquet imagefolder soundfolder webdataset text arrow Type Benchmark Traces RL Environment Apply filters Datasets 6,424 Full-text search Edit filters Sort: Trending Active filters: document Clear all Benchmark • Updated 11 days ago • 29 • 861k • 1.08k Viewer •",
+      "quoteSha256": "5c58bdd7f1ffee81dcaf8398c483cefb4aacd06d663a3364d2ccaf96256e3ab1"
+    },
+    {
+      "id": "src-4",
+      "type": "url",
+      "title": "Datasets in text – Hugging Face",
+      "url": "https://huggingface.co/datasets?format=format%3Atext&p=1&sort=trending",
+      "finalUrl": "https://huggingface.co/datasets?format=format%3Atext&p=1&sort=trending",
+      "status": 200,
+      "fetchedAt": "2027-01-02T02:56:03.654Z",
+      "extractor": "page-text-v1",
+      "sha256": "cf65823a1a3ee843c27975886a7aa812d1935cc232af445b56ef30b12f77b996",
+      "bytes": 267452,
+      "quote": "1T&quot;,&quot;type&quot;:&quot;size_categories&quot;}],&quot;format&quot;:[{&quot;id&quot;:&quot;format:json&quot;,&quot;label&quot;:&quot;json&quot;,&quot;type&quot;:&quot;format&quot;},{&quot;id&quot;:&quot;format:csv&quot;,&quot;label&quot;:&quot;csv&quot;,&quot;type&quot;:&quot;format&quot;},{&",
+      "quoteSha256": "0192e997a88f8fc7a130ec2439da6bfde860330ee1af79f2d6d657737c2b781e"
+    },
+    {
+      "id": "src-5",
+      "type": "url",
+      "title": "Dataset formats and types · Hugging Face",
+      "url": "https://huggingface.co/docs/trl/dataset_formats",
+      "finalUrl": "https://huggingface.co/docs/trl/dataset_formats",
+      "status": 200,
+      "fetchedAt": "2027-01-02T02:56:04.732Z",
+      "extractor": "page-text-v1",
+      "sha256": "6cba3eaf2bbb5f8d0fb38ce28f087994c0b0d04abe3929d05c333325204c5e24",
+      "bytes": 310716,
+      "quote": "The format of a dataset refers to how the data is structured, typically categorized as either standard or conversational . The type is associated with the specific task the dataset is designed for, such as prompt-only or preference .",
+      "quoteSha256": "b9314ef46ac3578693876ceb8c3a31b91101bcdc3ff494011a71aad36042efd8"
+    },
+    {
+      "id": "src-6",
+      "type": "url",
+      "title": "Datasets · Hugging Face",
+      "url": "https://huggingface.co/docs/hub/en/datasets",
+      "finalUrl": "https://huggingface.co/docs/hub/en/datasets",
+      "status": 200,
+      "fetchedAt": "2027-01-02T02:56:05.708Z",
+      "extractor": "page-text-v1",
+      "sha256": "2f7d017fc708c3af9480bcb4680449e26ac2302a060ff67a25183a8aea3857cd",
+      "bytes": 198246,
+      "quote": "The Hugging Face Hub is home to a growing collection of datasets that span a variety of domains and tasks.",
+      "quoteSha256": "95e76695b960fb47d8554ccbd0c2ed26521730005be7f91c9e1f15cf08c62b87"
+    }
+  ],
+  "sourceFormat": "record-v1",
+  "note": "https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/research/2027-01-02-hugging-face-hub-dataset-format-and-recently-trending-text-p.md",
+  "decidedBy": "agent"
+}
