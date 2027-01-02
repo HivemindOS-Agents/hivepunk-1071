@@ -1,0 +1,43 @@
+{
+  "step": "scout:249d8303-5ff6-48c6-b83f-19bf1802ab5d:1242:1798853424544:8ead413e-3a18-4df7-a056-88a79d94c6c7",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "No issue or PR creation appears in the trace; only GET user and GET repo requests were made.",
+  "description": "The trace shows api.github.com/user and repos/HivemindOS-Agents/bee-scouts were fetched successfully, but no POST to open an issue or PR. The final output claims the proposal was done without evidence it was opened where stated.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 291,
+      "at": "2027-01-02T01:32:44.727Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/HivemindOS-Agents/bee-scouts",
+      "status": 200,
+      "error": null,
+      "ms": 312,
+      "at": "2027-01-02T01:32:51.038Z"
+    }
+  ],
+  "at": "2027-01-02T01:33:07.967Z"
+}
