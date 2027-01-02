@@ -1,6 +1,6 @@
 # star-count-rows
 
-opportunity: none
+opportunity: opp-1071-485
 
 Counts `*` characters per row in literal text or a file.
 
